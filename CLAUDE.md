@@ -13,10 +13,13 @@
   from `lang/`.
 - Every word players see is in `lang/*.json`, in every language. Sentence case for everything (titles, buttons,
   labels too), plain words, active voice, and the Oxford comma in English lists.
-- Every update: bump `version` in `edugame.json`, add a CHANGELOG section (a plain `## X.Y.Z` heading), and run
-  `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri and on the
+- Every update: add to the CHANGELOG, and run `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri and on the
   Edugame Hub games page.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).
+- **The version changes only in the first pull request after a release is published** (check the latest release),
+  never again before the next one: a significant change bumps the minor number, a smaller one only the patch. Set
+  `version` in `edugame.json` and start a CHANGELOG section (a plain `## X.Y.Z` heading); later pull requests add to
+  that section. The same goes for Edugame Devices' own version (`EdugameDevices.version`, devices/CHANGELOG.md).
 
 ## Faya Digital Skills
 
@@ -54,5 +57,5 @@
 - `devices/` (Edugame Devices) must never depend on the lessons or on edugame.js: it gets its words through
   `opts.t`, under `devices.` in `lang/`. It has its own README, CHANGELOG and version (`EdugameDevices.version`),
   and will move to its own repository (edugame-devices) when a second game uses it. Bump its version too when it
-  changes.
+  changes (by the rule above: once after each release).
 - Versions are 0.x.y.

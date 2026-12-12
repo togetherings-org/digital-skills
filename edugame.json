@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.digital-skills",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "languages": [
     "en",
     "fr"
@@ -43,9 +43,12 @@
       "names": {
         "kinds-of-phones": "lesson.kinds-of-phones",
         "home-screen-and-buttons": "lesson.home-screen-and-buttons",
+        "files-on-a-phone": "lesson.files-on-a-phone",
+        "storage-and-sd-cards": "lesson.storage-and-sd-cards",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
         "files-on-a-computer": "lesson.files-on-a-computer",
+        "drives-and-file-paths": "lesson.drives-and-file-paths",
         "using-a-browser": "lesson.using-a-browser",
         "scam-or-not": "lesson.scam-or-not",
         "touch-tap": "tp.level_tap",
@@ -120,6 +123,34 @@
       ]
     },
     {
+      "id": "files-on-a-phone",
+      "title": "lesson.files-on-a-phone",
+      "description": "lesson.files-on-a-phone.about",
+      "config": {
+        "lesson": "files-on-a-phone",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "storage-and-sd-cards",
+      "title": "lesson.storage-and-sd-cards",
+      "description": "lesson.storage-and-sd-cards.about",
+      "config": {
+        "lesson": "storage-and-sd-cards",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "kinds-of-computers",
       "title": "lesson.kinds-of-computers",
       "description": "lesson.kinds-of-computers.about",
@@ -167,6 +198,20 @@
       "description": "lesson.files-on-a-computer.about",
       "config": {
         "lesson": "files-on-a-computer",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "drives-and-file-paths",
+      "title": "lesson.drives-and-file-paths",
+      "description": "lesson.drives-and-file-paths.about",
+      "config": {
+        "lesson": "drives-and-file-paths",
         "menu": {
           "group": "computers"
         }

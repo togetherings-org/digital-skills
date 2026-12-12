@@ -11,6 +11,7 @@
   var PAGES = {
     network: { word: "devices.settings.network", icon: "wifi", toggles: [["wifi", "devices.tile.wifi"], ["data", "devices.tile.data"], ["airplane", "devices.tile.airplane"]] },
     display: { word: "devices.settings.display", icon: "moon", toggles: [["dark", "devices.tile.dark"]] },
+    storage: { word: "devices.settings.storage", icon: "phone_storage" },
     about: { word: "devices.settings.about", icon: "phone" }
   };
 
@@ -58,6 +59,7 @@
             h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })
           ]));
         });
+        if (page === "storage" && ctx.storage) storagePage(rows);
         if (page === "about") {
           // Like most phones: Android underneath, with the phone maker's own look on top (Faya UI here).
           [["devices.settings.device_name", ctx.scenario.deviceName || "Faya A1"], ["devices.settings.android", ctx.scenario.android || "14"],
@@ -67,6 +69,38 @@
           });
         }
         el.appendChild(rows);
+      }
+
+      // How full each storage is, by kind of file (as phones show it), and the SD card's Eject button.
+      function storagePage(rows) {
+        var S = ctx.storage;
+        ["internal", "sd"].forEach(function (r) {
+          if (!S.has(r)) return;
+          var u = S.usage(r);
+          var box = h("div", { "class": "egd-row egd-info egd-store-page", "data-target": "storage:" + r }, [
+            h("span", { "class": "egd-row-text" }, [
+              h("strong", { text: t(r === "sd" ? "devices.files.sd_card" : "devices.files.internal") }),
+              h("span", { text: t("devices.files.used_of", { used: D.size(u.used, t), total: D.size(u.total, t) }) }),
+              D.storageBar(h, t, u),
+              h("span", { "class": "egd-store-free", text: t("devices.files.free", { free: D.size(u.free, t) }) })
+            ])]);
+          rows.appendChild(box);
+          var kinds = [["video", u.kinds.video], ["image", u.kinds.image], ["audio", u.kinds.audio], ["doc", u.kinds.doc], ["apk", u.kinds.apk],
+                       ["trash", u.trash]];
+          if (r === "internal") kinds.unshift(["system", u.system]);
+          kinds.forEach(function (k) {
+            if (!(k[1] > 0)) return;
+            rows.appendChild(h("div", { "class": "egd-row egd-info egd-store-kind", "data-target": "storage-kind:" + r + ":" + k[0] }, [
+              h("span", { "class": "egd-row-text" }, [h("strong", { text: t(k[0] === "trash" ? "devices.files.trash" : "devices.files.kind_" + k[0]) }),
+                h("span", { text: D.size(k[1], t) })])]));
+          });
+          if (r === "sd") rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "sd-eject",
+            onclick: function () {
+              S.eject(); draw(); ctx.render();
+              ctx.dialog(t("devices.files.sd_ejected"), [{ label: t("devices.pc.ok"), target: "dialog:ok" }]);
+            } }, [h("span", { "class": "egd-row-icon", html: ctx.icon("eject") }),
+              h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.files.sd_eject") })])]));
+        });
       }
 
       function show(a) {

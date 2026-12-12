@@ -97,6 +97,12 @@
 .egd-pc .egd-files-path { flex: 1; min-width: 0; padding: 0.3rem 0.6rem; border-radius: 0.3rem; background: var(--pc-surface); border: 1px solid var(--pc-line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .egd-pc .egd-files-split { display: flex; flex: 1; min-height: 0; }
 .egd-pc .egd-files-side { display: flex; flex-direction: column; flex: none; width: 9.5rem; padding: 0.3rem; border-right: 1px solid var(--pc-line); overflow-y: auto; }
+.egd-pc button.egd-files-path { text-align: left; color: var(--pc-text); font: inherit; font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 0.85rem; cursor: text; }
+.egd-pc input.egd-files-path { color: var(--pc-text); font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 0.85rem; outline: 2px solid var(--pc-accent, #3a7bd5); }
+.egd-pc .egd-files-side-head { margin: 0.6rem 0.5rem 0.2rem; font-size: 0.75rem; font-weight: 700; color: var(--pc-muted); }
+.egd-pc .egd-place-row { display: flex; align-items: center; gap: 0.1rem; }
+.egd-pc .egd-place-row .egd-place { flex: 1; min-width: 0; }
+.egd-pc .egd-eject { flex: none; }
 .egd-pc .egd-place { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; border-radius: 0.3rem; }
 .egd-pc .egd-place:hover { background: var(--pc-hover); }
 .egd-pc .egd-place.egd-on { background: var(--pc-select); font-weight: 600; }
@@ -195,3 +201,16 @@
 .egd-pc .egd-web-shortcut { display: flex; flex-direction: column; padding: 0.6rem 0.9rem; border-radius: 0.5rem; border: 1px solid var(--pc-line); text-align: left; }
 .egd-pc .egd-web-shortcut:hover { background: var(--pc-hover); }
 .egd-pc .egd-web-shortcut span { font-size: 0.8rem; color: var(--pc-muted); }
+
+/* Resizing a window: its edges and corners (hidden when it's maximized) */
+.egd-pc .egd-pc-rs { position: absolute; z-index: 2; touch-action: none; }
+.egd-pc .egd-pc-rs-n, .egd-pc .egd-pc-rs-s { left: 10px; right: 10px; height: 5px; cursor: ns-resize; }
+.egd-pc .egd-pc-rs-n { top: 0; } .egd-pc .egd-pc-rs-s { bottom: 0; }
+.egd-pc .egd-pc-rs-e, .egd-pc .egd-pc-rs-w { top: 10px; bottom: 10px; width: 5px; cursor: ew-resize; }
+.egd-pc .egd-pc-rs-e { right: 0; } .egd-pc .egd-pc-rs-w { left: 0; }
+.egd-pc .egd-pc-rs-ne, .egd-pc .egd-pc-rs-nw, .egd-pc .egd-pc-rs-se, .egd-pc .egd-pc-rs-sw { width: 10px; height: 10px; }
+.egd-pc .egd-pc-rs-ne { top: 0; right: 0; cursor: nesw-resize; } .egd-pc .egd-pc-rs-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.egd-pc .egd-pc-rs-nw { top: 0; left: 0; cursor: nwse-resize; } .egd-pc .egd-pc-rs-se { bottom: 0; right: 0; cursor: nwse-resize; }
+.egd-pc .egd-pc-win.egd-max .egd-pc-rs { display: none; }
+.egd-pc .egd-pc-rs-se::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px;
+  border-right: 2px solid var(--pc-line); border-bottom: 2px solid var(--pc-line); border-bottom-right-radius: 2px; pointer-events: none; }

@@ -182,7 +182,7 @@ def learn_and_try(page, server_for, shots):
         game.click("#go-on")
     assert "100%" in game.text("#result"), game.text("#result")
     assert game.js("document.getElementById('next-lesson').hidden"), "no website here: no Next lesson button"
-    assert game.text("#next-name") == "Next lesson: Kinds of computers", game.text("#next-name")
+    assert game.text("#next-name") == "Next lesson: Files on a phone", game.text("#next-name")
     shot(page, shots, "done")
     cmi, record = testing.saved(page, GAME.id)
     assert record["home-screen-and-buttons"][0] == 100, record
@@ -475,7 +475,7 @@ def computer_lesson(page, server_for, shots):
         n += 1
         said = kolibri_play.do_task(game)
         assert said == "✓ Well done!", "%s: %s" % (game.text("#task"), said)
-        if n == 8:
+        if n == 9:
             shot(page, shots, "pc-check-background")
         game.click("#go-on")
     assert "100%" in game.text("#result"), game.text("#result")
@@ -643,6 +643,133 @@ def kinds_lessons(page, server_for, shots):
         shot(page, shots, "%s-done" % lesson)
 
 
+def storage_lessons(page, server_for, shots):
+    """Files on a phone, Storage and SD cards, and Drives and file paths: every Learn page's tasks and the check
+    done the right way score 100%, and each lesson leads to the next. The phone's Files app, its Trash, and Settings >
+    Storage stand out in both themes; sizes and paths are written as each language writes them."""
+    for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Kinds of computers"),
+                               ("drives-and-file-paths", 4, "Using a browser")):
+        game = open_lesson(page, server_for, lesson)
+
+        def each(game, n):
+            if n == 2:
+                shot(page, shots, "%s-learn" % lesson)
+        assert kolibri_play.do_learn(game, each) == pages, lesson
+        game.wait_for(WORK)
+        while not game.js(DONE):
+            said = kolibri_play.do_task(game)
+            assert said.startswith("✓") and "help" not in said, "%s: %s: %s" % (lesson, game.text("#task"), said)
+            game.click("#go-on")
+        assert "100%" in game.text("#result"), "%s: %s" % (lesson, game.text("#result"))
+        assert game.text("#next-name") == "Next lesson: " + nxt, game.text("#next-name")
+        cmi, record = testing.saved(page, GAME.id)
+        assert record[lesson][0] == 100, record
+
+    # The phone's Files and Storage, in both themes.
+    for theme in ("light", "dark"):
+        game = open_lesson(page, server_for, "storage-and-sd-cards")
+        game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+        bad = []
+        for dark in (False, True):
+            game.js("dsGame.device().set('dark', %s)" % ("true" if dark else "false"))
+            name = "%s page, %s phone" % (theme, "dark" if dark else "light")
+
+            def look(view):
+                bad.extend("%s, %s: %s" % (name, view, b) for b in game.js(CONTRAST))
+            game.tap("app:files")
+            look("files")
+            game.tap("storage:internal")
+            game.tap("item:DCIM")
+            game.tap("item:Camera")
+            kolibri_play.act(game, json.dumps({"sel": '#phone [data-target="item:IMG_0501.jpg"]', "action": "hold"}))
+            assert game.js("dsGame.device().state().appState.selected.length") == 1, "touch and hold selects"
+            look("selected")
+            shot(page, shots, "phone-files-selected-%s-%s" % (theme, "dark" if dark else "light"))
+            game.tap("act:delete")
+            look("dialog")
+            game.tap("dialog:ok")
+            game.tap("nav:back")
+            game.tap("nav:back")
+            game.tap("nav:back")
+            game.tap("trash")
+            look("trash")
+            game.tap("restore:IMG_0501.jpg")
+            game.tap("nav:back")
+            game.tap("nav:home")
+            game.tap("app:settings")
+            game.tap("settings:storage")
+            look("storage")
+            game.tap("app-back")
+            game.tap("nav:home")
+        assert not bad, "hard to read: %s" % ", ".join(bad)
+    st = game.js("dsGame.device().state().storage.internal")
+    assert st["free"] < 1600 and st["total"] == 16384, st
+
+    # French: sizes with a comma, and Home's folders' French names in paths, typed and shown.
+    game = open_lesson(page, server_for, "storage-and-sd-cards", lang="fr")
+    game.tap("app:files")
+    assert "1,5 Go libres sur 16 Go" in game.text('#phone [data-target="storage:internal"]'), game.text('#phone [data-target="storage:internal"]')
+    game = open_lesson(page, server_for, "drives-and-file-paths", lang="fr")
+    pc = "#pc "
+    game.click(pc + '[data-target="files-path"]')
+    game.frame.locator(pc + '[data-target="files-path"]').fill("/home/aminata/Images")
+    game.frame.locator(pc + '[data-target="files-path"]').press("Enter")
+    assert game.js("dsGame.device().state().apps.files.place") == "Pictures", "a French folder name typed"
+    assert game.text(pc + '[data-target="files-path"]') == "/home/aminata/Images", game.text(pc + '[data-target="files-path"]')
+
+    # Paths by hand: Ctrl+L, a path that isn't there, the USB drive's own path, and the eject button.
+    game = open_lesson(page, server_for, "drives-and-file-paths")
+    game.click(pc + '[data-target="files-main"]')
+    page.keyboard.press("Control+l")
+    assert game.js("dsGame.device().state().apps.files.typing"), "Ctrl+L types a path"
+    page.keyboard.press("Control+a")
+    page.keyboard.type("/home/aminata/Nowhere")
+    page.keyboard.press("Enter")
+    assert game.wait_for("document.querySelector('#pc .egd-pc-dialog-text') && document.querySelector('#pc .egd-pc-dialog-text').textContent.indexOf('Nowhere') >= 0", 3), "a path that isn't there is explained"
+    game.click(pc + '[data-target="dialog:ok"]')
+    game.click(pc + '[data-target="place:usb"]')
+    assert game.text(pc + '[data-target="files-path"]') == "/media/aminata/FAYA USB", game.text(pc + '[data-target="files-path"]')
+    assert game.js("dsGame.device().state().apps.files.place") == "@usb"
+    shot(page, shots, "pc-usb-drive")
+    bad = []
+    for theme in ("light", "dark"):
+        game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+        for dark in ("false", "true"):
+            game.js("dsGame.device().set('dark', %s)" % dark)
+            bad += ["%s %s: %s" % (theme, dark, b) for b in game.js(CONTRAST)]
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+    game.click(pc + '[data-target="eject:usb"]')
+    assert game.js("dsGame.device().state().apps.files.place") == "", "ejecting the drive it's on goes Home"
+    assert not game.js("dsGame.device().state().usb"), "the drive is gone"
+    game.click(pc + '[data-target="dialog:ok"]')
+    assert game.js("document.querySelector('#pc [data-target=\\'place:usb\\']') === null"), "no drive in the places"
+
+
+def window_resize(page, server_for, shots):
+    """Windows get bigger and smaller by their edges and corners, never smaller than the least they can be."""
+    game = open_lesson(page, server_for, "desktop-and-windows")
+    game.js("dsGame.device().open('files')")
+    pc = "#pc "
+    before = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    game.frame.locator(pc + '[data-target="win:files:resize-e"]').scroll_into_view_if_needed()
+    box = game.frame.locator(pc + '[data-target="win:files:resize-e"]').bounding_box()
+    page.mouse.move(box["x"] + 3, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 3 - 450, box["y"] + box["height"] / 2, steps=8)
+    page.mouse.up()
+    after = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    assert after["w"] == 220 and after["h"] == before["h"] and after["x"] == before["x"], (before, after)
+    game.frame.locator(pc + '[data-target="win:files:resize-se"]').scroll_into_view_if_needed()
+    box = game.frame.locator(pc + '[data-target="win:files:resize-se"]').bounding_box()
+    page.mouse.move(box["x"] + 5, box["y"] + 5)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 105, box["y"] + 65, steps=8)
+    page.mouse.up()
+    bigger = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    assert bigger["w"] == 320 and bigger["h"] == after["h"] + 60, (after, bigger)
+    shot(page, shots, "pc-resized")
+
+
 def browser_lesson(page, server_for, shots):
     """Using a browser, on a computer and on a phone: every Learn page's tasks, and the check done right (the
     Internet-in-a-Box page, a real Wikipedia page through its local copy, Back, the address bar, a link, a link in a
@@ -745,9 +872,9 @@ def check_menu(page, shots):
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
         assert cards[:4] == ["Phones", "Computers", "The internet", "Safety"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
-        for name in ("Kinds of phones", "Touch screens", "Home screen and buttons"):
+        for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Files on a phone", "Storage and SD cards"):
             assert name in lessons[0], lessons[0]
-        for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Files on a computer"):
+        for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Files on a computer", "Drives and file paths"):
             assert name in lessons[1], lessons[1]
         assert "Using a browser" in lessons[2], lessons[2]
         if shots:
@@ -793,6 +920,8 @@ def main():
                 ("computer-themes", lambda: computer_themes(page, server_for, shots)),
                 ("computer-touch", lambda: computer_touch(browser, server_for, shots)),
                 ("kinds", lambda: kinds_lessons(page, server_for, shots)),
+                ("storage", lambda: storage_lessons(page, server_for, shots)),
+                ("resize", lambda: window_resize(page, server_for, shots)),
                 ("browser", lambda: browser_lesson(page, server_for, shots)),
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),

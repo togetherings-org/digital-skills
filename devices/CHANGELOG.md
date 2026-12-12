@@ -1,5 +1,20 @@
 # Edugame Devices changelog
 
+## 0.6.0
+
+- The phone's storage (`scenario.storage`: internal storage and an SD card, with file sizes), shared by its apps
+  (`ctx.storage`), and its **Files** app: categories, the storages with how full they are, folders, touch and hold
+  (or a right-click) to select, Move and Copy (choosing where, a folder at a time), Rename, Delete, and the Trash
+  (Restore, Empty trash). Settings has **Storage**: used and free, by kind of file, and Eject SD card. Sizes are
+  written as each language writes them (1.5 GB, 1,5 Go).
+- The computer's windows get bigger and smaller by their edges and corners (`window.resize`), never smaller than
+  220 by 140.
+- The computer can have a USB drive plugged in (`scenario.usb`): Files shows it under Drives, with an eject button
+  (`drive.eject`), and dragging a file to the other drive copies it.
+- Files shows the folder's path (`/home/aminata/Documents`), in the learner's language; click it or press Ctrl+L to
+  type one (`files.open` `{from: "path"}`).
+- Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check.
+
 ## 0.5.0
 
 - The phone's About phone shows the Android version and the maker's look (scenario `android`, `makerLook`), like a

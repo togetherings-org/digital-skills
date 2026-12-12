@@ -56,7 +56,7 @@
     var shade = h("div", { "class": "egd-shade", hidden: true });
     var nav = h("div", { "class": "egd-nav", role: "toolbar" });
     var live = h("div", { "class": "egd-live", "aria-live": "polite" });
-    var dialog = null;
+    var dialog = null, storage = null;
     screen.appendChild(status);
     screen.appendChild(main);
     screen.appendChild(shade);
@@ -80,6 +80,7 @@
       return {
         locked: st.locked, pinPad: st.pinPad, pinEntered: st.entered.length, view: st.view, app: st.app, shade: st.shade,
         recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog,
+        storage: storage ? storage.summary() : null,
         appState: inst && inst.state ? inst.state() : null
       };
     }
@@ -486,6 +487,7 @@
         dialog: showDialog,
         say: say,
         scenario: sc,
+        storage: storage,              // the phone's files and how full it is (devices/apps/files.js)
         web: opts.web || null          // the pages the Browser can show (devices/web.js)
       };
     }
@@ -500,6 +502,7 @@
       st = { locked: !!sc.locked, pinPad: false, entered: "", pinWrong: false, view: sc.locked ? "lock" : "home",
              app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null };
       apps = {};
+      storage = D.PhoneStorage ? new D.PhoneStorage(sc.storage, function (type, detail) { emit(type, detail); }) : null;
       notes = copy(sc.notifications);
       dialog = null;
       (sc.recents || []).slice().reverse().forEach(function (id) { if (APPS[id]) { apps[id] = APPS[id].open(context(id)); st.recents.unshift(id); } });

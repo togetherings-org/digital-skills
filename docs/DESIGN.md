@@ -56,9 +56,13 @@ says what needs a SIM card (calls, text messages, short codes).
    Recent apps, the notification panel and quick settings, Settings.
 4. **Typing on a phone** (planned): the on-screen keyboard, numbers and symbols, autocorrect, accents.
 5. **Phone settings** (planned): Wi-Fi, mobile data, sound, display, battery.
-6. **Files on a phone** (planned): Gallery, Downloads, the Files app, freeing space. Many people don't know how,
-   and phones with little storage fill up.
-7. **Storage and SD cards** (planned): the SD card, and moving files between it and the phone's own storage.
+6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
+   touch and hold to select, Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space (videos take the
+   most; the Trash still takes space until it's emptied). Many people don't know how, and phones with little
+   storage fill up.
+7. **Storage and SD cards** (done, `storage-and-sd-cards`): Settings › Storage (used, free, and what's using it;
+   GB and MB), the SD card in Files, moving videos to it (move, not copy; apps mostly can't go there), ejecting it,
+   and fake cards.
 8. **Installing apps** (planned): the store (Faya Store), and uninstalling.
 9. **Sharing apps** (planned): getting apps from other people, the way most do (Xender and the like): "install
    unknown apps", the risks (tampered or incomplete copies), Android's developer verification (from 2027 worldwide:
@@ -80,13 +84,16 @@ says what needs a SIM card (calls, text messages, short codes).
    middle-click (an extra, also Ctrl+click), and all together. It asks mouse, touchpad, or both, and gives tips for
    that.
 3. **Desktop and windows** (done, `desktop-and-windows`): the desktop, the app menu, the taskbar, windows (minimize,
-   maximize, restore, move, close), the mouse's buttons, the desktop's right-click menu. To add: resizing windows,
-   and shutting down and restarting.
+   maximize, restore, move, resize, close), the mouse's buttons, the desktop's right-click menu. To add: shutting
+   down and restarting.
 4. **The keyboard** (planned): special keys and shortcuts. Touch typing is LIT (Lessons In Typing).
 5. **Computer settings** (planned): Wi-Fi, sound, display, power.
 6. **Files on a computer** (done, `files-on-a-computer`): folders and places, Back and Up, new folders, renaming,
    moving and copying, the Trash, saving a note.
-7. **Drives and file paths** (planned): C:, a USB drive, paths, removing a USB drive safely.
+7. **Drives and file paths** (done, `drives-and-file-paths`): drives (the computer's own, USB drives; Windows'
+   letters, C:), paths (`/home/aminata/Documents` on Faya OS, `C:\Users\...` on Windows; typing one in Files),
+   copying to and from a USB drive (dragging to another drive copies), ejecting it safely, and programs on someone
+   else's drive.
 8. **Installing programs** (planned): stores, installer files, the admin prompt, unwanted extras, uninstalling.
 9. **Shared computers** (planned): on one shared account (the usual set-up), sign out of websites and the server's
    programs when done, don't let the browser save passwords, close what's yours, private windows; locking the

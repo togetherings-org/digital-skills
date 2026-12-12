@@ -31,10 +31,13 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Kinds of phones | Phones | Smartphones, feature phones, basic phones, and tablets (most of the Phones unit works on a tablet too); Android, iOS, and KaiOS; About phone |
 | Touch screens | Phones | Tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom (an extra), and all together, in levels |
 | Home screen and buttons | Phones | Unlock with a PIN, open apps, all apps, Back, Home, Recent apps, the notification panel and quick settings, Settings |
+| Files on a phone | Phones | The Files app, categories and folders (DCIM, Download), touch and hold to select, move, copy, rename, delete, and the Trash (or Bin); freeing space |
+| Storage and SD cards | Phones | Settings › Storage (used and free, GB and MB), the SD card, moving videos to it, ejecting it safely, and fake cards |
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
-| Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
+| Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
+| Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
 | Using a browser | The internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
 | Scam or not? | Safety | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 
