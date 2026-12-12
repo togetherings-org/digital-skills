@@ -25,7 +25,7 @@
   var DEFAULTS = {
     time: "10:30",
     icons: ["files", "notes", "settings", "bin"],
-    settings: { background: "blue", dark: false },
+    settings: { background: "blue", dark: false, wifi: true, metered: false },
     files: { Documents: {}, Pictures: {}, Downloads: {} },
     bin: []
   };
@@ -283,7 +283,8 @@
         selected: st.selected, focus: f ? f.id : null, settings: copy(st.settings),
         windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y, w: w.w, h: w.h }; }),
         apps: wins.reduce(function (o, w) { o[w.id] = w.inst.state ? w.inst.state() : {}; return o; }, {}),
-        files: fs.tree(), bin: fs.bin(), usb: !!fs.usb()
+        files: fs.tree(), bin: fs.bin(), usb: !!fs.usb(), networkPanel: !!st.net,
+        network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null
       };
     }
 
@@ -464,12 +465,65 @@
            h("span", { "class": "egd-pc-task-name", text: appName(w.id) })]));
       });
       bar.appendChild(tasks);
+      if (sc.networks) bar.appendChild(netButton());
       bar.appendChild(h("span", { "class": "egd-pc-clock", text: sc.time }));
+      if (st.net) bar.appendChild(netPanel());
       if (st.menu) {
         var list = appMenu();
         bar.appendChild(list);
         if (root.contains(document.activeElement) || document.activeElement === document.body) { var f = list.querySelector("button"); if (f) f.focus(); }
       }
+    }
+
+    // ---------------------------------------------------------------- networks (scenario.networks; D.net)
+
+    function wifiNow() {
+      if (!sc.networks || !st.settings.wifi) return null;
+      return sc.networks.filter(function (n) { return n.name === st.wifiName; })[0] || null;
+    }
+    /** What the computer is connected to: { wifi, internet }, or null when the scenario has no networks. */
+    function connection() {
+      if (!sc.networks) return null;
+      var w = wifiNow();
+      return { wifi: w, internet: !!(w && w.internet) || !!sc.ethernet };
+    }
+    function netButton() {
+      var w = wifiNow();
+      var words = !st.settings.wifi ? t("devices.pc.wifi_off") : !w ? t("devices.settings.wifi_choose") :
+        w.internet ? t("devices.settings.connected", { name: w.name }) : t("devices.settings.no_internet", { name: w.name });
+      return h("button", { type: "button", "class": "egd-pc-net" + (st.net ? " egd-on" : ""), "data-target": "net-button",
+        "aria-label": t("devices.pc.network") + ": " + words, title: words, "aria-expanded": st.net ? "true" : "false",
+        html: D.icon(!st.settings.wifi || !w ? "wifi_off" : w.internet ? "wifi" : "wifi_alert"),
+        onclick: function (e) { e.stopPropagation(); var was = st.net; closeMenus(true); st.net = !was; renderBar(); glow(); if (st.net) emit("network.open"); } });
+    }
+    function netPanel() {
+      var on = st.settings.wifi;
+      var panel = h("div", { "class": "egd-pc-menu egd-pc-netpanel", role: "dialog", "aria-label": t("devices.pc.network") }, [
+        h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": on ? "true" : "false", "data-target": "net-wifi",
+          onclick: function () { set("wifi", !st.settings.wifi); } },
+          [h("span", { text: t("devices.tile.wifi") }), h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })])]);
+      if (on) sc.networks.forEach(function (n) {
+        var here = n.name === st.wifiName;
+        panel.appendChild(h("button", { type: "button", "class": "egd-pc-menu-app egd-pc-net-row" + (here ? " egd-on" : ""), "data-target": "net:" + n.name,
+          "aria-current": here ? "true" : null, onclick: function () { if (!here) joinWifi(n.name); } },
+          [h("span", { "class": "egd-pc-net-icon", html: D.icon(here && !n.internet ? "wifi_alert" : "wifi") }),
+           h("span", { "class": "egd-pc-net-text" }, [h("strong", { text: n.name }),
+             h("span", { text: here ? t(n.internet ? "devices.settings.wifi_connected" : "devices.settings.wifi_no_internet") : t("devices.pc.wifi_click") })])]));
+      });
+      panel.addEventListener("click", function (e) { e.stopPropagation(); });
+      panel.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { st.net = false; renderBar(); bar.querySelector(".egd-pc-net").focus(); } });
+      return panel;
+    }
+    function joinWifi(name) {
+      var n = (sc.networks || []).filter(function (x) { return x.name === name; })[0];
+      if (!n) return;
+      st.settings.wifi = true;
+      st.wifiName = name;
+      say(t(n.internet ? "devices.settings.connected" : "devices.settings.no_internet", { name: name }));
+      wins.forEach(function (w) { if (w.inst.redraw) w.inst.redraw(); });
+      render();
+      emit("wifi.connect", { name: name, internet: !!n.internet });
     }
 
     function appMenu() {
@@ -503,6 +557,7 @@
         dialog: showDialog,
         say: say,
         scenario: sc,
+        reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open
         closeMe: function () { closeApp(id); }
       };
     }
@@ -625,6 +680,7 @@
       if (menuEl && menuEl.parentNode) menuEl.parentNode.removeChild(menuEl);
       menuEl = null;
       if (st && st.menu) closeAppMenu(true);
+      if (st && st.net) { st.net = false; renderBar(); }
       if (had && !quiet) glow();
     }
 
@@ -680,6 +736,7 @@
     root.addEventListener("pointerdown", function (e) {
       if (menuEl && !menuEl.contains(e.target)) closeMenus();
       if (st.menu && !e.target.closest(".egd-pc-menu") && !e.target.closest(".egd-pc-start")) closeAppMenu();
+      if (st.net && !e.target.closest(".egd-pc-netpanel") && !e.target.closest(".egd-pc-net")) { st.net = false; renderBar(); glow(); }
     });
     root.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && (menuEl || st.menu)) { closeMenus(); }
@@ -708,7 +765,7 @@
       closeDialog();
       sc = copy(scenario || {});
       Object.keys(DEFAULTS).forEach(function (k) { if (sc[k] === undefined) sc[k] = copy(DEFAULTS[k]); });
-      st = { focus: null, z: 0, menu: false, selected: null, settings: copy(sc.settings) };
+      st = { focus: null, z: 0, menu: false, selected: null, settings: copy(sc.settings), net: false, wifiName: sc.wifiName };
       Object.keys(DEFAULTS.settings).forEach(function (k) { if (st.settings[k] === undefined) st.settings[k] = DEFAULTS.settings[k]; });
       wins = [];
       // After any change to the files, every app shows them again, then the change is told.

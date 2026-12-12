@@ -18,7 +18,7 @@ try right there on the phone or computer beside it ("Show me" rings what to tap 
 between learning a thing and trying it. Then the **Check** (scored: 80% passes). A task in the check counts when
 it's done without Show me, without skipping, and without the mistake it watches for, like tapping a scam link.
 
-Lessons about what's the same on a phone and a computer (The internet, and later Safety) work on
+Lessons about what's the same on a phone and a computer (Internet, and Safety and security) work on
 either: the lesson shows which one it's on at the top of each page ("Learn it on: A phone / A computer"), starts
 on the phone on a touch screen and on the computer otherwise, and keeps the learner's choice in that lesson's save.
 Kolibri and Moodle keep each lesson's save apart, so each lesson guesses again; the choice is always in view to
@@ -38,8 +38,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
 | Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
-| Using a browser | The internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
-| Scam or not? | Safety | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
+| Using a browser | Internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
+| Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
+| Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
+| Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains
 each level for that. It counts what was done, never how: a tap on a touchpad is a click, a double-click is as quick

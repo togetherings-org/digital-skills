@@ -48,13 +48,15 @@
       function show(n, from) {
         var tb = tabs[n], url = tb.history[tb.index];
         tb.url = url;
-        var found = !!(web.has && web.has(url));
+        var why = ctx.reach ? ctx.reach(url) : null;      // not connected, or no internet (scenario.networks)
+        var found = !why && !!(web.has && web.has(url));
         tb.title = W.shown(url);
         draw();
         var page = url;
         if (!found) {
-          if (n === active) drawMissing(url);
-          ctx.emit("page.open", { url: url, tab: n, found: false, from: from });
+          if (n === active) { if (why) drawOffline(url, why); else drawMissing(url); }
+          ctx.render();
+          ctx.emit("page.open", { url: url, tab: n, found: false, from: from, offline: why || undefined });
           return;
         }
         web.load(url).then(function (html) {
@@ -123,6 +125,15 @@
         view.scrollTop = 0;
         var frag = url.split("#")[1];
         if (frag) scrollTo(frag);
+      }
+      function drawOffline(url, why) {
+        view.innerHTML = "";
+        view.appendChild(h("div", { "class": "egd-web-missing", "data-target": "offline" }, [
+          h("span", { "class": "egd-web-missing-icon", html: ctx.icon(why === "no-internet" ? "wifi_alert" : "wifi_off") }),
+          h("h1", { text: t(why === "not-here" ? "devices.browser.cant_reach_title" : "devices.browser.no_internet_title") }),
+          h("p", { text: t("devices.browser.why_" + why.replace("-", "_"), { host: D.net.host(url) }) })
+        ]));
+        shownPage = null;
       }
       function drawMissing(url) {
         view.innerHTML = "";

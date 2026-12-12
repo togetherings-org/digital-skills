@@ -16,17 +16,25 @@ yet agreed).
   `menu.<group>_heading` in `lang/`. A lesson's place in its unit is the order learners should meet it, but any
   lesson can be taken on its own.
 - **Phones and Computers mirror each other**: the same lesson in the same place, then each device's own lessons.
-- **"Either" lessons** for what's the same on both devices (The internet, Safety): the learner chooses phone or
+- **"Either" lessons** for what's the same on both devices (Internet, Safety and security): the learner chooses phone or
   computer, guessed from the screen (touch only: phone), always in view and easy to change. The choice is kept in
   that lesson's save only: Kolibri and Moodle keep each package's save apart.
 - **Simulate** what's risky or can't be seen from inside Kolibri (the pretend devices in `devices/`); use the real
   device for touch, the mouse, and typing, and real office programs for documents.
+- **Optional lessons** (`"optional": true` in a package's `config.menu`, from kit 0.6.4): marked "Optional", left out
+  of the unit's "x of y done", and never offered as "Next". For extras a learner may take or leave, like shortcuts.
+  Core skills (copy and paste, Undo, screenshots, finding text on a page) go in required lessons, not optional ones.
+- **Fixing problems** comes last in Phones and in Computers: each task starts with something wrong, and the learner
+  finds and fixes it with what the unit taught. It works as the unit's review.
+- **Tips and tricks are named for what they do** ("Keyboard shortcuts"), never a grab bag called "Tips and tricks":
+  a teacher should know from the name what a lesson teaches.
 - **Desktops and laptops**: everything on computers works with a mouse or a touchpad, and checks count what was
   done, not how.
 
 ## Words and names
 
-- **Unit names are short nouns.** Lesson names say what they teach ("Home screen and buttons", not "first steps").
+- **Unit names are short nouns**, with one exception: Safety and security (the scam lessons are about safety, the
+  password and account lessons about security). In French, "Sécurité" says both. Lesson names say what they teach ("Home screen and buttons", not "first steps").
 - **Device words**: the pretend devices say Flashlight, Trash, Minimize, and Maximize. A real device's words follow
   its language setting (UK English, and phones set to West African English, say Torch and Bin; Windows says Recycle
   Bin), so lessons name both: "the flashlight (or torch)", "the Trash (or Bin)".
@@ -53,9 +61,11 @@ says what needs a SIM card (calls, text messages, short codes).
 2. **Touch screens** (done, `touch-screens`): tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom
    (an extra), and all together. Levels, each with its best; a mouse works too.
 3. **Home screen and buttons** (done, `home-screen-and-buttons`): unlocking with a PIN, apps, all apps, Back, Home,
-   Recent apps, the notification panel and quick settings, Settings.
-4. **Typing on a phone** (planned): the on-screen keyboard, numbers and symbols, autocorrect, accents.
-5. **Phone settings** (planned): Wi-Fi, mobile data, sound, display, battery.
+   Recent apps, the notification panel and quick settings, Settings. To add: screenshots.
+4. **Typing on a phone** (planned): the on-screen keyboard, numbers and symbols, autocorrect, accents; selecting
+   text, copy and paste.
+5. **Phone settings** (planned): Wi-Fi, mobile data, sound, display, battery; accessibility (text size,
+   magnification, TalkBack, captions, dark mode). Accessibility may become a lesson of its own.
 6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
    touch and hold to select, Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space (videos take the
    most; the Trash still takes space until it's emptied). Many people don't know how, and phones with little
@@ -74,6 +84,12 @@ says what needs a SIM card (calls, text messages, short codes).
 12. **Short codes** (planned): dialling a code, answering its menu, airtime, data bundles, mobile money by code.
 13. **Useful codes** (planned): your own number, the IMEI (*#06#), short numbers for messages, and never dialling a
     code someone sends you (call forwarding).
+14. **Phone shortcuts** (planned, optional): split screen, editing quick settings, double-press shortcuts (the
+    camera, the flashlight (or torch)), sliding a finger along the space bar to move the cursor while typing, and
+    gesture navigation (many real phones use it; the pretend phone keeps its three buttons).
+15. **Fixing problems on a phone** (planned, the unit's review): no internet (airplane mode, Wi-Fi off, no data),
+    storage full so the camera won't save, a frozen app (close it from Recent apps), no sound, a slow phone (restart
+    it); the habits: read the message, restart, check the connection and the space, update, search the error, ask.
 
 ### 2. Computers
 
@@ -86,8 +102,10 @@ says what needs a SIM card (calls, text messages, short codes).
 3. **Desktop and windows** (done, `desktop-and-windows`): the desktop, the app menu, the taskbar, windows (minimize,
    maximize, restore, move, resize, close), the mouse's buttons, the desktop's right-click menu. To add: shutting
    down and restarting.
-4. **The keyboard** (planned): special keys and shortcuts. Touch typing is LIT (Lessons In Typing).
-5. **Computer settings** (planned): Wi-Fi, sound, display, power.
+4. **The keyboard** (planned): special keys, and the shortcuts everyone uses: copy, cut, paste, Undo, select all,
+   screenshots (Print Screen). Touch typing is LIT (Lessons In Typing).
+5. **Computer settings** (planned): Wi-Fi, sound, display, power; accessibility (text size, magnification, a screen
+   reader, high contrast, dark mode).
 6. **Files on a computer** (done, `files-on-a-computer`): folders and places, Back and Up, new folders, renaming,
    moving and copying, the Trash, saving a note.
 7. **Drives and file paths** (done, `drives-and-file-paths`): drives (the computer's own, USB drives; Windows'
@@ -101,21 +119,50 @@ says what needs a SIM card (calls, text messages, short codes).
 10. **Printing and PDFs** (planned): printing from any program, choosing the printer and copies, print to PDF.
 11. **Phone and computer together** (planned): moving files between them by cable or LocalSend; charging a phone
     from a computer.
+12. **Keyboard shortcuts** (planned, optional, after The keyboard): Alt+Tab, showing the desktop (Windows key+D or
+    Super), Ctrl+F, reopening a closed tab (Ctrl+Shift+T), zooming (Ctrl+plus and minus).
+13. **More with windows** (planned, optional): snapping two windows side by side, more than one desktop.
+14. **Fixing problems on a computer** (planned, the unit's review): a program not responding, a window that
+    disappeared (minimized, or behind another), a password that's "wrong" (Caps Lock), no sound, a USB drive that
+    doesn't show up, a file with no program to open it; the same habits as on a phone.
 
-### 3. The internet
+### 3. Internet
 
 1. **Using a browser** (done, `using-a-browser`, either device): addresses, links, Back and Forward, the address
-   bar, secure pages, tabs; real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box.
-2. **Data: sizes and speeds** (planned, either): KB, MB, and GB for data bundles and storage; what things use;
-   2G to 5G, Wi-Fi, Mbps, bits and bytes; saving data. Here rather than in Hardware: most learners meet these words
-   in data bundles. Maybe two lessons.
-3. **Searching** (planned, either): Faya Search, reading results, ads.
-4. **Downloading safely** (proposed, either).
-5. **Email** (proposed, either): webmail in the browser.
-6. **Shopping online** (proposed, either).
-7. **Social media** (proposed, either).
+   bar, secure pages, tabs; real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box. To add: finding
+   text on a page.
+2. **Networks** (done, `networks`, either): Wi-Fi, routers, and joining a network; the internet as networks joined
+   together; a local network with a server (an Internet-in-a-Box, a school's Kolibri) that opens with no internet
+   and costs no data, and its own copy of Wikipedia; what "Connected, no internet" means; hotspots and whose data
+   they use; local addresses (`box.lan`, `192.168.1.1`) and leaving a router's settings to whoever looks after it. Phone and computer settings turn
+   Wi-Fi on, Phone and computer together uses the same network, and Hardware has the Ethernet port: they point
+   here. If networking grows to two or three lessons, the unit could become "Network and internet", as in
+   settings menus.
+3. **Data: sizes and speeds** (done, `data-sizes-and-speeds`, either): KB, MB, and GB, and how big things are;
+   bundle sums; what uses data (video most), Data usage; saving data (Data saver on a phone, Metered connection on a
+   computer, lower video quality); 2G to 5G, Mbps, bits and bytes, and download times. Here rather than in Hardware:
+   most learners meet these words in data bundles.
+4. **Searching** (planned, either): Faya Search, reading results, ads.
+5. **Accounts and signing in** (planned, either): making an account, usernames and passwords, signing out,
+   recovering an account, two-step verification. Many lessons need it; Codes and account theft (Safety and
+   security) covers the attacks.
+6. **Is this true?** (planned, either): who wrote it, when, and do others say the same; how Wikipedia works;
+   misinformation and edited photos.
+7. **Online forms** (planned, either): filling in a form, required fields, uploading a document or a photo, keeping
+   the confirmation (job applications, exam registration).
+8. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
+   Jitsi (open source).
+9. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
+   up from Storage and SD cards.
+10. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
+    course does with real Wikipedia pages).
+11. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
+12. **Downloading safely** (proposed, either).
+13. **Email** (proposed, either): webmail in the browser.
+14. **Shopping online** (proposed, either).
+15. **Social media** (proposed, either).
 
-### 4. Safety
+### 4. Safety and security
 
 Every "is this a trick?" lesson is here, by the trick rather than by where it happens; lessons in other units teach
 the skill and point here.
@@ -129,6 +176,10 @@ the skill and point here.
    password manager's own, your main email, your mobile money PIN), and let the manager make and keep the rest, with
    a written backup kept safe. KeePassDX and KeePassXC (offline), Bitwarden, the phone's own.
 6. **Privacy** (planned): what to share and what not to.
+7. **Viruses and malware** (planned): what they do, how they spread (fake apps, USB drives, pirated software), and
+   what helps.
+8. **Digital wellbeing** (planned): screen time, notifications, bullying and harassment online, blocking and
+   reporting.
 
 ### 5. Software (planned)
 
@@ -145,10 +196,11 @@ After Software: together they show the difference.
 1. **Setting up a computer**: the screen, keyboard, mouse, power, and what each cable and port is for (USB-A, USB-C,
    HDMI, VGA, Ethernet, audio, chargers).
 2. **Phone chargers, cables, and slots**: charging, the SIM and SD card slots, OTG adapters.
-3. **Inside a computer**: the motherboard, CPU and cooler, RAM, graphics card, power supply, drives, and case, and
+3. **Inside a computer** (could be optional): the motherboard, CPU and cooler, RAM, graphics card, power supply, drives, and case, and
    putting a desktop together (a game of putting the parts in place); laptops and phones have the same parts,
    smaller, often not swappable; RAM and storage; drive speeds.
-4. **Choosing a used phone or computer** (proposed): what its numbers mean.
+4. **Choosing a used phone or computer** (proposed, optional): what its numbers mean.
+5. **Looking after devices** (planned): battery care, heat, cleaning, e-waste; posture and eye strain.
 
 ### 7. Office programs (planned)
 
@@ -159,12 +211,17 @@ Several lessons for each program, in real LibreOffice or Collabora Office, with 
 3. **Spreadsheets** (several lessons).
 4. **Presentations** (several lessons).
 
-### 8. Command line (later)
+### Command line and coding: a separate project (planned)
 
-The Linux command line. Open-source games that teach it, to look at first: GameShell (a real terminal; French and
-English), Bashcrawl (a dungeon of folders; GPL-3.0), Terminus (in the browser), Command Line Heroes: Bash. Free but not
-open source: OverTheWire Bandit (needs the internet), Linux Journey.
+Command line and coding will be a separate repository and course, for the learners who go on: Digital Skills is
+everyday skills for everyone, and these need much heavier tools (a pretend terminal with real files behind it,
+something that runs code). Edugame Devices moves to its own repository then (a terminal would be another app on the
+pretend Faya OS computer). Its name is to be decided. Digital Skills ends with Office programs; Drives and file paths
+(`/home/aminata`) leads towards it, and a short "What is a command line?" in Software could point to it.
 
-### 9. Coding (much later)
-
-Binary and hexadecimal, and coding.
+- **Command line**: the Linux command line. Open-source games that teach it, to look at first: GameShell (a real
+  terminal; French and English), Bashcrawl (a dungeon of folders; GPL-3.0), Terminus (in the browser), Command
+  Line Heroes: Bash. Free but not open source: OverTheWire Bandit (needs the internet), Linux Journey.
+- **Coding**: binary and hexadecimal, and coding.
+- Also there rather than here: the history and generations of computers, and how the internet works inside (IP
+  addresses beyond local ones, DNS, packets).

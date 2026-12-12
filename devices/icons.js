@@ -37,6 +37,8 @@
     chevron: '<path ' + S + ' d="m9 6 6 6-6 6"/>',
     wifi: '<path ' + S + ' d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle ' + F + ' cx="12" cy="19.2" r="1.6"/>',
     wifi_off: '<path ' + S + ' d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0M3 3l18 18"/>',
+    wifi_alert: '<path ' + S + ' d="M2.5 9a14 14 0 0 1 17.5-1.2M5.5 12.5a9.5 9.5 0 0 1 9.5-2.3M8.6 16a5 5 0 0 1 4.4-1"/><circle ' + F + ' cx="10.5" cy="19.2" r="1.6"/><path ' + S + ' d="M19.5 11v6"/><circle ' + F + ' cx="19.5" cy="20.3" r="1.3"/>',
+    hotspot: '<circle ' + F + ' cx="12" cy="12" r="2"/><path ' + S + ' d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
     signal: '<path ' + F + ' d="M3 20h3v-4H3zm5 0h3v-8H8zm5 0h3V8h-3zm5 0h3V3h-3z"/>',
     signal_off: '<path ' + F + ' opacity=".35" d="M3 20h3v-4H3zm5 0h3v-8H8zm5 0h3V8h-3zm5 0h3V3h-3z"/>',
     data: '<path ' + S + ' d="M8 20V5m0 0L4 9m4-4 4 4M16 4v15m0 0-4-4m4 4 4-4"/>',
@@ -72,6 +74,37 @@
     cut: '<circle ' + S + ' cx="6" cy="18" r="3"/><circle ' + S + ' cx="18" cy="18" r="3"/><path ' + S + ' d="M8 16 18 4M16 16 6 4"/>',
     calculator: '<rect ' + S + ' x="5" y="3" width="14" height="18" rx="2"/><path ' + S + ' d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>'
   };
+  // Networks: what a device can reach. A Wi-Fi network is { name, internet: true | false, local: ["box.lan"] (the
+  // servers on it), router: "192.168.1.1" }. A device's connection is { wifi: a network or null, internet }.
+  // reach(url, connection) is null when the page can open, or why not: "offline" (no Wi-Fi and no mobile data),
+  // "no-internet" (Wi-Fi with no internet), "not-here" (a local address on a network the device isn't on).
+  D.net = {
+    host: function (url) { return String(url || "").replace(/^[a-z]+:\/\//i, "").split(/[\/?#:]/)[0].toLowerCase(); },
+    isLocal: function (host) {
+      return /\.(lan|local|home|internal)$/.test(host) || host === "localhost" || /^(10|127)\./.test(host) ||
+        /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    },
+    reach: function (url, conn) {
+      if (!conn) return null;
+      var host = D.net.host(url);
+      if (D.net.isLocal(host)) {
+        if (conn.wifi && ((conn.wifi.local || []).indexOf(host) >= 0 || host === conn.wifi.router)) return null;
+        return conn.wifi || conn.internet ? "not-here" : "offline";
+      }
+      if (conn.internet) return null;
+      return conn.wifi ? "no-internet" : "offline";
+    }
+  };
+
+  // Sizes as devices show them: 820 KB, 4.2 MB, 1.3 GB (sizes are kept in MB).
+  D.size = function (mb, t) {
+    function n(x) { return String(x).replace(".", t("devices.size.point")); }
+    if (mb < 1) return t("devices.size.kb", { n: Math.max(1, Math.round(mb * 1024)) });
+    if (mb < 1024) return t("devices.size.mb", { n: n(mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)) });
+    var gb = mb / 1024;
+    return t("devices.size.gb", { n: n(gb < 10 ? Math.round(gb * 10) / 10 : Math.round(gb)) });
+  };
+
   D.icon = function (name) {
     return '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.smile) + "</svg>";
   };

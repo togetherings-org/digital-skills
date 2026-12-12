@@ -50,6 +50,8 @@
         "files-on-a-computer": "lesson.files-on-a-computer",
         "drives-and-file-paths": "lesson.drives-and-file-paths",
         "using-a-browser": "lesson.using-a-browser",
+        "networks": "lesson.networks",
+        "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
         "scam-or-not": "lesson.scam-or-not",
         "touch-tap": "tp.level_tap",
         "touch-double-tap": "tp.level_double_tap",
@@ -230,6 +232,31 @@
           "group": "internet"
         }
       }
+    },
+    {
+      "id": "networks",
+      "title": "lesson.networks",
+      "description": "lesson.networks.about",
+      "config": {
+        "lesson": "networks",
+        "menu": {
+          "group": "internet"
+        }
+      }
+    },
+    {
+      "id": "data-sizes-and-speeds",
+      "title": "lesson.data-sizes-and-speeds",
+      "description": "lesson.data-sizes-and-speeds.about",
+      "config": {
+        "lesson": "data-sizes-and-speeds",
+        "menu": {
+          "group": "internet"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
     },
     {
       "id": "scam-or-not",

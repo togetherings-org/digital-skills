@@ -12,6 +12,7 @@
     network: { word: "devices.settings.network", icon: "wifi", toggles: [["wifi", "devices.tile.wifi"], ["data", "devices.tile.data"], ["airplane", "devices.tile.airplane"]] },
     display: { word: "devices.settings.display", icon: "moon", toggles: [["dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
+    data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },
     about: { word: "devices.settings.about", icon: "phone" }
   };
 
@@ -36,6 +37,7 @@
           el.appendChild(bar(t("devices.app.settings"), false));
           var list = h("div", { "class": "egd-list", role: "list" });
           Object.keys(PAGES).forEach(function (id) {
+            if (PAGES[id].when && !PAGES[id].when(ctx)) return;
             list.appendChild(h("div", { role: "listitem" }, [h("button", { "class": "egd-row", type: "button", "data-target": "settings:" + id,
               onclick: function () { show({ page: id }); ctx.render(); } }, [
               h("span", { "class": "egd-row-icon", html: ctx.icon(PAGES[id].icon) }),
@@ -49,17 +51,26 @@
         var p = PAGES[page];
         el.appendChild(bar(t(p.word), true));
         var rows = h("div", { "class": "egd-list" });
-        (p.toggles || []).forEach(function (tg) {
+        var net = ctx.network ? ctx.network() : null, nets = net && net.networks;
+        var toggles = (p.toggles || []).concat(page === "network" && nets ? [["hotspot", "devices.settings.hotspot"]] : []);
+        var joined = net && nets ? nets.filter(function (n) { return n.name === net.wifi; })[0] : null;
+        toggles.forEach(function (tg) {
           var key = tg[0], on = !!s[key];
-          var sub = key === "wifi" && on ? t("devices.settings.connected", { name: ctx.scenario.wifiName }) :
-                    key === "data" && on ? ctx.scenario.network : t(on ? "phone.on" : "phone.off");
+          var sub = key === "wifi" && on && nets && !joined ? t("devices.settings.wifi_choose") :
+                    key === "wifi" && on && joined && !joined.internet ? t("devices.settings.wifi_no_internet") :
+                    key === "wifi" && on ? t("devices.settings.connected", { name: joined ? joined.name : ctx.scenario.wifiName }) :
+                    key === "hotspot" && on ? t("devices.settings.hotspot_on", { name: ctx.scenario.hotspotName || ctx.scenario.deviceName || "Faya A1" }) :
+                    key === "hotspot" ? t("devices.settings.hotspot_about") :
+                    key === "data" && on ? ctx.scenario.network : t(on ? "devices.phone.on" : "devices.phone.off");
           rows.appendChild(h("button", { "class": "egd-row egd-toggle-row", type: "button", role: "switch", "aria-checked": on ? "true" : "false",
             "data-target": "toggle:" + key, onclick: function () { ctx.set(key, !ctx.settings()[key]); } }, [
             h("span", { "class": "egd-row-text" }, [h("strong", { text: t(tg[1]) }), h("span", { text: sub })]),
             h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })
           ]));
         });
+        if (page === "network" && nets && s.wifi && !s.airplane) wifiList(rows, nets, net.wifi);
         if (page === "storage" && ctx.storage) storagePage(rows);
+        if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
         if (page === "about") {
           // Like most phones: Android underneath, with the phone maker's own look on top (Faya UI here).
           [["devices.settings.device_name", ctx.scenario.deviceName || "Faya A1"], ["devices.settings.android", ctx.scenario.android || "14"],
@@ -100,6 +111,39 @@
               ctx.dialog(t("devices.files.sd_ejected"), [{ label: t("devices.pc.ok"), target: "dialog:ok" }]);
             } }, [h("span", { "class": "egd-row-icon", html: ctx.icon("eject") }),
               h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.files.sd_eject") })])]));
+        });
+      }
+
+      // The Wi-Fi networks in reach: the one it's on (and whether it has the internet), and the others, to tap and join.
+      function wifiList(rows, nets, on) {
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.settings.wifi_networks") }));
+        nets.forEach(function (n) {
+          var here = n.name === on;
+          rows.appendChild(h("button", { "class": "egd-row" + (here ? " egd-selected" : ""), type: "button", "data-target": "wifi:" + n.name,
+            "aria-current": here ? "true" : null, onclick: function () { if (!here) ctx.network().join(n.name); } }, [
+            h("span", { "class": "egd-row-icon", html: ctx.icon(here && !n.internet ? "wifi_alert" : "wifi") }),
+            h("span", { "class": "egd-row-text" }, [h("strong", { text: n.name }),
+              h("span", { text: here ? t(n.internet ? "devices.settings.wifi_connected" : "devices.settings.wifi_no_internet") : t("devices.settings.wifi_tap") })])
+          ]));
+        });
+      }
+      // Mobile data used this month, of the bundle, by app; and Data saver.
+      function dataPage(rows, s) {
+        var d = ctx.scenario.dataUsage, used = d.used || 0;
+        var u = { used: used, total: d.bundle || used, free: Math.max(0, (d.bundle || used) - used) };
+        rows.appendChild(h("div", { "class": "egd-row egd-info egd-store-page", "data-target": "data-used" }, [h("span", { "class": "egd-row-text" }, [
+          h("strong", { text: t("devices.settings.data_used", { used: D.size(used, t) }) }),
+          d.bundle ? h("span", { text: t("devices.settings.data_left", { left: D.size(u.free, t), bundle: D.size(d.bundle, t) }) }) : null,
+          d.bundle ? D.storageBar(h, t, u) : null])]));
+        rows.appendChild(h("button", { "class": "egd-row egd-toggle-row", type: "button", role: "switch", "aria-checked": s.saver ? "true" : "false",
+          "data-target": "toggle:saver", onclick: function () { ctx.set("saver", !ctx.settings().saver); } }, [
+          h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.settings.saver") }), h("span", { text: t("devices.settings.saver_about") })]),
+          h("span", { "class": "egd-switch" + (s.saver ? " egd-on" : ""), "aria-hidden": "true" })]));
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.settings.data_by_app") }));
+        (d.apps || []).slice().sort(function (a, b) { return b[1] - a[1]; }).forEach(function (a) {
+          var name = /^[a-z-]+$/.test(a[0]) && D.apps[a[0]] ? t(D.apps[a[0]].name) : a[0];
+          rows.appendChild(h("div", { "class": "egd-row egd-info egd-store-kind", "data-target": "data-app:" + a[0] }, [
+            h("span", { "class": "egd-row-text" }, [h("strong", { text: name }), h("span", { text: D.size(a[1], t) })])]));
         });
       }
 

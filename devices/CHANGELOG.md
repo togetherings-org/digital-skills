@@ -13,7 +13,17 @@
   (`drive.eject`), and dragging a file to the other drive copies it.
 - Files shows the folder's path (`/home/aminata/Documents`), in the learner's language; click it or press Ctrl+L to
   type one (`files.open` `{from: "path"}`).
-- Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check.
+- Networks (`scenario.networks`: Wi-Fi networks, each with or without the internet, and the servers on it;
+  `EdugameDevices.net`): the phone's Settings > Network and internet lists them and has Hotspot; the computer has a
+  Wi-Fi button on the taskbar with its networks. Both browsers say why a page can't open ("No internet", or "This
+  site can't be reached" for a local address on another network). Events `wifi.connect`, `network.open`; state
+  `network`.
+- Data usage (`scenario.dataUsage`): the phone's Settings has Data usage (the bundle, each app, and Data saver), and
+  the computer's Settings has Metered connection and Data usage. The phone's status bar shows its network's
+  generation (`scenario.gen`, like "3G").
+- `EdugameDevices.size` (sizes as each language writes them) is in the core now, for both devices.
+- Fixed: the phone's words for on and off, and Wi-Fi on and off, showed their keys.
+- Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check, wifi_alert, hotspot.
 
 ## 0.5.0
 

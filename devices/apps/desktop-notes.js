@@ -147,6 +147,34 @@
         el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": s.dark ? "true" : "false",
           "data-target": "toggle:dark", onclick: function () { ctx.set("dark", !ctx.settings().dark); } },
           [h("span", { text: t("devices.tile.dark") }), h("span", { "class": "egd-switch" + (s.dark ? " egd-on" : ""), "aria-hidden": "true" })]));
+        // Data usage (scenario.dataUsage: { used, apps: [[name, MB]] }) and Metered connection, which saves data.
+        var d = ctx.scenario && ctx.scenario.dataUsage;
+        if (d) {
+          el.appendChild(h("h3", { text: t("devices.pc.network") }));
+          el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": s.metered ? "true" : "false",
+            "data-target": "toggle:metered", onclick: function () { ctx.set("metered", !ctx.settings().metered); } },
+            [h("span", { "class": "egd-pc-toggle-text" }, [h("span", { text: t("devices.pc.metered") }), h("small", { text: t("devices.pc.metered_about") })]),
+             h("span", { "class": "egd-switch" + (s.metered ? " egd-on" : ""), "aria-hidden": "true" })]));
+          el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": usage ? "true" : "false",
+            "data-target": "settings:data", onclick: function () {
+              usage = !usage;
+              draw();
+              var l = el.querySelector(".egd-pc-data-list");
+              if (l && l.scrollIntoView) l.scrollIntoView({ block: "nearest" });
+              if (usage) ctx.emit("settings.page", { page: "data" });
+            } },
+            [h("span", { text: t("devices.settings.data_usage") }), h("span", { "aria-hidden": "true", text: usage ? "▴" : "▾" })]));
+          if (usage) {
+            var list = h("dl", { "class": "egd-pc-about egd-pc-data-list" });
+            list.appendChild(h("dt", { text: t("devices.pc.data_total") }));
+            list.appendChild(h("dd", { "data-target": "data-used", text: D.size(d.used || 0, t) }));
+            (d.apps || []).slice().sort(function (x, y) { return y[1] - x[1]; }).forEach(function (a) {
+              list.appendChild(h("dt", { text: a[0] }));
+              list.appendChild(h("dd", { "data-target": "data-app:" + a[0], text: D.size(a[1], t) }));
+            });
+            el.appendChild(list);
+          }
+        }
         // About this computer: its name, its system, and its memory and storage (scenario.about overrides them).
         el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": about ? "true" : "false",
           "data-target": "settings:about", onclick: function () { about = !about; if (about) ctx.emit("settings.page", { page: "about" }); draw(); } },
@@ -162,7 +190,7 @@
           el.appendChild(rows);
         }
       }
-      var about = false;
+      var about = false, usage = false;
       draw();
       return { el: el, redraw: draw, show: function () { draw(); }, state: function () { return {}; } };
     }

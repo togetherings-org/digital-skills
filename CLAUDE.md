@@ -31,7 +31,7 @@
   Keep each page's tasks about that page. `game.js` runs it on the phone, on the computer (`device: "desktop"`), or
   on either (`device: "either"`): the learner chooses, the choice is always in view, and it's kept in that lesson's
   save only (Kolibri and Moodle keep each package's save apart, so don't build saving across lessons).
-- Lessons for what's the same on a phone and a computer (the internet, safety) are "either" lessons in their own
+- Lessons for what's the same on a phone and a computer (Internet, Safety and security) are "either" lessons in their own
   units, with a hint for each device (`hint(state, kind)`) and words for each where they differ (`{ phone, desktop }`).
   Device-only skills (touch, the mouse, files on each, settings) get a lesson for each device.
 - Words for things on the devices are the most common worldwide, as on US-English devices: Flashlight, Trash,
