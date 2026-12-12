@@ -183,14 +183,6 @@
     };
   };
 
-  // Sizes as phones show them: 820 KB, 4.2 MB, 1.3 GB (sizes are kept in MB).
-  D.size = function (mb, t) {
-    function n(x) { return String(x).replace(".", t("devices.size.point")); }
-    if (mb < 1) return t("devices.size.kb", { n: Math.max(1, Math.round(mb * 1024)) });
-    if (mb < 1024) return t("devices.size.mb", { n: n(mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb)) });
-    var gb = mb / 1024;
-    return t("devices.size.gb", { n: n(gb < 10 ? Math.round(gb * 10) / 10 : Math.round(gb)) });
-  };
 
   // A bar of how full a storage is.
   D.storageBar = function (h, t, u) {

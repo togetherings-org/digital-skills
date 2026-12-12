@@ -745,6 +745,69 @@ def storage_lessons(page, server_for, shots):
     assert game.js("document.querySelector('#pc [data-target=\\'place:usb\\']') === null"), "no drive in the places"
 
 
+def network_lessons(page, server_for, shots):
+    """Networks, and Data: sizes and speeds, on a computer and on a phone: every Learn page's tasks and the check done
+    right score 100%. Joining Wi-Fi, a network with no internet (its own server opens, the internet doesn't), a
+    hotspot, Data usage, and Data saver or Metered connection; their words stand out in both themes."""
+    for lesson, nxt in (("networks", "Data: sizes and speeds"), ("data-sizes-and-speeds", "Scam or not?")):
+        for kind in ("desktop", "phone"):
+            game = open_lesson(page, server_for, lesson)
+            if kind == "phone":
+                game.click("#use-phone")
+            assert game.js("dsGame.kind()") == kind
+            assert kolibri_play.do_learn(game) == (5 if lesson == "networks" else 4), (lesson, kind)
+            game.wait_for(WORK)
+            while not game.js(DONE):
+                said = kolibri_play.do_task(game)
+                assert said.startswith("✓") and "help" not in said, "%s on a %s: %s: %s" % (lesson, kind, game.text("#task"), said)
+                game.click("#go-on")
+            assert "100%" in game.text("#result"), "%s on a %s: %s" % (lesson, kind, game.text("#result"))
+            assert game.text("#next-name") == "Next lesson: " + nxt, game.text("#next-name")
+
+    # No internet: the box opens, the internet doesn't, and says why. Both devices, both themes.
+    bad = []
+    for kind in ("desktop", "phone"):
+        for theme in ("light", "dark"):
+            for dark in ("false", "true"):
+                game = open_lesson(page, server_for, "networks")
+                if kind == "phone":
+                    game.click("#use-phone")
+                game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+                game.click("#learn-next")
+                game.click("#learn-next")
+                game.wait_for("dsGame.page() === 2")
+                game.js("dsGame.device().set('dark', %s)" % dark)
+                kolibri_play.do_task(game)                  # Wikipedia on the internet: No internet
+                assert game.js("!!document.querySelector('[data-target=\"offline\"]')"), "%s: the page says why" % kind
+                name = "%s, %s page, dark %s" % (kind, theme, dark)
+                bad += ["%s, no internet: %s" % (name, b) for b in game.js(CONTRAST)]
+                shot(page, shots, "no-internet-%s-%s-%s" % (kind, theme, dark))
+                if kind == "desktop":
+                    game.click('#pc [data-target="net-button"]')
+                    assert game.js("dsGame.device().state().networkPanel"), "the Wi-Fi button opens the networks"
+                    bad += ["%s, networks: %s" % (name, b) for b in game.js(CONTRAST)]
+                    game.click('#pc [data-target="net-button"]')
+                    assert not game.js("dsGame.device().state().networkPanel"), "and closes them"
+                else:
+                    game.tap("nav:home")
+                    game.tap("app:settings")
+                    game.tap("settings:network")
+                    assert "Connected, no internet" in game.text('#phone [data-target="wifi:School library"]')
+                    bad += ["%s, settings: %s" % (name, b) for b in game.js(CONTRAST)]
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+    # Data usage on the phone, in French: sizes with a comma.
+    game = open_lesson(page, server_for, "data-sizes-and-speeds", lang="fr")
+    game.click("#use-phone")
+    game.click("#learn-next")
+    kolibri_play.do_task(game)
+    assert "2,8 Go" in game.text('#phone [data-target="data-used"]'), game.text('#phone [data-target="data-used"]')
+    for theme in ("light", "dark"):
+        game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+        bad += ["data usage %s: %s" % (theme, b) for b in game.js(CONTRAST)]
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def window_resize(page, server_for, shots):
     """Windows get bigger and smaller by their edges and corners, never smaller than the least they can be."""
     game = open_lesson(page, server_for, "desktop-and-windows")
@@ -876,7 +939,8 @@ def check_menu(page, shots):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Files on a computer", "Drives and file paths"):
             assert name in lessons[1], lessons[1]
-        assert "Using a browser" in lessons[2], lessons[2]
+        for name in ("Using a browser", "Networks", "Data: sizes and speeds"):
+            assert name in lessons[2], lessons[2]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
     finally:
@@ -922,6 +986,7 @@ def main():
                 ("kinds", lambda: kinds_lessons(page, server_for, shots)),
                 ("storage", lambda: storage_lessons(page, server_for, shots)),
                 ("resize", lambda: window_resize(page, server_for, shots)),
+                ("networks", lambda: network_lessons(page, server_for, shots)),
                 ("browser", lambda: browser_lesson(page, server_for, shots)),
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),

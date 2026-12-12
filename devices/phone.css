@@ -264,3 +264,4 @@
 .egd-phone .egd-files-here:disabled { opacity: 0.45; }
 .egd-phone .egd-text-btn { flex: none; padding: 0.4rem 0.7rem; border-radius: 1rem; color: var(--egd-accent); font-weight: 600; }
 .egd-phone .egd-files-rename { width: 100%; padding: 0.35rem 0.5rem; border: 2px solid var(--egd-accent); border-radius: 0.4rem; background: var(--egd-bg); color: var(--egd-text); font: inherit; }
+.egd-phone .egd-list-head { margin: 0.9rem 1rem 0.3rem !important; font-size: 0.85rem; font-weight: 700; color: var(--egd-muted); }

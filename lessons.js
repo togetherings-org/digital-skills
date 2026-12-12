@@ -743,7 +743,7 @@
   function lastTab(b) { return b.tabs.length - 1; }
 
   var BROWSER = {
-    id: "using-a-browser", group: "internet", device: "either", next: "scam-or-not",
+    id: "using-a-browser", group: "internet", device: "either", next: "networks",
     steps: [
       { learn: "ub.learn_1", scenario: browserDevice(null), tasks: [
         { say: "ub.try_open", done: function (e) { return e.type === "app.open" && e.app === "browser"; }, hint: openBrowser }] },
@@ -775,6 +775,146 @@
       { say: "ub.check_switch", done: function (e, s) { var b = browserOf(s); return e.type === "tab.switch" && b && e.tab === b.tabs.length - 1; },
         hint: switchTab(lastTab) },
       { say: "ub.check_close", done: function (e) { return e.type === "tab.close"; }, hint: closeTab }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Networks, and Data: sizes and speeds
+  // The devices' networks (scenario.networks, D.net): a home Wi-Fi with the internet, a school library's Wi-Fi with
+  // only its Internet-in-a-Box, and a phone's hotspot. Pages that can't be reached say why.
+
+  var BOX = "http://box.lan/home";
+  function networks(t) {
+    return [{ name: "Faya Home", internet: true },
+            { name: t("nw.net_library"), internet: false, local: ["box.lan"], router: "192.168.1.1" },
+            { name: t("nw.net_hotspot"), internet: true }];
+  }
+  // A device with networks: wifi says what it's on ("" for Wi-Fi off), data whether the phone's mobile data is on.
+  function netDevice(wifi, data, extra) {
+    return function (t, kind) {
+      var name = wifi === "library" ? t("nw.net_library") : wifi === "hotspot" ? t("nw.net_hotspot") : wifi;
+      var s = browserDevice(null)(t, kind);
+      s.networks = networks(t);
+      s.wifiName = name || undefined;
+      s.settings = kind === "phone" ? { wifi: !!name, data: !!data } : { wifi: !!name };
+      if (kind === "phone") { s.networks = s.networks.slice(0, 2); s.hotspotName = t("nw.net_hotspot"); s.dock = ["phone", "messages", "browser", "camera"]; }
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t, kind) : extra[k]; });
+      return s;
+    };
+  }
+  // Joining a Wi-Fi network: Settings > Network and internet on the phone, the taskbar's Wi-Fi button on the computer.
+  function phoneSettings(page, then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.dialog) return "dialog:ok";
+      if (s.app !== "settings" || s.view !== "app") return s.view === "home" || s.view === "drawer" ? "app:settings" : "nav:home";
+      if (s.appState && s.appState.page === page) return then(s);
+      return s.appState && s.appState.page ? "app-back" : "settings:" + page;
+    };
+  }
+  function joinWifi(key) {
+    return both(function (s) {
+      var name = w(key);
+      if (!s.networkPanel) return "net-button";
+      return s.settings.wifi ? "net:" + name : "net-wifi";
+    }, phoneSettings("network", function (s) { return s.settings.wifi ? "wifi:" + w(key) : "toggle:wifi"; }));
+  }
+  function joined(key) { return function (e) { return e.type === "wifi.connect" && e.name === w(key); }; }
+  function onWifi(s, key) { return !!s.network && s.network.wifi === w(key); }
+  // On the right network first, then the browser.
+  function thenBrowse(key, address) {
+    var go = typeAddress(address);
+    var join = joinWifi(key);
+    return function (s, kind) { return onWifi(s, key) ? go(s, kind) : join(s, kind); };
+  }
+  function pageOpened(url, found) {
+    return function (e) { return e.type === "page.open" && e.url === url() && (found === undefined || e.found === found); };
+  }
+  var boxUrl = function () { return BOX; };
+  var tryUrl = function () { return addr("ub.addr_try"); };
+  var mainUrl = function () { return addr("ub.addr_main"); };
+
+  var NETWORKS = {
+    id: "networks", group: "internet", device: "either", next: "data-sizes-and-speeds",
+    steps: [
+      { learn: { desktop: "nw.learn_1", phone: "nw.learn_1_phone" }, scenario: netDevice("", false), tasks: [
+        { say: "nw.try_home", done: function (e, s) { return onWifi(s, "nw.net_home"); }, hint: joinWifi("nw.net_home") }] },   // a phone may join it by itself: it knows it
+      { learn: "nw.learn_2", scenario: netDevice("Faya Home", false), tasks: [
+        { say: "nw.try_library", done: joined("nw.net_library"), hint: joinWifi("nw.net_library") },
+        { say: "nw.try_box", done: pageOpened(boxUrl, true), hint: thenBrowse("nw.net_library", "nw.addr_box") }] },
+      { learn: { desktop: "nw.learn_3", phone: "nw.learn_3_phone" }, scenario: netDevice("library", false), tasks: [
+        { say: "nw.try_internet", done: function (e) { return e.type === "page.open" && e.offline === "no-internet"; },
+          hint: thenBrowse("nw.net_library", "ub.addr_try") },
+        { say: "nw.try_box_wiki", done: pageOpened(mainUrl, true), hint: thenBrowse("nw.net_library", "ub.addr_main") },
+        options("nw.try_meaning", "nw.a_", ["broken", "box_only", "password"], "box_only", "nw.why_meaning")] },
+      { learn: { desktop: "nw.learn_4", phone: "nw.learn_4_phone" }, scenario: netDevice("", true), tasks: [
+        { say: { desktop: "nw.try_hotspot", phone: "nw.try_hotspot_phone" },
+          done: function (e) { return (e.type === "setting.change" && e.key === "hotspot" && e.value) || (e.type === "page.open" && e.found && e.url === tryUrl()); },
+          hint: both(function (s) { return thenBrowse("nw.net_hotspot", "ub.addr_try")(s, "desktop"); },
+                     phoneSettings("network", function () { return "toggle:hotspot"; })) },
+        options("nw.try_whose", "nw.a_", ["free", "phone_data", "school"], "phone_data", "nw.why_whose")] },
+      { learn: "nw.learn_5", scenario: netDevice("library", false), tasks: [
+        options("nw.try_local", "nw.a_", ["wikipedia", "box_lan", "vikidia"], "box_lan", "nw.why_local"),
+        options("nw.try_router", "nw.a_", ["router_change", "router_owner"], "router_owner", "nw.why_router")] }
+    ],
+    check: [
+      { say: "nw.check_library", scenario: netDevice("", false), done: joined("nw.net_library"), hint: joinWifi("nw.net_library") },
+      { say: "nw.check_box", done: pageOpened(boxUrl, true), hint: thenBrowse("nw.net_library", "nw.addr_box") },
+      options("nw.check_meaning", "nw.a_", ["password", "broken", "box_only"], "box_only", "nw.why_meaning"),
+      { say: "nw.check_internet", done: pageOpened(tryUrl, true), hint: thenBrowse("nw.net_home", "ub.addr_try") },
+      options("nw.check_local", "nw.a_", ["box_lan", "vikidia", "wikipedia"], "box_lan", "nw.why_local"),
+      options("nw.check_whose", "nw.a_", ["phone_data", "school", "free"], "phone_data", "nw.why_whose"),
+      options("nw.check_free", "nw.a_", ["video_data", "box_wifi", "hotspot"], "box_wifi", "nw.why_free")
+    ]
+  };
+
+  // Data: what the devices have used this month (by app), and the speed of the phone's network (3G).
+  function dataUsage(t, kind) {
+    return { used: 2900, bundle: kind === "phone" ? 3072 : undefined,
+             apps: [[t("dt.app_video"), 2150], ["FayaChat", 310], [t("dt.app_browser"), 260], [t("dt.app_updates"), 140], ["Faya Pay", 40]] };
+  }
+  var dataDevice = netDevice("", true, { dataUsage: dataUsage, gen: "3G" });
+  function pcSettings(then) {
+    return function (s) {
+      var set = win(s, "settings");
+      if (!set) return s.menu ? "menu-app:settings" : { target: "icon:settings", action: "double" };
+      if (set.min || s.focus !== "settings") return "task:settings";
+      return then(s);
+    };
+  }
+  var openUsage = {
+    done: function (e) { return e.type === "settings.page" && e.page === "data"; },
+    hint: both(pcSettings(function () { return "settings:data"; }), phoneSettings("data", function () { return null; }))
+  };
+  var saveData = {
+    done: function (e) { return e.type === "setting.change" && (e.key === "saver" || e.key === "metered") && e.value; },
+    hint: both(pcSettings(function () { return "toggle:metered"; }), phoneSettings("data", function () { return "toggle:saver"; }))
+  };
+
+  var DATA = {
+    id: "data-sizes-and-speeds", group: "internet", device: "either", next: "scam-or-not",
+    steps: [
+      { learn: "dt.learn_1", scenario: dataDevice, tasks: [
+        options("dt.try_biggest", "dt.a_", ["kb900", "mb50", "gb2"], "gb2", "dt.why_biggest"),
+        options("dt.try_songs", "dt.a_", ["n2", "n20", "n200"], "n200", "dt.why_songs")] },
+      { learn: { desktop: "dt.learn_2", phone: "dt.learn_2_phone" }, scenario: dataDevice, tasks: [
+        { say: { desktop: "dt.try_usage", phone: "dt.try_usage_phone" }, done: openUsage.done, hint: openUsage.hint },
+        options("dt.try_most", "dt.a_", ["chat", "video", "browser"], "video", "dt.why_most")] },
+      { learn: { desktop: "dt.learn_3", phone: "dt.learn_3_phone" }, scenario: dataDevice, tasks: [
+        { say: { desktop: "dt.try_save", phone: "dt.try_save_phone" }, done: saveData.done, hint: saveData.hint },
+        options("dt.try_helps", "dt.a_", ["brightness", "low_quality", "delete_chats"], "low_quality", "dt.why_helps")] },
+      { learn: "dt.learn_4", scenario: dataDevice, tasks: [
+        options("dt.try_fastest", "dt.a_", ["g2", "g3", "g4"], "g4", "dt.why_fastest"),
+        options("dt.try_time", "dt.a_", ["s5", "s40", "m40"], "s40", "dt.why_time")] }
+    ],
+    check: [
+      options("dt.check_biggest", "dt.a_", ["mb700", "gb1", "kb500"], "gb1", "dt.why_check_biggest"),
+      options("dt.check_days", "dt.a_", ["d2", "d4", "d40"], "d4", "dt.why_days"),
+      { say: { desktop: "dt.check_usage", phone: "dt.check_usage_phone" }, scenario: dataDevice, done: openUsage.done, hint: openUsage.hint },
+      options("dt.check_most", "dt.a_", ["video", "browser", "chat"], "video", "dt.why_most"),
+      { say: { desktop: "dt.check_save", phone: "dt.check_save_phone" }, done: saveData.done, hint: saveData.hint },
+      options("dt.check_little", "dt.a_", ["video_call", "chat_message", "app_update"], "chat_message", "dt.why_little"),
+      options("dt.check_bits", "dt.a_", ["megabytes", "megabits"], "megabits", "dt.why_bits"),
+      options("dt.check_time", "dt.a_", ["s6", "s50", "m15"], "s50", "dt.why_check_time")
     ]
   };
 
@@ -861,5 +1001,5 @@
   };
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
-                       FILES, DRIVES_AND_PATHS, BROWSER, SCAM];
+                       FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM];
 })();

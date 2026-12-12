@@ -63,9 +63,18 @@ What's on the phone. Everything is optional; the words in it are already in the 
            // or, with no pages, real web pages from opts.web: { home, insecure, start, shortcuts } (below)
   pay: { balance: "KL 412", items: [{ text, amount, time }] },
   storage: { internal: { total: 32768, system: 12800, files: { DCIM: { Camera: { "IMG_0412.jpg": { type: "image", size: 3.4 } } } } },
-             sd: { total: 32768, files: { Music: {} } } }       // sizes in MB; leave sd out for no SD card
+             sd: { total: 32768, files: { Music: {} } } },      // sizes in MB; leave sd out for no SD card
+  networks: [{ name: "Faya Home", internet: true }, { name: "School library", internet: false, local: ["box.lan"] }],
+  wifiName: "Faya Home", signal: true, gen: "4G", hotspotName: "Aminata's phone",
+  dataUsage: { used: 2900, bundle: 3072, apps: [["Faya Video", 2150], ["FayaChat", 310]] }   // MB
 }
 ```
+
+With `networks`, the phone knows what it can reach (`EdugameDevices.net`): a Wi-Fi network with the internet, or
+mobile data (when it's on, and `signal` isn't false), reaches websites; a local address (`box.lan`, `192.168.x.x`)
+opens only on the network that has it in `local` (or as its `router`). The Browser shows "No internet" or "This site
+can't be reached" for the rest. Settings > Network and internet lists the networks (tap to join) and has Hotspot
+(it turns Wi-Fi off, as phones do). Without `networks`, every page opens. `state().network` is `{ wifi, internet }`.
 
 The phone's storage (`devices/apps/files.js`) is one for all its apps: Files shows and changes it, and Settings >
 Storage shows how full it is and ejects the SD card. A file is `{ type: "image" | "video" | "audio" | "doc" | "apk",
@@ -86,6 +95,7 @@ In Files, a tap opens and touch and hold (or a right-click) selects; Move and Co
 | `message.open`, `message.send` `{text}`, `message.delete` `{thread}`, `link.tap` `{url}` | Messages |
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
 | `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
+| `wifi.connect` `{name, internet}`, and `page.open` `{offline}` (`offline`, `no-internet`, or `not-here`) | networks |
 | `files.open` `{path}` (or `{category}`, `{view}`), `file.select`, `file.move` `{from, to}`, `file.copy`, `file.rename`, `file.delete` `{path, size}`, `file.restore`, `trash.empty` `{count, size}`, `sd.eject` | Files, and Settings > Storage |
 
 ## Targets
@@ -96,7 +106,8 @@ What `highlight` can ring (`data-target`): `lock`, `pin:0` to `pin:9`, `pin:del`
 `dialog:delete`, `address`, `bookmark:<url>`, `page-link:<id>`, `page-button:<id>`, `field:<id>`, `settings:<page>`,
 `toggle:<setting>`, `balance`; in Files `cat:<download|image|video|audio|doc|apk>`, `storage:<internal|sd>`,
 `trash`, `item:<name>`, `select-cancel`, `act:<move|copy|rename|delete>`, `rename`, `rename-ok`, `pick:<storage or
-folder>`, `pick:here`, `pick-cancel`, `restore:<name>`, `trash-empty`; in Settings > Storage `sd-eject`.
+folder>`, `pick:here`, `pick-cancel`, `restore:<name>`, `trash-empty`; in Settings > Storage `sd-eject`; in Settings > Network and internet `wifi:<name>`, `toggle:hotspot`; in Settings > Data
+usage `toggle:saver`, `data-used`, `data-app:<name>`; in the Browser `offline`.
 
 ## Apps
 
@@ -167,7 +178,9 @@ right-click. Lay it out wider than tall; a window made while the computer is hid
   open: [{ app: "files", args: { place: "Documents" }, min: false, max: false }],
   only: [...],                                           // the apps in the app menu (default: all)
   usb: { name: "FAYA USB", files: { "Science notes": { type: "doc" } } },   // a USB drive, plugged in
-  user: "aminata"                                        // whose home it is, for paths
+  user: "aminata",                                       // whose home it is, for paths
+  networks: [...], wifiName: "Faya Home", ethernet: false, // as the phone's; the Wi-Fi button is on the taskbar
+  dataUsage: { used: 2900, apps: [["Faya Video", 2150]] }  // Settings' Data usage, with Metered connection
 }
 ```
 
@@ -195,6 +208,7 @@ dirty, asking } }, files, bin, usb }`. The USB drive's files are under `files["@
 | `files.open` `{place, from}`, `files.select`, `files.cut`, `files.copy` | Files; `from` is `click`, `path` (typed), or `back` |
 | `folder.create`, `file.rename` `{from, to, name}`, `file.move` `{from, to}`, `file.copy`, `file.delete` `{path}`, `file.restore`, `file.save`, `bin.delete`, `bin.empty`, `drive.eject` `{drive, name}` | the pretend files |
 | `note.type`, `note.save` `{path}` | Notes |
+| `network.open`, `wifi.connect` `{name, internet}`, `settings.page` `{page: "data"}`, `setting.change` `{key: "wifi" or "metered"}` | networks and data |
 
 ### Targets
 
@@ -202,7 +216,8 @@ dirty, asking } }, files, bin, usb }`. The USB drive's files are under `files["@
 `win:<app>:max`, `win:<app>:restore`, `win:<app>:close`, `win:<app>:resize-<n|s|e|w|ne|nw|se|sw>`, `ctx:<choice>` (`open`, `cut`, `copy`, `rename`,
 `to-bin`, `paste`, `new-folder`, `restore`, `delete-forever`, `background`, `files`), `dialog:<button>` (`ok`,
 `cancel`, `save`, `empty`, `delete`, `dont-save`), `files-back`, `files-up`, `files-path`, `files-main`,
-`files-new-folder`, `files-empty-bin`, `place:<Home|Documents|Pictures|Downloads|@bin|usb>`, `eject:usb`, `item:<name>`,
+`files-new-folder`, `files-empty-bin`, `place:<Home|Documents|Pictures|Downloads|@bin|usb>`, `eject:usb`, `net-button`, `net-wifi`, `net:<name>`,
+`settings:data`, `toggle:metered`, `data-app:<name>`, `offline`, `item:<name>`,
 `bin-item:<name>`, `rename`, `note-text`, `notes-new`, `notes-save`, `save-name`, `bg:<colour>`, `toggle:dark`.
 A lesson's hint can say what to do with its target too: `{ target, action: "double" | "right" | "type" | "drag" |
 "ctrl-click" | "hold", text, enter, to, by }`; the ring goes round the target, on the phone and on the computer.

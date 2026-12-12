@@ -160,10 +160,12 @@
       tb.title = W.shown(url);
       tb.body = null;
       tb.links = [];
-      var found = !!(web.has && web.has(url));
+      var why = ctx.reach ? ctx.reach(url) : null;        // not connected, or no internet (scenario.networks)
+      tb.why = why;
+      var found = !why && !!(web.has && web.has(url));
       if (!found) {
         draw();
-        ctx.emit("page.open", { url: url, tab: n, found: false, from: from });
+        ctx.emit("page.open", { url: url, tab: n, found: false, from: from, offline: why || undefined });
         return;
       }
       draw();
@@ -190,6 +192,7 @@
       page.innerHTML = "";
       if (!tb.url) drawNewTab();
       else if (tb.body) { page.appendChild(tb.body); }
+      else if (tb.why) drawOffline(tb.url, tb.why);
       else if (!(web.has && web.has(tb.url))) drawMissing(tb.url);
       el.appendChild(page);
       if (menu) el.appendChild(drawMenu());
@@ -273,6 +276,13 @@
       el.appendChild(list);
     }
 
+    function drawOffline(url, why) {
+      page.appendChild(h("div", { "class": "egd-web-missing", "data-target": "offline" }, [
+        h("span", { "class": "egd-web-missing-icon", html: ctx.icon(why === "no-internet" ? "wifi_alert" : "wifi_off") }),
+        h("h2", { text: t(why === "not-here" ? "devices.browser.cant_reach_title" : "devices.browser.no_internet_title") }),
+        h("p", { text: t("devices.browser.why_" + why.replace("-", "_"), { host: D.net.host(url) }) })
+      ]));
+    }
     function drawMissing(url) {
       page.appendChild(h("div", { "class": "egd-web-missing" }, [
         h("span", { "class": "egd-web-missing-icon", html: ctx.icon("wifi_off") }),

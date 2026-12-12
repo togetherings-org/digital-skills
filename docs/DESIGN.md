@@ -131,15 +131,17 @@ says what needs a SIM card (calls, text messages, short codes).
 1. **Using a browser** (done, `using-a-browser`, either device): addresses, links, Back and Forward, the address
    bar, secure pages, tabs; real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box. To add: finding
    text on a page.
-2. **Networks** (planned, either): Wi-Fi, routers, and hotspots (a phone can be one); a local network and the
-   internet; a server on the local network (an Internet-in-a-Box, a school's Kolibri) costs no data; local
-   addresses (`box.lan`, `192.168.1.10`); what "Connected, no internet" means. Phone and computer settings turn
+2. **Networks** (done, `networks`, either): Wi-Fi, routers, and joining a network; the internet as networks joined
+   together; a local network with a server (an Internet-in-a-Box, a school's Kolibri) that opens with no internet
+   and costs no data, and its own copy of Wikipedia; what "Connected, no internet" means; hotspots and whose data
+   they use; local addresses (`box.lan`, `192.168.1.1`) and leaving a router's settings to whoever looks after it. Phone and computer settings turn
    Wi-Fi on, Phone and computer together uses the same network, and Hardware has the Ethernet port: they point
    here. If networking grows to two or three lessons, the unit could become "Network and internet", as in
    settings menus.
-3. **Data: sizes and speeds** (planned, either): KB, MB, and GB for data bundles and storage; what things use;
-   2G to 5G, Wi-Fi, Mbps, bits and bytes; saving data. Here rather than in Hardware: most learners meet these words
-   in data bundles. Maybe two lessons.
+3. **Data: sizes and speeds** (done, `data-sizes-and-speeds`, either): KB, MB, and GB, and how big things are;
+   bundle sums; what uses data (video most), Data usage; saving data (Data saver on a phone, Metered connection on a
+   computer, lower video quality); 2G to 5G, Mbps, bits and bytes, and download times. Here rather than in Hardware:
+   most learners meet these words in data bundles.
 4. **Searching** (planned, either): Faya Search, reading results, ads.
 5. **Accounts and signing in** (planned, either): making an account, usernames and passwords, signing out,
    recovering an account, two-step verification. Many lessons need it; Codes and account theft (Safety and

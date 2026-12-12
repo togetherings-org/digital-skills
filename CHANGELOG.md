@@ -12,6 +12,10 @@
 - Learn pages can show a path as the computer writes it, and the eject button.
 - Home screen and buttons now leads to Files on a phone, and Files on a computer to Drives and file paths.
 - Edugame Devices 0.6.0.
+- Two new lessons in Internet, on a phone or a computer: **Networks** (Wi-Fi and routers, a local network with an
+  Internet-in-a-Box and no internet, "Connected, no internet", hotspots, and local addresses) and **Data: sizes and
+  speeds** (KB, MB, and GB, what uses data, Data usage, Data saver and Metered connection, 2G to 5G, and Mbps).
+  Using a browser now leads to Networks.
 - Units renamed: Internet (was The internet), and Safety and security (was Safety).
 - The course plan (docs/DESIGN.md) has new lessons: Networks, Accounts and signing in, Is this true?, Online forms,
   Video calls, The cloud and backups, Using others' work, AI chatbots, Viruses and malware, Digital wellbeing,

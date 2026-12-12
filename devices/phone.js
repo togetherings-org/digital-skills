@@ -30,7 +30,7 @@
     battery: 78,
     network: "Faya Mobile",
     wifiName: "Faya Home",
-    settings: { wifi: false, data: true, airplane: false, torch: false, dark: false },
+    settings: { wifi: false, data: true, airplane: false, torch: false, dark: false, hotspot: false, saver: false },
     dock: ["phone", "messages", "browser", "camera"],
     home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"],
     notifications: []
@@ -80,6 +80,7 @@
       return {
         locked: st.locked, pinPad: st.pinPad, pinEntered: st.entered.length, view: st.view, app: st.app, shade: st.shade,
         recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog,
+        network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null,
         storage: storage ? storage.summary() : null,
         appState: inst && inst.state ? inst.state() : null
       };
@@ -101,12 +102,13 @@
       status.className = "egd-status" + (onWall ? " egd-on-wall" : "");
       status.setAttribute("aria-label", t("devices.phone.status_bar") + ". " + statusWords());
       status.setAttribute("aria-expanded", st.shade ? "true" : "false");
-      var icons = [];
+      var icons = [], net = connection(), wifi = wifiNow();
       if (s.airplane) icons.push(D.icon("airplane"));
       else {
-        if (s.wifi) icons.push(D.icon("wifi"));
+        if (s.hotspot) icons.push(D.icon("hotspot"));
+        if (s.wifi) icons.push(D.icon(net && wifi && !wifi.internet ? "wifi_alert" : "wifi"));
         icons.push(D.icon("signal"));
-        if (s.data && !s.wifi) icons.push('<span class="egd-4g">4G</span>');
+        if (s.data && !(wifi && wifi.internet) && !(s.wifi && !sc.networks)) icons.push('<span class="egd-4g">' + (sc.gen || "4G") + "</span>");
       }
       status.innerHTML = '<span class="egd-time">' + sc.time + "</span>" +
         '<span class="egd-status-icons">' + icons.join("") + '<span class="egd-battery">' + D.icon("battery") +
@@ -116,8 +118,10 @@
       var s = st.settings, out = [sc.time];
       if (s.airplane) out.push(t("devices.tile.airplane"));
       else {
-        out.push(t(s.wifi ? "phone.wifi_on" : "phone.wifi_off"));
-        if (s.data && !s.wifi) out.push(t("devices.tile.data"));
+        var w = wifiNow();
+        out.push(w && !w.internet ? t("devices.settings.no_internet", { name: w.name }) : t(s.wifi ? "devices.phone.wifi_on" : "devices.phone.wifi_off"));
+        if (s.hotspot) out.push(t("devices.settings.hotspot"));
+        if (s.data && !s.wifi) out.push(t("devices.tile.data") + " " + (sc.gen || "4G"));
       }
       out.push(t("devices.phone.battery", { n: sc.battery }));
       return out.join(", ");
@@ -392,6 +396,29 @@
       }
       openNote(n);
     }
+    // ---------------------------------------------------------------- networks (scenario.networks; D.net)
+
+    function wifiNow() {
+      if (!sc.networks || !st.settings.wifi || st.settings.airplane) return null;
+      return sc.networks.filter(function (n) { return n.name === st.wifiName; })[0] || null;
+    }
+    /** What the phone is connected to: { wifi, internet }, or null when the scenario has no networks (all pages open). */
+    function connection() {
+      if (!sc.networks) return null;
+      var w = wifiNow(), s = st.settings;
+      return { wifi: w, internet: !!(w && w.internet) || (s.data && !s.airplane && sc.signal !== false) };
+    }
+    function joinWifi(name) {
+      var n = (sc.networks || []).filter(function (x) { return x.name === name; })[0];
+      if (!n) return;
+      if (!st.settings.wifi) { st.settings.wifi = true; st.settings.hotspot = false; st.settings.airplane = false; }
+      st.wifiName = name;
+      say(t(n.internet ? "devices.settings.connected" : "devices.settings.no_internet", { name: name }));
+      Object.keys(apps).forEach(function (id) { if (apps[id].redraw) apps[id].redraw(); });
+      emit("wifi.connect", { name: name, internet: !!n.internet });
+      render();
+    }
+
     function openNote(n) {
       notes = notes.filter(function (x) { return x !== n; });
       st.shade = false;
@@ -402,9 +429,11 @@
     function set(key, value, from) {
       if (st.settings[key] === value) return;
       st.settings[key] = value;
-      if (key === "airplane" && value) { st.settings.wifi = false; st.settings.data = false; }
+      if (key === "airplane" && value) { st.settings.wifi = false; st.settings.data = false; st.settings.hotspot = false; }
+      if (key === "hotspot" && value) st.settings.wifi = false;            // a phone shares its mobile data, not Wi-Fi
+      if (key === "wifi" && value) st.settings.hotspot = false;
       if ((key === "wifi" || key === "data") && value && st.settings.airplane) st.settings.airplane = false;
-      say(t(TILES.filter(function (x) { return x.key === key; })[0] ? "devices.tile." + key : key) + ": " + t(value ? "phone.on" : "phone.off"));
+      say(t(TILES.filter(function (x) { return x.key === key; })[0] ? "devices.tile." + key : key) + ": " + t(value ? "devices.phone.on" : "devices.phone.off"));
       Object.keys(apps).forEach(function (id) { if (apps[id].redraw) apps[id].redraw(); });
       emit("setting.change", { key: key, value: value, from: from || "settings" });
       render();
@@ -487,7 +516,9 @@
         dialog: showDialog,
         say: say,
         scenario: sc,
-        storage: storage,              // the phone's files and how full it is (devices/apps/files.js)
+        storage: storage,
+        network: function () { return { connection: connection(), wifi: st.wifiName, networks: sc.networks || null, join: joinWifi }; },
+        reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open              // the phone's files and how full it is (devices/apps/files.js)
         web: opts.web || null          // the pages the Browser can show (devices/web.js)
       };
     }
@@ -500,7 +531,7 @@
       Object.keys(DEFAULTS.settings).forEach(function (k) { if (sc.settings[k] === undefined) sc.settings[k] = DEFAULTS.settings[k]; });
       sc.pin = String(sc.pin);
       st = { locked: !!sc.locked, pinPad: false, entered: "", pinWrong: false, view: sc.locked ? "lock" : "home",
-             app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null };
+             app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null, wifiName: sc.wifiName };
       apps = {};
       storage = D.PhoneStorage ? new D.PhoneStorage(sc.storage, function (type, detail) { emit(type, detail); }) : null;
       notes = copy(sc.notifications);
