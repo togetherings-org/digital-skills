@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var D = window.EdugameDevices = window.EdugameDevices || {};
-  D.version = "0.5.0";
+  D.version = "0.6.0";
   var S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   var F = 'fill="currentColor"';
   var ICONS = {
@@ -15,6 +15,14 @@
     recent: '<rect ' + S + ' x="6" y="6" width="12" height="12" rx="2"/>',
     arrow_forward: '<path ' + S + ' d="M5 12h14m-6-6 6 6-6 6"/>',
     reload: '<path ' + S + ' d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/>',
+    usb: '<path ' + S + ' d="M9 3h6v6H9zM7 9h10v8a5 5 0 0 1-10 0z"/><path ' + S + ' d="M11 5.5h.01M13 5.5h.01"/>',
+    eject: '<path ' + F + ' d="M12 5l7 8H5z"/><rect ' + F + ' x="5" y="16" width="14" height="3" rx="1"/>',
+    sd_card: '<path ' + S + ' d="M8 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7z"/><path ' + S + ' d="M10 6v3M13 6v3M16 6v3"/>',
+    phone_storage: '<rect ' + S + ' x="6" y="2.5" width="12" height="19" rx="2.5"/><path ' + S + ' d="M10 18.5h4"/>',
+    video: '<rect ' + S + ' x="3" y="6" width="13" height="12" rx="2"/><path ' + S + ' d="M16 10l5-3v10l-5-3"/>',
+    audio: '<path ' + S + ' d="M9 18V5l11-2v13"/><circle ' + S + ' cx="6.5" cy="18" r="2.5"/><circle ' + S + ' cx="17.5" cy="16" r="2.5"/>',
+    app_file: '<rect ' + S + ' x="4" y="4" width="16" height="16" rx="4"/><path ' + S + ' d="M9 15l3-6 3 6M10 13h4"/>',
+    check: '<path ' + S + ' d="M5 12.5l4.5 4.5L19 7.5"/>',
     more: '<circle ' + F + ' cx="12" cy="5.5" r="1.8"/><circle ' + F + ' cx="12" cy="12" r="1.8"/><circle ' + F + ' cx="12" cy="18.5" r="1.8"/>',
     tabs: '<rect ' + S + ' x="4" y="4" width="16" height="16" rx="3"/>',
     plus: '<path ' + S + ' d="M12 5v14M5 12h14"/>',

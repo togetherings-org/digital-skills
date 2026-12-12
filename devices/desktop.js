@@ -79,8 +79,13 @@
   // ------------------------------------------------------------------ the pretend files
 
   /** Files and folders: { "Documents": { "Price list": { type: "text", text: "..." }, "Shop": {} } }. */
-  function FileSystem(tree, bin, emit) {
+  // The files: the Home folder at "" (on the computer's own disk), and a USB drive at "@usb" when one is plugged in
+  // (scenario.usb = { name, files }). Paths are written as on Faya OS (like Linux): /home/<user>/Documents, and
+  // /media/<user>/<drive name>/... for the USB drive.
+  function FileSystem(tree, bin, emit, usb, user) {
     var fs = this;
+    var USB = "@usb";
+    if (usb) tree[USB] = usb.files || {};
     function isFolder(n) { return n && !n.type; }
     function parts(path) { return String(path || "").split("/").filter(function (p) { return p !== ""; }); }
     function node(path) {
@@ -119,7 +124,7 @@
     fs.list = function (path) {
       var f = node(path);
       if (!isFolder(f)) return [];
-      return Object.keys(f).map(function (k) { return { name: k, path: join(path, k), type: f[k].type || "folder" }; })
+      return Object.keys(f).filter(function (k) { return k.charAt(0) !== "@"; }).map(function (k) { return { name: k, path: join(path, k), type: f[k].type || "folder" }; })
         .sort(function (a, b) {
           if ((a.type === "folder") !== (b.type === "folder")) return a.type === "folder" ? -1 : 1;
           return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
@@ -201,6 +206,41 @@
       parts(path).forEach(function (p) { if (!isFolder(n[p])) n[p] = {}; n = n[p]; });
     };
     fs.tree = function () { return copy(tree); };
+
+    // Drives: the computer's own disk (Home is on it), and the USB drive while it's plugged in.
+    fs.usb = function () { return tree[USB] ? { name: usb.name, path: USB } : null; };
+    fs.driveOf = function (path) { return String(path).split("/")[0] === USB ? "usb" : "disk"; };
+    fs.eject = function () {
+      if (!tree[USB]) return;
+      delete tree[USB];
+      emit("drive.eject", { drive: "usb", name: usb.name });
+    };
+    fs.user = user;
+    // A path as the computer writes it, and back.
+    fs.pathText = function (path) {
+      var ps = parts(path);
+      if (ps[0] === USB) return "/media/" + user + "/" + usb.name + (ps.length > 1 ? "/" + ps.slice(1).join("/") : "");
+      return "/home/" + user + (ps.length ? "/" + ps.join("/") : "");
+    };
+    fs.fromText = function (text) {
+      var p = String(text).trim().replace(/\\/g, "/").replace(/\/+$/, ""), rest = null;
+      var home = "/home/" + user, media = "/media/" + user + "/" + (usb ? usb.name : "");
+      if (p === "~" || p.toLowerCase() === home) rest = "";
+      else if (p.indexOf("~/") === 0) rest = p.slice(2);
+      else if (p.toLowerCase().indexOf(home.toLowerCase() + "/") === 0) rest = p.slice(home.length + 1);
+      else if (tree[USB] && p.toLowerCase() === media.toLowerCase()) rest = USB;
+      else if (tree[USB] && p.toLowerCase().indexOf(media.toLowerCase() + "/") === 0) rest = USB + "/" + p.slice(media.length + 1);
+      else if (p.charAt(0) !== "/" && !/^[a-z]:/i.test(p)) rest = p;
+      if (rest === null) return null;
+      var at = "", ok = true;
+      parts(rest).forEach(function (name, i) {
+        if (!ok) return;
+        if (i === 0 && name === USB) { at = USB; return; }
+        var found = fs.find(at, name);
+        if (found === null) ok = false; else at = found;
+      });
+      return ok && (at === "" || fs.isFolder(at)) ? at : null;
+    };
   }
 
   // ------------------------------------------------------------------ the desktop
@@ -241,9 +281,9 @@
       return {
         menu: !!st.menu, contextMenu: menuEl ? menuEl.getAttribute("data-for") : null, dialog: !!dialogEl,
         selected: st.selected, focus: f ? f.id : null, settings: copy(st.settings),
-        windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y }; }),
+        windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y, w: w.w, h: w.h }; }),
         apps: wins.reduce(function (o, w) { o[w.id] = w.inst.state ? w.inst.state() : {}; return o; }, {}),
-        files: fs.tree(), bin: fs.bin()
+        files: fs.tree(), bin: fs.bin(), usb: !!fs.usb()
       };
     }
 
@@ -331,6 +371,11 @@
       w.el.addEventListener("pointerdown", function () { if (st.focus !== w.id) focus(w.id, "click"); }, true);
       title.addEventListener("dblclick", function (e) { if (!e.target.closest("button")) toggleMax(w.id, "title"); });
       dragTitle(w, title);
+      ["n", "s", "e", "w", "ne", "nw", "se", "sw"].forEach(function (dir) {
+        var grip = h("div", { "class": "egd-pc-rs egd-pc-rs-" + dir, "data-target": "win:" + w.id + ":resize-" + dir, "aria-hidden": "true" });
+        dragEdge(w, grip, dir);
+        w.el.appendChild(grip);
+      });
       layer.appendChild(w.el);
     }
 
@@ -359,6 +404,47 @@
         title.addEventListener("pointermove", move);
         title.addEventListener("pointerup", up);
         title.addEventListener("pointercancel", up);
+      });
+    }
+
+    // Resizing a window by an edge or a corner (not while it's maximized). It stays big enough to use, and on the
+    // desktop.
+    var MIN_W = 220, MIN_H = 140;
+    function dragEdge(w, grip, dir) {
+      grip.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0 || w.max) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (st.focus !== w.id) focus(w.id, "click");
+        var x0 = e.clientX, y0 = e.clientY, start = { x: w.x, y: w.y, w: w.w, h: w.h }, moved = false;
+        try { grip.setPointerCapture(e.pointerId); } catch (err) { /* gone */ }
+        function move(ev) {
+          var dx = ev.clientX - x0, dy = ev.clientY - y0;
+          if (!moved && Math.abs(dx) + Math.abs(dy) < 3) return;
+          moved = true;
+          var a = area.getBoundingClientRect();
+          if (dir.indexOf("e") >= 0) w.w = Math.round(Math.min(Math.max(start.w + dx, MIN_W), a.width - start.x));
+          if (dir.indexOf("s") >= 0) w.h = Math.round(Math.min(Math.max(start.h + dy, MIN_H), a.height - start.y));
+          if (dir.indexOf("w") >= 0) {
+            var nw = Math.min(Math.max(start.w - dx, MIN_W), start.x + start.w);
+            w.x = start.x + start.w - nw; w.w = Math.round(nw);
+          }
+          if (dir.indexOf("n") >= 0) {
+            var nh = Math.min(Math.max(start.h - dy, MIN_H), start.y + start.h);
+            w.y = start.y + start.h - nh; w.h = Math.round(nh);
+          }
+          w.el.style.left = w.x + "px"; w.el.style.top = w.y + "px";
+          w.el.style.width = w.w + "px"; w.el.style.height = w.h + "px";
+        }
+        function up() {
+          grip.removeEventListener("pointermove", move);
+          grip.removeEventListener("pointerup", up);
+          grip.removeEventListener("pointercancel", up);
+          if (moved) emit("window.resize", { app: w.id, w: w.w, h: w.h, dw: w.w - start.w, dh: w.h - start.h, edge: dir });
+        }
+        grip.addEventListener("pointermove", move);
+        grip.addEventListener("pointerup", up);
+        grip.addEventListener("pointercancel", up);
       });
     }
 
@@ -630,7 +716,7 @@
         wins.forEach(function (w) { if (w.inst.redraw) w.inst.redraw(); });
         renderWindows();
         emit(type, detail);
-      });
+      }, sc.usb ? copy(sc.usb) : null, sc.user || "aminata");
       render();
       (sc.open || []).forEach(function (o) {
         openApp(o.app, o.args, "setup");

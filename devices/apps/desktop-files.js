@@ -1,10 +1,12 @@
 /*
   Edugame Devices: Files, the computer's file manager, and the Bin.
-  Places on the left (Home, Documents, Pictures, Downloads, Bin); Back and Up; folders open with a double-click.
-  Right-click menus, keys (F2, Delete, Ctrl+X, Ctrl+C, Ctrl+V), and dragging onto a folder or the Bin.
-  Open it somewhere with pc.open("files", { place: "Documents" }) ("" is Home, "@bin" the Bin).
+  Places on the left (Home, Documents, Pictures, Downloads, Bin), and Drives (the USB drive, with its Eject button,
+  while one is plugged in); Back and Up; folders open with a double-click. The path at the top is the folder's
+  address (/home/aminata/Documents): click it (or press Ctrl+L) to type one. Right-click menus, keys (F2, Delete,
+  Ctrl+X, Ctrl+C, Ctrl+V), and dragging onto a folder, a drive, or the Bin (onto another drive copies, as computers do).
+  Open it somewhere with pc.open("files", { place: "Documents" }) ("" is Home, "@bin" the Bin, "@usb" the USB drive).
   Events (from the pretend files): folder.create, file.rename, file.move, file.copy, file.delete, file.restore,
-  bin.delete, bin.empty; and files.open {place}, files.select {path}, files.cut / files.copy {path}.
+  bin.delete, bin.empty, drive.eject; and files.open {place, from}, files.select {path}, files.cut / files.copy {path}.
 */
 (function () {
   "use strict";
@@ -20,7 +22,7 @@
     id: "files", name: "devices.app.files", icon: "folder", color: "#c98a2b", width: 600, height: 380,
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, fs = ctx.fs;
-      var place = "", history = [], selected = null, renaming = null, clip = null;
+      var place = "", history = [], selected = null, renaming = null, clip = null, typing = false;
       var el = h("div", { "class": "egd-files", tabindex: "-1" });
       var side = h("nav", { "class": "egd-files-side" });
       var tools = h("div", { "class": "egd-files-tools" });
@@ -30,22 +32,42 @@
 
       function placeName(p) {
         for (var i = 0; i < PLACES.length; i++) if (PLACES[i][0] === p) return t(PLACES[i][2]);
+        if (p === "@usb" && fs.usb()) return fs.usb().name;
         return fs.base(p);
       }
-      function pathText() {
-        if (place === BIN) return t("devices.app.bin");
-        var out = [t("devices.files.home")], acc = "";
-        String(place).split("/").filter(Boolean).forEach(function (p) { acc = acc ? acc + "/" + p : p; out.push(placeName(acc)); });
-        return out.join(" › ");
+      // Paths in the learner's language: Home's own folders have their names in it, as on a real computer.
+      function shownPath(p) {
+        var text = fs.pathText(p), home = "/home/" + fs.user + "/";
+        PLACES.forEach(function (pl) {
+          if (pl[0] && pl[0].charAt(0) !== "@" && (text + "/").indexOf(home + pl[0] + "/") === 0) text = home + t(pl[2]) + text.slice(home.length + pl[0].length);
+        });
+        return text;
       }
+      function typedPath(text) {
+        var p = String(text).trim().replace(/\\/g, "/");
+        var homes = ["/home/" + fs.user + "/", "~/"];
+        PLACES.forEach(function (pl) {
+          if (!pl[0] || pl[0].charAt(0) === "@") return;
+          var name = t(pl[2]).toLowerCase();
+          homes.forEach(function (hm) {
+            var low = p.toLowerCase();
+            if (low.indexOf(hm + name) === 0 && (low.length === (hm + name).length || low.charAt((hm + name).length) === "/"))
+              p = p.slice(0, hm.length) + pl[0] + p.slice(hm.length + name.length);
+          });
+        });
+        var at = fs.fromText(p);
+        return at === null ? fs.fromText(text) : at;
+      }
+      function pathText() { return place === BIN ? t("devices.app.bin") : shownPath(place); }
+      function onUsb() { return fs.driveOf(place) === "usb"; }
 
-      function go(p, quiet) {
+      function go(p, quiet, from) {
         if (p === place) return;
         if (p !== BIN && !fs.isFolder(p) && p !== "") return;
         history.push(place);
-        place = p; selected = null; renaming = null;
+        place = p; selected = null; renaming = null; typing = false;
         draw();
-        if (!quiet) ctx.emit("files.open", { place: p });
+        if (!quiet) ctx.emit("files.open", { place: p, from: from || "click" });
         ctx.render();
       }
       function back() {
@@ -55,7 +77,17 @@
         draw(); ctx.render();
         ctx.emit("files.open", { place: place, from: "back" });
       }
-      function up() { if (place !== "" && place !== BIN) go(fs.parent(place)); }
+      function up() { if (place !== "" && place !== BIN && place !== "@usb") go(fs.parent(place)); }
+      // Typing a path: Enter goes there, Escape stops.
+      function typePath() {
+        if (place === BIN) return;
+        typing = true; draw(); ctx.render();
+      }
+      function eject() {
+        if (onUsb()) { history = []; place = ""; }
+        fs.eject();
+        ctx.dialog({ text: t("devices.files.ejected"), buttons: [{ label: t("devices.pc.ok"), target: "dialog:ok", main: true }] });
+      }
 
       function problem(key, name) {
         ctx.dialog({ text: t(key, { name: name }), buttons: [{ label: t("devices.pc.ok"), target: "dialog:ok", main: true }] });
@@ -69,8 +101,29 @@
         tools.appendChild(h("button", { type: "button", "class": "egd-tool", "data-target": "files-back", "aria-label": t("devices.files.back"),
           disabled: !history.length, html: ctx.icon("arrow_back"), onclick: back }));
         tools.appendChild(h("button", { type: "button", "class": "egd-tool", "data-target": "files-up", "aria-label": t("devices.files.up"),
-          disabled: place === "" || place === BIN, html: ctx.icon("up"), onclick: up }));
-        tools.appendChild(h("span", { "class": "egd-files-path", "data-target": "files-path", text: pathText() }));
+          disabled: place === "" || place === BIN || place === "@usb", html: ctx.icon("up"), onclick: up }));
+        if (typing) {
+          var field = h("input", { type: "text", "class": "egd-files-path egd-files-path-field", "data-target": "files-path", value: pathText(),
+            "aria-label": t("devices.files.path_label"), autocomplete: "off", spellcheck: "false" });
+          var stop = false;
+          field.addEventListener("keydown", function (e) {
+            e.stopPropagation();
+            if (e.key === "Enter") {
+              e.preventDefault();
+              var to = typedPath(field.value);
+              if (to === null) { stop = true; typing = false; draw(); ctx.render(); problem("devices.files.no_path", field.value.trim()); return; }
+              stop = true;
+              if (to === place) { typing = false; draw(); ctx.render(); ctx.emit("files.open", { place: to, from: "path" }); }
+              else go(to, false, "path");
+            }
+            if (e.key === "Escape") { e.preventDefault(); stop = true; typing = false; draw(); ctx.render(); }
+          });
+          field.addEventListener("blur", function () { setTimeout(function () { if (!stop && typing) { typing = false; draw(); ctx.render(); } }, 0); });
+          tools.appendChild(field);
+        } else {
+          tools.appendChild(h("button", { type: "button", "class": "egd-files-path", "data-target": "files-path", text: pathText(),
+            title: t("devices.files.path_label"), "aria-label": t("devices.files.path_label") + ": " + pathText(), disabled: place === BIN, onclick: typePath }));
+        }
         if (place === BIN) {
           tools.appendChild(h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "files-empty-bin",
             disabled: !fs.bin().length, text: t("devices.files.empty_bin"), onclick: askEmpty }));
@@ -86,6 +139,17 @@
             "data-drop": p[0], "aria-current": place === p[0] ? "true" : null, onclick: function () { go(p[0]); } },
             [h("span", { html: ctx.icon(p[1]) }), h("span", { text: t(p[2]) })]));
         });
+        var usb = fs.usb();
+        if (usb) {
+          side.appendChild(h("p", { "class": "egd-files-side-head", text: t("devices.files.drives") }));
+          side.appendChild(h("div", { "class": "egd-place-row" }, [
+            h("button", { type: "button", "class": "egd-place" + (onUsb() && place === "@usb" ? " egd-on" : ""), "data-target": "place:usb", "data-drop": "@usb",
+              "aria-current": place === "@usb" ? "true" : null, onclick: function () { go("@usb"); } },
+              [h("span", { html: ctx.icon("usb") }), h("span", { text: usb.name })]),
+            h("button", { type: "button", "class": "egd-tool egd-eject", "data-target": "eject:usb", "aria-label": t("devices.files.eject", { name: usb.name }),
+              title: t("devices.files.eject", { name: usb.name }), html: ctx.icon("eject"), onclick: eject })
+          ]));
+        }
 
         main.innerHTML = "";
         main.setAttribute("aria-label", pathText());
@@ -94,7 +158,9 @@
         if (!items.length) main.appendChild(h("p", { "class": "egd-files-empty", text: t(place === BIN ? "devices.files.bin_empty" : "devices.files.folder_empty") }));
         items.forEach(function (it) { main.appendChild(item(it)); });
         var input = main.querySelector(".egd-files-rename");
-        if (input && el.isConnected) { input.focus(); input.select(); }       // renaming comes after a tap or a key
+        var pathField = tools.querySelector(".egd-files-path-field");
+        if (pathField && el.isConnected) { pathField.focus(); pathField.select(); }
+        else if (input && el.isConnected) { input.focus(); input.select(); }       // renaming comes after a tap or a key
         else if (had && !el.contains(document.activeElement)) {
           var same = selected !== null && main.querySelector('[data-key="' + String(selected).replace(/"/g, '\\"') + '"]');
           (same || el).focus();
@@ -241,6 +307,7 @@
         else if (ctrl && k === "v") { e.preventDefault(); paste(); }
         else if (e.key === "Backspace" || (e.altKey && e.key === "ArrowLeft")) { e.preventDefault(); back(); }
         else if (e.altKey && e.key === "ArrowUp") { e.preventDefault(); up(); }
+        else if (ctrl && k === "l") { e.preventDefault(); typePath(); }
       });
       function currentItem() {
         if (selected === null) return null;
@@ -287,7 +354,8 @@
             var to = over.getAttribute("data-drop");
             if (to === BIN) { toBin(it); return; }
             if (to === fs.parent(it.path)) return;
-            var bad = fs.move(it.path, to);
+            // Onto another drive, a computer copies: the first stays where it was.
+            var bad = fs.driveOf(to) !== fs.driveOf(it.path) ? fs.copy(it.path, to) : fs.move(it.path, to);
             if (bad) problem(bad, it.name);
           }
           window.addEventListener("pointermove", move, true);
@@ -303,7 +371,8 @@
         el: el, show: show, redraw: draw,
         title: function () { return place === BIN ? t("devices.app.bin") : placeName(place) || t("devices.files.home"); },
         state: function () {
-          return { place: place, selected: selected, renaming: renaming, clipboard: clip ? clip.mode : null,
+          return { place: place, path: place === BIN ? null : shownPath(place), typing: typing, usb: !!fs.usb(),
+                   selected: selected, renaming: renaming, clipboard: clip ? clip.mode : null,
                    items: place === BIN ? fs.bin().map(function (b) { return b.name; }) : fs.list(place).map(function (i) { return i.name; }) };
         }
       };

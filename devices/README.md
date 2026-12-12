@@ -61,9 +61,18 @@ What's on the phone. Everything is optional; the words in it are already in the 
   browser: { bookmarks: [url], pages: { url: { title, secure, blocks: [{ h }, { p }, { note }, { warn },
              { link, to }, { button, id, to }, { field, id, secret }] } } },
            // or, with no pages, real web pages from opts.web: { home, insecure, start, shortcuts } (below)
-  pay: { balance: "KL 412", items: [{ text, amount, time }] }
+  pay: { balance: "KL 412", items: [{ text, amount, time }] },
+  storage: { internal: { total: 32768, system: 12800, files: { DCIM: { Camera: { "IMG_0412.jpg": { type: "image", size: 3.4 } } } } },
+             sd: { total: 32768, files: { Music: {} } } }       // sizes in MB; leave sd out for no SD card
 }
 ```
+
+The phone's storage (`devices/apps/files.js`) is one for all its apps: Files shows and changes it, and Settings >
+Storage shows how full it is and ejects the SD card. A file is `{ type: "image" | "video" | "audio" | "doc" | "apk",
+size }`, a folder an object of them; paths start with their storage (`internal/Download/Song.mp3`, `sd/Movies`).
+`state().storage` is `{ internal: { total, used, free, paths }, sd: ..., trash: [names] }`, and Files' own state is
+`{ view: "home" | "folder" | "category" | "trash" | "pick", path, category, selected, picking, pickPath, renaming }`.
+In Files, a tap opens and touch and hold (or a right-click) selects; Move and Copy ask where, a folder at a time.
 
 ## Events
 
@@ -77,6 +86,7 @@ What's on the phone. Everything is optional; the words in it are already in the 
 | `message.open`, `message.send` `{text}`, `message.delete` `{thread}`, `link.tap` `{url}` | Messages |
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
 | `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
+| `files.open` `{path}` (or `{category}`, `{view}`), `file.select`, `file.move` `{from, to}`, `file.copy`, `file.rename`, `file.delete` `{path, size}`, `file.restore`, `trash.empty` `{count, size}`, `sd.eject` | Files, and Settings > Storage |
 
 ## Targets
 
@@ -84,11 +94,13 @@ What `highlight` can ring (`data-target`): `lock`, `pin:0` to `pin:9`, `pin:del`
 `nav:home`, `nav:recent`, `all-apps`, `app:<id>`, `tile:<setting>`, `note:<id>`, `shade-close`, `card:<app>`,
 `close:<app>`, `clear-all`, `app-back`, `thread:<id>`, `thread-delete`, `msg-link`, `reply`, `send`, `dialog:cancel`,
 `dialog:delete`, `address`, `bookmark:<url>`, `page-link:<id>`, `page-button:<id>`, `field:<id>`, `settings:<page>`,
-`toggle:<setting>`, `balance`.
+`toggle:<setting>`, `balance`; in Files `cat:<download|image|video|audio|doc|apk>`, `storage:<internal|sd>`,
+`trash`, `item:<name>`, `select-cancel`, `act:<move|copy|rename|delete>`, `rename`, `rename-ok`, `pick:<storage or
+folder>`, `pick:here`, `pick-cancel`, `restore:<name>`, `trash-empty`; in Settings > Storage `sd-eject`.
 
 ## Apps
 
-`messages`, `browser`, `settings`, `pay` (Faya Pay), and apps that are there to find, open, switch to and close:
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), and apps that are there to find, open, switch to and close:
 `phone`, `camera`, `gallery`, `clock`, `store` (Faya Store), `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 
@@ -97,7 +109,7 @@ EdugameDevices.registerApp({
   id: "calculator", name: "devices.app.calculator", icon: "calculator", color: "#3949ab",
   open: function (ctx, args) {
     // ctx: t, h (makes elements), icon, data (scenario.calculator), settings(), set(key, value),
-    //      emit(type, details), render(), open(app, args), dialog(text, buttons), say(text), scenario
+    //      emit(type, details), render(), open(app, args), dialog(text, buttons), say(text), scenario, storage
     var el = ctx.h("div", { "class": "egd-app" }, [ ... ]);
     return { el: el, back: function () { return false; }, show: function (args) {}, redraw: function () {},
              state: function () { return {}; } };
@@ -139,7 +151,7 @@ var pc = EdugameDevices.desktop(document.getElementById("pc"), { t: EduGame.t, s
 It has the same methods as the phone (`on`, `off`, `state`, `reset`, `highlight`, `refresh`, `open`, `set`), and
 `fs()`, the pretend files. It looks like computers in general, not one maker's: icons on the desktop, a taskbar
 along the bottom with the app menu at its left, and windows with minimise, maximise (restore), and close at the
-top right; a window moves by its title bar. Any way of clicking works: a mouse, a touchpad, Enter on the keyboard,
+top right; a window moves by its title bar, and gets bigger or smaller by its edges and corners. Any way of clicking works: a mouse, a touchpad, Enter on the keyboard,
 the menu key or Shift+F10 for a right-click, and on a touch screen a double tap to open and touch and hold for a
 right-click. Lay it out wider than tall; a window made while the computer is hidden gets its size once it shows.
 
@@ -153,9 +165,16 @@ right-click. Lay it out wider than tall; a window made while the computer is hid
   files: { Documents: { "Price list": { type: "text", text: "..." }, Shop: {} }, Pictures: {}, Downloads: {} },
   bin: [{ name: "Letter", from: "Documents", item: { type: "text", text: "..." } }],
   open: [{ app: "files", args: { place: "Documents" }, min: false, max: false }],
-  only: [...]                                            // the apps in the app menu (default: all)
+  only: [...],                                           // the apps in the app menu (default: all)
+  usb: { name: "FAYA USB", files: { "Science notes": { type: "doc" } } },   // a USB drive, plugged in
+  user: "aminata"                                        // whose home it is, for paths
 }
 ```
+
+Paths are written as on Faya OS (like Linux): `/home/aminata/Documents/Shop`, and `/media/aminata/FAYA USB` for the
+USB drive; Home's folders are named in the learner's language. Files shows the path at the top: click it (or press
+Ctrl+L) to type one, with `~` for Home. The USB drive is under Drives in Files' places, with its eject button;
+dragging a file to the other drive copies it, as computers do.
 
 A file's type is `text` (Notes opens it), `image` (Photos), or `doc` (nothing here opens it). A folder is an object
 with no type. Names are what learners see, so a lesson writes them in the learner's language; `Documents`,
@@ -163,27 +182,27 @@ with no type. Names are what learners see, so a lesson writes them in the learne
 
 ### State and events
 
-`state()` is `{ menu, contextMenu, dialog, selected, focus, settings, windows: [{ app, min, max, x, y }], apps:
-{ files: { place, selected, renaming, clipboard, items }, notes: { path, length, text, dirty, asking } },
-files, bin }`. `contextMenu` says what the open right-click menu is for: `desktop`, `icon:<app>`, `item`,
+`state()` is `{ menu, contextMenu, dialog, selected, focus, settings, windows: [{ app, min, max, x, y, w, h }],
+apps: { files: { place, path, typing, usb, selected, renaming, clipboard, items }, notes: { path, length, text,
+dirty, asking } }, files, bin, usb }`. The USB drive's files are under `files["@usb"]`. `contextMenu` says what the open right-click menu is for: `desktop`, `icon:<app>`, `item`,
 `folder`, or `bin-item`.
 
 | Event | Details |
 | --- | --- |
 | `app.open` `{app, from}` | `from`: `desktop`, `menu`, `taskbar`, `files`, `desktop-menu`, or `setup` |
-| `window.focus` `{app, from}`, `window.min`, `window.max`, `window.restore`, `window.move` `{dx, dy}`, `window.close` | windows; `from` is `taskbar`, `click`, `button`, or `title` |
+| `window.focus` `{app, from}`, `window.min`, `window.max`, `window.restore`, `window.move` `{dx, dy}`, `window.resize` `{w, h, dw, dh, edge}`, `window.close` | windows; `from` is `taskbar`, `click`, `button`, or `title` |
 | `menu.open`, `menu.close`, `menu.context` `{for}`, `dialog.open`, `icon.select`, `setting.change` `{key, value}` | the desktop |
-| `files.open` `{place}`, `files.select`, `files.cut`, `files.copy` | Files |
-| `folder.create`, `file.rename` `{from, to, name}`, `file.move` `{from, to}`, `file.copy`, `file.delete` `{path}`, `file.restore`, `file.save`, `bin.delete`, `bin.empty` | the pretend files |
+| `files.open` `{place, from}`, `files.select`, `files.cut`, `files.copy` | Files; `from` is `click`, `path` (typed), or `back` |
+| `folder.create`, `file.rename` `{from, to, name}`, `file.move` `{from, to}`, `file.copy`, `file.delete` `{path}`, `file.restore`, `file.save`, `bin.delete`, `bin.empty`, `drive.eject` `{drive, name}` | the pretend files |
 | `note.type`, `note.save` `{path}` | Notes |
 
 ### Targets
 
 `desktop`, `icon:<app>`, `menu-button`, `menu-app:<app>`, `task:<app>`, `win:<app>:title`, `win:<app>:min`,
-`win:<app>:max`, `win:<app>:restore`, `win:<app>:close`, `ctx:<choice>` (`open`, `cut`, `copy`, `rename`,
+`win:<app>:max`, `win:<app>:restore`, `win:<app>:close`, `win:<app>:resize-<n|s|e|w|ne|nw|se|sw>`, `ctx:<choice>` (`open`, `cut`, `copy`, `rename`,
 `to-bin`, `paste`, `new-folder`, `restore`, `delete-forever`, `background`, `files`), `dialog:<button>` (`ok`,
 `cancel`, `save`, `empty`, `delete`, `dont-save`), `files-back`, `files-up`, `files-path`, `files-main`,
-`files-new-folder`, `files-empty-bin`, `place:<Home|Documents|Pictures|Downloads|@bin>`, `item:<name>`,
+`files-new-folder`, `files-empty-bin`, `place:<Home|Documents|Pictures|Downloads|@bin|usb>`, `eject:usb`, `item:<name>`,
 `bin-item:<name>`, `rename`, `note-text`, `notes-new`, `notes-save`, `save-name`, `bg:<colour>`, `toggle:dark`.
 A lesson's hint can say what to do with its target too: `{ target, action: "double" | "right" | "type" | "drag" |
 "ctrl-click" | "hold", text, enter, to, by }`; the ring goes round the target, on the phone and on the computer.

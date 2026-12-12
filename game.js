@@ -84,14 +84,16 @@
   function focus(el) { if (acted && el) el.focus(); }
 
   // Learn pages: paragraphs split by blank lines, **bold**, and buttons drawn as the devices draw them: the phone's
-  // [back] [home] [recent], and the computer's [apps] [minimise] [maximise] [restore] [close].
+  // [back] [home] [recent], and the computer's [apps] [minimise] [maximise] [restore] [close] [eject]; and `paths`,
+  // written as the computer writes them.
   var DRAWN = { back: "devices.nav.back", home: "devices.nav.home", recent: "devices.nav.recent", apps: "devices.pc.app_menu",
-    minimise: "devices.pc.minimise", maximise: "devices.pc.maximise", restore: "devices.pc.restore", close: "devices.pc.close" };
+    minimise: "devices.pc.minimise", maximise: "devices.pc.maximise", restore: "devices.pc.restore", close: "devices.pc.close",
+    eject: "devices.files.eject_short" };
   function rich(el, text) {
     el.innerHTML = "";
     String(text).split("\n\n").forEach(function (para) {
       var p = document.createElement("p");
-      para.split(/(\*\*[^*]+\*\*|\[[a-z]+\])/).forEach(function (bit) {
+      para.split(/(\*\*[^*]+\*\*|\[[a-z]+\]|`[^`]+`)/).forEach(function (bit) {
         if (!bit) return;
         var m = bit.match(/^\[([a-z]+)\]$/);
         if (m && !DRAWN[m[1]]) m = null;
@@ -102,6 +104,11 @@
           s.setAttribute("aria-label", t(DRAWN[m[1]]));
           s.innerHTML = EdugameDevices.icon(m[1]);
           p.appendChild(s);
+        } else if (/^`/.test(bit)) {
+          var c = document.createElement("code");
+          c.textContent = bit.slice(1, -1);
+          c.setAttribute("dir", "ltr");
+          p.appendChild(c);
         } else if (/^\*\*/.test(bit)) {
           var b = document.createElement("strong");
           b.textContent = bit.slice(2, -2);

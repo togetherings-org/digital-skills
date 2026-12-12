@@ -239,3 +239,28 @@
 .egd-phone .egd-glow { position: relative; z-index: 3; box-shadow: 0 0 0 3px #ffb300, 0 0 0 6px #000a !important; animation: egd-pulse 1.2s ease-in-out infinite; }
 @keyframes egd-pulse { 50% { box-shadow: 0 0 0 5px #ffb300, 0 0 0 9px #000a; } }
 @media (prefers-reduced-motion: reduce) { .egd-phone .egd-glow { animation: none; } }
+
+/* Files and storage */
+.egd-phone .egd-files-app { display: flex; flex-direction: column; height: 100%; }
+.egd-phone .egd-page.egd-files-body { padding: 0 0 1rem; user-select: none; -webkit-user-select: none; }
+.egd-phone .egd-files-head { margin: 0.9rem 1rem 0.4rem !important; font-size: 0.85rem; font-weight: 700; color: var(--egd-muted); }
+.egd-phone .egd-files-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; padding: 0 0.8rem; }
+.egd-phone .egd-files-cat { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding: 0.6rem 0.2rem; border-radius: 0.8rem;
+  background: var(--egd-tile); font-size: 0.8rem; color: var(--egd-text); }
+.egd-phone .egd-files-cat svg { width: 1.5rem; height: 1.5rem; color: var(--egd-accent); }
+.egd-phone .egd-files-crumbs { margin: 0.6rem 1rem 0.2rem !important; font-size: 0.8rem; color: var(--egd-muted); overflow-wrap: anywhere; }
+.egd-phone .egd-files-none, .egd-phone .egd-files-note { margin: 0.8rem 1rem !important; color: var(--egd-muted); font-size: 0.9rem; }
+.egd-phone .egd-files-item.egd-selected, .egd-phone .egd-row.egd-selected { background: var(--egd-them); }
+.egd-phone .egd-files-item.egd-selected .egd-row-icon { color: var(--egd-accent); }
+.egd-phone .egd-store-bar { display: block; height: 0.45rem; margin: 0.35rem 0 0.1rem; border-radius: 0.3rem; background: var(--egd-them); border: 1px solid var(--egd-line); overflow: hidden; }
+.egd-phone .egd-store-bar span { display: block; height: 100%; background: var(--egd-accent); }
+.egd-phone .egd-store-bar.egd-full span { background: var(--egd-warn); }
+.egd-phone .egd-row-text .egd-store-bar { white-space: normal; }
+.egd-phone .egd-store-kind { min-height: 2.6rem; padding-left: 2rem; }
+.egd-phone .egd-files-acts { display: flex; flex: none; justify-content: space-around; gap: 0.2rem; padding: 0.4rem 0.3rem; background: var(--egd-surface); border-top: 1px solid var(--egd-line); }
+.egd-phone .egd-files-act { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 3.6rem; padding: 0.3rem; border-radius: 0.6rem; font-size: 0.75rem; color: var(--egd-text); }
+.egd-phone .egd-files-act:disabled { opacity: 0.45; }
+.egd-phone .egd-files-here { display: block; margin: 0.6rem auto; padding: 0.6rem 1.4rem; border-radius: 1.4rem; background: var(--egd-accent); color: var(--egd-on-accent); font-weight: 600; }
+.egd-phone .egd-files-here:disabled { opacity: 0.45; }
+.egd-phone .egd-text-btn { flex: none; padding: 0.4rem 0.7rem; border-radius: 1rem; color: var(--egd-accent); font-weight: 600; }
+.egd-phone .egd-files-rename { width: 100%; padding: 0.35rem 0.5rem; border: 2px solid var(--egd-accent); border-radius: 0.4rem; background: var(--egd-bg); color: var(--egd-text); font: inherit; }

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0
+
+- Three new lessons: **Files on a phone** (the Files app, its categories and folders, touch and hold to select,
+  Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space), **Storage and SD cards** (Settings › Storage,
+  GB and MB, the SD card, moving videos to it, ejecting it, and fake cards), and **Drives and file paths** (the
+  computer's drive and USB drives, Windows' drive letters, paths on Faya OS and on Windows, typing a path in Files,
+  copying to and from a USB drive, and ejecting it).
+- Desktop and windows: windows get bigger and smaller by their edges and corners, with a task on the Learn page and
+  one in the check.
+- Learn pages can show a path as the computer writes it, and the eject button.
+- Home screen and buttons now leads to Files on a phone, and Files on a computer to Drives and file paths.
+- Edugame Devices 0.6.0.
+
 ## 0.6.0
 
 - The course plan, in [docs/DESIGN.md](docs/DESIGN.md): the units, every lesson in order (done and to come), and

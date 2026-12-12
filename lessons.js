@@ -56,7 +56,7 @@
   }
 
   var FIRST_STEPS = {
-    id: "home-screen-and-buttons", group: "phones", next: "kinds-of-computers",
+    id: "home-screen-and-buttons", group: "phones", next: "files-on-a-phone",
     steps: [
       { learn: "fs.learn_1", scenario: firstSteps, tasks: [] },
       { learn: "fs.learn_2", scenario: firstSteps, tasks: [
@@ -93,6 +93,191 @@
       { say: "fs.check_dark", scenario: function (t) { return firstSteps(t, { locked: false, notifications: [], home: ["clock", "gallery", "store", "pay", "plenty-heaps", "bobo-na-mi"] }); },
         done: function (e) { return e.type === "setting.change" && e.key === "dark" && e.value && e.from !== "tile"; },
         hint: settingsHint("display", "dark") }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Files on a phone, and Storage and SD cards
+  // The phone's files are in its storage (devices/apps/files.js): sizes in MB, paths that start with their storage
+  // ("internal/Download/..."). Android's own folders (DCIM, Download, Music ...) have English names on every phone.
+
+  function file(type, size) { return { type: type, size: size }; }
+  function phoneWith(storage, extra) {
+    return function (t) {
+      var x = { locked: false, notifications: [], storage: storage(t),
+                home: ["clock", "gallery", "files", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"] };
+      Object.keys(extra || {}).forEach(function (k) { x[k] = extra[k]; });
+      return firstSteps(t, x);
+    };
+  }
+  function phoneFiles(t) {
+    var dl = {}, docs = {}, cam = {};
+    dl[t("fp.f_exam") + ".pdf"] = file("doc", 0.3);
+    dl[t("fp.f_song") + ".mp3"] = file("audio", 7.4);
+    dl["plenty-heaps.apk"] = file("apk", 92);
+    docs[t("fp.f_notes") + ".txt"] = file("doc", 0.02);
+    cam["IMG_0412.jpg"] = file("image", 3.4);
+    cam["IMG_0413.jpg"] = file("image", 3.1);
+    cam["VID_0420.mp4"] = file("video", 2350);
+    cam["VID_0421.mp4"] = file("video", 410);
+    return { internal: { total: 32768, system: 12800, files: {
+      DCIM: { Camera: cam }, Download: dl, Documents: docs, Music: {}, Movies: {},
+      Pictures: { Screenshots: { "Screenshot_1130.png": file("image", 0.9) } } } } };
+  }
+  // Nearly full: 1.5 GB free of 16 GB (the question's answers say so), and a 32 GB SD card.
+  function fullPhone(t) {
+    var dl = {}, cam = {}, music = {};
+    dl[t("fp.f_song") + ".mp3"] = file("audio", 6.2);
+    dl[t("fp.f_exam") + ".pdf"] = file("doc", 0.3);
+    cam["IMG_0501.jpg"] = file("image", 3.4);
+    cam["IMG_0502.jpg"] = file("image", 3.2);
+    cam["IMG_0503.jpg"] = file("image", 3.6);
+    cam["VID_0510.mp4"] = file("video", 3100);
+    cam["VID_0511.mp4"] = file("video", 1180);
+    music[t("st.f_album") + ".mp3"] = file("audio", 5.8);
+    return { internal: { total: 16384, system: 10600, files: { DCIM: { Camera: cam }, Download: dl, Documents: {}, Music: {}, Movies: {}, Pictures: {} } },
+             sd: { total: 32768, files: { Music: music, Movies: {}, DCIM: {} } } };
+  }
+  var FILES_HOME = phoneWith(phoneFiles);
+  var IN_FILES = phoneWith(phoneFiles, { open: { app: "files" } });
+  var FULL_HOME = phoneWith(fullPhone);
+  var FULL_FILES = phoneWith(fullPhone, { open: { app: "files" } });
+
+  function onPhone(s, path) {
+    var r = s.storage && s.storage[path.split("/")[0]];
+    return !!r && r.paths.indexOf(path) >= 0;
+  }
+  // Questions whose answers are this lesson's own words: "<prefix><id>".
+  function options(say, prefix, ids, right, why) {
+    return { say: say, ask: { choices: ids.map(function (id) { return { id: id, label: prefix + id }; }), right: right, why: why } };
+  }
+  // In the Files app (opening it first), then then(state, the app's state).
+  function phoneFilesHint(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (!(s.view === "app" && s.app === "files" && s.appState)) return s.view === "home" || s.view === "drawer" ? "app:files" : "nav:home";
+      if (s.dialog) return "dialog:ok";
+      return then(s, s.appState);
+    };
+  }
+  // To a folder, a folder at a time, from the storage's own page.
+  function phoneGo(path, then) {
+    return phoneFilesHint(function (s, a) {
+      if (a.view === "pick") return "pick-cancel";
+      if (a.view === "folder" && a.path === path && !a.renaming) return then ? then(s, a) : null;
+      if (a.selected.length) return "select-cancel";
+      var ps = path.split("/");
+      if (a.view === "folder" && (path + "/").indexOf(a.path + "/") === 0) return "item:" + ps[a.path.split("/").length];
+      if (a.view === "home") return "storage:" + ps[0];
+      return "nav:back";
+    });
+  }
+  // Touch and hold a file (and only it), then a button at the bottom.
+  function selectThen(name, from, button) {
+    return phoneGo(from, function (s, a) {
+      var full = from + "/" + name;
+      if (a.selected.length === 1 && a.selected[0] === full) return button;
+      if (a.selected.length) return "select-cancel";
+      return { target: "item:" + name, action: "hold" };
+    });
+  }
+  function phoneMove(name, from, to, mode) {
+    var pickIt = selectThen(name, from, "act:" + mode);
+    return phoneFilesHint(function (s, a) {
+      if (a.view !== "pick") return pickIt(s);
+      if (a.pickPath === to) return "pick:here";
+      var ps = to.split("/");
+      if (a.pickPath === null) return "pick:" + ps[0];
+      if ((to + "/").indexOf(a.pickPath + "/") === 0) return "pick:" + ps[a.pickPath.split("/").length];
+      return "nav:back";
+    });
+  }
+  function phoneDelete(name, from) { return selectThen(name, from, "act:delete"); }
+  function phoneRename(name, from, to) {
+    var start = selectThen(name, from, "act:rename");
+    return phoneFilesHint(function (s, a) {
+      if (a.renaming === from + "/" + name) return { target: "rename", action: "type", text: to, enter: true };
+      return start(s);
+    });
+  }
+  var emptyTrash = phoneFilesHint(function (s, a) {
+    if (a.view === "pick") return "pick-cancel";
+    if (a.selected.length) return "select-cancel";
+    if (a.view === "trash") return "trash-empty";
+    return a.view === "home" ? "trash" : "nav:back";
+  });
+  function storagePage(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.app !== "settings" || s.view !== "app") return s.view === "home" || s.view === "drawer" ? "app:settings" : "nav:home";
+      if (s.dialog) return "dialog:ok";
+      if (s.appState && s.appState.page === "storage") return then ? then(s) : null;
+      return s.appState && s.appState.page ? "app-back" : "settings:storage";
+    };
+  }
+  var openStorage = { done: function (e) { return e.type === "settings.page" && e.page === "storage"; }, hint: storagePage() };
+  var ejectSd = { done: function (e) { return e.type === "sd.eject"; }, hint: storagePage(function () { return "sd-eject"; }) };
+  function opened(path) { return function (e) { return e.type === "files.open" && e.path === path; }; }
+  function deleted(name) { return function (e) { return e.type === "file.delete" && e.path.split("/").pop() === name; }; }
+
+  var FILES_ON_A_PHONE = {
+    id: "files-on-a-phone", group: "phones", next: "storage-and-sd-cards",
+    steps: [
+      { learn: "fp.learn_1", scenario: FILES_HOME, tasks: [
+        { say: "fp.try_downloads", done: opened("internal/Download"), hint: phoneFilesHint(function (s, a) {
+          return a.view === "home" ? "cat:download" : phoneGo("internal/Download")(s);
+        }) }] },
+      { learn: "fp.learn_2", scenario: IN_FILES, tasks: [
+        { say: "fp.try_camera", done: opened("internal/DCIM/Camera"), hint: phoneGo("internal/DCIM/Camera") },
+        options("fp.try_where", "fp.a_", ["download", "dcim", "documents"], "dcim", "fp.why_where")] },
+      { learn: "fp.learn_3", scenario: IN_FILES, tasks: [
+        { say: "fp.try_move", done: function (e, s) { return onPhone(s, "internal/Documents/" + w("fp.f_exam") + ".pdf"); },
+          hint: function (s) { return phoneMove(w("fp.f_exam") + ".pdf", "internal/Download", "internal/Documents", "move")(s); } }] },
+      { learn: "fp.learn_4", scenario: IN_FILES, tasks: [
+        { say: "fp.try_delete", done: deleted("VID_0420.mp4"), hint: phoneDelete("VID_0420.mp4", "internal/DCIM/Camera") },
+        { say: "fp.try_empty", done: function (e) { return e.type === "trash.empty" && e.count > 0; }, hint: emptyTrash }] }
+    ],
+    check: [
+      { say: "fp.check_downloads", scenario: FILES_HOME, done: opened("internal/Download"), hint: phoneFilesHint(function (s, a) {
+        return a.view === "home" ? "cat:download" : phoneGo("internal/Download")(s);
+      }) },
+      { say: "fp.check_rename", done: function (e, s) { return onPhone(s, "internal/Documents/" + w("fp.shopping") + ".txt"); },
+        hint: function (s) { return phoneRename(w("fp.f_notes") + ".txt", "internal/Documents", w("fp.shopping") + ".txt")(s); } },
+      { say: "fp.check_copy", done: function (e, s) {
+          var song = w("fp.f_song") + ".mp3";
+          return onPhone(s, "internal/Music/" + song) && onPhone(s, "internal/Download/" + song);
+        }, hint: function (s) { return phoneMove(w("fp.f_song") + ".mp3", "internal/Download", "internal/Music", "copy")(s); } },
+      options("fp.check_biggest", "fp.a_", ["photo", "document", "video"], "video", "fp.why_biggest"),
+      { say: "fp.check_delete", done: deleted("plenty-heaps.apk"), hint: phoneDelete("plenty-heaps.apk", "internal/Download") },
+      options("fp.check_space", "fp.a_", ["at_once", "after_empty"], "after_empty", "fp.why_space"),
+      { say: "fp.check_empty", done: function (e) { return e.type === "trash.empty" && e.count > 0; }, hint: emptyTrash }
+    ]
+  };
+
+  var STORAGE_AND_SD_CARDS = {
+    id: "storage-and-sd-cards", group: "phones", next: "kinds-of-computers",
+    steps: [
+      { learn: "st.learn_1", scenario: FULL_HOME, tasks: [
+        { say: "st.try_storage", done: openStorage.done, hint: openStorage.hint },
+        options("st.try_free", "st.a_", ["total", "free", "ten"], "free", "st.why_free")] },
+      { learn: "st.learn_2", scenario: FULL_FILES, tasks: [
+        { say: "st.try_sd", done: opened("sd"), hint: phoneGo("sd") }] },
+      { learn: "st.learn_3", scenario: FULL_FILES, tasks: [
+        { say: "st.try_move", done: function (e, s) { return onPhone(s, "sd/Movies/VID_0510.mp4"); },
+          hint: phoneMove("VID_0510.mp4", "internal/DCIM/Camera", "sd/Movies", "move") },
+        options("st.try_why_move", "st.a_", ["copy_faster", "copy_stays"], "copy_stays", "st.why_move")] },
+      { learn: "st.learn_4", scenario: FULL_HOME, tasks: [
+        { say: "st.try_eject", done: ejectSd.done, hint: ejectSd.hint },
+        options("st.try_fake", "st.a_", ["bargain", "fake"], "fake", "st.why_fake")] }
+    ],
+    check: [
+      { say: "st.check_storage", scenario: FULL_HOME, done: openStorage.done, hint: openStorage.hint },
+      options("st.check_most", "st.a_", ["photos", "music", "videos"], "videos", "st.why_most"),
+      { say: "st.check_sd", done: opened("sd"), hint: phoneGo("sd") },
+      { say: "st.check_move", done: function (e, s) { return onPhone(s, "sd/Movies/VID_0511.mp4"); },
+        hint: phoneMove("VID_0511.mp4", "internal/DCIM/Camera", "sd/Movies", "move") },
+      options("st.check_apps", "st.a_", ["apps_all", "apps_files"], "apps_files", "st.why_apps"),
+      { say: "st.check_eject", done: ejectSd.done, hint: ejectSd.hint },
+      options("st.check_backup", "st.a_", ["only_card", "second_copy"], "second_copy", "st.why_backup")
     ]
   };
 
@@ -220,6 +405,18 @@
   }
 
   function withFiles(t) { return computer(t, { open: [{ app: "files" }] }); }
+  // Resizing: a corner with room to grow (the window's corner nearest the middle of the screen stays put).
+  function resized(app, bigger) {
+    return function (e) { return e.type === "window.resize" && e.app === app && (bigger ? e.dw + e.dh >= 40 : Math.abs(e.dw) + Math.abs(e.dh) >= 40); };
+  }
+  function resizeHint(app) {
+    return function (s) {
+      var x = win(s, app);
+      if (x && x.max) return "win:" + app + ":restore";
+      if (x && x.x > 90 && x.y > 60) return { target: "win:" + app + ":resize-nw", action: "drag", by: [-80, -50] };
+      return { target: "win:" + app + ":resize-se", action: "drag", by: [80, 50] };
+    };
+  }
 
   var COMPUTER_FIRST_STEPS = {
     id: "desktop-and-windows", group: "computers", device: "desktop", next: "files-on-a-computer",
@@ -238,7 +435,8 @@
         { say: "cf.try_max", done: function (e) { return e.type === "window.max" && e.app === "files"; }, hint: function () { return "win:files:max"; } },
         { say: "cf.try_restore", done: function (e) { return e.type === "window.restore" && e.app === "files"; }, hint: function () { return "win:files:restore"; } },
         { say: "cf.try_move", done: function (e) { return e.type === "window.move" && e.app === "files" && Math.abs(e.dx) + Math.abs(e.dy) >= 40; },
-          hint: function () { return { target: "win:files:title", action: "drag", by: [120, 60] }; } }] },
+          hint: function () { return { target: "win:files:title", action: "drag", by: [120, 60] }; } },
+        { say: "cf.try_resize", done: resized("files", true), hint: resizeHint("files") }] },
       { learn: "cf.learn_5", scenario: withFiles, tasks: [
         { say: "cf.try_min", done: function (e) { return e.type === "window.focus" && e.app === "files" && e.from === "taskbar"; },
           hint: function (s) { var f = win(s, "files"); return f && f.min ? "task:files" : "win:files:min"; } },
@@ -251,6 +449,7 @@
       { say: "cf.check_restore", done: function (e) { return e.type === "window.restore" && e.app === "notes"; }, hint: function () { return "win:notes:restore"; } },
       { say: "cf.check_move", done: function (e) { return e.type === "window.move" && e.app === "notes" && Math.abs(e.dx) + Math.abs(e.dy) >= 40; },
         hint: function () { return { target: "win:notes:title", action: "drag", by: [140, 70] }; } },
+      { say: "cf.check_resize", done: resized("notes"), hint: resizeHint("notes") },
       { say: "cf.check_icon", done: function (e) { return e.type === "app.open" && e.app === "files" && e.from === "desktop"; },
         hint: function () { return { target: "icon:files", action: "double" }; } },
       { say: "cf.check_taskbar", done: function (e) { return e.type === "window.focus" && e.app === "notes" && e.from === "taskbar"; },
@@ -310,7 +509,7 @@
   }
 
   var FILES = {
-    id: "files-on-a-computer", group: "computers", device: "desktop", next: "using-a-browser",
+    id: "files-on-a-computer", group: "computers", device: "desktop", next: "drives-and-file-paths",
     steps: [
       { learn: "ff.learn_1", scenario: inFiles, tasks: [] },
       { learn: "ff.learn_2", scenario: inFiles, tasks: [
@@ -376,6 +575,87 @@
           if (f && (f.min || s.focus !== "files")) return "task:files";
           return go("@bin", function () { return "files-empty-bin"; })(s);
         } }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Drives and file paths
+  // A USB drive plugged in (scenario.usb), and paths: the Files path bar shows them, and takes one typed.
+
+  var USB_NAME = "FAYA USB";
+  function withUsb(t) {
+    var s = computer(t, { open: [{ app: "files" }] });
+    var shop = {};
+    shop[t("ff.f_price")] = s.files.Documents[t("ff.f_price")];
+    delete s.files.Documents[t("ff.f_price")];
+    s.files.Documents[t("ff.shop")] = shop;
+    var usb = {};
+    usb[t("dp.f_science")] = { type: "doc" };
+    usb[t("dp.f_class")] = {};
+    usb[t("dp.f_class")]["class-photo"] = { type: "image" };
+    s.usb = { name: USB_NAME, files: usb };
+    return s;
+  }
+  // The Files window, open and in front, then then(state, files).
+  function pcFiles(then) {
+    return function (s) {
+      var f = files(s);
+      if (s.dialog) return "dialog:ok";
+      if (!f) return { target: "icon:files", action: "double" };
+      if (win(s, "files").min || s.focus !== "files") return "task:files";
+      return then(s, f);
+    };
+  }
+  function goPc(place, then) {
+    return pcFiles(function (s, f) {
+      if (f.place === place) return then ? then(s, f) : null;
+      var usb = place === "@usb" || place.indexOf("@usb/") === 0;
+      var onUsb = f.place === "@usb" || f.place.indexOf("@usb/") === 0;
+      if (usb && !onUsb) return "place:usb";
+      if (!usb && (onUsb || f.place === "@bin")) return "place:Home";
+      var ps = place.split("/"), here = f.place ? f.place.split("/") : [];
+      if ((place + "/").indexOf(f.place ? f.place + "/" : "") === 0) return { target: "item:" + ps[here.length], action: "double" };
+      return "files-up";
+    });
+  }
+  function typePath(text, place) {
+    return pcFiles(function (s, f) { return f.place === place ? null : { target: "files-path", action: "type", text: text, enter: true }; });
+  }
+  function typed(place) { return function (e, s) { return e.type === "files.open" && e.from === "path" && files(s) && files(s).place === place; }; }
+  function dragTo(name, from, to) { return goPc(from, function () { return { target: "item:" + name, action: "drag", to: to }; }); }
+  var ejectUsb = { done: function (e) { return e.type === "drive.eject"; }, hint: pcFiles(function () { return "eject:usb"; }) };
+  var openUsb = { done: function (e, s) { return e.type === "files.open" && files(s) && files(s).place === "@usb"; }, hint: goPc("@usb") };
+  function shopPath() { return "/home/aminata/" + w("devices.files.documents") + "/" + w("ff.shop"); }
+
+  var DRIVES_AND_PATHS = {
+    id: "drives-and-file-paths", group: "computers", device: "desktop", next: "using-a-browser",
+    steps: [
+      { learn: "dp.learn_1", scenario: withUsb, tasks: [
+        { say: "dp.try_usb", done: openUsb.done, hint: openUsb.hint },
+        options("dp.try_letter", "dp.a_", ["a", "c", "u"], "c", "dp.why_letter")] },
+      { learn: "dp.learn_2", scenario: withUsb, tasks: [
+        { say: "dp.try_path", done: function (e, s) { return typed("Documents/" + w("ff.shop"))(e, s); },
+          hint: function (s) { return typePath(shopPath(), "Documents/" + w("ff.shop"))(s); } },
+        options("dp.try_windows", "dp.a_", ["linux_path", "win_path"], "win_path", "dp.why_windows")] },
+      { learn: "dp.learn_3", scenario: withUsb, tasks: [
+        { say: "dp.try_copy", done: function (e, s) {
+            var p = w("ff.f_price");
+            return pathIn(s.files, "@usb/" + p) && pathIn(s.files, "Documents/" + w("ff.shop") + "/" + p);
+          }, hint: function (s) { return dragTo(w("ff.f_price"), "Documents/" + w("ff.shop"), "place:usb")(s); } }] },
+      { learn: "dp.learn_4", scenario: withUsb, tasks: [
+        { say: "dp.try_eject", done: ejectUsb.done, hint: ejectUsb.hint }] }
+    ],
+    check: [
+      { say: "dp.check_usb", scenario: withUsb, done: openUsb.done, hint: openUsb.hint },
+      { say: "dp.check_from_usb", done: function (e, s) { return pathIn(s.files, "Documents/" + w("dp.f_science")) && pathIn(s.files, "@usb/" + w("dp.f_science")); },
+        hint: function (s) { return dragTo(w("dp.f_science"), "@usb", "place:Documents")(s); } },
+      { say: "dp.check_path", done: typed("Pictures"),
+        hint: function (s) { return typePath("/home/aminata/" + w("devices.files.pictures"), "Pictures")(s); } },
+      options("dp.check_which", "dp.a_", ["path_mixed", "path_right", "path_web"], "path_right", "dp.why_which"),
+      options("dp.check_windows", "dp.a_", ["win_path", "linux_path"], "win_path", "dp.why_windows"),
+      { say: "dp.check_copy", done: function (e, s) { return pathIn(s.files, "@usb/" + w("ff.f_beach")) && pathIn(s.files, "Pictures/" + w("ff.f_beach")); },
+        hint: function (s) { return dragTo(w("ff.f_beach"), "Pictures", "place:usb")(s); } },
+      { say: "dp.check_eject", done: ejectUsb.done, hint: ejectUsb.hint },
+      options("dp.check_program", "dp.a_", ["run_it", "leave_it"], "leave_it", "dp.why_program")
     ]
   };
 
@@ -580,5 +860,6 @@
     ]
   };
 
-  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS, FILES, BROWSER, SCAM];
+  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
+                       FILES, DRIVES_AND_PATHS, BROWSER, SCAM];
 })();
