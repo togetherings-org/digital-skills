@@ -12,6 +12,12 @@
 - Learn pages can show a path as the computer writes it, and the eject button.
 - Home screen and buttons now leads to Files on a phone, and Files on a computer to Drives and file paths.
 - Edugame Devices 0.6.0.
+- Units renamed: Internet (was The internet), and Safety and security (was Safety).
+- The course plan (docs/DESIGN.md) has new lessons: Networks, Accounts and signing in, Is this true?, Online forms,
+  Video calls, The cloud and backups, Using others' work, AI chatbots, Viruses and malware, Digital wellbeing,
+  Looking after devices, a Fixing problems lesson for phones and for computers (each unit's review), and optional
+  lessons (Phone shortcuts, Keyboard shortcuts, More with windows). Command line and coding will be a separate
+  project.
 
 ## 0.6.0
 

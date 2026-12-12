@@ -870,7 +870,7 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards[:4] == ["Phones", "Computers", "The internet", "Safety"], cards
+        assert cards[:4] == ["Phones", "Computers", "Internet", "Safety and security"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Files on a phone", "Storage and SD cards"):
             assert name in lessons[0], lessons[0]
