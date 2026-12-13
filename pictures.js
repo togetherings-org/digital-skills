@@ -1,6 +1,6 @@
 /*
   Faya Digital Skills: pictures of kinds of phones and computers, for the Kinds of phones and Kinds of computers
-  lessons. Our own drawings (MIT, like the rest), 64 by 64, with a dark outline on a light card, so they stand out
+  lessons (and, for any other name, Edugame Devices' drawings of connectors and parts: EdugameDevices.art). Our own drawings (MIT, like the rest), 64 by 64, with a dark outline on a light card, so they stand out
   in both themes. DS_PICTURES.svg(name) gives the SVG's markup; what each shows is in lang/ under "pic.".
 */
 (function () {
@@ -60,7 +60,9 @@
   window.DS_PICTURES = {
     names: Object.keys(P),
     svg: function (name) {
-      return P[name] ? '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + P[name] + "</svg>" : "";
+      if (P[name]) return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + P[name] + "</svg>";
+      // Connectors, plugs, and parts are the workbench's drawings (Edugame Devices).
+      return window.EdugameDevices && window.EdugameDevices.art ? window.EdugameDevices.art(name) : "";
     }
   };
 })();

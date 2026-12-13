@@ -68,7 +68,11 @@
         "pointer-drag": "pp.level_drag",
         "pointer-scroll": "pp.level_scroll",
         "pointer-middle": "pp.level_middle",
-        "pointer-mixed": "pp.level_mixed"
+        "pointer-mixed": "pp.level_mixed",
+        "setting-up-a-computer": "lesson.setting-up-a-computer",
+        "phone-chargers-cables-and-slots": "lesson.phone-chargers-cables-and-slots",
+        "power-and-plugs": "lesson.power-and-plugs",
+        "inside-a-computer": "lesson.inside-a-computer"
       },
       "total": {
         "label": "all_lessons_board",
@@ -271,6 +275,62 @@
       "exclude": [
         "web/*"
       ]
+    },
+    {
+      "id": "setting-up-a-computer",
+      "title": "lesson.setting-up-a-computer",
+      "description": "lesson.setting-up-a-computer.about",
+      "config": {
+        "lesson": "setting-up-a-computer",
+        "menu": {
+          "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "phone-chargers-cables-and-slots",
+      "title": "lesson.phone-chargers-cables-and-slots",
+      "description": "lesson.phone-chargers-cables-and-slots.about",
+      "config": {
+        "lesson": "phone-chargers-cables-and-slots",
+        "menu": {
+          "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "power-and-plugs",
+      "title": "lesson.power-and-plugs",
+      "description": "lesson.power-and-plugs.about",
+      "config": {
+        "lesson": "power-and-plugs",
+        "menu": {
+          "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "inside-a-computer",
+      "title": "lesson.inside-a-computer",
+      "description": "lesson.inside-a-computer.about",
+      "config": {
+        "lesson": "inside-a-computer",
+        "menu": {
+          "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
     }
   ],
   "exclude": [
@@ -308,6 +368,9 @@
         },
         {
           "id": "safety"
+        },
+        {
+          "id": "hardware"
         }
       ],
       "numbers": "card"

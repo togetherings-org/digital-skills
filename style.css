@@ -24,15 +24,18 @@ button.link { background: none; border: none; padding: 0; min-width: 0; color: v
 #phone { width: 100%; height: 100%; }
 /* A computer lesson: the computer beside the lesson, as wide as there's room for. */
 .pc-box { flex: 1 1 36rem; min-width: 0; height: 34rem; height: min(40rem, calc(100vh - 5rem)); position: sticky; top: 4rem; }
-#pc { width: 100%; height: 100%; }
-body[data-device=desktop] .layout { max-width: 78rem; }
-body[data-device=desktop] .panel { flex: 0 1 20rem; }
+#pc, #bench { width: 100%; height: 100%; }
+body[data-device=desktop] .layout, body[data-device=bench] .layout { max-width: 78rem; }
+body[data-device=desktop] .panel, body[data-device=bench] .panel { flex: 0 1 20rem; }
+/* A hardware lesson: the workbench grows with what's on it. */
+.bench-box { height: auto; min-height: 30rem; max-height: none; }
 body[data-screen=done] .layout { justify-content: center; text-align: center; }
 body[data-screen=done] .buttons { justify-content: center; }
 
 @media (max-width: 56rem) {
-  body[data-device=desktop] .layout { flex-direction: column; align-items: stretch; }
-  body[data-device=desktop] .panel { flex: none; max-width: none; }
+  body[data-device=desktop] .layout, body[data-device=bench] .layout { flex-direction: column; align-items: stretch; }
+  body[data-device=desktop] .panel, body[data-device=bench] .panel { flex: none; max-width: none; }
+  body[data-device=bench] .bench-box { position: static; flex: none; width: 100%; height: auto; min-height: 0; }
   body[data-device=desktop] .pc-box { position: static; flex: none; width: 100%; height: 32rem; height: calc(100vh - 4rem); max-height: 36rem; }
 }
 @media (max-width: 44rem) {
@@ -40,6 +43,7 @@ body[data-screen=done] .buttons { justify-content: center; }
   .panel { max-width: none; flex: none; }
   .phone-box { position: static; width: 100%; max-width: 24rem; margin: 0 auto; height: 36rem; height: calc(100vh - 4rem); min-height: 30rem; }
   .pc-box { position: static; flex: none; width: 100%; height: 30rem; height: calc(100vh - 4rem); min-height: 24rem; max-height: 36rem; }
+  .pc-box.bench-box { height: auto; min-height: 0; max-height: none; }
   /* While doing a task, keep the task short so the phone fits under it. */
   body[data-screen=work] .about { display: none; }
   body[data-screen=work] .buttons { margin-top: .4rem; }

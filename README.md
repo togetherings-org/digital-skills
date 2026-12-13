@@ -41,6 +41,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Using a browser | Internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
+| Setting up a computer | Hardware | On a workbench: USB-A, USB-B, and USB-C, HDMI, DisplayPort, and VGA, Ethernet, the sound sockets, power, and older ports |
+| Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
+| Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
+| Inside a computer | Hardware | Safety, the motherboard, CPU and cooler, RAM and storage, drives, the power supply, and the graphics card; putting one together |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains
