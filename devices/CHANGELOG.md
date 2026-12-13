@@ -21,6 +21,16 @@
 - Data usage (`scenario.dataUsage`): the phone's Settings has Data usage (the bundle, each app, and Data saver), and
   the computer's Settings has Metered connection and Data usage. The phone's status bar shows its network's
   generation (`scenario.gen`, like "3G").
+- The **workbench** (`EdugameDevices.bench`, devices/bench.js and bench.css): units with places (ports, sockets,
+  slots) and things on the bench to put in them, by dragging or by a tap and then a place; adapters that give new
+  places (OTG, a plug adapter, a power strip); places that show once another is filled (the cooler on the CPU); the
+  phone's SIM tray; a power button that starts when everything it needs is in; names that can be hidden. Events
+  `bench.put`, `bench.miss` (with why), `bench.remove`, `bench.tap`, `bench.power`, `bench.ground`, `tray.open`,
+  `tray.close`.
+- Drawings for hardware (`EdugameDevices.art`, devices/bench-art.js): connectors end-on (USB-A, USB-B, Mini-B,
+  Micro-B, USB-C, Lightning, HDMI, DisplayPort, VGA, DVI, serial, PS/2, Ethernet, phone line, sound, power), mains
+  plugs and sockets (G, C, D, A, universal), and parts (CPU, cooler, RAM, NVMe, SSD, hard disk, graphics card,
+  power supply, and more).
 - `EdugameDevices.size` (sizes as each language writes them) is in the core now, for both devices.
 - Fixed: the phone's words for on and off, and Wi-Fi on and off, showed their keys.
 - Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check, wifi_alert, hotspot.

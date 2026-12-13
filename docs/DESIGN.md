@@ -185,22 +185,43 @@ the skill and point here.
 
 1. **What software is**: operating systems and apps, in more depth than the Kinds lessons; versions.
 2. **Open source software**: what it is and why it matters; free, "free with ads", and pirated.
-3. **Updates**: why they matter, saving data, phones that stop getting them.
-4. **Choosing apps**: common ones and open alternatives, permissions, ads, Lite versions.
-5. **File types and default apps**: .pdf, .docx, .mp3, .apk, .exe; Open with.
+3. **Choosing apps**: common ones and open alternatives, permissions, ads, Lite versions.
+4. **File types and default apps**: .pdf, .docx, .mp3, .apk, .exe; Open with.
+5. **Updates** (last, leading into Hardware): why they matter, saving data, phones that stop getting them. A page
+   on **drivers**: small programs that let the computer use a piece of hardware; most come with updates or when you
+   plug something in; when one is missing, something just doesn't work (no sound, no Wi-Fi after reinstalling, a
+   printer it can't find); get them only from the system's updates or the maker's own site; never a "driver
+   updater" or "PC booster" (scareware: a fake "Your drivers are out of date!" pop-up to spot). On phones they come
+   with system updates; Faya OS, like Linux, has most built in. Not a lesson of its own: too little to practise.
+   Setting up a computer, Printing and PDFs, and Fixing problems on a computer mention drivers where they come up.
 
-### 6. Hardware (planned)
+### 6. Hardware
 
-After Software: together they show the difference.
+After Software: together they show the difference. These lessons are on a pretend **workbench** (Edugame Devices'
+`bench`, `device: "bench"`): cables to plug in, mains plugs and sockets, a phone's port and SIM tray, and a
+computer's parts. A thing goes in by dragging it or by tapping it and then its place; a wrong place says why. Our own
+drawings, no makers' names. Each lesson starts with what keeps you and the device safe.
 
-1. **Setting up a computer**: the screen, keyboard, mouse, power, and what each cable and port is for (USB-A, USB-C,
-   HDMI, VGA, Ethernet, audio, chargers).
-2. **Phone chargers, cables, and slots**: charging, the SIM and SD card slots, OTG adapters.
-3. **Inside a computer** (could be optional): the motherboard, CPU and cooler, RAM, graphics card, power supply, drives, and case, and
-   putting a desktop together (a game of putting the parts in place); laptops and phones have the same parts,
-   smaller, often not swappable; RAM and storage; drive speeds.
-4. **Choosing a used phone or computer** (proposed, optional): what its numbers mean.
-5. **Looking after devices** (planned): battery care, heat, cleaning, e-waste; posture and eye strain.
+1. **Setting up a computer** (done, `setting-up-a-computer`): the parts of a desktop; USB-A (blue: USB 3), USB-B
+   (printers; Mini-USB and Micro-USB), and USB-C, with a cable's two ends; screens (HDMI, DisplayPort, VGA, and
+   adapters); Ethernet, the sound sockets' colours, power, and the power button; older ports to recognise (PS/2,
+   serial, DVI, Mini DisplayPort), with no questions about them. The check finds ports with their names hidden.
+2. **Phone chargers, cables, and slots** (done, `phone-chargers-cables-and-slots`): USB-C, micro-USB, and Lightning
+   from the phone's side; watts and fast charging, charge-only cables, fake chargers, power banks, a clean port, and
+   swollen batteries; the SIM tray (the tool, nano, micro, and standard SIMs, dual SIM and the shared SIM 2 or SD
+   place, eSIM); OTG adapters (back to Drives and file paths).
+3. **Power and plugs** (done, `power-and-plugs`): West Africa's mains (220 to 240 V, 50 Hz) and plugs by country
+   (UK-style G, Euro C/E/F, round-pin D, US A on imported things, universal sockets); plug adapters, and never
+   forcing a two-pin plug into a UK-style socket; labels: 100-240V chargers need only a plug adapter, 110/120 V
+   things need a voltage converter; surges, surge protectors, stabilisers, UPSs, unplugging in power cuts, and
+   overloaded power strips; charging centres: charge a power bank there, use your own charger, and deny data access.
+   One lesson for now; it could split in two (plugs and voltage; power problems and charging centres) if it grows.
+4. **Inside a computer** (done, `inside-a-computer`): safety (unplug, static, never open a power supply), the
+   motherboard, the CPU and cooler (in that order), RAM compared with storage, drives (HDD, SATA SSD, NVMe) and their
+   speeds, the power supply and its cables, the graphics card (built-in graphics are enough for most), and laptops
+   and phones (soldered RAM and storage, one chip). Putting a desktop together is the check.
+5. **Choosing a used phone or computer** (proposed, optional): what its numbers mean.
+6. **Looking after devices** (planned): battery care, heat, cleaning, e-waste; posture and eye strain.
 
 ### 7. Office programs (planned)
 

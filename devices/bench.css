@@ -1,0 +1,44 @@
+/* Edugame Devices: the workbench (bench.js). Light by default; .egd-dark for a dark one. Sizes in rem. */
+.egd-bench {
+  --b-bg: #e9e4d8; --b-unit: #fbfaf6; --b-text: #1f2320; --b-muted: #4a4f55; --b-line: #6b6f75; --b-accent: #1f5fbf;
+  --b-place: #ffffff; --b-full: #e5f2e7; --b-good: #1e6b33;
+  position: relative; height: 100%; overflow: auto; box-sizing: border-box; padding: 0.7rem; border-radius: 14px;
+  background: var(--b-bg); color: var(--b-text); font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.egd-bench.egd-dark {
+  --b-bg: #23262b; --b-unit: #2f3338; --b-text: #f1f3f5; --b-muted: #c3c8ce; --b-line: #9aa1a9; --b-accent: #8ab4ff;
+  --b-place: #3a3f45; --b-full: #2d4a35; --b-good: #8fd19e;
+}
+.egd-bench h3 { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 700; color: var(--b-text); }
+.egd-bench-units { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.egd-bench-unit { flex: 1 1 14rem; padding: 0.6rem; border-radius: 10px; background: var(--b-unit); border: 2px solid var(--b-line); }
+.egd-bench-unit.egd-unit-board { flex-basis: 100%; background: #dcebdc; }
+.egd-bench.egd-dark .egd-bench-unit.egd-unit-board { background: #24372a; }
+.egd-bench-places, .egd-bench-things { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: stretch; }
+.egd-bench-place, .egd-bench-thing {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.15rem; width: 5.4rem; min-height: 4.6rem;
+  padding: 0.3rem 0.2rem; border-radius: 8px; border: 2px solid var(--b-line); background: var(--b-place); color: var(--b-text);
+  font: inherit; font-size: 0.78rem; line-height: 1.2; text-align: center; cursor: pointer; touch-action: none;
+}
+.egd-bench-place.egd-spot { border-style: dashed; width: 6.4rem; }
+.egd-bench-place.egd-full { background: var(--b-full); border-style: solid; border-color: var(--b-good); }
+.egd-bench-place.egd-ready:not(.egd-full):not(.egd-button) { border-color: var(--b-accent); }
+.egd-bench-place.egd-button { justify-content: center; }
+.egd-bench-thing.egd-on { border-color: var(--b-accent); box-shadow: 0 0 0 3px var(--b-accent); }
+.egd-bench-place:focus-visible, .egd-bench-thing:focus-visible { outline: 3px solid var(--b-accent); outline-offset: 2px; }
+.egd-bench-art { display: block; width: 2.8rem; height: 2.8rem; flex: none; }
+.egd-bench-art svg { width: 100%; height: 100%; display: block; }
+.egd-bench-name { display: block; overflow-wrap: anywhere; }
+.egd-bench-knob { display: block; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid var(--b-line); background: #3a3f45; box-shadow: inset 0 0 0 4px #5f6670; }
+.egd-bench-tray { padding: 0.6rem; border-radius: 10px; border: 2px dashed var(--b-line); }
+.egd-bench-empty { margin: 0; color: var(--b-muted); font-size: 0.85rem; }
+.egd-bench-say { margin: 0; min-height: 1.3em; font-size: 0.9rem; font-weight: 600; color: var(--b-text); }
+.egd-bench-screen { flex: 1 1 8rem; min-height: 4.6rem; border-radius: 6px; border: 4px solid #1b1c1f; background: #0d0f12; color: #ffffff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+.egd-bench-screen.egd-on { background: #1d4e74; }
+.egd-bench-ghost { position: absolute; width: 3rem; height: 3rem; pointer-events: none; opacity: 0.9; z-index: 5; }
+.egd-bench-ghost svg { width: 100%; height: 100%; }
+.egd-bench .egd-glow { position: relative; z-index: 3; box-shadow: 0 0 0 3px #ffb300, 0 0 0 6px #000a !important; animation: egd-bench-pulse 1.2s ease-in-out infinite; }
+@keyframes egd-bench-pulse { 50% { box-shadow: 0 0 0 5px #ffb300, 0 0 0 8px #000a; } }
+@media (prefers-reduced-motion: reduce) { .egd-bench .egd-glow { animation: none; } }

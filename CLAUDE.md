@@ -29,7 +29,7 @@
 - Each lesson is a package: `lessons.js` says what it teaches and practises, a page at a time (`steps`: each Learn
   page with its own tasks, tried right there on the same page), and what it checks (Check), with word keys only.
   Keep each page's tasks about that page. `game.js` runs it on the phone, on the computer (`device: "desktop"`), or
-  on either (`device: "either"`): the learner chooses, the choice is always in view, and it's kept in that lesson's
+  on either (`device: "either"`; hardware lessons use the workbench, `device: "bench"`): the learner chooses, the choice is always in view, and it's kept in that lesson's
   save only (Kolibri and Moodle keep each package's save apart, so don't build saving across lessons).
 - Lessons for what's the same on a phone and a computer (Internet, Safety and security) are "either" lessons in their own
   units, with a hint for each device (`hint(state, kind)`) and words for each where they differ (`{ phone, desktop }`).

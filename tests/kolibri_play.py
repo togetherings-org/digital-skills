@@ -21,7 +21,7 @@ NEXT = """(() => {
   var it = dsGame.item(), learn = dsGame.phase() === 'learn';
   if (!it || dsGame.over()) return 'over';
   if (it.ask) return JSON.stringify({ sel: (learn ? '#try-' : '#answer-') + it.ask.right });
-  var box = dsGame.kind() === 'desktop' ? '#pc' : '#phone';
+  var box = { desktop: '#pc', bench: '#bench' }[dsGame.kind()] || '#phone';
   var h = it.hint(dsGame.device().state(), dsGame.kind());
   if (typeof h === 'string') h = { target: h };
   h.sel = box + ' [data-target="' + h.target + '"]';
@@ -62,6 +62,9 @@ def act(game, h):
         if h.get("enter"):
             target.press("Enter")
     elif action == "drag":
+        if h.get("to"):                      # both ends in view: the place, then the thing below it
+            game.frame.locator(h["to"]).first.evaluate("el => el.scrollIntoView({ block: 'center' })")
+            target.scroll_into_view_if_needed()
         a = target.bounding_box()
         if h.get("to"):
             b = game.frame.locator(h["to"]).first.bounding_box()

@@ -16,6 +16,11 @@
   Internet-in-a-Box and no internet, "Connected, no internet", hotspots, and local addresses) and **Data: sizes and
   speeds** (KB, MB, and GB, what uses data, Data usage, Data saver and Metered connection, 2G to 5G, and Mbps).
   Using a browser now leads to Networks.
+- The Hardware unit, on a pretend workbench: **Setting up a computer** (USB-A, USB-B, and USB-C, screens, the
+  network, sound, power, and older ports), **Phone chargers, cables, and slots** (charging ports, chargers and power
+  banks, the SIM tray, OTG), **Power and plugs** (West Africa's plugs and mains, plug adapters and voltage
+  converters, surges, and charging centres), and **Inside a computer** (putting a desktop together, safely).
+- The course plan: Updates is Software's last lesson, with a page on drivers.
 - Units renamed: Internet (was The internet), and Safety and security (was Safety).
 - The course plan (docs/DESIGN.md) has new lessons: Networks, Accounts and signing in, Is this true?, Online forms,
   Video calls, The cloud and backups, Using others' work, AI chatbots, Viruses and malware, Digital wellbeing,

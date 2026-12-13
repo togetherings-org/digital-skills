@@ -1,12 +1,12 @@
 # Edugame Devices
 
-Pretend devices for lessons: a phone that works like most Android phones, and a computer (a desktop or a laptop)
-that works like most computers. Plain JavaScript and CSS, no
+Pretend devices for lessons: a phone that works like most Android phones, a computer (a desktop or a laptop)
+that works like most computers, and a workbench for hardware (cables, plugs, a SIM tray, and a computer's parts). Plain JavaScript and CSS, no
 libraries, nothing loaded from other servers, so it works offline, in Kolibri's sandboxed frame, and on old
 phones. It lives in Faya Digital Skills for now, and will move to a repository of its own (`edugame-devices`) when a
 second game uses it. Nothing here knows about the lessons.
 
-Version 0.5.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
+Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 
 ## Using it
 
@@ -275,3 +275,35 @@ height, open(ctx, args) })`; `ctx` has `t`, `h`, `icon`, `bindItem` (clicks, dou
 any way), `fs`, `settings()`, `set`, `emit`, `render`, `open`, `menu(x, y, for, items)`, `dialog({ text, field,
 buttons })`, `say`, and `closeMe`. `open` returns `{ el, title(), show(args), redraw(), close(), state() }`;
 `close()` returning false keeps the window (Notes asks about unsaved changes).
+
+## The workbench
+
+`EdugameDevices.bench(element, { t, scenario })` (devices/bench.js, bench.css, and the drawings in bench-art.js) has
+the same `on`, `state`, `reset`, `highlight`, and `set("dark", ...)` as the phone and the computer.
+
+```js
+{
+  units: [{ id: "pc", name: "devices.bench.u_pc", places: ["pc-power", "usb1", "hdmi", "power-button"] }],
+  things: ["keyboard", "monitor-cable"],      // on the bench, to put somewhere
+  placed: { "mon-hdmi": "monitor-cable" },    // already in
+  types: { "phone-port": "micro-b" },         // a place of another type (the phone's port)
+  labels: false,                              // hide the places' names ("find the HDMI port")
+  powerNeeds: ["pc-power", "mon-power"]       // what the power button needs
+}
+```
+
+Places and things are named in `EdugameDevices.bench.places` and `.things` (each with its type, drawing, and words
+`devices.bench.p_<name>` and `t_<name>`). A thing goes in a place of its type, by dragging it or by tapping it and
+then the place (Enter works on each); a wrong one says why (`no_fit`, `need_adapter`, `cpu_first` ...) and stays in
+hand. Tapping a full place takes its thing back out, unless an adapter still has something in it. An adapter
+`gives` places of its own (OTG, a plug adapter, a power strip); a place with `when` shows once another is filled
+(the cooler, on the CPU). The SIM tool opens the phone's tray (`tray.open`), and "Push the tray in" closes it.
+
+| Event | When |
+| --- | --- |
+| `bench.pick` `{thing}`, `bench.put` `{thing, place, type}`, `bench.miss` `{thing, place, why}`, `bench.remove` | things moved |
+| `bench.tap` `{place}` | an empty place tapped with nothing in hand ("find the ...") |
+| `bench.power` `{ok, missing}`, `bench.ground`, `tray.open`, `tray.close` `{sim, sd}` | buttons |
+
+`state()` is `{ selected, placed: { place: thing }, things, tray, power, grounded, message }`. Targets are
+`thing:<id>`, `place:<id>`, `screen`, and `bench-say`. `EdugameDevices.art(name)` gives any drawing as SVG markup.

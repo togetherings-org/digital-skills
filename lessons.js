@@ -918,6 +918,273 @@
     ]
   };
 
+  // ------------------------------------------------------------------ Hardware: the workbench (devices/bench.js)
+  // Cables to plug in, a phone's port and SIM tray, mains plugs, and a computer's parts. A thing goes in a place by
+  // dragging it there, or tapping it and then the place; only what's done counts.
+
+  var PC_PORTS = ["pc-power", "usb1", "usb2", "usb3", "usb4", "usbc", "ethernet", "hdmi", "dp", "vga", "audio-out", "audio-in", "mic", "power-button"];
+  function unit(id, places, when) { return { id: id, name: "devices.bench.u_" + id.replace(/-/g, "_"), places: places, when: when }; }
+  function benchScene(units, things, extra) {
+    return function () {
+      var s = { units: units, things: things.slice() };
+      Object.keys(extra || {}).forEach(function (k) { s[k] = extra[k]; });
+      return s;
+    };
+  }
+  // Putting a thing in one of some places: the hint takes it out of a wrong place first, then drags it there.
+  function benchHint(thing, places) {
+    places = [].concat(places);
+    return function (s) {
+      if (places.some(function (p) { return s.placed[p] === thing; })) return null;
+      var at = Object.keys(s.placed).filter(function (p) { return s.placed[p] === thing; })[0];
+      if (at) return "place:" + at;
+      if (s.selected && s.selected !== thing) return "thing:" + s.selected;           // put that down first
+      var free = places.filter(function (p) { return !s.placed[p]; })[0] || places[0];
+      return s.selected === thing ? "place:" + free : { target: "thing:" + thing, action: "drag", to: "place:" + free };
+    };
+  }
+  function benchPut(say, thing, places, extra) {
+    places = [].concat(places);
+    var task = { say: say, done: function (e) { return e.type === "bench.put" && e.thing === thing && places.indexOf(e.place) >= 0; },
+                 hint: benchHint(thing, places) };
+    Object.keys(extra || {}).forEach(function (k) { task[k] = extra[k]; });
+    return task;
+  }
+  // Several things in their places, in order; then, maybe, a button.
+  function benchAll(list, then) {
+    return function (s) {
+      for (var i = 0; i < list.length; i++) {
+        var hnt = benchHint(list[i][0], list[i][1])(s);
+        if (hnt) return hnt;
+      }
+      return then ? then(s) : null;
+    };
+  }
+  function benchFind(say, places) {
+    places = [].concat(places);
+    return { say: say, done: function (e) { return e.type === "bench.tap" && places.indexOf(e.place) >= 0; },
+             hint: function (s) { return s.selected ? "thing:" + s.selected : "place:" + places[0]; } };
+  }
+  function withScene(task, scenario) { task.scenario = scenario; return task; }
+  function filled(s, places) { return places.every(function (p) { return !!s.placed[p]; }); }
+  var USB_A = ["usb1", "usb2", "usb3", "usb4"];
+
+  // ---- Setting up a computer
+
+  var DESK = unit("pc", ["pc-power", "usb1", "usb2", "usb3", "usb4", "hdmi", "ethernet", "audio-out", "power-button"]);
+  var MONITOR = unit("monitor", ["mon-power", "mon-hdmi"]);
+  var deskWithLooseEnds = benchScene([unit("pc", ["pc-power", "usb1", "usb2", "hdmi", "ethernet", "audio-out", "audio-in", "mic", "power-button"]), MONITOR],
+    ["network-cable", "speakers", "pc-power-cable", "mon-power-cable"],
+    { placed: { usb1: "keyboard", usb2: "mouse", hdmi: "monitor-cable", "mon-hdmi": "monitor-cable" }, powerNeeds: ["pc-power", "mon-power", "hdmi"] });
+  var powerOn = {
+    done: function (e) { return e.type === "bench.power" && e.ok; },
+    hint: benchAll([["pc-power-cable", "pc-power"], ["mon-power-cable", "mon-power"]], function () { return "place:power-button"; })
+  };
+  var setUpAll = {
+    done: function (e) { return e.type === "bench.power" && e.ok; },
+    hint: benchAll([["keyboard", USB_A], ["mouse", USB_A], ["monitor-cable", "hdmi"], ["pc-power-cable", "pc-power"], ["mon-power-cable", "mon-power"]],
+      function () { return "place:power-button"; })
+  };
+
+  var SETTING_UP = {
+    id: "setting-up-a-computer", group: "hardware", device: "bench", next: "phone-chargers-cables-and-slots",
+    steps: [
+      { learn: "su.learn_1", pictures: ["tower", "monitor", "keyboard", "mouse"], scenario: benchScene([DESK, MONITOR], ["keyboard", "mouse"]), tasks: [
+        benchPut("su.try_keyboard", "keyboard", USB_A),
+        benchPut("su.try_mouse", "mouse", USB_A)] },
+      { learn: "su.learn_2", pictures: ["usb-a", "usb-b", "usb-c"], scenario: benchScene([unit("pc", ["usb1", "usb2", "usb3", "usb4", "usbc"]), unit("printer", ["printer-usb"])],
+          ["printer-b", "printer-a", "usb-drive"]), tasks: [
+        benchPut("su.try_printer_b", "printer-b", "printer-usb"),
+        benchPut("su.try_printer_a", "printer-a", USB_A),
+        pick("su.try_usbc", ["usb-a", "usb-c", "usb-b"], "usb-c", "su.why_usbc")] },
+      { learn: "su.learn_3", pictures: ["hdmi", "dp", "vga"], scenario: benchScene([unit("pc", ["usb1", "hdmi", "dp", "vga"]), MONITOR], ["monitor-cable"],
+          { placed: { "mon-hdmi": "monitor-cable" } }), tasks: [
+        benchPut("su.try_monitor", "monitor-cable", "hdmi"),
+        pick("su.try_vga", ["hdmi", "vga", "ethernet"], "vga", "su.why_vga"),
+        options("su.try_adapter", "su.a_", ["new_monitor", "adapter"], "adapter", "su.why_adapter")] },
+      { learn: "su.learn_4", pictures: ["ethernet", "audio-green", "power-iec"], scenario: deskWithLooseEnds, tasks: [
+        benchPut("su.try_ethernet", "network-cable", "ethernet"),
+        benchPut("su.try_speakers", "speakers", "audio-out"),
+        { say: "su.try_power", done: powerOn.done, hint: powerOn.hint }] },
+      { learn: "su.learn_5", pictures: ["ps2", "dvi", "serial", "dp"], scenario: benchScene([unit("old-pc", ["ps2", "serial", "vga", "dvi", "dp", "usb1"])], []), tasks: [] }
+    ],
+    check: [
+      withScene(benchFind("su.check_find_usb", USB_A), benchScene([unit("pc", PC_PORTS), MONITOR], [], { labels: false })),
+      benchFind("su.check_find_hdmi", "hdmi"),
+      benchFind("su.check_find_ethernet", "ethernet"),
+      pick("su.check_usbc", ["usb-b", "micro-b", "usb-c"], "usb-c", "su.why_usbc"),
+      pick("su.check_printer", ["usb-a", "usb-b", "hdmi"], "usb-b", "su.why_printer"),
+      pick("su.check_vga", ["vga", "hdmi", "usb-a"], "vga", "su.why_vga"),
+      options("su.check_speakers", "su.a_", ["pink", "green", "blue"], "green", "su.why_speakers"),
+      { say: "su.check_setup", scenario: benchScene([DESK, MONITOR], ["keyboard", "mouse", "monitor-cable", "pc-power-cable", "mon-power-cable"],
+          { placed: { "mon-hdmi": "monitor-cable" }, powerNeeds: ["pc-power", "mon-power", "hdmi"] }), done: setUpAll.done, hint: setUpAll.hint }
+    ]
+  };
+
+  // ---- Phone chargers, cables, and slots
+
+  var PHONE = unit("phone", ["phone-port", "sim-hole"]);
+  var TRAY = unit("tray", ["tray-sim", "tray-sd", "tray-close"], "tray");
+  function phoneBench(port, things, extra) {
+    var x = { types: { "phone-port": port } };
+    Object.keys(extra || {}).forEach(function (k) { x[k] = extra[k]; });
+    return benchScene([PHONE, TRAY], things, x);
+  }
+  var trayIn = {
+    done: function (e) { return e.type === "tray.close" && e.sim; },
+    hint: function (s) {
+      if (!s.tray && !s.placed["tray-sim"]) return benchHint("sim-tool", "sim-hole")(s);
+      if (s.tray && !s.placed["tray-sim"]) return benchHint("sim", "tray-sim")(s);
+      return s.tray ? (s.selected ? "thing:" + s.selected : "place:tray-close") : null;
+    }
+  };
+  var openTray = { done: function (e) { return e.type === "tray.open"; }, hint: benchHint("sim-tool", "sim-hole") };
+  var closeTray = { done: function (e) { return e.type === "tray.close"; }, hint: function (s) { return s.selected ? "thing:" + s.selected : "place:tray-close"; } };
+  var otgDrive = {
+    done: function (e) { return e.type === "bench.put" && e.thing === "usb-drive" && e.place === "otg-port"; },
+    hint: benchAll([["otg", "phone-port"], ["usb-drive", "otg-port"]])
+  };
+
+  var PHONE_CHARGERS = {
+    id: "phone-chargers-cables-and-slots", group: "hardware", device: "bench", next: "power-and-plugs",
+    steps: [
+      { learn: "cs.learn_1", pictures: ["usb-c", "micro-b", "lightning"], scenario: phoneBench("micro-b", ["cable-usb-c", "cable-micro", "cable-lightning"]), tasks: [
+        benchPut("cs.try_cable", "cable-micro", "phone-port"),
+        pick("cs.try_usbc", ["micro-b", "usb-c", "lightning"], "usb-c", "cs.why_usbc")] },
+      { learn: "cs.learn_2", pictures: ["charger", "power-bank"], scenario: phoneBench("usb-c", ["power-bank"]), tasks: [
+        benchPut("cs.try_bank", "power-bank", "phone-port"),
+        options("cs.try_watts", "cs.a_", ["breaks", "takes_needs"], "takes_needs", "cs.why_watts"),
+        options("cs.try_swollen", "cs.a_", ["keep_using", "stop"], "stop", "cs.why_swollen")] },
+      { learn: "cs.learn_3", pictures: ["sim-tool", "sim", "sd-card"], scenario: phoneBench("usb-c", ["sim-tool", "sim", "sd-card"]), tasks: [
+        { say: "cs.try_open", done: openTray.done, hint: openTray.hint },
+        benchPut("cs.try_sim", "sim", "tray-sim"),
+        benchPut("cs.try_sd", "sd-card", "tray-sd"),
+        { say: "cs.try_close", done: closeTray.done, hint: closeTray.hint },
+        options("cs.try_nano", "cs.a_", ["standard", "micro", "nano"], "nano", "cs.why_nano")] },
+      { learn: "cs.learn_4", pictures: ["otg", "usb-drive"], scenario: phoneBench("usb-c", ["otg", "usb-drive"]), tasks: [
+        benchPut("cs.try_otg", "otg", "phone-port"),
+        benchPut("cs.try_drive", "usb-drive", "otg-port")] }
+    ],
+    check: [
+      { say: "cs.check_cable", scenario: phoneBench("usb-c", ["cable-micro", "cable-lightning", "cable-usb-c"]),
+        done: function (e) { return e.type === "bench.put" && e.thing === "cable-usb-c"; }, hint: benchHint("cable-usb-c", "phone-port") },
+      pick("cs.check_micro", ["usb-c", "usb-a", "micro-b"], "micro-b", "cs.why_micro"),
+      { say: "cs.check_sim", scenario: phoneBench("usb-c", ["sd-card", "sim", "sim-tool"]), done: trayIn.done, hint: trayIn.hint },
+      options("cs.check_hybrid", "cs.a_", ["both", "one_or_other"], "one_or_other", "cs.why_hybrid"),
+      options("cs.check_hot", "cs.a_", ["stop", "keep_using"], "stop", "cs.why_hot"),
+      { say: "cs.check_otg", scenario: phoneBench("usb-c", ["usb-drive", "otg"]), done: otgDrive.done, hint: otgDrive.hint },
+      options("cs.check_cable_data", "cs.a_", ["charge_only", "broken_phone"], "charge_only", "cs.why_cable_data")
+    ]
+  };
+
+  // ---- Power and plugs
+
+  var WALL = unit("wall", ["socket-g", "socket-c", "socket-d"]);
+  var euroInUk = {
+    done: function (e) { return e.type === "bench.put" && e.thing === "charger-c" && e.place === "adapter-socket"; },
+    hint: benchAll([["adapter-c-g", "socket-g"], ["charger-c", "adapter-socket"]])
+  };
+  var stripIn = {
+    done: function (e) { return e.type === "bench.put" && e.thing === "charger-g" && /^strip-/.test(e.place); },
+    hint: benchAll([["power-strip", "socket-g"], ["charger-g", ["strip-1", "strip-2"]]])
+  };
+  var POWER = {
+    id: "power-and-plugs", group: "hardware", device: "bench", next: "inside-a-computer",
+    steps: [
+      { learn: "pw.learn_1", pictures: ["plug-g", "plug-c", "plug-d", "plug-a"], scenario: benchScene([WALL], ["charger-g", "radio-d"]), tasks: [
+        benchPut("pw.try_g", "charger-g", "socket-g"),
+        benchPut("pw.try_d", "radio-d", "socket-d"),
+        pick("pw.try_which_c", ["plug-g", "plug-a", "plug-c"], "plug-c", "pw.why_which_c")] },
+      { learn: "pw.learn_2", pictures: ["adapter-c-g", "socket-universal"], scenario: benchScene([unit("wall", ["socket-g"])], ["charger-c", "adapter-c-g"]), tasks: [
+        { say: "pw.try_adapter", done: euroInUk.done, hint: euroInUk.hint },
+        options("pw.try_push", "pw.a_", ["push_pin", "use_adapter"], "use_adapter", "pw.why_push")] },
+      { learn: "pw.learn_3", pictures: ["label"], scenario: benchScene([unit("wall", ["socket-g"])], []), tasks: [
+        options("pw.try_label", "pw.a_", ["plug_adapter", "converter"], "plug_adapter", "pw.why_label"),
+        options("pw.try_120", "pw.a_", ["plug_adapter", "converter"], "converter", "pw.why_120")] },
+      { learn: "pw.learn_4", pictures: ["power-strip"], scenario: benchScene([unit("wall", ["socket-g"])], ["power-strip", "charger-g"]), tasks: [
+        { say: "pw.try_strip", done: stripIn.done, hint: stripIn.hint },
+        options("pw.try_cut", "pw.a_", ["leave_in", "unplug"], "unplug", "pw.why_cut")] },
+      { learn: "pw.learn_5", pictures: ["power-bank"], scenario: benchScene([unit("wall", ["socket-universal"])], ["charger-c"]), tasks: [
+        benchPut("pw.try_universal", "charger-c", "socket-universal"),
+        options("pw.try_bank", "pw.a_", ["phone", "bank"], "bank", "pw.why_bank"),
+        options("pw.try_data", "pw.a_", ["allow", "deny"], "deny", "pw.why_data")] }
+    ],
+    check: [
+      pick("pw.check_g", ["plug-c", "plug-g", "plug-d"], "plug-g", "pw.why_g"),
+      { say: "pw.check_adapter", scenario: benchScene([unit("wall", ["socket-g"])], ["adapter-c-g", "charger-c"]), done: euroInUk.done, hint: euroInUk.hint },
+      options("pw.check_push", "pw.a_", ["use_adapter", "push_pin"], "use_adapter", "pw.why_push"),
+      options("pw.check_label", "pw.a_", ["converter", "plug_adapter"], "plug_adapter", "pw.why_label"),
+      options("pw.check_kettle", "pw.a_", ["plug_adapter", "converter"], "converter", "pw.why_kettle"),
+      options("pw.check_surge", "pw.a_", ["surge", "plain"], "surge", "pw.why_surge"),
+      options("pw.check_bank", "pw.a_", ["bank", "phone"], "bank", "pw.why_bank"),
+      options("pw.check_data", "pw.a_", ["deny", "allow"], "deny", "pw.why_data")
+    ]
+  };
+
+  // ---- Inside a computer
+
+  var CASE = unit("case", ["ground", "psu-bay", "drive-bay"]);
+  var BOARD = unit("board", ["cpu-socket", "cooler-mount", "ram1", "ram2", "m2", "pcie", "board-power", "power-button"]);
+  var BUILD_NEEDS = ["cpu-socket", "cooler-mount", "ram1", "psu-bay", "board-power"];
+  function build(things, placed) { return benchScene([CASE, BOARD], things, { placed: placed || {}, powerNeeds: BUILD_NEEDS }); }
+  var CPU_IN = { "cpu-socket": "cpu", "cooler-mount": "cooler" };
+  var BUILT = { "cpu-socket": "cpu", "cooler-mount": "cooler", ram1: "ram-1", ram2: "ram-2", m2: "nvme" };
+  var ground = { done: function (e) { return e.type === "bench.ground"; }, hint: function (s) { return s.selected ? "thing:" + s.selected : "place:ground"; } };
+  var bothRam = {
+    done: function (e, s) { return e.type === "bench.put" && filled(s, ["ram1", "ram2"]); },
+    hint: benchAll([["ram-1", ["ram1", "ram2"]], ["ram-2", ["ram1", "ram2"]]])
+  };
+  var startBuilt = {
+    done: function (e) { return e.type === "bench.power" && e.ok; },
+    hint: function (s) { return "place:power-button"; }
+  };
+  var buildAll = {
+    done: function (e) { return e.type === "bench.power" && e.ok; },
+    hint: function (s) {
+      if (!s.grounded) return ground.hint(s);
+      return benchAll([["cpu", "cpu-socket"], ["cooler", "cooler-mount"], ["ram-1", ["ram1", "ram2"]], ["ram-2", ["ram1", "ram2"]], ["nvme", "m2"],
+        ["psu", "psu-bay"], ["psu-cables", "board-power"]], function () { return "place:power-button"; })(s);
+    }
+  };
+
+  var INSIDE = {
+    id: "inside-a-computer", group: "hardware", device: "bench", next: null,
+    steps: [
+      { learn: "ic.learn_1", pictures: ["motherboard"], scenario: build([]), tasks: [
+        { say: "ic.try_ground", done: ground.done, hint: ground.hint },
+        options("ic.try_first", "ic.a_", ["open_it", "unplug"], "unplug", "ic.why_first")] },
+      { learn: "ic.learn_2", pictures: ["cpu", "cooler"], scenario: build(["cooler", "cpu"]), tasks: [
+        benchPut("ic.try_cpu", "cpu", "cpu-socket"),
+        benchPut("ic.try_cooler", "cooler", "cooler-mount")] },
+      { learn: "ic.learn_3", pictures: ["ram", "ssd"], scenario: build(["ram-1", "ram-2"], CPU_IN), tasks: [
+        { say: "ic.try_ram", done: bothRam.done, hint: bothRam.hint },
+        options("ic.try_lost", "ic.a_", ["storage", "ram"], "ram", "ic.why_lost")] },
+      { learn: "ic.learn_4", pictures: ["hdd", "ssd", "nvme"], scenario: build(["hdd", "nvme"], { "cpu-socket": "cpu", "cooler-mount": "cooler", ram1: "ram-1", ram2: "ram-2" }), tasks: [
+        benchPut("ic.try_nvme", "nvme", "m2"),
+        benchPut("ic.try_hdd", "hdd", "drive-bay"),
+        pick("ic.try_fastest", ["hdd", "nvme", "ssd"], "nvme", "ic.why_fastest")] },
+      { learn: "ic.learn_5", pictures: ["psu", "gpu"], scenario: build(["gpu", "psu-cables", "psu"], BUILT), tasks: [
+        benchPut("ic.try_psu", "psu", "psu-bay"),
+        benchPut("ic.try_cables", "psu-cables", "board-power"),
+        benchPut("ic.try_gpu", "gpu", "pcie"),
+        { say: "ic.try_start", done: startBuilt.done, hint: startBuilt.hint }] },
+      { learn: "ic.learn_6", pictures: ["laptop-inside", "phone-inside"], scenario: build([], BUILT), tasks: [
+        options("ic.try_laptop", "ic.a_", ["always", "often_not"], "often_not", "ic.why_laptop"),
+        options("ic.try_phone", "ic.a_", ["add_later", "choose_now"], "choose_now", "ic.why_phone")] }
+    ],
+    check: [
+      withScene(benchFind("ic.check_find_cpu", "cpu-socket"), benchScene([CASE, BOARD], [], { labels: false })),
+      benchFind("ic.check_find_ram", ["ram1", "ram2"]),
+      { say: "ic.check_build", scenario: build(["psu-cables", "ram-2", "nvme", "cooler", "psu", "ram-1", "cpu"]), done: buildAll.done, hint: buildAll.hint },
+      options("ic.check_lost", "ic.a_", ["ram", "storage"], "ram", "ic.why_lost"),
+      pick("ic.check_fastest", ["nvme", "hdd", "ssd"], "nvme", "ic.why_fastest"),
+      options("ic.check_psu", "ic.a_", ["makes_picture", "power_parts"], "power_parts", "ic.why_psu"),
+      options("ic.check_gpu", "ic.a_", ["needs_card", "built_in"], "built_in", "ic.why_gpu"),
+      options("ic.check_static", "ic.a_", ["touch_metal", "wear_wool"], "touch_metal", "ic.why_static"),
+      options("ic.check_laptop", "ic.a_", ["often_not", "always"], "often_not", "ic.why_laptop")
+    ]
+  };
+
   // ------------------------------------------------------------------ Kinds of phones, and Kinds of computers
   // Questions with pictures (pictures.js) or words to choose from, and a look at the device's About page.
 
@@ -1001,5 +1268,5 @@
   };
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
-                       FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM];
+                       FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
 })();

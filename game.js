@@ -47,7 +47,8 @@
   var devices = {}, device = null;
   function use(k) {
     if (!devices[k]) {
-      devices[k] = k === "desktop" ? EdugameDevices.desktop($("pc"), { t: t, web: web }) : EdugameDevices.phone($("phone"), { t: t, web: web });
+      devices[k] = k === "desktop" ? EdugameDevices.desktop($("pc"), { t: t, web: web }) :
+        k === "bench" ? EdugameDevices.bench($("bench"), { t: t }) : EdugameDevices.phone($("phone"), { t: t, web: web });
       devices[k].on(onDevice);
     }
     device = devices[k];
@@ -55,6 +56,7 @@
     // Shown before it's set up, so its windows fit the room they have.
     $("phone-box").hidden = k !== "phone";
     $("pc-box").hidden = k !== "desktop";
+    $("bench-box").hidden = k !== "bench";
     return device;
   }
   // A fresh device: what it does while it's set up isn't the learner's doing.
@@ -67,7 +69,10 @@
 
   var touchOnly = !(window.matchMedia && window.matchMedia("(any-pointer: fine)").matches);
   function find(id) { return LESSONS.filter(function (l) { return l.id === id; })[0] || null; }
-  function kindFor(l) { return l.device === "desktop" ? "desktop" : l.device === "either" ? chosen || (touchOnly ? "phone" : "desktop") : "phone"; }
+  function kindFor(l) {
+    if (l.device === "desktop" || l.device === "bench") return l.device;      // the bench: hardware lessons (cables, parts)
+    return l.device === "either" ? chosen || (touchOnly ? "phone" : "desktop") : "phone";
+  }
   // A word key, or one for each device ({ phone, desktop }).
   function say(key) { return t(key && typeof key === "object" ? key[kind] : key); }
 
@@ -75,6 +80,7 @@
     ["learn", "work", "done"].forEach(function (s) { $(s).hidden = s !== id; });
     $("phone-box").hidden = id === "done" || kind !== "phone";
     $("pc-box").hidden = id === "done" || kind !== "desktop";
+    $("bench-box").hidden = id === "done" || kind !== "bench";
     document.body.setAttribute("data-screen", id);
   }
   // Focus moves only after a tap or a key (Kolibri's frame, and screen readers, expect that).
@@ -198,8 +204,9 @@
       b.setAttribute("aria-pressed", k === kind ? "true" : "false");
       b.className = "choice" + (k === kind ? " on" : "");
     });
-    $("learn-reset").textContent = t(pc ? "reset_pc" : "reset_phone");
-    $("learn-note").textContent = t(pc ? "learn_pc_note" : "learn_phone_note") + (pc && touchOnly ? " " + t("learn_pc_touch") : "");
+    var bench = kind === "bench";
+    $("learn-reset").textContent = t(bench ? "reset_bench" : pc ? "reset_pc" : "reset_phone");
+    $("learn-note").textContent = t(bench ? "learn_bench_note" : pc ? "learn_pc_note" : "learn_phone_note") + (pc && touchOnly ? " " + t("learn_pc_touch") : "");
     $("learn-progress").textContent = t("page_of", { n: page + 1, total: lesson.steps.length });
     rich($("learn-text"), say(st.learn));
     pictures(st.pictures);

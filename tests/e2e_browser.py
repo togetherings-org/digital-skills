@@ -808,6 +808,78 @@ def network_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def hardware_lessons(page, server_for, shots):
+    """The Hardware lessons, on the workbench: every Learn page and the check done right score 100%. A thing goes in by
+    a tap and then its place as well as by dragging; a wrong place says why, and nothing moves; a place with something
+    in it gives it back. The bench and its words stand out in both themes."""
+    for lesson, nxt in (("setting-up-a-computer", "Phone chargers, cables, and slots"), ("phone-chargers-cables-and-slots", "Power and plugs"),
+                        ("power-and-plugs", "Inside a computer"), ("inside-a-computer", None)):
+        game = open_lesson(page, server_for, lesson)
+        assert game.js("dsGame.kind()") == "bench"
+
+        def each(game, n):
+            if n == 1:
+                shot(page, shots, "bench-%s" % lesson)
+        kolibri_play.do_learn(game, each)
+        game.wait_for(WORK)
+        while not game.js(DONE):
+            said = kolibri_play.do_task(game)
+            assert said.startswith("✓") and "help" not in said, "%s: %s: %s" % (lesson, game.text("#task"), said)
+            game.click("#go-on")
+        assert "100%" in game.text("#result"), "%s: %s" % (lesson, game.text("#result"))
+        if nxt:
+            assert game.text("#next-name") == "Next lesson: " + nxt, game.text("#next-name")
+
+    b = "#bench "
+    game = open_lesson(page, server_for, "power-and-plugs")
+    game.click("#learn-next")
+    game.wait_for("dsGame.page() === 1")
+    # A Euro plug in a UK-style socket: it says to use an adapter, and the plug stays in hand.
+    game.click(b + '[data-target="thing:charger-c"]')
+    assert game.js("dsGame.device().state().selected") == "charger-c", "a tap picks it up"
+    game.click(b + '[data-target="place:socket-g"]')
+    st = game.js("dsGame.device().state()")
+    assert st["message"] == "need_adapter" and not st["placed"], st
+    assert game.wait_for("document.querySelector('#bench .egd-bench-say').textContent.indexOf('adapter') >= 0", 3), "it says to use an adapter"
+    # Tapping: the adapter, then the plug in it.
+    game.click(b + '[data-target="thing:adapter-c-g"]')
+    game.click(b + '[data-target="place:socket-g"]')
+    game.click(b + '[data-target="thing:charger-c"]')
+    game.click(b + '[data-target="place:adapter-socket"]')
+    st = game.js("dsGame.device().state()")
+    assert st["placed"] == {"socket-g": "adapter-c-g", "adapter-socket": "charger-c"}, st
+    assert game.js("dsGame.over()"), "the task is done, by taps alone"
+    # The adapter can't come out with the plug still in it; the plug can.
+    game.click(b + '[data-target="place:socket-g"]')
+    assert game.js("dsGame.device().state().message") == "unplug_first"
+    game.click(b + '[data-target="place:adapter-socket"]')
+    st = game.js("dsGame.device().state()")
+    assert st["selected"] == "charger-c" and "adapter-socket" not in st["placed"], st
+
+    # Inside a computer: the cooler before the CPU says the CPU goes first.
+    game = open_lesson(page, server_for, "inside-a-computer")
+    game.click("#learn-next")
+    game.wait_for("dsGame.page() === 1")
+    game.click(b + '[data-target="thing:cooler"]')
+    game.click(b + '[data-target="place:cpu-socket"]')
+    assert game.js("dsGame.device().state().message") == "cpu_first"
+    bad = []
+    for theme in ("light", "dark"):
+        game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+        for dark in ("false", "true"):
+            game.js("dsGame.device().set('dark', %s)" % dark)
+            bad += ["%s page, dark bench %s: %s" % (theme, dark, x) for x in game.js(CONTRAST)]
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+    # The names hidden for "find the ...": no names on the places, and tapping one says what it is.
+    game = open_lesson(page, server_for, "setting-up-a-computer")
+    game.click("#learn-skip")
+    game.wait_for(WORK)
+    assert game.js("document.querySelectorAll('#bench .egd-bench-place .egd-bench-name').length") == 1, "only the power button is named"
+    game.click(b + '[data-target="place:hdmi"]')
+    assert game.wait_for("document.querySelector('#bench .egd-bench-say').textContent.indexOf('HDMI') >= 0", 3), "it says what the place is"
+
+
 def window_resize(page, server_for, shots):
     """Windows get bigger and smaller by their edges and corners, never smaller than the least they can be."""
     game = open_lesson(page, server_for, "desktop-and-windows")
@@ -933,7 +1005,7 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards[:4] == ["Phones", "Computers", "Internet", "Safety and security"], cards
+        assert cards[:5] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Files on a phone", "Storage and SD cards"):
             assert name in lessons[0], lessons[0]
@@ -941,6 +1013,8 @@ def check_menu(page, shots):
             assert name in lessons[1], lessons[1]
         for name in ("Using a browser", "Networks", "Data: sizes and speeds"):
             assert name in lessons[2], lessons[2]
+        for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
+            assert name in lessons[4], lessons[4]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
     finally:
@@ -987,6 +1061,7 @@ def main():
                 ("storage", lambda: storage_lessons(page, server_for, shots)),
                 ("resize", lambda: window_resize(page, server_for, shots)),
                 ("networks", lambda: network_lessons(page, server_for, shots)),
+                ("hardware", lambda: hardware_lessons(page, server_for, shots)),
                 ("browser", lambda: browser_lesson(page, server_for, shots)),
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
