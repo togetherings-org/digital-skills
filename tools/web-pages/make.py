@@ -391,6 +391,10 @@ def run(langs):
                 if name.endswith(".html") and path not in keep and made_by_tool(path):
                     os.remove(path)
                     removed += 1
+    # Faya Search's index, from the pages as they are now.
+    import search_index
+    for lang in langs:
+        search_index.index(lang)
     print("\n%d pages made (%d changed), %d removed, %d problems." % (made, changed, removed, len(problems)))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:

@@ -14,9 +14,11 @@ Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 <link rel="stylesheet" href="devices/phone.css">
 <div id="phone" style="width: 21rem; height: 40rem"></div>
 <script src="devices/icons.js"></script>          <!-- first: icons, EdugameDevices.h, and the version -->
+<script src="devices/keyboard.js"></script>       <!-- text boxes and the on-screen keyboard -->
 <script src="devices/phone.js"></script>
 <script src="devices/apps/messages.js"></script>   <!-- the apps the lesson needs -->
 <script src="devices/web.js"></script>            <!-- for real web pages in Browser -->
+<script src="devices/search.js"></script>         <!-- Faya Search, after web.js -->
 <script src="devices/apps/browser.js"></script>
 <script src="devices/apps/settings.js"></script>
 <script src="devices/apps/pay.js"></script>
@@ -66,7 +68,11 @@ What's on the phone. Everything is optional; the words in it are already in the 
              sd: { total: 32768, files: { Music: {} } } },      // sizes in MB; leave sd out for no SD card
   networks: [{ name: "Faya Home", internet: true }, { name: "School library", internet: false, local: ["box.lan"] }],
   wifiName: "Faya Home", signal: true, gen: "4G", hotspotName: "Aminata's phone",
-  dataUsage: { used: 2900, bundle: 3072, apps: [["Faya Video", 2150], ["FayaChat", 310]] }   // MB
+  dataUsage: { used: 2900, bundle: 3072, apps: [["Faya Video", 2150], ["FayaChat", 310]] },  // MB
+  keyboard: true,                                // Messages' reply box uses the on-screen keyboard
+  messages: { threads: [...], draft: { mum: "See you on Mondya" } },   // text already in a reply box
+  search: { ads: [{ title, url, description, words: ["malaria", "cure"] }],     // Faya Search's ads, and
+            also: [{ title, url, description, words }] }                         // results that aren't real pages
 }
 ```
 
@@ -83,6 +89,33 @@ size }`, a folder an object of them; paths start with their storage (`internal/D
 `{ view: "home" | "folder" | "category" | "trash" | "pick", path, category, selected, picking, pickPath, renaming }`.
 In Files, a tap opens and touch and hold (or a right-click) selects; Move and Copy ask where, a folder at a time.
 
+### The keyboard
+
+`EdugameDevices.textBox(o)` is a box to write in with a caret and a selection (not an `<input>`, so the pretend
+keyboard, and not the device's own, types in it; a real keyboard types in it too). `EdugameDevices.phoneKeyboard`
+is the phone's on-screen keyboard, like Gboard: letters, Shift (once, and twice for Caps lock), `?123` and `=\<`
+for numbers and symbols, touch and hold for accents (`devices.kb.more`), suggestions from `devices.kb.words`,
+autocorrect from `devices.kb.fixes` (tap the typed word, or Delete straight after, to undo it), and sliding along
+the space bar to move the cursor. In a box, a tap moves the cursor and touch and hold selects a word and shows Cut,
+Copy, Paste, and Select all. Apps get one with `ctx.textBox(o)`, and copy with `ctx.copy(text)`;
+`state().keyboard` is `{ open, page, shift, popup, suggestions, box: { text, caret, selection, menu } }` and
+`state().clipboard` what was copied.
+
+### Settings
+
+Settings has Display (dark theme, brightness, text size, screen timeout), Sound and vibration (Sound, Vibrate, or
+Silent; ring, media, and alarm volumes; Do not disturb), Battery (Battery saver), and Accessibility (TalkBack,
+magnification, live caption). Text size and brightness change the whole screen. With TalkBack on, a tap picks
+something and reads it out (in a bar at the bottom), and a double tap uses it; with magnification on, three taps
+zoom in and out (`magnify.zoom` `{on}`).
+
+### Faya Search
+
+`EdugameDevices.search` is a made-up search engine at `search.faya`, for both browsers: words typed in the address
+bar (not an address) search it. It searches `opts.web.searchIndex()` (`[{ url, title, description, text }]`; Faya
+Digital Skills makes `web/<language>/_search.json` from its real pages), with the scenario's `search.ads` (marked
+Ad) and `search.also`. It understands "quotes", `-word`, and `site:host`, and suggests a spelling (Did you mean).
+
 ## Events
 
 | Event | Details |
@@ -96,6 +129,8 @@ In Files, a tap opens and touch and hold (or a right-click) selects; Move and Co
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
 | `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
 | `wifi.connect` `{name, internet}`, and `page.open` `{offline}` (`offline`, `no-internet`, or `not-here`) | networks |
+| `kb.key` `{key}`, `kb.shift` `{shift}`, `kb.page`, `kb.accent`, `kb.suggestion` `{word}`, `kb.autocorrect` `{from, to}`, `kb.undo`, `kb.cursor`, `text.input` `{text}`, `text.select`, `text.copy` `{text}`, `text.cut`, `text.paste` `{text}` | the keyboard and text boxes |
+| `talkback.say` `{text}`, `magnify.zoom` `{on}` | Accessibility |
 | `files.open` `{path}` (or `{category}`, `{view}`), `file.select`, `file.move` `{from, to}`, `file.copy`, `file.rename`, `file.delete` `{path, size}`, `file.restore`, `trash.empty` `{count, size}`, `sd.eject` | Files, and Settings > Storage |
 
 ## Targets
@@ -107,7 +142,10 @@ What `highlight` can ring (`data-target`): `lock`, `pin:0` to `pin:9`, `pin:del`
 `toggle:<setting>`, `balance`; in Files `cat:<download|image|video|audio|doc|apk>`, `storage:<internal|sd>`,
 `trash`, `item:<name>`, `select-cancel`, `act:<move|copy|rename|delete>`, `rename`, `rename-ok`, `pick:<storage or
 folder>`, `pick:here`, `pick-cancel`, `restore:<name>`, `trash-empty`; in Settings > Storage `sd-eject`; in Settings > Network and internet `wifi:<name>`, `toggle:hotspot`; in Settings > Data
-usage `toggle:saver`, `data-used`, `data-app:<name>`; in the Browser `offline`.
+usage `toggle:saver`, `data-used`, `data-app:<name>`; in the Browser `offline`; the keyboard's `key:<key>` (`shift`,
+`backspace`, `space`, `enter`, `sym`, `abc`), `accent:<letter>`, `suggestion:<n>`, and in a text box
+`<box>:char:<n>`, `<box>:end`, `edit:<cut|copy|paste|select-all>`; in Messages `copy:<n>` and `copy-it`; in
+Settings `slider:<setting>`, `choice:<setting>:<value>`, `battery-level`, and the page's title `app-title`.
 
 ## Apps
 
@@ -134,7 +172,7 @@ EdugameDevices.registerApp({
 
 The phone asks for its words through `opts.t(key, vars)`, keys starting `devices.`: `devices.phone.*`,
 `devices.nav.*`, `devices.tile.*`, `devices.app.*`, `devices.messages.*`, `devices.browser.*`, `devices.settings.*`,
-`devices.pay.*`. Faya Digital Skills keeps them in its `lang/*.json`.
+`devices.pay.*`, `devices.kb.*`, `devices.search.*`. Faya Digital Skills keeps them in its `lang/*.json`.
 
 ## Made up, on purpose
 
@@ -152,6 +190,7 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/apps/desktop-files.js"></script>   <!-- Files and the Bin -->
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
 <script src="devices/web.js"></script>                  <!-- before the browser -->
+<script src="devices/search.js"></script>               <!-- Faya Search -->
 <script src="devices/apps/desktop-browser.js"></script> <!-- the web browser -->
 ```
 
@@ -192,6 +231,14 @@ dragging a file to the other drive copies it, as computers do.
 A file's type is `text` (Notes opens it), `image` (Photos), or `doc` (nothing here opens it). A folder is an object
 with no type. Names are what learners see, so a lesson writes them in the learner's language; `Documents`,
 `Pictures`, and `Downloads` keep these names inside, and Files shows them translated.
+
+### Settings
+
+The computer's Settings has Display (brightness, text and app size: 100, 125, or 150%, night light, dark mode),
+Sound (volume and mute; the taskbar's sound button opens them too), Power (screen off, sleep, energy saver), and
+Accessibility (a screen reader, which shows what it would say in a bar at the bottom and sends `reader.say`
+`{text}`; a magnifier that follows the pointer; high contrast). Targets `slider:<setting>`, `choice:<setting>:<value>`,
+`toggle:<setting>`, `sound-button`; `state().soundPanel`.
 
 ### State and events
 

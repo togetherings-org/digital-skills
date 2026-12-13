@@ -129,7 +129,7 @@
   var HOLD = 550;          // touch and hold (ms), as the computer's touch screen uses
 
   function webBrowser(ctx, args) {
-    var h = ctx.h, t = ctx.t, W = D.web, web = ctx.web;
+    var h = ctx.h, t = ctx.t, W = D.web, web = D.search ? D.search.wrap(ctx.web, ctx) : ctx.web;
     var data = ctx.data || {}, insecure = data.insecure || [];
     var tabs = [], active = 0, view = "page", menu = false, linkMenu = null, toast = null, toastTimer = null;
     var el = h("div", { "class": "egd-app egd-browser egd-webapp" });
@@ -147,6 +147,7 @@
     function go(url, from, n) {
       n = n === undefined ? active : n;
       var tb = tabs[n];
+      if (from === "address" && D.search && D.search.isQuery(url)) url = D.search.url(url);     // words: search for them
       url = W.normal(url, tb.url, insecure);
       if (!url) return;
       tb.history = tb.history.slice(0, tb.index + 1);
@@ -327,6 +328,7 @@
         });
         a.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); follow(to, true); } });
       });
+      if (D.search) D.search.bind(body, function (to) { go(to, "search"); });
       Array.prototype.forEach.call(body.querySelectorAll("button"), function (b) {
         b.addEventListener("click", function () {
           var form = b.closest("[data-form]") || body;

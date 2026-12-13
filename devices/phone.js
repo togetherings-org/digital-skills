@@ -30,7 +30,10 @@
     battery: 78,
     network: "Faya Mobile",
     wifiName: "Faya Home",
-    settings: { wifi: false, data: true, airplane: false, torch: false, dark: false, hotspot: false, saver: false },
+    settings: { wifi: false, data: true, airplane: false, torch: false, dark: false, hotspot: false, saver: false,
+                // Phone settings: sound, display, battery, and accessibility
+                ring: 6, media: 7, alarm: 8, mode: "sound", dnd: false, brightness: 70, font: "default", timeout: "1m",
+                batterySaver: false, talkback: false, magnify: false, captions: false },
     dock: ["phone", "messages", "browser", "camera"],
     home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"],
     notifications: []
@@ -60,6 +63,8 @@
     screen.appendChild(status);
     screen.appendChild(main);
     screen.appendChild(shade);
+    var kb = D.phoneKeyboard ? D.phoneKeyboard(function (k, v) { return t(k, v); }, function (type, detail) { emit(type, detail); }) : null;
+    if (kb) screen.appendChild(kb.el);      // the on-screen keyboard, under the app, when a text box has the focus
     screen.appendChild(nav);
     root.appendChild(screen);
     root.appendChild(live);
@@ -80,6 +85,8 @@
       return {
         locked: st.locked, pinPad: st.pinPad, pinEntered: st.entered.length, view: st.view, app: st.app, shade: st.shade,
         recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog,
+        keyboard: kb ? kb.state() : null, clipboard: st.clipboard, zoomed: !!st.zoom,
+        talkback: st.settings.talkback ? { focus: tbSel && root.contains(tbSel) ? tbSel.getAttribute("data-target") : null } : null,
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null,
         storage: storage ? storage.summary() : null,
         appState: inst && inst.state ? inst.state() : null
@@ -103,6 +110,10 @@
       status.setAttribute("aria-label", t("devices.phone.status_bar") + ". " + statusWords());
       status.setAttribute("aria-expanded", st.shade ? "true" : "false");
       var icons = [], net = connection(), wifi = wifiNow();
+      if (s.mode === "vibrate") icons.push(D.icon("vibrate"));
+      if (s.mode === "silent") icons.push(D.icon("mute"));
+      if (s.dnd) icons.push(D.icon("dnd"));
+      if (s.talkback) icons.push(D.icon("accessibility"));
       if (s.airplane) icons.push(D.icon("airplane"));
       else {
         if (s.hotspot) icons.push(D.icon("hotspot"));
@@ -111,7 +122,7 @@
         if (s.data && !(wifi && wifi.internet) && !(s.wifi && !sc.networks)) icons.push('<span class="egd-4g">' + (sc.gen || "4G") + "</span>");
       }
       status.innerHTML = '<span class="egd-time">' + sc.time + "</span>" +
-        '<span class="egd-status-icons">' + icons.join("") + '<span class="egd-battery">' + D.icon("battery") +
+        '<span class="egd-status-icons">' + icons.join("") + '<span class="egd-battery">' + D.icon(s.batterySaver ? "battery_saver" : "battery") +
         "<span>" + sc.battery + "%</span></span></span>";
     }
     function statusWords() {
@@ -185,6 +196,9 @@
     function render() {
       root.setAttribute("aria-label", t("devices.phone.name"));
       if (st.settings.dark) root.setAttribute("data-dark", ""); else root.removeAttribute("data-dark");
+      // Display settings reach the whole phone: text size, and brightness.
+      root.setAttribute("data-font", st.settings.font || "default");
+      screen.style.filter = st.settings.brightness >= 100 ? "" : "brightness(" + (0.45 + 0.55 * st.settings.brightness / 100).toFixed(2) + ")";
       renderStatus();
       renderNav();
       renderShade();
@@ -331,6 +345,7 @@
     function openApp(id, args, from) {
       if (!APPS[id]) return;
       st.shade = false;
+      if (kb) kb.detach();
       if (!apps[id]) apps[id] = APPS[id].open(context(id), args);
       else if (args && apps[id].show) apps[id].show(args);
       st.recents = [id].concat(st.recents.filter(function (r) { return r !== id; }));
@@ -347,6 +362,10 @@
 
     function press(button) {
       if (dialog) { closeDialog(); return; }
+      if (kb && kb.open()) {                    // Back first hides the keyboard; Home and Recent apps hide it too
+        kb.detach();
+        if (button === "back") { emit("nav.back", { keyboard: true }); glow(); return; }
+      }
       if (button === "back") {
         if (st.shade) { closeShade(); emit("nav.back"); return; }
         if (st.view === "lock") { if (st.pinPad) { st.pinPad = false; st.afterUnlock = null; render(); } emit("nav.back"); return; }
@@ -433,7 +452,9 @@
       if (key === "hotspot" && value) st.settings.wifi = false;            // a phone shares its mobile data, not Wi-Fi
       if (key === "wifi" && value) st.settings.hotspot = false;
       if ((key === "wifi" || key === "data") && value && st.settings.airplane) st.settings.airplane = false;
-      say(t(TILES.filter(function (x) { return x.key === key; })[0] ? "devices.tile." + key : key) + ": " + t(value ? "devices.phone.on" : "devices.phone.off"));
+      if (typeof value === "boolean") say(t(TILES.filter(function (x) { return x.key === key; })[0] ? "devices.tile." + key : "devices.settings." + key) + ": " + t(value ? "devices.phone.on" : "devices.phone.off"));
+      if (key === "talkback") { tbSel = null; say(t(value ? "devices.settings.talkback_on_say" : "devices.settings.talkback_off_say")); }
+      if (key === "magnify" && !value) zoomAt(null);
       Object.keys(apps).forEach(function (id) { if (apps[id].redraw) apps[id].redraw(); });
       emit("setting.change", { key: key, value: value, from: from || "settings" });
       render();
@@ -485,13 +506,61 @@
 
     // ---------------------------------------------------------------- the "show me" ring
 
+    // ---------------------------------------------------------------- TalkBack and magnification
+    // TalkBack: a tap picks something and reads it out (shown at the top, as words); a double tap uses what's picked.
+    // Magnification: three taps in a row zoom in there, three more zoom out.
+    var tbSel = null, tbLast = 0, passing = false, taps = [], tbSay = h("div", { "class": "egd-tb-say", "aria-hidden": "true", hidden: true });
+    screen.appendChild(tbSay);
+    function speakable(el) {
+      var x = el.getAttribute("aria-label") || el.textContent || "";
+      var role = el.getAttribute("role") === "switch" ? ", " + t(el.getAttribute("aria-checked") === "true" ? "devices.phone.on" : "devices.phone.off") : "";
+      return x.replace(/\s+/g, " ").trim() + role;
+    }
+    root.addEventListener("click", function (e) {
+      if (passing) return;
+      var now = Date.now();
+      if (st.settings.magnify && !st.settings.talkback) {
+        taps = taps.filter(function (x) { return now - x < 600; });
+        taps.push(now);
+        if (taps.length >= 3) { taps = []; zoomAt(st.zoom ? null : e); emit("magnify.zoom", { on: !!st.zoom }); }
+      }
+      if (!st.settings.talkback) return;
+      var el = e.target.closest ? e.target.closest("button, [role=switch], [role=textbox], input, a, [data-target]") : null;
+      e.preventDefault();
+      e.stopPropagation();
+      if (tbSel && now - tbLast < 450 && (!el || el === tbSel || root.contains(tbSel))) {
+        var use = tbSel;
+        passing = true;
+        try { use.click(); } finally { passing = false; }
+        tbLast = 0;
+        emit("talkback.activate", { target: use.getAttribute("data-target") });
+        drawTb();
+        return;
+      }
+      tbLast = now;
+      if (el && el !== tbSel) { tbSel = el; emit("talkback.focus", { target: el.getAttribute("data-target"), text: speakable(el) }); }
+      drawTb();
+    }, true);
+    function drawTb() {
+      Array.prototype.forEach.call(root.querySelectorAll(".egd-tb-focus"), function (x) { x.classList.remove("egd-tb-focus"); });
+      tbSay.hidden = !st.settings.talkback || !tbSel;
+      if (tbSel && st.settings.talkback && root.contains(tbSel)) { tbSel.classList.add("egd-tb-focus"); tbSay.textContent = "TalkBack: " + speakable(tbSel); }
+    }
+    function zoomAt(e) {
+      if (!e) { st.zoom = null; main.style.transform = ""; return; }
+      var r = main.getBoundingClientRect();
+      st.zoom = { x: e.clientX - r.left, y: e.clientY - r.top };
+      main.style.transformOrigin = st.zoom.x + "px " + st.zoom.y + "px";
+      main.style.transform = "scale(2)";
+    }
+
     function glow() {
       Array.prototype.forEach.call(root.querySelectorAll(".egd-glow"), function (el) { el.classList.remove("egd-glow"); });
       if (!hint) return;
       var target = typeof hint === "function" ? hint(state()) : hint;
       if (target && typeof target === "object") target = target.target;      // { target, action }: what to do with it
       if (!target) return;
-      var el = root.querySelector('[data-target="' + target + '"]');
+      var el = root.querySelector('[data-target="' + String(target).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"]');
       if (el) {
         el.classList.add("egd-glow");
         if (el.scrollIntoView && !isVisible(el)) el.scrollIntoView({ block: "nearest" });
@@ -517,6 +586,17 @@
         say: say,
         scenario: sc,
         storage: storage,
+        // A text box that types with the on-screen keyboard (devices/keyboard.js), and the phone's clipboard.
+        textBox: function (o) {
+          o.t = t;
+          o.clipboard = { get: function () { return st.clipboard; }, set: function (v) { st.clipboard = v; emit("clipboard", { text: v, app: id }); } };
+          var userFocus = o.onFocus;
+          o.onFocus = function (b) { if (kb) kb.attach(b); if (userFocus) userFocus(b); glow(); };
+          var b = D.textBox(o);
+          b.on(function (type, detail) { detail.app = id; emit(type, detail); if (kb) kb.refresh(); glow(); });
+          return b;
+        },
+        copy: function (text) { st.clipboard = text; emit("text.copy", { text: text, app: id }); say(t("devices.kb.copied")); },
         network: function () { return { connection: connection(), wifi: st.wifiName, networks: sc.networks || null, join: joinWifi }; },
         reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open              // the phone's files and how full it is (devices/apps/files.js)
         web: opts.web || null          // the pages the Browser can show (devices/web.js)
@@ -531,7 +611,10 @@
       Object.keys(DEFAULTS.settings).forEach(function (k) { if (sc.settings[k] === undefined) sc.settings[k] = DEFAULTS.settings[k]; });
       sc.pin = String(sc.pin);
       st = { locked: !!sc.locked, pinPad: false, entered: "", pinWrong: false, view: sc.locked ? "lock" : "home",
-             app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null, wifiName: sc.wifiName };
+             app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null, wifiName: sc.wifiName,
+             clipboard: sc.clipboard || null, zoom: null };
+      main.style.transform = ""; tbSel = null; if (tbSay) tbSay.hidden = true;
+      if (kb) kb.detach();
       apps = {};
       storage = D.PhoneStorage ? new D.PhoneStorage(sc.storage, function (type, detail) { emit(type, detail); }) : null;
       notes = copy(sc.notifications);

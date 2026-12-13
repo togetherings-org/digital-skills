@@ -17,15 +17,16 @@ the game: finish the round last, and read what you need before then.
 # it still counts), or the right answer to a question. A hint is a target, or { target, action, text, enter, by,
 # to, at } for what to do with it (devices/README.md). "over" once the task is done. It works for a Learn page's
 # tasks and for the check's.
-NEXT = """(() => {
+NEXT = r"""(() => {
   var it = dsGame.item(), learn = dsGame.phase() === 'learn';
   if (!it || dsGame.over()) return 'over';
   if (it.ask) return JSON.stringify({ sel: (learn ? '#try-' : '#answer-') + it.ask.right });
   var box = { desktop: '#pc', bench: '#bench' }[dsGame.kind()] || '#phone';
   var h = it.hint(dsGame.device().state(), dsGame.kind());
   if (typeof h === 'string') h = { target: h };
-  h.sel = box + ' [data-target="' + h.target + '"]';
-  if (h.to) h.to = box + ' [data-target="' + h.to + '"]';
+  var q = function (x) { return String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"'); };
+  h.sel = box + ' [data-target="' + q(h.target) + '"]';
+  if (h.to) h.to = box + ' [data-target="' + q(h.to) + '"]';
   return JSON.stringify(h);
 })()"""
 LEARN = "!document.getElementById('learn').hidden"
@@ -47,6 +48,10 @@ def act(game, h):
             target.click(button="right", position={"x": box["width"] - 12, "y": box["height"] - 12})
         else:
             target.click(button="right")
+    elif action == "triple":                 # three taps in a row (magnification)
+        target.click(click_count=3)
+    elif action == "set":                    # a slider, moved to a value
+        target.evaluate("(el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }", str(h["value"]))
     elif action == "ctrl-click":
         target.click(modifiers=["Control"])
     elif action == "hold":                   # touch and hold: press, wait, and let go
@@ -82,7 +87,7 @@ def act(game, h):
 def do_task(game):
     """Does the task on screen the right way (on a Learn page, or in the check), and returns what the game said."""
     learn = game.js("dsGame.phase() === 'learn'")
-    for _ in range(40):
+    for _ in range(150):                     # typing a message is many taps
         h = game.js(NEXT)
         if h == "over":
             break

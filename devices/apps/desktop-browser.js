@@ -14,7 +14,7 @@
   D.registerDesktopApp({
     id: "browser", name: "devices.app.browser", icon: "browser", color: "#1e7a46", width: 780, height: 470,
     open: function (ctx, args) {
-      var h = ctx.h, t = ctx.t, web = ctx.web || {};
+      var h = ctx.h, t = ctx.t, web = D.search && ctx.web ? D.search.wrap(ctx.web, ctx) : ctx.web || {};
       var data = ctx.data || {}, insecure = data.insecure || [];
       var tabs = [], active = 0, shownPage = null, hover = null;
 
@@ -38,6 +38,7 @@
       function go(url, from, n) {
         n = n === undefined ? active : n;
         var tb = tabs[n];
+        if (from === "address" && D.search && D.search.isQuery(url)) url = D.search.url(url);     // words: search for them
         url = W.normal(url, tb.url, insecure);
         if (!url) return;
         tb.history = tb.history.slice(0, tb.index + 1);
@@ -183,6 +184,7 @@
           a.addEventListener("focus", function () { status.textContent = W.shown(to); status.hidden = false; });
           a.addEventListener("blur", function () { status.hidden = true; });
         });
+        if (D.search) D.search.bind(body, function (to) { go(to, "search"); });
         Array.prototype.forEach.call(body.querySelectorAll("button"), function (b) {
           b.addEventListener("click", function () {
             var form = b.closest("[data-form]") || body;

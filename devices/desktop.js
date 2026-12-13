@@ -25,7 +25,10 @@
   var DEFAULTS = {
     time: "10:30",
     icons: ["files", "notes", "settings", "bin"],
-    settings: { background: "blue", dark: false, wifi: true, metered: false },
+    settings: { background: "blue", dark: false, wifi: true, metered: false,
+                // Computer settings: display, sound, power, and accessibility
+                brightness: 80, scale: 100, nightLight: false, volume: 60, mute: false, screenOff: "5m", sleep: "15m",
+                energySaver: false, magnifier: false, reader: false, contrast: false },
     files: { Documents: {}, Pictures: {}, Downloads: {} },
     bin: []
   };
@@ -253,6 +256,17 @@
 
     var root = h("div", { "class": "egd-pc", role: "group" });
     var area = h("div", { "class": "egd-pc-area", "data-target": "desktop" });
+    // The screen reader's words, shown at the bottom (a real one says them out loud), and the magnifier's centre.
+    var readerBar = h("div", { "class": "egd-pc-reader", "aria-hidden": "true", hidden: true });
+    function readOut(el) {
+      if (!st || !st.settings.reader || !el || !el.closest) return;
+      var x = el.closest("button, input, [role], [data-target]");
+      if (!x || !root.contains(x)) return;
+      var words = (x.getAttribute("aria-label") || x.getAttribute("title") || x.textContent || "").replace(/\s+/g, " ").trim();
+      if (!words) return;
+      readerBar.textContent = t("devices.pc.reader_says", { text: words });
+      emit("reader.say", { target: x.getAttribute("data-target"), text: words });
+    }
     var icons = h("div", { "class": "egd-pc-icons", role: "list" });
     var layer = h("div", { "class": "egd-pc-windows" });
     var bar = h("div", { "class": "egd-pc-taskbar", role: "toolbar" });
@@ -260,7 +274,17 @@
     area.appendChild(icons);
     area.appendChild(layer);
     root.appendChild(area);
+    root.appendChild(readerBar);
     root.appendChild(bar);
+    root.addEventListener("focusin", function (e) { readOut(e.target); });
+    root.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") readOut(e.target); });
+    root.addEventListener("click", function (e) { readOut(e.target); });
+    // The magnifier follows the pointer.
+    root.addEventListener("pointermove", function (e) {
+      if (!st || !st.settings.magnifier) return;
+      var r = root.getBoundingClientRect();
+      area.style.transformOrigin = (e.clientX - r.left) + "px " + (e.clientY - r.top) + "px";
+    });
     root.appendChild(live);
     container.appendChild(root);
 
@@ -283,7 +307,7 @@
         selected: st.selected, focus: f ? f.id : null, settings: copy(st.settings),
         windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y, w: w.w, h: w.h }; }),
         apps: wins.reduce(function (o, w) { o[w.id] = w.inst.state ? w.inst.state() : {}; return o; }, {}),
-        files: fs.tree(), bin: fs.bin(), usb: !!fs.usb(), networkPanel: !!st.net,
+        files: fs.tree(), bin: fs.bin(), usb: !!fs.usb(), networkPanel: !!st.net, soundPanel: !!st.sound,
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null
       };
     }
@@ -295,6 +319,13 @@
     function render() {
       root.setAttribute("aria-label", t("devices.pc.name"));
       if (st.settings.dark) root.setAttribute("data-dark", ""); else root.removeAttribute("data-dark");
+      // Display and accessibility settings reach the whole computer.
+      var x = st.settings;
+      ["contrast", "magnifier", "nightLight"].forEach(function (k) { if (x[k]) root.setAttribute("data-" + k.toLowerCase(), ""); else root.removeAttribute("data-" + k.toLowerCase()); });
+      root.style.setProperty("--pc-zoom", String((x.scale || 100) / 100));
+      area.style.filter = x.brightness >= 100 ? "" : "brightness(" + (0.45 + 0.55 * x.brightness / 100).toFixed(2) + ")";
+      if (!x.magnifier) area.style.transformOrigin = "";
+      readerBar.hidden = !x.reader;
       area.style.backgroundColor = BACKGROUNDS[st.settings.background] || BACKGROUNDS.blue;
       renderIcons();
       renderWindows();
@@ -466,8 +497,10 @@
       });
       bar.appendChild(tasks);
       if (sc.networks) bar.appendChild(netButton());
+      bar.appendChild(soundButton());
       bar.appendChild(h("span", { "class": "egd-pc-clock", text: sc.time }));
       if (st.net) bar.appendChild(netPanel());
+      if (st.sound) bar.appendChild(soundPanel());
       if (st.menu) {
         var list = appMenu();
         bar.appendChild(list);
@@ -515,6 +548,29 @@
       panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { st.net = false; renderBar(); bar.querySelector(".egd-pc-net").focus(); } });
       return panel;
     }
+    // The taskbar's sound button: the volume, and mute.
+    function soundButton() {
+      var x = st.settings, words = x.mute ? t("devices.pc.muted") : t("devices.pc.volume_at", { n: x.volume });
+      return h("button", { type: "button", "class": "egd-pc-net" + (st.sound ? " egd-on" : ""), "data-target": "sound-button",
+        "aria-label": t("devices.pc.sound") + ": " + words, title: words, "aria-expanded": st.sound ? "true" : "false",
+        html: D.icon(x.mute || !x.volume ? "mute" : "volume"),
+        onclick: function (e) { e.stopPropagation(); var was = st.sound; closeMenus(true); st.sound = !was; renderBar(); glow(); if (st.sound) emit("sound.open"); } });
+    }
+    function soundPanel() {
+      var x = st.settings;
+      var slider = h("input", { type: "range", min: "0", max: "100", step: "1", value: String(x.volume), "class": "egd-slider", "data-target": "slider:volume",
+        "aria-label": t("devices.pc.volume") });
+      slider.addEventListener("change", function () { set("volume", Number(slider.value)); });
+      var panel = h("div", { "class": "egd-pc-menu egd-pc-netpanel egd-pc-soundpanel", role: "dialog", "aria-label": t("devices.pc.sound") }, [
+        h("label", { "class": "egd-pc-slider-row" }, [h("span", { html: D.icon("volume") }), h("span", { "class": "egd-sr", text: t("devices.pc.volume") }), slider]),
+        h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": x.mute ? "true" : "false", "data-target": "toggle:mute",
+          onclick: function () { set("mute", !st.settings.mute); } },
+          [h("span", { text: t("devices.pc.mute") }), h("span", { "class": "egd-switch" + (x.mute ? " egd-on" : ""), "aria-hidden": "true" })])]);
+      panel.addEventListener("click", function (e) { e.stopPropagation(); });
+      panel.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      return panel;
+    }
+
     function joinWifi(name) {
       var n = (sc.networks || []).filter(function (x) { return x.name === name; })[0];
       if (!n) return;
@@ -681,6 +737,7 @@
       menuEl = null;
       if (st && st.menu) closeAppMenu(true);
       if (st && st.net) { st.net = false; renderBar(); }
+      if (st && st.sound) { st.sound = false; renderBar(); }
       if (had && !quiet) glow();
     }
 
@@ -736,7 +793,7 @@
     root.addEventListener("pointerdown", function (e) {
       if (menuEl && !menuEl.contains(e.target)) closeMenus();
       if (st.menu && !e.target.closest(".egd-pc-menu") && !e.target.closest(".egd-pc-start")) closeAppMenu();
-      if (st.net && !e.target.closest(".egd-pc-netpanel") && !e.target.closest(".egd-pc-net")) { st.net = false; renderBar(); glow(); }
+      if ((st.net || st.sound) && !e.target.closest(".egd-pc-netpanel") && !e.target.closest(".egd-pc-net")) { st.net = false; st.sound = false; renderBar(); glow(); }
     });
     root.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && (menuEl || st.menu)) { closeMenus(); }

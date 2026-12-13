@@ -33,7 +33,21 @@
   power supply, and more).
 - `EdugameDevices.size` (sizes as each language writes them) is in the core now, for both devices.
 - Fixed: the phone's words for on and off, and Wi-Fi on and off, showed their keys.
-- Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check, wifi_alert, hotspot.
+- Icons: usb, eject, sd_card, phone_storage, video, audio, app_file, check, wifi_alert, hotspot, shift, shift_lock,
+  enter, sun, volume, mute, vibrate, dnd, battery_saver, accessibility, text_size.
+- The phone's **keyboard** (devices/keyboard.js): text boxes with a cursor and a selection
+  (`EdugameDevices.textBox`, `ctx.textBox`), and an on-screen keyboard like Gboard: Shift and Caps lock, numbers
+  and symbols, accents by touch and hold, suggestions, autocorrect and undoing it, sliding on the space bar, and the
+  edit menu (Cut, Copy, Paste, Select all). Messages uses it with `scenario.keyboard`, keeps drafts
+  (`messages.draft`), and copies a message by touch and hold.
+- The phone's Settings: Sound and vibration (Sound, Vibrate, Silent; volumes; Do not disturb), Display (brightness,
+  text size, screen timeout), Battery (Battery saver), and Accessibility (TalkBack, magnification, live caption).
+  The status bar shows vibrate, silent, Do not disturb, TalkBack, and Battery saver.
+- The computer's Settings: brightness, text and app size, night light, volume and mute (and the taskbar's sound
+  button), screen off, sleep, energy saver, a screen reader, a magnifier, and high contrast.
+- **Faya Search** (devices/search.js), for both browsers: words in the address bar search the pages of
+  `opts.web.searchIndex()`, with ads and other results from `scenario.search`; quotes, minus, `site:`, and Did you
+  mean.
 
 ## 0.5.0
 

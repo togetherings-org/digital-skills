@@ -31,16 +31,20 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Kinds of phones | Phones | Smartphones, feature phones, basic phones, and tablets (most of the Phones unit works on a tablet too); Android, iOS, and KaiOS; About phone |
 | Touch screens | Phones | Tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom (an extra), and all together, in levels |
 | Home screen and buttons | Phones | Unlock with a PIN, open apps, all apps, Back, Home, Recent apps, the notification panel and quick settings, Settings |
+| Typing on a phone | Phones | The on-screen keyboard: capitals and Caps lock, numbers and symbols, accents, suggestions and autocorrect, the cursor, selecting, and copy and paste |
+| Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, and magnification |
 | Files on a phone | Phones | The Files app, categories and folders (DCIM, Download), touch and hold to select, move, copy, rename, delete, and the Trash (or Bin); freeing space |
 | Storage and SD cards | Phones | Settings › Storage (used and free, GB and MB), the SD card, moving videos to it, ejecting it safely, and fake cards |
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
+| Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, and high contrast |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
 | Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
 | Using a browser | Internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
+| Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
 | Setting up a computer | Hardware | On a workbench: USB-A, USB-B, and USB-C, HDMI, DisplayPort, and VGA, Ethernet, the sound sockets, power, and older ports |
 | Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
 | Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
@@ -82,7 +86,7 @@ Mi), West African first names, phone numbers with 555 in them, and the kola (KL)
   page may look different.
 
 The real pages and their pictures keep their own licences (CC BY-SA for the text; each picture's is in the page's
-footer), not the game's MIT licence. Only the Using a browser package carries them.
+footer), not the game's MIT licence. Only the Using a browser and Searching packages carry them.
 
 ## The pretend phone: Edugame Devices
 

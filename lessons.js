@@ -56,7 +56,7 @@
   }
 
   var FIRST_STEPS = {
-    id: "home-screen-and-buttons", group: "phones", next: "files-on-a-phone",
+    id: "home-screen-and-buttons", group: "phones", next: "typing-on-a-phone",
     steps: [
       { learn: "fs.learn_1", scenario: firstSteps, tasks: [] },
       { learn: "fs.learn_2", scenario: firstSteps, tasks: [
@@ -399,7 +399,7 @@
   }
   // Close whatever is in the way, one window at a time.
   function closeAll(s) {
-    var open = s.windows[0];
+    var open = s.windows.filter(function (x) { return x.app === s.focus && !x.min; })[0] || s.windows[0];
     if (!open) return null;
     return open.min ? "task:" + open.app : "win:" + open.app + ":close";
   }
@@ -419,7 +419,7 @@
   }
 
   var COMPUTER_FIRST_STEPS = {
-    id: "desktop-and-windows", group: "computers", device: "desktop", next: "files-on-a-computer",
+    id: "desktop-and-windows", group: "computers", device: "desktop", next: "computer-settings",
     steps: [
       { learn: "cf.learn_1", scenario: computer, tasks: [
         { say: "cf.try_select", done: function (e) { return e.type === "icon.select" && e.app === "notes"; }, hint: function () { return "icon:notes"; } }] },
@@ -440,7 +440,7 @@
       { learn: "cf.learn_5", scenario: withFiles, tasks: [
         { say: "cf.try_min", done: function (e) { return e.type === "window.focus" && e.app === "files" && e.from === "taskbar"; },
           hint: function (s) { var f = win(s, "files"); return f && f.min ? "task:files" : "win:files:min"; } },
-        { say: "cf.try_close", done: function (e) { return e.type === "window.close" && e.app === "files"; }, hint: function () { return "win:files:close"; } }] }
+        { say: "cf.try_close", done: function (e) { return e.type === "window.close" && e.app === "files"; }, hint: function (s) { return s.focus !== "files" ? "task:files" : "win:files:close"; } }] }
     ],
     check: [
       { say: "cf.check_menu", scenario: computer, done: function (e) { return e.type === "app.open" && e.app === "notes" && e.from === "menu"; },
@@ -891,7 +891,7 @@
   };
 
   var DATA = {
-    id: "data-sizes-and-speeds", group: "internet", device: "either", next: "scam-or-not",
+    id: "data-sizes-and-speeds", group: "internet", device: "either", next: "searching",
     steps: [
       { learn: "dt.learn_1", scenario: dataDevice, tasks: [
         options("dt.try_biggest", "dt.a_", ["kb900", "mb50", "gb2"], "gb2", "dt.why_biggest"),
@@ -915,6 +915,316 @@
       options("dt.check_little", "dt.a_", ["video_call", "chat_message", "app_update"], "chat_message", "dt.why_little"),
       options("dt.check_bits", "dt.a_", ["megabytes", "megabits"], "megabits", "dt.why_bits"),
       options("dt.check_time", "dt.a_", ["s6", "s50", "m15"], "s50", "dt.why_check_time")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Typing on a phone
+  // Messages with the pretend on-screen keyboard (devices/keyboard.js): the hints press its keys one at a time.
+
+  var NUMBER = "+232 76 555 0193";
+  function typingPhone(extra) {
+    return function (t) {
+      var x = { locked: false, notifications: [], keyboard: true, open: { app: "messages", args: { thread: "mum" } },
+        messages: { threads: [
+          { id: "mum", name: t("ty.mum"), messages: [{ text: t("ty.mum_1"), time: "08:02" }] },
+          { id: "ama", name: "Ama", messages: [{ text: t("ty.ama_1"), time: "07:40" }] }] } };
+      Object.keys(extra || {}).forEach(function (k) { x[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return firstSteps(t, x);
+    };
+  }
+  function kbOf(s) { return s.keyboard && s.keyboard.open ? s.keyboard : null; }
+  var SYM = "1234567890@#%_&-+()/*\"':;!?";
+  // The next key to press so that the reply box says `goal` (typed from the end), then Send.
+  function typeHint(goal, then) {
+    return function (s) {
+      if (s.view !== "app" || s.app !== "messages") return s.view === "home" || s.view === "drawer" ? "app:messages" : "nav:home";
+      var a = s.appState;
+      if (!a.thread) return "thread:" + (then && then.thread || "mum");
+      var g = typeof goal === "function" ? goal() : goal;
+      var kb = kbOf(s);
+      if (!kb) return "reply";
+      var b = kb.box, text = b.text;
+      // The keyboard starts a sentence with a capital: either is right for the first letter.
+      if (text && text.charAt(0).toLowerCase() === g.charAt(0).toLowerCase()) g = text.charAt(0) + g.slice(1);
+      if (text === g) return then && then.after ? then.after(s) : "send";
+      if (b.caret !== text.length && !b.selection) return "reply:end";
+      if (g.indexOf(text) !== 0) return "key:backspace";
+      var c = g.charAt(text.length), low = c.toLowerCase();
+      if (kb.popup) return "accent:" + low;
+      if (c === " ") return "key:space";
+      if (c === "." || c === ",") return "key:" + c;
+      if (SYM.indexOf(c) >= 0) return kb.page === "abc" ? "key:sym" : kb.page === "sym2" ? "key:sym" : "key:" + c;
+      if (kb.page !== "abc") return "key:abc";
+      var upper = c !== low;
+      if (upper && kb.shift === "off") return "key:shift";
+      if (!upper && kb.shift !== "off" && text) return "key:shift";
+      var base = low.normalize ? low.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : low;
+      if (base !== low) return { target: "key:" + base, action: "hold" };
+      return "key:" + low;
+    };
+  }
+  function sent(goal) {
+    return function (e) {
+      var g = typeof goal === "function" ? goal() : goal;
+      return e.type === "message.send" && e.text.toLowerCase() === g.toLowerCase();
+    };
+  }
+  function typeTask(say, goal, extra) {
+    var task = { say: say, done: sent(goal), hint: typeHint(goal) };
+    Object.keys(extra || {}).forEach(function (k) { task[k] = extra[k]; });
+    return task;
+  }
+  // Typing the start of a word, then tapping it in the suggestions.
+  function suggestHint(key, start) {
+    return function (s) {
+      var kb = kbOf(s), word = w(key).toLowerCase();
+      if (kb) {
+        var i = kb.suggestions.map(function (x) { return String(x).toLowerCase(); }).indexOf(word);
+        if (i >= 0 && kb.box.text.toLowerCase() === word.slice(0, start)) return "suggestion:" + i;
+      }
+      var cap = word.charAt(0).toUpperCase() + word.slice(1, start);
+      return typeHint(cap, { after: function () { return "key:backspace"; } })(s);
+    };
+  }
+  var keepTeh = {
+    done: function (e) { return e.type === "kb.undo"; },
+    hint: function (s) {
+      var kb = kbOf(s);
+      if (kb && kb.suggestions[0] === "Teh" && kb.box.text.slice(-w("ty.undo_fixed").length - 1) === w("ty.undo_fixed") + " ") return "suggestion:0";
+      return typeHint("Teh", { after: function () { return "key:space"; } })(s);
+    }
+  };
+  var copyNumber = {
+    done: function (e) { return e.type === "text.copy"; },
+    hint: function (s) {
+      if (s.view !== "app" || s.app !== "messages") return s.view === "home" ? "app:messages" : "nav:home";
+      if (s.appState.thread !== "mum") return s.appState.thread ? "nav:back" : "thread:mum";
+      return s.appState.holding === 1 ? "copy-it" : { target: "copy:1", action: "hold" };
+    }
+  };
+  var pasteIt = {
+    done: function (e) { return e.type === "text.paste"; },
+    hint: function (s) {
+      if (s.view !== "app" || s.app !== "messages") return s.view === "home" ? "app:messages" : "nav:home";
+      if (s.appState.thread !== "ama") return s.appState.thread ? "nav:back" : "thread:ama";
+      var kb = kbOf(s);
+      if (kb && kb.box.menu) return "edit:paste";
+      return { target: "reply:end", action: "hold" };
+    }
+  };
+  // The draft ends "Mondya": touch and hold it, then type the right word over it.
+  var fixWord = {
+    done: function (e, s) { return e.type === "text.input" && e.text === w("ty.draft_fixed"); },
+    hint: function (s) {
+      var kb = kbOf(s), draft = w("ty.draft"), wrong = w("ty.draft_wrong");
+      if (kb && kb.box.selection === wrong) return typeHint(w("ty.draft_fixed"))(s);
+      if (kb && kb.box.text.indexOf(draft.slice(0, draft.length - wrong.length)) === 0 && kb.box.text !== draft && !kb.box.selection) return typeHint(w("ty.draft_fixed"))(s);
+      return { target: "reply:char:" + (draft.length - wrong.length + 1), action: "hold" };
+    }
+  };
+  var TYPING = {
+    id: "typing-on-a-phone", group: "phones", next: "phone-settings",
+    steps: [
+      { learn: "ty.learn_1", scenario: typingPhone(), tasks: [
+        typeTask("ty.try_hello", function () { return w("ty.hello"); })] },
+      { learn: "ty.learn_2", scenario: typingPhone(), tasks: [
+        typeTask("ty.try_time", function () { return w("ty.time"); }),
+        typeTask("ty.try_ok", "OK"),
+        options("ty.try_caps", "ty.a_", ["once", "twice"], "twice", "ty.why_caps")] },
+      { learn: "ty.learn_3", scenario: typingPhone(), tasks: [
+        typeTask("ty.try_accent", function () { return w("ty.accent_word"); }),
+        { say: "ty.try_suggest", done: function (e) { return e.type === "kb.suggestion" && e.word.toLowerCase() === w("ty.suggest_word").toLowerCase(); },
+          hint: suggestHint("ty.suggest_word", 3) },
+        { say: "ty.try_undo", done: keepTeh.done, hint: keepTeh.hint }] },
+      { learn: "ty.learn_4", scenario: typingPhone({ messages: function (t) { return { threads: [
+          { id: "mum", name: t("ty.mum"), messages: [{ text: t("ty.mum_1"), time: "08:02" }, { text: t("ty.mum_number", { n: NUMBER }), time: "08:05" }] },
+          { id: "ama", name: "Ama", messages: [{ text: t("ty.ama_2"), time: "08:10" }] }],
+          draft: { mum: t("ty.draft") } }; } }), tasks: [
+        { say: "ty.try_fix", done: fixWord.done, hint: fixWord.hint },
+        { say: "ty.try_copy", done: copyNumber.done, hint: copyNumber.hint },
+        { say: "ty.try_paste", done: pasteIt.done, hint: pasteIt.hint }] }
+    ],
+    check: [
+      typeTask("ty.check_meet", function () { return w("ty.meet"); }, { scenario: typingPhone() }),
+      typeTask("ty.check_accent", function () { return w("ty.accent_check"); }),
+      { say: "ty.check_suggest", done: function (e) { return e.type === "kb.suggestion" && e.word.toLowerCase() === w("ty.suggest_check").toLowerCase(); },
+        hint: suggestHint("ty.suggest_check", 3) },
+      options("ty.check_caps", "ty.a_", ["twice", "once"], "twice", "ty.why_caps"),
+      options("ty.check_autocorrect", "ty.a_", ["send_anyway", "tap_typed"], "tap_typed", "ty.why_autocorrect"),
+      { say: "ty.check_copy", scenario: typingPhone({ messages: function (t) { return { threads: [
+          { id: "mum", name: t("ty.mum"), messages: [{ text: t("ty.mum_1"), time: "08:02" }, { text: t("ty.mum_number", { n: NUMBER }), time: "08:05" }] },
+          { id: "ama", name: "Ama", messages: [{ text: t("ty.ama_2"), time: "08:10" }] }] }; } }),
+        done: copyNumber.done, hint: copyNumber.hint },
+      { say: "ty.check_paste", done: pasteIt.done, hint: pasteIt.hint }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Phone settings
+
+  var SETTINGS_PHONE = unlocked({ home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"] });
+  function setTo(page, key, value) {
+    return { done: function (e) { return e.type === "setting.change" && e.key === key && e.value === value; },
+             hint: phoneSettings(page, function () { return typeof value === "boolean" ? "toggle:" + key : "choice:" + key + ":" + value; }) };
+  }
+  function sliderTo(page, key, value, test) {
+    return { done: function (e) { return e.type === "setting.change" && e.key === key && test(e.value); },
+             hint: phoneSettings(page, function () { return { target: "slider:" + key, action: "set", value: value }; }) };
+  }
+  // With TalkBack on, everything takes a double tap.
+  var talkbackOff = {
+    done: function (e) { return e.type === "setting.change" && e.key === "talkback" && e.value === false; },
+    hint: function (s) {
+      var h = phoneSettings("accessibility", function () { return "toggle:talkback"; })(s);
+      if (!s.settings.talkback) return h;
+      return { target: typeof h === "string" ? h : h.target, action: "double" };
+    }
+  };
+  var zoomIn = {
+    done: function (e) { return e.type === "magnify.zoom" && e.on; },
+    hint: phoneSettings("accessibility", function (s) { return s.settings.magnify ? { target: "app-title", action: "triple" } : "toggle:magnify"; })
+  };
+  function task(say, x) { return { say: say, done: x.done, hint: x.hint }; }
+  var PHONE_SETTINGS = {
+    id: "phone-settings", group: "phones", next: "files-on-a-phone",
+    steps: [
+      { learn: "ps.learn_1", scenario: SETTINGS_PHONE, tasks: [
+        task("ps.try_font", setTo("display", "font", "large")),
+        task("ps.try_timeout", setTo("display", "timeout", "2m"))] },
+      { learn: "ps.learn_2", scenario: SETTINGS_PHONE, tasks: [
+        task("ps.try_vibrate", setTo("sound", "mode", "vibrate")),
+        task("ps.try_media", sliderTo("sound", "media", 0, function (v) { return v === 0; })),
+        options("ps.try_dnd", "ps.a_", ["alarm_silent", "alarm_rings"], "alarm_rings", "ps.why_dnd")] },
+      { learn: "ps.learn_3", scenario: SETTINGS_PHONE, tasks: [
+        task("ps.try_saver", setTo("battery", "batterySaver", true)),
+        options("ps.try_most", "ps.a_", ["screen", "texts"], "screen", "ps.why_most")] },
+      { learn: "ps.learn_4", scenario: SETTINGS_PHONE, tasks: [
+        task("ps.try_talkback", setTo("accessibility", "talkback", true)),
+        task("ps.try_talkback_off", talkbackOff),
+        task("ps.try_zoom", zoomIn)] }
+    ],
+    check: [
+      task("ps.check_font", setTo("display", "font", "largest")),
+      task("ps.check_dark", setTo("display", "dark", true)),
+      task("ps.check_silent", setTo("sound", "mode", "silent")),
+      task("ps.check_saver", setTo("battery", "batterySaver", true)),
+      options("ps.check_dnd", "ps.a_", ["alarm_rings", "alarm_silent"], "alarm_rings", "ps.why_dnd"),
+      task("ps.check_talkback", setTo("accessibility", "talkback", true)),
+      task("ps.check_talkback_off", talkbackOff),
+      options("ps.check_stuck", "ps.a_", ["volume_keys", "new_phone"], "volume_keys", "ps.why_stuck")
+    ].map(function (x, i) { if (i === 0) x.scenario = SETTINGS_PHONE; return x; })
+  };
+
+  // ------------------------------------------------------------------ Computer settings
+
+  function pcSet(key, value) {
+    return { done: function (e) { return e.type === "setting.change" && e.key === key && e.value === value; },
+             hint: pcSettings(function () { return typeof value === "boolean" ? "toggle:" + key : "choice:" + key + ":" + value; }) };
+  }
+  function pcSlider(key, value, test) {
+    return { done: function (e) { return e.type === "setting.change" && e.key === key && test(e.value); },
+             hint: pcSettings(function () { return { target: "slider:" + key, action: "set", value: value }; }) };
+  }
+  var soundPanelDown = {
+    done: function (e) { return e.type === "setting.change" && e.key === "volume" && e.value <= 30; },
+    hint: function (s) { return s.soundPanel ? { target: "slider:volume", action: "set", value: 20 } : "sound-button"; }
+  };
+  var readerSays = { done: function (e) { return e.type === "reader.say"; }, hint: pcSettings(function () { return "toggle:dark"; }) };
+  var PC_SETTINGS_SCENE = function (t) { return computer(t, { icons: ["files", "notes", "browser", "settings", "bin"] }); };
+  var COMPUTER_SETTINGS = {
+    id: "computer-settings", group: "computers", device: "desktop", next: "files-on-a-computer",
+    steps: [
+      { learn: "pcs.learn_1", scenario: PC_SETTINGS_SCENE, tasks: [
+        task("pcs.try_scale", pcSet("scale", 125)),
+        task("pcs.try_night", pcSet("nightLight", true))] },
+      { learn: "pcs.learn_2", scenario: PC_SETTINGS_SCENE, tasks: [
+        task("pcs.try_volume", soundPanelDown),
+        task("pcs.try_mute", pcSet("mute", true))] },
+      { learn: "pcs.learn_3", scenario: PC_SETTINGS_SCENE, tasks: [
+        task("pcs.try_sleep", pcSet("sleep", "1h")),
+        task("pcs.try_saver", pcSet("energySaver", true)),
+        options("pcs.try_sleep_or_off", "pcs.a_", ["shut_down", "sleep"], "sleep", "pcs.why_sleep")] },
+      { learn: "pcs.learn_4", scenario: PC_SETTINGS_SCENE, tasks: [
+        task("pcs.try_reader", pcSet("reader", true)),
+        task("pcs.try_hear", readerSays),
+        task("pcs.try_reader_off", pcSet("reader", false)),
+        task("pcs.try_contrast", pcSet("contrast", true))] }
+    ],
+    check: [
+      task("pcs.check_scale", pcSet("scale", 150)),
+      task("pcs.check_brightness", pcSlider("brightness", 40, function (v) { return v <= 50; })),
+      task("pcs.check_volume", soundPanelDown),
+      task("pcs.check_saver", pcSet("energySaver", true)),
+      task("pcs.check_magnifier", pcSet("magnifier", true)),
+      options("pcs.check_reader", "pcs.a_", ["magnifier", "reader"], "reader", "pcs.why_reader"),
+      options("pcs.check_sleep_or_off", "pcs.a_", ["sleep", "shut_down"], "sleep", "pcs.why_sleep")
+    ].map(function (x, i) { if (i === 0) x.scenario = PC_SETTINGS_SCENE; return x; })
+  };
+
+  // ------------------------------------------------------------------ Searching (Faya Search)
+
+  function searchDevice(t, kind) {
+    var s = browserDevice("main")(t, kind);
+    s.search = {
+      ads: [{ title: t("sr.ad_title"), url: "https://cure-fast.faya/malaria", description: t("sr.ad_text"), words: t("sr.ad_words").split(" ") }],
+      also: [{ title: t("sr.fake_title"), url: "https://" + t("sr.fake_host") + "/wiki/" + t("sr.fake_page"), description: t("sr.fake_text"),
+               words: t("sr.fake_words").split(" ") }]
+    };
+    return s;
+  }
+  function searched(key) {
+    return function (e) {
+      if (e.type !== "page.open" || !EdugameDevices.search.handles(e.url)) return false;
+      var q = EdugameDevices.search.query(e.url).toLowerCase();
+      return w(key).toLowerCase().split(" ").every(function (x) { return q.indexOf(x) >= 0; });
+    };
+  }
+  function pageAt(key) { return function (e) { return e.type === "page.open" && e.found !== false && e.url === addr(key); }; }
+  // Search for something (typing it in the address bar), then open a result.
+  function searchHint(key) {
+    var h = function (s, b) { return { target: "address", action: "type", text: w(key), enter: true }; };
+    return both(pcBrowser(h), phoneBrowser(h));
+  }
+  function resultHint(queryKey, pageKey) {
+    var h = function (s, b) {
+      var onResults = b.url && EdugameDevices.search.handles(b.url) && EdugameDevices.search.query(b.url).toLowerCase() === w(queryKey).toLowerCase();
+      return onResults ? "link:" + addr(pageKey) : { target: "address", action: "type", text: w(queryKey), enter: true };
+    };
+    return both(pcBrowser(h), phoneBrowser(h));
+  }
+  var didYouMean = {
+    done: function (e) { return e.type === "page.open" && EdugameDevices.search.handles(e.url) && EdugameDevices.search.query(e.url).toLowerCase() === w("sr.fixed").toLowerCase(); },
+    hint: both(pcBrowser(function (s, b) {
+      return b.url && EdugameDevices.search.handles(b.url) && EdugameDevices.search.query(b.url) === w("sr.typo") ? "link:" + EdugameDevices.search.url(w("sr.fixed")) :
+        { target: "address", action: "type", text: w("sr.typo"), enter: true }; }),
+      phoneBrowser(function (s, b) {
+      return b.url && EdugameDevices.search.handles(b.url) && EdugameDevices.search.query(b.url) === w("sr.typo") ? "link:" + EdugameDevices.search.url(w("sr.fixed")) :
+        { target: "address", action: "type", text: w("sr.typo"), enter: true }; }))
+  };
+  var SEARCHING = {
+    id: "searching", group: "internet", device: "either", next: "scam-or-not",
+    steps: [
+      { learn: "sr.learn_1", scenario: searchDevice, tasks: [
+        { say: "sr.try_search", done: searched("sr.q_malaria"), hint: searchHint("sr.q_malaria") },
+        { say: "sr.try_open", done: pageAt("sr.page_malaria"), hint: resultHint("sr.q_malaria", "sr.page_malaria") }] },
+      { learn: "sr.learn_2", scenario: searchDevice, tasks: [
+        { say: "sr.try_typo", done: didYouMean.done, hint: didYouMean.hint },
+        options("sr.try_words", "sr.a_", ["question", "keywords"], "keywords", "sr.why_words")] },
+      { learn: "sr.learn_3", scenario: searchDevice, tasks: [
+        { say: "sr.try_real", done: pageAt("sr.page_malaria"), hint: resultHint("sr.q_cure", "sr.page_malaria") },
+        options("sr.try_ad", "sr.a_", ["best", "paid"], "paid", "sr.why_ad"),
+        options("sr.try_fake", "sr.a_", ["real", "fake"], "fake", "sr.why_fake")] },
+      { learn: "sr.learn_4", scenario: searchDevice, tasks: [
+        { say: "sr.try_site", done: pageAt("sr.page_dict"), hint: resultHint("sr.q_site", "sr.page_dict") },
+        options("sr.try_quotes", "sr.a_", ["any_order", "together"], "together", "sr.why_quotes")] }
+    ],
+    check: [
+      { say: "sr.check_search", scenario: searchDevice, done: pageAt("sr.page_cassava"), hint: resultHint("sr.q_cassava", "sr.page_cassava") },
+      { say: "sr.check_typo", done: didYouMean.done, hint: didYouMean.hint },
+      { say: "sr.check_site", done: pageAt("sr.page_dict"), hint: resultHint("sr.q_site", "sr.page_dict") },
+      options("sr.check_ad", "sr.a_", ["paid", "best"], "paid", "sr.why_ad"),
+      options("sr.check_fake", "sr.a_", ["fake", "real"], "fake", "sr.why_fake"),
+      options("sr.check_minus", "sr.a_", ["without", "with"], "without", "sr.why_minus"),
+      options("sr.check_words", "sr.a_", ["keywords", "question"], "keywords", "sr.why_words")
     ]
   };
 
@@ -1267,6 +1577,6 @@
     ]
   };
 
-  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
+  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
 })();

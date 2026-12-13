@@ -43,15 +43,19 @@
       "names": {
         "kinds-of-phones": "lesson.kinds-of-phones",
         "home-screen-and-buttons": "lesson.home-screen-and-buttons",
+        "typing-on-a-phone": "lesson.typing-on-a-phone",
+        "phone-settings": "lesson.phone-settings",
         "files-on-a-phone": "lesson.files-on-a-phone",
         "storage-and-sd-cards": "lesson.storage-and-sd-cards",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
+        "computer-settings": "lesson.computer-settings",
         "files-on-a-computer": "lesson.files-on-a-computer",
         "drives-and-file-paths": "lesson.drives-and-file-paths",
         "using-a-browser": "lesson.using-a-browser",
         "networks": "lesson.networks",
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
+        "searching": "lesson.searching",
         "scam-or-not": "lesson.scam-or-not",
         "touch-tap": "tp.level_tap",
         "touch-double-tap": "tp.level_double_tap",
@@ -120,6 +124,34 @@
       "description": "lesson.home-screen-and-buttons.about",
       "config": {
         "lesson": "home-screen-and-buttons",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "typing-on-a-phone",
+      "title": "lesson.typing-on-a-phone",
+      "description": "lesson.typing-on-a-phone.about",
+      "config": {
+        "lesson": "typing-on-a-phone",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "phone-settings",
+      "title": "lesson.phone-settings",
+      "description": "lesson.phone-settings.about",
+      "config": {
+        "lesson": "phone-settings",
         "menu": {
           "group": "phones"
         }
@@ -199,6 +231,20 @@
       ]
     },
     {
+      "id": "computer-settings",
+      "title": "lesson.computer-settings",
+      "description": "lesson.computer-settings.about",
+      "config": {
+        "lesson": "computer-settings",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "files-on-a-computer",
       "title": "lesson.files-on-a-computer",
       "description": "lesson.files-on-a-computer.about",
@@ -261,6 +307,17 @@
       "exclude": [
         "web/*"
       ]
+    },
+    {
+      "id": "searching",
+      "title": "lesson.searching",
+      "description": "lesson.searching.about",
+      "config": {
+        "lesson": "searching",
+        "menu": {
+          "group": "internet"
+        }
+      }
     },
     {
       "id": "scam-or-not",
