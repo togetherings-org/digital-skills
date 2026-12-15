@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- Faya Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit). Read the kit's
+- Faya Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
   docs/MAKING_GAMES.md, docs/HELPER.md (saving) and docs/SCORING.md (scores) before changing saving or scoring.
 - The game's files are at the top of the repository; `exclude` in `edugame.json` keeps the README, tests and other
   repository files out of the zip.

@@ -1,13 +1,13 @@
 # Faya Digital Skills
 
-**[Play it](https://togetherings.github.io/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings/digital-skills/releases/latest)
+**[Play it](https://faya.togetherings.org/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
 touch screens and for a mouse or touchpad. Made for learners in West Africa, but not for one country
 or one syllabus.
 
-A Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit): one zip works in Kolibri
+A Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit): one zip works in Kolibri
 (through Kolibri Studio, with Edugame Hub scoreboards for Scored Games), in Moodle and other SCORM 1.2 learning
 systems, and unzipped on RACHEL.
 
@@ -100,7 +100,7 @@ English, Français. Every word is in `lang/<code>.json`; `edugame translate . es
 
 ## Download Faya Digital Skills
 
-Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings/digital-skills/releases/latest).
+Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/digital-skills/releases/latest).
 
 - **Kolibri**: upload it to a channel in Kolibri Studio as an HTML5 app.
 - **Moodle** and other learning systems: add it as a SCORM package.
@@ -109,7 +109,7 @@ Anyone can use it: download the latest zip from the [releases](https://github.co
 ## Working on it
 
 ```bash
-pip install git+https://github.com/togetherings/edugame-kit
+pip install git+https://github.com/togetherings-org/edugame-kit
 edugame preview .                  # play it on the kit's test page
 edugame check .                    # problems, and missing words
 python -m tests.e2e_browser        # the browser test (pip install playwright)
@@ -125,7 +125,7 @@ On GitHub, the **Build** workflow checks, builds and plays the game on every pul
 - **Settings > Pages > Source: GitHub Actions**, for the game's web page.
 - **Settings > General > Pull Requests: Automatically delete head branches.**
 - **Settings > Rules > Rulesets > New ruleset > Import a ruleset**: `protect-main.json` from Edugame Kit's
-  [docs/rulesets](https://github.com/togetherings/edugame-kit/tree/main/docs/rulesets). Changes then reach `main`
+  [docs/rulesets](https://github.com/togetherings-org/edugame-kit/tree/main/docs/rulesets). Changes then reach `main`
   only through pull requests, once **Checks passed** passes.
 
 ## Releasing
