@@ -391,7 +391,7 @@
     }
   ],
   "exclude": [
-    "README.md",
+    "README.md", "ACCESSIBILITY.md",
     "CHANGELOG.md",
     "CLAUDE.md",
     "tests/*",
@@ -435,5 +435,6 @@
   },
   "content": [
     "web"
-  ]
+  ],
+  "catalogue": {"category": "lesson", "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]}, "themes": ["computers"], "players": "solo", "try_next": ["lit"]}
 }

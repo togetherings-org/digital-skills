@@ -70,6 +70,11 @@ says Flashlight and Trash; UK English, and phones set to West African English, o
 says Recycle Bin), so the lessons always name both: "the flashlight (or torch)", "the Trash (or Bin)". Everything else on the phone is made up: Faya brands (Faya Mobile, Faya Pay ...), our own games (Plenty Heaps, Bobo na
 Mi), West African first names, phone numbers with 555 in them, and the kola (KL), a made-up currency.
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Real web pages
 
 `web/<language>/` holds the pages the pretend browser shows, kept by their address
