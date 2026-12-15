@@ -35,6 +35,7 @@
   on a phone, Desktop and windows to Computer settings, and Data: sizes and speeds to Searching.
 - Faya Search searches the real pages the course has: `tools/web-pages/search_index.py` makes
   `web/<language>/_search.json` when the pages are made.
+- Edugame Kit 0.6.5 (was 0.6.3): the kit's menu files again (sections and optional lessons from 0.6.4), and its addresses after the move to togetherings-org.
 
 ## 0.6.0
 
