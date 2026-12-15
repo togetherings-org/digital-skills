@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- Faya Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings/edugame-kit). Read the kit's
+- Faya Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
   docs/MAKING_GAMES.md, docs/HELPER.md (saving) and docs/SCORING.md (scores) before changing saving or scoring.
 - The game's files are at the top of the repository; `exclude` in `edugame.json` keeps the README, tests and other
   repository files out of the zip.
@@ -15,6 +15,9 @@
   labels too), plain words, active voice, and the Oxford comma in English lists.
 - Every update: add to the CHANGELOG, and run `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri and on the
   Edugame Hub games page.
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).
 - **The version changes only in the first pull request after a release is published** (check the latest release),
   never again before the next one: a significant change bumps the minor number, a smaller one only the patch. Set

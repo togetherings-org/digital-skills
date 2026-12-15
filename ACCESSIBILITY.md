@@ -1,0 +1,35 @@
+# Accessibility
+
+What Faya Digital Skills does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
+please [open an issue](../../issues/new/choose) and say what you use (a keyboard, a screen reader, a phone ...):
+we'd like to fix it.
+
+## From Edugame Kit
+
+- **Light, dark, and automatic themes**, and **text size** (Normal, Larger, and Largest), in Options (⚙).
+- **High contrast** on the header and panels: text 4.5:1 against its background, and 3:1 for the edges of things to
+  press, in both themes.
+- **A list of keys** (⌨, or the `?` key).
+- **Screen reader names** for the header's buttons, in the player's language, and panels that keep the keyboard
+  inside while they're open (Escape closes them).
+- **The player's language**, chosen in Options.
+
+## What Faya Digital Skills does
+
+- **Keyboard:** buttons and lists work with the keyboard (the arrow keys, Tab, and Enter), the keys are in the list of keys, and a real keyboard types in the pretend phone and computer.
+- **Screen readers:** right and wrong answers and what changes are read out (`EduGame.say`), and buttons that show only a symbol have names.
+- **Text size:** text is sized in `rem`.
+- **Motion:** movement stops when the device asks for less motion.
+- **Show me:** every task has a hint that shows what to do.
+
+## Known gaps
+
+- **Mouse and touch lessons:** "Mouse and touchpad" and "Touch screens" teach the mouse and fingers themselves, so they can't be done with a keyboard.
+
+## Not checked yet
+
+- **Screen readers:** how well the pretend phone and computer can be used with a real screen reader (they have a pretend screen reader of their own, which the lessons teach).
+- **Colour:** whether anything is told apart by colour alone.
+
+Edugame Kit's [docs/ACCESSIBILITY.md](https://github.com/togetherings-org/edugame-kit/blob/main/docs/ACCESSIBILITY.md)
+explains each of these and how to check them.
