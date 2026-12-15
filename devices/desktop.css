@@ -227,3 +227,35 @@
 .egd-pc .egd-pc-net-text span { font-size: 0.8rem; color: var(--pc-muted); }
 .egd-pc .egd-pc-toggle-text { display: flex; flex-direction: column; text-align: left; }
 .egd-pc .egd-pc-toggle-text small { font-size: 0.8rem; color: var(--pc-muted); }
+
+/* Computer settings reach the whole computer: text size, night light, high contrast, the magnifier, the screen reader */
+.egd-pc .egd-pc-body, .egd-pc .egd-pc-icons, .egd-pc .egd-pc-taskbar { zoom: var(--pc-zoom, 1); }
+.egd-pc[data-nightlight] .egd-pc-area::after { content: ""; position: absolute; inset: 0; background: #ff8a1f; mix-blend-mode: multiply; opacity: 0.28; pointer-events: none; z-index: 50; }
+.egd-pc[data-magnifier] .egd-pc-area { transform: scale(1.6); }
+.egd-pc[data-contrast] {
+  --pc-bg: #000000; --pc-surface: #000000; --pc-text: #ffffff; --pc-muted: #ffffff; --pc-line: #ffffff;
+  --pc-accent: #ffff00; --pc-on-accent: #000000; --pc-hover: #1a1a1a; --pc-select: #3d3d00; --pc-title: #000000;
+}
+.egd-pc[data-contrast] .egd-pc-win { border: 2px solid #ffffff; }
+.egd-pc .egd-pc-reader { flex: none; padding: 0.35rem 0.7rem; background: #1b5e20; color: #ffffff; font-size: 0.85rem; font-weight: 600; }
+.egd-pc .egd-pc-reader[hidden] { display: none; }
+.egd-pc .egd-slider { width: 100%; accent-color: var(--pc-accent); height: 1.6rem; }
+.egd-pc .egd-pc-slider-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.4rem; color: var(--pc-text); }
+.egd-pc .egd-pc-slider-row svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.egd-pc .egd-pc-choices { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.2rem 0 0.5rem; }
+.egd-pc .egd-pc-choice { padding: 0.3rem 0.65rem; border-radius: 1rem; border: 1px solid var(--pc-line); background: var(--pc-surface); color: var(--pc-text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.egd-pc .egd-pc-choice.egd-on { background: var(--pc-accent); border-color: var(--pc-accent); color: var(--pc-on-accent); font-weight: 600; }
+.egd-pc .egd-pc-settings h4 { margin: 0.5rem 0 0.15rem; font-size: 0.85rem; color: var(--pc-text); }
+.egd-pc .egd-pc-soundpanel { width: 15rem; }
+
+/* Faya Search's pages (search.js) */
+.egd-pc .egd-web-page .search-result { margin: 0 0 1rem; }
+.egd-pc .egd-web-page .search-result h3 { margin: 0.1rem 0 0.2rem; font-size: 1.05rem; }
+.egd-pc .egd-web-page .search-result p { margin: 0; }
+.egd-pc .egd-web-page .search-cite { font-style: normal; font-size: 0.85rem; color: var(--pc-text); }
+.egd-pc .egd-web-page .search-ad-mark { display: inline-block; margin-right: 0.3rem; padding: 0 0.3rem; border: 1px solid var(--pc-text); border-radius: 0.25rem; font-size: 0.75rem; }
+.egd-pc .egd-web-page .search-ad { padding: 0.4rem 0.5rem; border-left: 3px solid var(--pc-line); }
+.egd-pc .egd-web-page .search-did-you-mean, .egd-pc .egd-web-page .search-count { margin: 0.3rem 0 0.8rem; font-size: 0.9rem; }
+.egd-pc .egd-web-page [data-form] { display: flex; gap: 0.4rem; margin: 0.3rem 0 0.8rem; }
+.egd-pc .egd-web-page [data-form] input { flex: 1; min-width: 0; padding: 0.4rem 0.6rem; border: 1px solid var(--pc-line); border-radius: 1.2rem; background: var(--pc-surface); color: var(--pc-text); font: inherit; }
+.egd-pc .egd-web-page [data-form] button { padding: 0.4rem 0.8rem; border-radius: 1.2rem; background: var(--pc-accent); color: var(--pc-on-accent); font: inherit; font-weight: 600; border: 0; }

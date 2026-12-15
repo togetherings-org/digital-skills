@@ -35,6 +35,11 @@
     file: function (url) { return web.folder() + EdugameDevices.web.fileFor(web.real(url).split("#")[0]) + ".html"; },
     has: function (url) { return web.files().indexOf(web.file(url)) >= 0; },
     load: function (url) { return EduGame.load(web.file(url)); },
+    // Faya Search's index of these pages (tools/web-pages/search_index.py).
+    searchIndex: function () {
+      var f = web.folder() + "_search.json";
+      return web.files().indexOf(f) >= 0 ? Promise.resolve(EduGame.load(f)).then(function (d) { return typeof d === "string" ? JSON.parse(d) : d || []; }) : [];
+    },
     asset: function (url) { return encodeURI(web.folder() + EdugameDevices.web.fileFor(url)); },
     // Links on a page seen through a mirror stay on the mirror, as Kiwix's do.
     rebase: function (url) {

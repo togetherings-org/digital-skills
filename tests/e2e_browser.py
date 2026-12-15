@@ -60,6 +60,10 @@ class Play:
     def text(self, selector):
         return self.frame.locator(selector).first.inner_text()
 
+    def hold(self, selector):
+        """Touch and hold, as kolibri_play's steps do it."""
+        kolibri_play.act(self, json.dumps({"action": "hold", "sel": selector}))
+
     def check(self, condition, what):
         assert condition, what
 
@@ -182,7 +186,7 @@ def learn_and_try(page, server_for, shots):
         game.click("#go-on")
     assert "100%" in game.text("#result"), game.text("#result")
     assert game.js("document.getElementById('next-lesson').hidden"), "no website here: no Next lesson button"
-    assert game.text("#next-name") == "Next lesson: Files on a phone", game.text("#next-name")
+    assert game.text("#next-name") == "Next lesson: Typing on a phone", game.text("#next-name")
     shot(page, shots, "done")
     cmi, record = testing.saved(page, GAME.id)
     assert record["home-screen-and-buttons"][0] == 100, record
@@ -479,7 +483,7 @@ def computer_lesson(page, server_for, shots):
             shot(page, shots, "pc-check-background")
         game.click("#go-on")
     assert "100%" in game.text("#result"), game.text("#result")
-    assert game.text("#next-name") == "Next lesson: Files on a computer", game.text("#next-name")
+    assert game.text("#next-name") == "Next lesson: Computer settings", game.text("#next-name")
 
 
 def files_lesson(page, server_for, shots):
@@ -749,7 +753,7 @@ def network_lessons(page, server_for, shots):
     """Networks, and Data: sizes and speeds, on a computer and on a phone: every Learn page's tasks and the check done
     right score 100%. Joining Wi-Fi, a network with no internet (its own server opens, the internet doesn't), a
     hotspot, Data usage, and Data saver or Metered connection; their words stand out in both themes."""
-    for lesson, nxt in (("networks", "Data: sizes and speeds"), ("data-sizes-and-speeds", "Scam or not?")):
+    for lesson, nxt in (("networks", "Data: sizes and speeds"), ("data-sizes-and-speeds", "Searching")):
         for kind in ("desktop", "phone"):
             game = open_lesson(page, server_for, lesson)
             if kind == "phone":
@@ -985,6 +989,190 @@ def browser_pages(page, server_for, shots):
     shot(page, shots, "browser-missing")
 
 
+def play_through(page, server_for, lesson, kind, nxt, lang=None, pages=4):
+    """A lesson done right, start to end: every Learn page's tasks and the check, then 100%."""
+    game = open_lesson(page, server_for, lesson, lang=lang)
+    if game.js("dsGame.kind()") != kind:
+        game.click("#use-" + kind)
+    assert game.js("dsGame.kind()") == kind, (lesson, game.js("dsGame.kind()"))
+    assert kolibri_play.do_learn(game) == pages, (lesson, kind)
+    game.wait_for(WORK)
+    while not game.js(DONE):
+        said = kolibri_play.do_task(game)
+        assert said.startswith("\u2713") and "help" not in said, "%s on a %s (%s): %s: %s" % (lesson, kind, lang, game.text("#task"), said)
+        game.click("#go-on")
+    result = game.text("#result")
+    assert "100" in result, "%s on a %s (%s): %s" % (lesson, kind, lang, result)
+    if nxt:
+        assert nxt in game.text("#next-name"), game.text("#next-name")
+    return game
+
+
+def themes_contrast(game, name, then=None):
+    """Hard-to-read things in the page and the device, in both page themes and both device themes."""
+    bad = []
+    for theme in ("light", "dark"):
+        for dark in ("false", "true"):
+            game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
+            game.js("dsGame.device().set('dark', %s)" % dark)
+            if then:
+                then()
+            bad += ["%s, %s page, dark %s: %s" % (name, theme, dark, b) for b in game.js(CONTRAST)]
+    return bad
+
+
+def typing_lesson(page, server_for, shots):
+    """Typing on a phone: done right in English and French scores 100%. The keyboard: Shift once and Caps lock,
+    symbols, accents by touch and hold, suggestions, autocorrect and undoing it, the edit menu, copy and paste, the
+    cursor, and a real keyboard; it stands out in both themes."""
+    play_through(page, server_for, "typing-on-a-phone", "phone", "Phone settings")
+    play_through(page, server_for, "typing-on-a-phone", "phone", "Les param\u00e8tres du t\u00e9l\u00e9phone", lang="fr")
+
+    game = open_lesson(page, server_for, "typing-on-a-phone")
+    game.click("#learn-next")
+    game.wait_for("dsGame.page() === 1")
+    state = "dsGame.device().state()"
+    game.tap("reply")
+    assert game.js(state + ".keyboard.open"), "the reply box opens the keyboard"
+    assert game.js(state + ".keyboard.shift") == "once", "a capital to start"
+    game.tap("key:h")
+    assert game.js(state + ".keyboard.shift") == "off", "then small letters"
+    for k in "ello":
+        game.tap("key:" + k)
+    assert game.js(state + ".keyboard.box.text") == "Hello"
+    game.tap("key:shift")
+    game.tap("key:shift")
+    assert game.js(state + ".keyboard.shift") == "lock", "Shift twice is Caps lock"
+    game.tap("key:space")
+    game.tap("key:o")
+    game.tap("key:k")
+    assert game.js(state + ".keyboard.box.text") == "Hello OK"
+    game.tap("key:shift")
+    game.tap("key:sym")
+    game.tap("key:4")
+    game.tap("key:abc")
+    assert game.js(state + ".keyboard.box.text") == "Hello OK4"
+    game.tap("key:backspace")
+    assert game.js(state + ".keyboard.box.text") == "Hello OK"
+    # Accents: touch and hold.
+    game.hold('#phone [data-target="key:e"]')
+    assert game.js(state + ".keyboard.popup"), "holding e shows its accents"
+    shot(page, shots, "keyboard-accents")
+    game.tap("accent:\u00e9")
+    assert game.js(state + ".keyboard.box.text") == "Hello OK\u00e9"
+    # Autocorrect, and Delete straight after undoes it.
+    for _ in range(3):
+        game.tap("key:backspace")
+    for k in "teh":
+        game.tap("key:" + k)
+    game.tap("key:space")
+    assert game.js(state + ".keyboard.box.text").endswith("the "), game.js(state + ".keyboard.box.text")
+    game.tap("key:backspace")
+    assert game.js(state + ".keyboard.box.text") == "Hello teh ", game.js(state + ".keyboard.box.text")
+    # A real keyboard types too.
+    game.frame.locator('#phone [data-target="reply"]').press("x")
+    assert game.js(state + ".keyboard.box.text") == "Hello teh x", game.js(state + ".keyboard.box.text")
+    bad = themes_contrast(game, "keyboard")
+    shot(page, shots, "keyboard")
+    # The edit menu: hold a word.
+    game.hold('#phone [data-target="reply:char:1"]')
+    assert game.js(state + ".keyboard.box.selection") == "Hello", game.js(state + ".keyboard.box.selection")
+    assert game.js(state + ".keyboard.box.menu"), "and the edit menu shows"
+    bad += themes_contrast(game, "edit menu")
+    shot(page, shots, "keyboard-edit-menu")
+    game.tap("edit:copy")
+    assert game.js(state + ".clipboard") == "Hello"
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def settings_lessons(page, server_for, shots):
+    """Phone settings and Computer settings: done right in English and French scores 100%. Text size, TalkBack and
+    magnification on the phone; text size, the sound button, high contrast, the magnifier and the screen reader on the
+    computer; every settings page stands out in both themes."""
+    play_through(page, server_for, "phone-settings", "phone", "Files on a phone")
+    play_through(page, server_for, "phone-settings", "phone", None, lang="fr")
+    play_through(page, server_for, "computer-settings", "desktop", "Files on a computer")
+    play_through(page, server_for, "computer-settings", "desktop", None, lang="fr")
+
+    game = open_lesson(page, server_for, "phone-settings")
+    state = "dsGame.device().state()"
+    game.tap("app:settings")
+    bad = []
+    for name in ("display", "sound", "battery", "accessibility"):
+        game.tap("settings:" + name)
+        bad += themes_contrast(game, "phone settings, " + name)
+        shot(page, shots, "phone-settings-" + name)
+        game.tap("app-back")
+    game.tap("settings:display")
+    game.tap("choice:font:largest")
+    assert game.js("document.querySelector('#phone [data-font]').getAttribute('data-font')") == "largest"
+    game.tap("app-back")
+    game.tap("settings:accessibility")
+    game.tap("toggle:talkback")
+    assert game.js(state + ".settings.talkback"), "TalkBack is on"
+    game.tap("toggle:talkback")
+    assert game.js(state + ".settings.talkback"), "one tap only picks it"
+    bad += themes_contrast(game, "TalkBack")
+    game.frame.locator('#phone [data-target="toggle:talkback"]').dblclick()
+    assert not game.js(state + ".settings.talkback"), "a double tap uses it"
+
+    game = open_lesson(page, server_for, "computer-settings")
+    game.frame.locator('#pc [data-target="icon:settings"]').dblclick()
+    game.wait_for("!!dsGame.device().state().apps.settings")
+    page.mouse.move(0, 0)                           # not hovering over the icon
+    bad += themes_contrast(game, "computer settings")
+    shot(page, shots, "computer-settings")
+    game.click('#pc [data-target="toggle:contrast"]')
+    bad += ["high contrast: " + b for b in game.js(CONTRAST)]
+    shot(page, shots, "computer-high-contrast")
+    game.click('#pc [data-target="toggle:contrast"]')
+    game.click('#pc [data-target="toggle:reader"]')
+    game.click('#pc [data-target="toggle:dark"]')
+    bad += themes_contrast(game, "screen reader")
+    game.click('#pc [data-target="sound-button"]')
+    assert game.js(state + ".soundPanel"), "the sound button opens the volume"
+    bad += themes_contrast(game, "sound panel")
+    shot(page, shots, "computer-sound")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def search_lesson(page, server_for, shots):
+    """Searching, on a computer and on a phone, in English and French: done right scores 100%. Faya Search finds
+    pages by their words, suggests a spelling, marks ads, and understands quotes, minus, and site:; its results stand
+    out in both themes."""
+    for kind in ("desktop", "phone"):
+        play_through(page, server_for, "searching", kind, "Scam or not?")
+    play_through(page, server_for, "searching", "desktop", None, lang="fr")
+
+    game = open_lesson(page, server_for, "searching")
+    game.click("#use-desktop")
+    b = "dsGame.device().state().apps.browser"
+
+    def search(words):
+        game.frame.locator('#pc [data-target="address"]').fill(words)
+        game.frame.locator('#pc [data-target="address"]').press("Enter")
+        game.wait_for("%s.url.indexOf('search.faya') >= 0 && !!document.querySelector('#pc .search-count')" % b)
+        return game.js("Array.prototype.map.call(document.querySelectorAll('#pc [data-id=\"result\"]'), function (a) { return (a.getAttribute('data-target') || '').replace(/^link:/, ''); })")
+
+    found = search("malaria cure")
+    assert "https://simple.wikipedia.org/wiki/Malaria" in found, found
+    assert game.js("document.querySelectorAll('#pc .search-ad').length") == 1, "one ad"
+    assert not game.js("!!document.querySelector('#pc [data-id=\"did-you-mean\"]')"), "no Did you mean for words it knows"
+    bad = themes_contrast(game, "results")
+    shot(page, shots, "search-results")
+    search("cassva")
+    assert game.js("document.querySelector('#pc [data-id=\"did-you-mean\"]').textContent") == "cassava"
+    found = search("site:simple.wiktionary.org mosquito")
+    assert found and all("simple.wiktionary.org" in u for u in found), found
+    with_tree = search("mango")
+    without = search("mango -tree")
+    assert len(without) < len(with_tree) or not any("tree" in u.lower() for u in without), (with_tree, without)
+    found = search('"west africa"')
+    assert found, "a phrase in quotes finds pages"
+    assert not search("zzqx"), "nothing for words no page has"
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -1007,11 +1195,13 @@ def check_menu(page, shots):
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
         assert cards[:5] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
-        for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Files on a phone", "Storage and SD cards"):
+        for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
+                     "Files on a phone", "Storage and SD cards"):
             assert name in lessons[0], lessons[0]
-        for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Files on a computer", "Drives and file paths"):
+        for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
+                     "Drives and file paths"):
             assert name in lessons[1], lessons[1]
-        for name in ("Using a browser", "Networks", "Data: sizes and speeds"):
+        for name in ("Using a browser", "Networks", "Data: sizes and speeds", "Searching"):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
             assert name in lessons[4], lessons[4]
@@ -1064,6 +1254,9 @@ def main():
                 ("hardware", lambda: hardware_lessons(page, server_for, shots)),
                 ("browser", lambda: browser_lesson(page, server_for, shots)),
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
+                ("typing", lambda: typing_lesson(page, server_for, shots)),
+                ("settings", lambda: settings_lessons(page, server_for, shots)),
+                ("search", lambda: search_lesson(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
@@ -1074,6 +1267,8 @@ def main():
                 ("play-steps-practice", lambda: testing.play_steps(page, server_for("mouse-and-touchpad"), ROOT, shots=shots)),
                 ("play-steps-touch", lambda: testing.play_steps(page, server_for("touch-screens"), ROOT, shots=shots)),
                 ("play-steps-browser", lambda: testing.play_steps(page, server_for("using-a-browser"), ROOT, shots=shots)),
+                ("play-steps-typing", lambda: testing.play_steps(page, server_for("typing-on-a-phone"), ROOT, shots=shots)),
+                ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):

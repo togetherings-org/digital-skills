@@ -27,6 +27,14 @@
   Looking after devices, a Fixing problems lesson for phones and for computers (each unit's review), and optional
   lessons (Phone shortcuts, Keyboard shortcuts, More with windows). Command line and coding will be a separate
   project.
+- Four new lessons: **Typing on a phone** (the on-screen keyboard, capitals, numbers, and symbols, accents,
+  suggestions and autocorrect, the cursor, and copy and paste), **Phone settings** (display, sound and vibration,
+  Do not disturb, battery, TalkBack, and magnification), **Computer settings** (display, sound, power and sleep, a
+  screen reader, the magnifier, and high contrast), and **Searching** (on a phone or a computer: Faya Search, key
+  words, Did you mean, ads and look-alikes, quotes, minus, and `site:`). Home screen and buttons now leads to Typing
+  on a phone, Desktop and windows to Computer settings, and Data: sizes and speeds to Searching.
+- Faya Search searches the real pages the course has: `tools/web-pages/search_index.py` makes
+  `web/<language>/_search.json` when the pages are made.
 
 ## 0.6.0
 

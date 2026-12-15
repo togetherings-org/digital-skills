@@ -62,10 +62,16 @@ says what needs a SIM card (calls, text messages, short codes).
    (an extra), and all together. Levels, each with its best; a mouse works too.
 3. **Home screen and buttons** (done, `home-screen-and-buttons`): unlocking with a PIN, apps, all apps, Back, Home,
    Recent apps, the notification panel and quick settings, Settings. To add: screenshots.
-4. **Typing on a phone** (planned): the on-screen keyboard, numbers and symbols, autocorrect, accents; selecting
-   text, copy and paste.
-5. **Phone settings** (planned): Wi-Fi, mobile data, sound, display, battery; accessibility (text size,
-   magnification, TalkBack, captions, dark mode). Accessibility may become a lesson of its own.
+4. **Typing on a phone** (done, `typing-on-a-phone`): the on-screen keyboard (Edugame Devices' own, like Gboard:
+   letters, Shift once and Caps lock, numbers and symbols, Delete); accents by touch and hold; suggestions,
+   autocorrect, and undoing it; the cursor, selecting a word, the edit menu (Cut, Copy, Paste, Select all), copying a
+   message and pasting it in another chat. Sliding on the space bar moves the cursor (said in passing; Phone shortcuts
+   practises it). A real keyboard types in the pretend one too.
+5. **Phone settings** (done, `phone-settings`): Display (brightness, dark theme, text size, screen timeout), Sound
+   and vibration (Sound, Vibrate, Silent; each volume; Do not disturb, and alarms still ringing), Battery (Battery
+   saver; what uses the most), Accessibility (TalkBack and its double tap, turning it off when it's on by mistake,
+   magnification by triple tap, live caption). Wi-Fi and mobile data are in Networks and Data. Accessibility may
+   become a lesson of its own.
 6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
    touch and hold to select, Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space (videos take the
    most; the Trash still takes space until it's emptied). Many people don't know how, and phones with little
@@ -104,8 +110,10 @@ says what needs a SIM card (calls, text messages, short codes).
    down and restarting.
 4. **The keyboard** (planned): special keys, and the shortcuts everyone uses: copy, cut, paste, Undo, select all,
    screenshots (Print Screen). Touch typing is LIT (Lessons In Typing).
-5. **Computer settings** (planned): Wi-Fi, sound, display, power; accessibility (text size, magnification, a screen
-   reader, high contrast, dark mode).
+5. **Computer settings** (done, `computer-settings`): Display (brightness, text and app size, night light, dark
+   mode), Sound (the taskbar's sound button, volume, mute, what to check when there's no sound), Power (screen off,
+   sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
+   screen; the magnifier; high contrast). Wi-Fi is in Networks.
 6. **Files on a computer** (done, `files-on-a-computer`): folders and places, Back and Up, new folders, renaming,
    moving and copying, the Trash, saving a note.
 7. **Drives and file paths** (done, `drives-and-file-paths`): drives (the computer's own, USB drives; Windows'
@@ -142,7 +150,11 @@ says what needs a SIM card (calls, text messages, short codes).
    bundle sums; what uses data (video most), Data usage; saving data (Data saver on a phone, Metered connection on a
    computer, lower video quality); 2G to 5G, Mbps, bits and bytes, and download times. Here rather than in Hardware:
    most learners meet these words in data bundles.
-4. **Searching** (planned, either): Faya Search, reading results, ads.
+4. **Searching** (done, `searching`, either): Faya Search (made up) in the address bar; results (title, address,
+   words); key words, not questions; Did you mean; ads (marked, paid for) and a look-alike with a made-up address
+   promising a cure; quotes, minus, and `site:`. It searches the real pages the course already has
+   (`web/<language>/_search.json`, made by `tools/web-pages/search_index.py`), and the scenario adds the ads and
+   look-alikes.
 5. **Accounts and signing in** (planned, either): making an account, usernames and passwords, signing out,
    recovering an account, two-step verification. Many lessons need it; Codes and account theft (Safety and
    security) covers the attacks.

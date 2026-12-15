@@ -10,7 +10,19 @@
 
   var PAGES = {
     network: { word: "devices.settings.network", icon: "wifi", toggles: [["wifi", "devices.tile.wifi"], ["data", "devices.tile.data"], ["airplane", "devices.tile.airplane"]] },
-    display: { word: "devices.settings.display", icon: "moon", toggles: [["dark", "devices.tile.dark"]] },
+    sound: { word: "devices.settings.sound", icon: "volume", rows: [
+      ["choice", "mode", "devices.settings.mode", ["sound", "vibrate", "silent"]],
+      ["slider", "ring", "devices.settings.ring", 0, 10], ["slider", "media", "devices.settings.media", 0, 10], ["slider", "alarm", "devices.settings.alarm", 0, 10],
+      ["toggle", "dnd", "devices.settings.dnd"]] },
+    display: { word: "devices.settings.display", icon: "sun", toggles: [["dark", "devices.tile.dark"]], rows: [
+      ["slider", "brightness", "devices.settings.brightness", 0, 100],
+      ["choice", "font", "devices.settings.font", ["small", "default", "large", "largest"]],
+      ["choice", "timeout", "devices.settings.timeout", ["15s", "30s", "1m", "2m", "5m", "10m"]]] },
+    battery: { word: "devices.settings.battery", icon: "battery", rows: [["battery"], ["toggle", "batterySaver", "devices.settings.batterySaver"]] },
+    accessibility: { word: "devices.settings.accessibility", icon: "accessibility", rows: [
+      ["toggle", "talkback", "devices.settings.talkback"], ["toggle", "magnify", "devices.settings.magnify"],
+      ["toggle", "captions", "devices.settings.captions"], ["choice", "font", "devices.settings.font", ["small", "default", "large", "largest"]],
+      ["toggle", "dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
     data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },
     about: { word: "devices.settings.about", icon: "phone" }
@@ -26,7 +38,7 @@
         return h("div", { "class": "egd-bar" }, [
           withBack ? h("button", { "class": "egd-icon-btn", type: "button", "data-target": "app-back", "aria-label": t("devices.nav.back"),
             html: ctx.icon("arrow_back"), onclick: function () { back(); ctx.render(); } }) : null,
-          h("h2", { text: title, tabindex: "-1", "data-focus": true })
+          h("h2", { text: title, tabindex: "-1", "data-focus": true, "data-target": "app-title" })
         ]);
       }
 
@@ -68,6 +80,7 @@
             h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })
           ]));
         });
+        (p.rows || []).forEach(function (r) { rows.appendChild(row(r, s)); });
         if (page === "network" && nets && s.wifi && !s.airplane) wifiList(rows, nets, net.wifi);
         if (page === "storage" && ctx.storage) storagePage(rows);
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
@@ -112,6 +125,41 @@
             } }, [h("span", { "class": "egd-row-icon", html: ctx.icon("eject") }),
               h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.files.sd_eject") })])]));
         });
+      }
+
+      // A setting's row: a switch, a slider (target slider:<key>), or a choice of a few (choice:<key>:<value>).
+      function row(r, s) {
+        var kind = r[0], key = r[1];
+        if (kind === "battery") {
+          var b = ctx.scenario.battery;
+          return h("div", { "class": "egd-row egd-info egd-store-page", "data-target": "battery-level" }, [h("span", { "class": "egd-row-text" }, [
+            h("strong", { text: b + "%" }), h("span", { text: t("devices.settings.battery_left", { n: Math.round(b * (s.batterySaver ? 0.3 : 0.2)) }) }),
+            D.storageBar(h, t, { used: b, total: 100, free: 100 - b })])]);
+        }
+        if (kind === "toggle") {
+          var on = !!s[key];
+          return h("button", { "class": "egd-row egd-toggle-row", type: "button", role: "switch", "aria-checked": on ? "true" : "false",
+            "data-target": "toggle:" + key, onclick: function () { ctx.set(key, !ctx.settings()[key]); } }, [
+            h("span", { "class": "egd-row-text" }, [h("strong", { text: t(r[2]) }), h("span", { text: t(r[2] + "_about") })]),
+            h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })]);
+        }
+        if (kind === "slider") {
+          var input = h("input", { type: "range", min: String(r[3]), max: String(r[4]), step: "1", value: String(s[key]), "data-target": "slider:" + key,
+            "aria-label": t(r[2]), "class": "egd-slider" });
+          input.addEventListener("change", function () { ctx.set(key, Number(input.value)); });
+          return h("div", { "class": "egd-row egd-slider-row" }, [h("span", { "class": "egd-row-icon", html: ctx.icon(key === "brightness" ? "sun" : Number(s[key]) === 0 ? "mute" : "volume") }),
+            h("label", { "class": "egd-row-text" }, [h("strong", { text: t(r[2]) }), input])]);
+        }
+        // a choice
+        var group = h("div", { "class": "egd-row egd-choice-row", role: "radiogroup", "aria-label": t(r[2]) }, [h("strong", { text: t(r[2]) })]);
+        var opts = h("div", { "class": "egd-choices" });
+        r[3].forEach(function (v) {
+          var on = s[key] === v;
+          opts.appendChild(h("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": "egd-choice" + (on ? " egd-on" : ""),
+            "data-target": "choice:" + key + ":" + v, text: t("devices.settings." + key + "_" + v), onclick: function () { ctx.set(key, v); } }));
+        });
+        group.appendChild(opts);
+        return group;
       }
 
       // The Wi-Fi networks in reach: the one it's on (and whether it has the internet), and the others, to tap and join.

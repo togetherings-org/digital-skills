@@ -49,7 +49,7 @@
 - `web/<language>/` is the pretend browser's pages, by address. Real pages come only from the lists in
   `tools/web-pages/` (the "Update web pages" workflow runs `make.py`; this workspace can't reach the sites): never
   edit their words, and only list pages whose licence lets us share them. Pages written by hand have no
-  `<meta name="generator">`, so the tool leaves them alone. Packages other than Using a browser leave `web/` out.
+  `<meta name="generator">`, so the tool leaves them alone. Packages other than Using a browser and Searching leave `web/` out.
 - `practice/` is the Mouse and touchpad and Touch screens lessons: `pointer-practice.js` is the game (no edugame.js,
   so others can use it; words under `pp.`, and `tp.` for touch), `practice.js` runs it as the package whose config
   has `practice: "pointer"` or `practice: "touch"`. It counts

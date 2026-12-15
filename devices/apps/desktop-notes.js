@@ -127,7 +127,7 @@
 
   var BACKGROUNDS = [["blue", "#1d4e74"], ["green", "#1f5b3a"], ["sunset", "#7a3b1d"]];
   D.registerDesktopApp({
-    id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568", width: 420, height: 400,
+    id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568", width: 460, height: 470,
     open: function (ctx) {
       var h = ctx.h, t = ctx.t;
       var el = h("div", { "class": "egd-pc-settings" });
@@ -144,9 +144,23 @@
         });
         el.appendChild(row);
         el.appendChild(h("h3", { text: t("devices.settings.display") }));
+        el.appendChild(slider("brightness", "devices.settings.brightness", "sun", 0, 100, s));
+        el.appendChild(choice("scale", "devices.pc.scale", [100, 125, 150], s, function (v) { return v + " %"; }));
+        el.appendChild(toggle("nightLight", "devices.pc.nightLight", s));
         el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": s.dark ? "true" : "false",
           "data-target": "toggle:dark", onclick: function () { ctx.set("dark", !ctx.settings().dark); } },
           [h("span", { text: t("devices.tile.dark") }), h("span", { "class": "egd-switch" + (s.dark ? " egd-on" : ""), "aria-hidden": "true" })]));
+        el.appendChild(h("h3", { text: t("devices.settings.sound") }));
+        el.appendChild(slider("volume", "devices.pc.volume", "volume", 0, 100, s));
+        el.appendChild(toggle("mute", "devices.pc.mute", s));
+        el.appendChild(h("h3", { text: t("devices.pc.power") }));
+        el.appendChild(choice("screenOff", "devices.pc.screenOff", ["1m", "5m", "15m", "never"], s));
+        el.appendChild(choice("sleep", "devices.pc.sleep", ["5m", "15m", "1h", "never"], s));
+        el.appendChild(toggle("energySaver", "devices.pc.energySaver", s));
+        el.appendChild(h("h3", { text: t("devices.settings.accessibility") }));
+        el.appendChild(toggle("magnifier", "devices.pc.magnifier", s));
+        el.appendChild(toggle("reader", "devices.pc.reader", s));
+        el.appendChild(toggle("contrast", "devices.pc.contrast", s));
         // Data usage (scenario.dataUsage: { used, apps: [[name, MB]] }) and Metered connection, which saves data.
         var d = ctx.scenario && ctx.scenario.dataUsage;
         if (d) {
@@ -189,6 +203,31 @@
           });
           el.appendChild(rows);
         }
+      }
+      // A switch, a slider (target slider:<key>), and a choice of a few (choice:<key>:<value>).
+      function toggle(key, word, s) {
+        var on = !!s[key];
+        return h("button", { type: "button", "class": "egd-pc-toggle", role: "switch", "aria-checked": on ? "true" : "false", "data-target": "toggle:" + key,
+          onclick: function () { ctx.set(key, !ctx.settings()[key]); } },
+          [h("span", { "class": "egd-pc-toggle-text" }, [h("span", { text: t(word) }), h("small", { text: t(word + "_about") })]),
+           h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })]);
+      }
+      function slider(key, word, icon, min, max, s) {
+        var input = h("input", { type: "range", min: String(min), max: String(max), step: "1", value: String(s[key]), "class": "egd-slider",
+          "data-target": "slider:" + key, "aria-label": t(word) });
+        input.addEventListener("change", function () { ctx.set(key, Number(input.value)); });
+        return h("label", { "class": "egd-pc-slider-row" }, [h("span", { html: ctx.icon(icon) }), h("span", { text: t(word) }), input]);
+      }
+      function choice(key, word, values, s, show) {
+        var box = h("div", { role: "radiogroup", "aria-label": t(word) }, [h("h4", { text: t(word) })]);
+        var row = h("div", { "class": "egd-pc-choices" });
+        values.forEach(function (v) {
+          var on = s[key] === v;
+          row.appendChild(h("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": "egd-pc-choice" + (on ? " egd-on" : ""),
+            "data-target": "choice:" + key + ":" + v, text: show ? show(v) : t("devices.pc." + key + "_" + v), onclick: function () { ctx.set(key, v); } }));
+        });
+        box.appendChild(row);
+        return box;
       }
       var about = false, usage = false;
       draw();

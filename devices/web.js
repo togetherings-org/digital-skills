@@ -24,7 +24,8 @@
     "abbr cite q s del ins time mark label input button select option textarea form").split(" ");
   var DROP = ["script", "style", "iframe", "object", "embed", "link", "meta", "template", "svg", "math", "video", "audio", "canvas", "noscript", "head", "title"];
   var ATTRS = ["alt", "title", "colspan", "rowspan", "lang", "dir", "type", "name", "value", "placeholder", "data-id", "scope"];
-  var CLASSES = ["infobox", "wikitable", "thumb", "thumbinner", "thumbcaption", "references", "reference", "gallery"];
+  var CLASSES = ["infobox", "wikitable", "thumb", "thumbinner", "thumbcaption", "references", "reference", "gallery",
+    "search-result", "search-ad", "search-ad-mark", "search-cite", "search-did-you-mean", "search-count"];
 
   /** Where a page or picture is kept, by its address: "simple.wikipedia.org/wiki/Cassava". */
   function fileFor(url) {
