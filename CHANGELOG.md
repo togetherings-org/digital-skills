@@ -2,6 +2,7 @@
 
 ## 0.7.0
 
+- The design notes call Lit Typing by its new name (togetherings-org/plans#19).
 - Three new lessons: **Files on a phone** (the Files app, its categories and folders, touch and hold to select,
   Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space), **Storage and SD cards** (Settings › Storage,
   GB and MB, the SD card, moving videos to it, ejecting it, and fake cards), and **Drives and file paths** (the
@@ -37,6 +38,10 @@
   `web/<language>/_search.json` when the pages are made.
 - Edugame Kit 0.6.5 (was 0.6.3): the kit's menu files again (sections and optional lessons from 0.6.4), and its addresses after the move to togetherings-org.
 - Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Faya Digital Skills does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a lesson) and a `subtitle` word.
+- Edugame Kit 0.6.7 (was 0.6.6): each zip has a picture of the icon for RACHEL's home page, the website has a tab
+  icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
+  wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
+  (`secrets: inherit` in `pages.yml`).
 
 ## 0.6.0
 
