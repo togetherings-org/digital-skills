@@ -109,7 +109,7 @@ says what needs a SIM card (calls, text messages, short codes).
    maximize, restore, move, resize, close), the mouse's buttons, the desktop's right-click menu. To add: shutting
    down and restarting.
 4. **The keyboard** (planned): special keys, and the shortcuts everyone uses: copy, cut, paste, Undo, select all,
-   screenshots (Print Screen). Touch typing is LIT (Lessons In Typing).
+   screenshots (Print Screen). Touch typing is Lit Typing.
 5. **Computer settings** (done, `computer-settings`): Display (brightness, text and app size, night light, dark
    mode), Sound (the taskbar's sound button, volume, mute, what to check when there's no sound), Power (screen off,
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the

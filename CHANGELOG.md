@@ -2,6 +2,7 @@
 
 ## 0.7.0
 
+- The design notes call Lit Typing by its new name (togetherings-org/plans#19).
 - Three new lessons: **Files on a phone** (the Files app, its categories and folders, touch and hold to select,
   Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space), **Storage and SD cards** (Settings › Storage,
   GB and MB, the SD card, moving videos to it, ejecting it, and fake cards), and **Drives and file paths** (the
