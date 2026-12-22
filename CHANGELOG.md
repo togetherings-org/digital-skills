@@ -2,6 +2,9 @@
 
 ## 0.7.0
 
+- **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
+  the icon beside the name and How to play (?) in place of the list of keys.
+
 - The design notes call Lit Typing by its new name (togetherings-org/plans#19).
 - Three new lessons: **Files on a phone** (the Files app, its categories and folders, touch and hold to select,
   Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space), **Storage and SD cards** (Settings › Storage,
