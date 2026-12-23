@@ -45,6 +45,7 @@
   icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
   wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
   (`secrets: inherit` in `pages.yml`).
+- The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 
 ## 0.6.0
 

@@ -1,6 +1,6 @@
 # Faya Digital Skills
 
-**[Play it](https://faya.togetherings.org/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest)
+**[Play it](https://faya.games/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
