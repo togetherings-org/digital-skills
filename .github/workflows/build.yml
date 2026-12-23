@@ -31,13 +31,12 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.7.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.0
     with:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # the game's browser test (Playwright)
       games-page: true                     # also play it on the Edugame Hub games page
     #   tests: node tests/run-tests.js     # the game's own tests, if it has any
     #   each-language: true                # also one zip per language (for games in several languages)
-      release-bundles: true                # games with packages: a release gets a zip of zips per language
     #   kolibri: false                     # to skip playing it in a real Kolibri
     #   kolibri-packages: 1                # for a game with packages: play only the first in Kolibri (default all)
     #   kolibri-jobs: 3                    # ... split between 3 jobs that run at the same time
