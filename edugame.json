@@ -436,5 +436,5 @@
   "content": [
     "web"
   ],
-  "catalogue": {"category": "lesson", "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]}, "themes": ["computers"], "players": "solo", "try_next": ["lit"]}
+  "catalogue": {"category": "lesson", "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]}, "themes": ["computers"], "players": "solo"}
 }

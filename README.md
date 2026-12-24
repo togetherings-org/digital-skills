@@ -1,6 +1,8 @@
-# Faya Digital Skills
+# <img src="icon.svg" alt="" width="32" height="32"> Faya Digital Skills
 
-**[Play it](https://faya.togetherings.org/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest)
+Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.
+
+**[Play it](https://faya.games/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest) · [What's next](https://faya.games/plans/#digital-skills)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
@@ -137,3 +139,7 @@ On GitHub, the **Build** workflow checks, builds and plays the game on every pul
 
 Bump `version` in `edugame.json`, add a section to `CHANGELOG.md`, and merge. Then **Releases > Draft a new
 release** with a tag like `v0.1.0` that matches the version: the zips are attached to it.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).
