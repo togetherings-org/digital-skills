@@ -18,11 +18,11 @@ the game: finish the round last, and read what you need before then.
 # to, at } for what to do with it (devices/README.md). "over" once the task is done. It works for a Learn page's
 # tasks and for the check's.
 NEXT = r"""(() => {
-  var it = dsGame.item(), learn = dsGame.phase() === 'learn';
-  if (!it || dsGame.over()) return 'over';
+  var it = emberGame.item(), learn = emberGame.phase() === 'learn';
+  if (!it || emberGame.over()) return 'over';
   if (it.ask) return JSON.stringify({ sel: (learn ? '#try-' : '#answer-') + it.ask.right });
-  var box = { desktop: '#pc', bench: '#bench' }[dsGame.kind()] || '#phone';
-  var h = it.hint(dsGame.device().state(), dsGame.kind());
+  var box = { desktop: '#pc', bench: '#bench' }[emberGame.kind()] || '#phone';
+  var h = it.hint(emberGame.device().state(), emberGame.kind());
   if (typeof h === 'string') h = { target: h };
   var q = function (x) { return String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"'); };
   h.sel = box + ' [data-target="' + q(h.target) + '"]';
@@ -121,7 +121,7 @@ def act(game, h):
 
 def do_task(game):
     """Does the task on screen the right way (on a Learn page, or in the check), and returns what the game said."""
-    learn = game.js("dsGame.phase() === 'learn'")
+    learn = game.js("emberGame.phase() === 'learn'")
     for _ in range(150):                     # typing a message is many taps
         h = game.js(NEXT)
         if h == "over":
@@ -141,7 +141,7 @@ def do_learn(game, each_page=None):
         pages += 1
         if each_page:
             each_page(game, pages)
-        while game.js("dsGame.item() !== null"):
+        while game.js("emberGame.item() !== null"):
             said = do_task(game)
             game.check(said.startswith("✓"), "page %d: %s: %s" % (pages, game.text("#try-task"), said))
             if game.js("document.getElementById('try-next').hidden"):
@@ -174,7 +174,7 @@ TARGET = "#pp-arena [data-pp-target]:not(.pp-hit)"
 
 
 def round_state(game):
-    return game.js("DSPractice.round() ? DSPractice.round().state() : null")
+    return game.js("EmberPractice.round() ? EmberPractice.round().state() : null")
 
 
 def do_target(game, kind):
@@ -204,7 +204,7 @@ def do_target(game, kind):
 def play_level(game, level):
     """Plays one level of the practice right the first time, from the list of levels, to its result."""
     game.click(".pp-level[data-level=%s]" % level)
-    game.check(game.wait_for("DSPractice.round() !== null"), "%s: the level started" % level)
+    game.check(game.wait_for("EmberPractice.round() !== null"), "%s: the level started" % level)
     for _ in range(60):
         if game.js("!document.getElementById('pp-done').hidden"):
             break
@@ -246,7 +246,7 @@ def play_level(game, level):
         except Exception:                 # the target went (a star under the resting pointer counts): look again
             if game.js("!document.getElementById('pp-done').hidden"):
                 break
-        game.wait_for("DSPractice.round() === null || DSPractice.round().state().done > %d" % state["done"], timeout=5)
+        game.wait_for("EmberPractice.round() === null || EmberPractice.round().state().done > %d" % state["done"], timeout=5)
     game.check(game.wait_for("!document.getElementById('pp-done').hidden"), "%s: the level finished" % level)
     return game.text("#pp-result-detail")
 

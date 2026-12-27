@@ -35,8 +35,6 @@
 
 - **Run `edugame review .` whenever words change**, and save `docs/translations/fr.csv`: `edugame check` says when it's out of
   date. French is a draft (`"_draft"` in `lang/fr.json`) until a fluent speaker has checked it. Players never see that.
-- The repository is `ember`; the id (`org.togetherings.digital-skills`), saves, and download names keep the old name, so nobody
-  loses progress.
 - **docs/DESIGN.md is the course plan**: the units, every lesson in order (done, planned, proposed), and the
   decisions behind them. Read it before adding or changing a lesson, and change it with the lessons. Package ids
   follow lesson names, and may change until the first full release (no need to keep old saves).

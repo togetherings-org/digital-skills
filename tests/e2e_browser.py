@@ -146,7 +146,7 @@ def check_themes(page, server_for, shots):
         bad = ["learn: %s" % b for b in game.js(CONTRAST)]
         bad += phone_views(game)
         shot(page, shots, "phone-%s" % theme)
-        game.js("dsGame.device().set('dark', true)")
+        game.js("emberGame.device().set('dark', true)")
         bad += ["phone dark: %s" % b for b in game.js(CONTRAST)]
         game.tap("card:browser")
         bad += ["phone dark browser: %s" % b for b in game.js(CONTRAST)]
@@ -209,15 +209,15 @@ def gestures(page, server_for, shots):
     assert game.wait_for("document.querySelector('#phone .egd-pin-say').textContent === 'Wrong PIN. Try again.'", 5)
     shot(page, shots, "pin-wrong")
     page.keyboard.type("2580")
-    assert game.wait_for("dsGame.device().state().view === 'home'", 5), "the PIN typed on the keyboard unlocks it"
+    assert game.wait_for("emberGame.device().state().view === 'home'", 5), "the PIN typed on the keyboard unlocks it"
     box = game.frame.locator("#phone .egd-status").bounding_box()
     page.mouse.move(box["x"] + 40, box["y"] + 5)
     page.mouse.down()
     page.mouse.move(box["x"] + 40, box["y"] + 200, steps=5)
     page.mouse.up()
-    assert game.wait_for("dsGame.device().state().shade", 5), "swiping down opens the notification panel"
+    assert game.wait_for("emberGame.device().state().shade", 5), "swiping down opens the notification panel"
     game.tap("nav:back")
-    assert game.js("!dsGame.device().state().shade"), "Back closes it"
+    assert game.js("!emberGame.device().state().shade"), "Back closes it"
 
 
 def show_me(page, server_for, shots):
@@ -265,14 +265,14 @@ def scam_lesson(page, server_for, shots):
     assert kolibri_play.do_task(game).startswith("✓")
     game.click("#learn-next")
     game.tap("msg-link")
-    assert game.wait_for("dsGame.over()", 5)
+    assert game.wait_for("emberGame.over()", 5)
     assert game.text("#try-feedback") == "✗ Not quite.", game.text("#try-feedback")
     assert "trick" in game.text("#try-why"), game.text("#try-why")
-    assert game.js("dsGame.device().state().app") == "browser", "the link opened its page"
+    assert game.js("emberGame.device().state().app") == "browser", "the link opened its page"
     shot(page, shots, "scam-link")
     assert game.text("#try-next") == "Try again", game.text("#try-next")
     game.click("#try-next")
-    assert game.js("dsGame.device().state().app") == "messages", "trying again starts the task again"
+    assert game.js("emberGame.device().state().app") == "messages", "trying again starts the task again"
     assert kolibri_play.do_task(game).startswith("✓")
 
 
@@ -282,8 +282,8 @@ def check_wrong(page, server_for):
     game.click("#learn-skip")
     game.wait_for(WORK)
     while not game.js(DONE):
-        if game.js("dsGame.item().ask"):
-            game.click("#answer-safe" if game.js("dsGame.item().ask.right") == "scam" else "#answer-scam")
+        if game.js("emberGame.item().ask"):
+            game.click("#answer-safe" if game.js("emberGame.item().ask.right") == "scam" else "#answer-scam")
         else:
             game.click("#skip")
         game.click("#go-on")
@@ -355,16 +355,16 @@ def practice_mistakes(page, server_for, shots):
     game = open_practice(page, server_for)
     game.click("#pp-use-mouse")
     game.click(".pp-level[data-level=double]")
-    game.wait_for("DSPractice.round() !== null")
+    game.wait_for("EmberPractice.round() !== null")
     game.frame.locator(kolibri_play.TARGET).last.click()
     assert game.wait_for("document.getElementById('pp-said').textContent.indexOf('That was one click') >= 0", 3), game.text("#pp-said")
     assert "1 miss" in game.text("#pp-misses"), game.text("#pp-misses")
     game.frame.locator(kolibri_play.TARGET).last.dblclick()
-    assert game.wait_for("DSPractice.round().state().done === 1", 3), "the double-click after it counts"
+    assert game.wait_for("EmberPractice.round().state().done === 1", 3), "the double-click after it counts"
     shot(page, shots, "practice-one-click")
     game.click("#pp-stop")
     game.click(".pp-level[data-level=right]")
-    game.wait_for("DSPractice.round() !== null")
+    game.wait_for("EmberPractice.round() !== null")
     game.frame.locator(kolibri_play.TARGET).last.click()
     assert "Right-click instead" in game.text("#pp-said"), game.text("#pp-said")
     game.frame.locator(kolibri_play.TARGET).last.click(button="right")
@@ -372,11 +372,11 @@ def practice_mistakes(page, server_for, shots):
     assert "Choose Open" in game.text("#pp-said"), game.text("#pp-said")
     game.click("#pp-stop")
     game.click(".pp-level[data-level=middle]")
-    game.wait_for("DSPractice.round() !== null")
+    game.wait_for("EmberPractice.round() !== null")
     game.frame.locator(kolibri_play.TARGET).last.click()
     assert "Press the wheel, or hold Ctrl" in game.text("#pp-said"), game.text("#pp-said")
     game.frame.locator(kolibri_play.TARGET).last.click(modifiers=["Control"])
-    assert game.wait_for("DSPractice.round().state().done === 1", 3), "Ctrl+click counts as a middle click"
+    assert game.wait_for("EmberPractice.round().state().done === 1", 3), "Ctrl+click counts as a middle click"
     game.click("#pp-stop")
 
 
@@ -391,9 +391,9 @@ def practice_touch(browser, server_for, shots):
         assert "touch screen" in game.text("#pp-you-use"), game.text("#pp-you-use")
         assert testing.fits(game.frame), "the practice is wider than a phone"
         game.frame.locator(".pp-level[data-level=click]").tap()
-        game.wait_for("DSPractice.round() !== null")
+        game.wait_for("EmberPractice.round() !== null")
         game.frame.locator(kolibri_play.TARGET).last.tap()
-        assert game.wait_for("DSPractice.round().state().done === 1", 3), "a tap clicks"
+        assert game.wait_for("EmberPractice.round().state().done === 1", 3), "a tap clicks"
         shot(page, shots, "practice-touch")
         # Touch practice, on a touch screen: what to use, and a tap is a tap.
         game = Play(page, testing.open_game(page, server_for("touch-screens")), "touch-screens")
@@ -401,9 +401,9 @@ def practice_touch(browser, server_for, shots):
         assert "one finger" in game.text("#pp-you-use"), game.text("#pp-you-use")
         assert testing.fits(game.frame), "touch practice is wider than a phone"
         game.frame.locator(".pp-level[data-level=tap]").tap()
-        game.wait_for("DSPractice.round() !== null")
+        game.wait_for("EmberPractice.round() !== null")
         game.frame.locator(kolibri_play.TARGET).last.tap()
-        assert game.wait_for("DSPractice.round().state().done === 1", 3), "a tap taps"
+        assert game.wait_for("EmberPractice.round().state().done === 1", 3), "a tap taps"
         shot(page, shots, "touch-practice-phone")
     finally:
         context.close()
@@ -432,7 +432,7 @@ def touch_practice(page, server_for, shots):
     assert cmi.get("cmi.core.lesson_status") == "passed", "All together completes it"
     # Press and hold, with the mouse, is touch and hold.
     game.click(".pp-level[data-level=hold]")
-    game.wait_for("DSPractice.round() !== null")
+    game.wait_for("EmberPractice.round() !== null")
     box = game.frame.locator(kolibri_play.TARGET).last.bounding_box()
     page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     page.mouse.down()
@@ -440,10 +440,10 @@ def touch_practice(page, server_for, shots):
     page.mouse.up()
     assert game.wait_for("document.querySelector('[data-pp-menu=open]') !== null", 3), "press and hold opens the menu"
     game.click("[data-pp-menu=open]")
-    assert game.wait_for("DSPractice.round().state().done === 1", 3), "and Open counts"
+    assert game.wait_for("EmberPractice.round().state().done === 1", 3), "and Open counts"
     game.click("#pp-stop")
     game.click(".pp-level[data-level=hold]")
-    game.wait_for("DSPractice.round() !== null")
+    game.wait_for("EmberPractice.round() !== null")
     game.frame.locator(kolibri_play.TARGET).last.click()
     assert "That was a tap" in game.text("#pp-said"), game.text("#pp-said")
     game.click("#pp-stop")
@@ -458,7 +458,7 @@ def practice_themes(page, server_for, shots):
         game.click("#pp-use-both")
         bad += ["levels: %s" % b for b in game.js(CONTRAST)]
         game.click(".pp-level[data-level=mixed]")
-        game.wait_for("DSPractice.round() !== null")
+        game.wait_for("EmberPractice.round() !== null")
         bad += ["mixed: %s" % b for b in game.js(CONTRAST)]
         shot(page, shots, "practice-mixed-%s" % theme)
         game.click("#pp-stop")
@@ -526,13 +526,13 @@ def files_by_hand(page, server_for, shots):
     # Delete key
     tap("item:Old timetable")
     page.keyboard.press("Delete")
-    assert game.js("dsGame.device().state().bin.length") == 2, "Delete moves it to the Trash"
+    assert game.js("emberGame.device().state().bin.length") == 2, "Delete moves it to the Trash"
     # Ctrl+X, then Ctrl+V in Pictures
     tap("item:Shop notes")
     page.keyboard.press("Control+x")
     tap("place:Pictures")
     page.keyboard.press("Control+v")                # the place button keeps the keys in Files
-    assert game.js("'Shop notes' in dsGame.device().state().files.Pictures"), "Ctrl+X and Ctrl+V move it"
+    assert game.js("'Shop notes' in emberGame.device().state().files.Pictures"), "Ctrl+X and Ctrl+V move it"
     # Drag onto Downloads in the places
     a = game.frame.locator(pc + '[data-target="item:Shop notes"]').bounding_box()
     b = game.frame.locator(pc + '[data-target="place:Downloads"]').bounding_box()
@@ -540,7 +540,7 @@ def files_by_hand(page, server_for, shots):
     page.mouse.down()
     page.mouse.move(b["x"] + 30, b["y"] + 10, steps=10)
     page.mouse.up()
-    assert game.js("'Shop notes' in dsGame.device().state().files.Downloads"), "dragging onto a place moves it"
+    assert game.js("'Shop notes' in emberGame.device().state().files.Downloads"), "dragging onto a place moves it"
     # Drag onto the Bin
     tap("place:Downloads")
     a = game.frame.locator(pc + '[data-target="item:Shop notes"]').bounding_box()
@@ -549,7 +549,7 @@ def files_by_hand(page, server_for, shots):
     page.mouse.down()
     page.mouse.move(b["x"] + 30, b["y"] + 10, steps=10)
     page.mouse.up()
-    assert game.js("dsGame.device().state().bin.length") == 3, "dragging onto the Trash deletes it: %s" % game.js("JSON.stringify([dsGame.device().state().bin, dsGame.device().state().apps.files])")
+    assert game.js("emberGame.device().state().bin.length") == 3, "dragging onto the Trash deletes it: %s" % game.js("JSON.stringify([emberGame.device().state().bin, emberGame.device().state().apps.files])")
     # New folder with no name
     tap("files-new-folder")
     page.keyboard.press("Control+a")
@@ -568,7 +568,7 @@ def computer_themes(page, server_for, shots):
         game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
         bad = []
         for pc_dark in (False, True):
-            game.js("dsGame.device().set('dark', %s)" % ("true" if pc_dark else "false"))
+            game.js("emberGame.device().set('dark', %s)" % ("true" if pc_dark else "false"))
             name = "%s page, %s computer" % (theme, "dark" if pc_dark else "light")
             bad += ["%s, Files: %s" % (name, b) for b in game.js(CONTRAST)]
             game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
@@ -604,14 +604,14 @@ def computer_touch(browser, server_for, shots):
         target.tap()
         page.wait_for_timeout(120)
         target.tap()
-        assert game.wait_for("dsGame.device().state().apps.files.place === 'Documents'", 3), "a double tap opens a folder"
+        assert game.wait_for("emberGame.device().state().apps.files.place === 'Documents'", 3), "a double tap opens a folder"
         box = game.frame.locator('#pc [data-target="item:Price list"]').bounding_box()
         session = context.new_cdp_session(page)
         point = [{"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2}]
         session.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": point})
         page.wait_for_timeout(800)
         session.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-        assert game.wait_for("dsGame.device().state().contextMenu === 'item'", 3), "touch and hold opens the menu"
+        assert game.wait_for("emberGame.device().state().contextMenu === 'item'", 3), "touch and hold opens the menu"
         shot(page, shots, "pc-touch")
     finally:
         context.close()
@@ -632,8 +632,8 @@ def kinds_lessons(page, server_for, shots):
             bad += ["%s %s: %s" % (lesson, theme, b) for b in game.js(CONTRAST)]
         assert not bad, "hard to read: %s" % ", ".join(bad)
         shot(page, shots, "%s-learn" % lesson)
-        right = game.js("dsGame.item().ask.right")
-        wrong = game.js("dsGame.item().ask.choices.filter(c => c.id !== %r)[0].id" % right)
+        right = game.js("emberGame.item().ask.right")
+        wrong = game.js("emberGame.item().ask.choices.filter(c => c.id !== %r)[0].id" % right)
         game.click("#try-" + wrong)
         assert game.text("#try-feedback") == "✗ Not quite.", game.text("#try-feedback")
         assert game.text("#try-why"), "a wrong answer is explained"
@@ -683,7 +683,7 @@ def storage_lessons(page, server_for, shots):
         game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
         bad = []
         for dark in (False, True):
-            game.js("dsGame.device().set('dark', %s)" % ("true" if dark else "false"))
+            game.js("emberGame.device().set('dark', %s)" % ("true" if dark else "false"))
             name = "%s page, %s phone" % (theme, "dark" if dark else "light")
 
             def look(view):
@@ -694,7 +694,7 @@ def storage_lessons(page, server_for, shots):
             game.tap("item:DCIM")
             game.tap("item:Camera")
             kolibri_play.act(game, json.dumps({"sel": '#phone [data-target="item:IMG_0501.jpg"]', "action": "hold"}))
-            assert game.js("dsGame.device().state().appState.selected.length") == 1, "touch and hold selects"
+            assert game.js("emberGame.device().state().appState.selected.length") == 1, "touch and hold selects"
             look("selected")
             shot(page, shots, "phone-files-selected-%s-%s" % (theme, "dark" if dark else "light"))
             game.tap("act:delete")
@@ -714,7 +714,7 @@ def storage_lessons(page, server_for, shots):
             game.tap("app-back")
             game.tap("nav:home")
         assert not bad, "hard to read: %s" % ", ".join(bad)
-    st = game.js("dsGame.device().state().storage.internal")
+    st = game.js("emberGame.device().state().storage.internal")
     assert st["free"] < 1600 and st["total"] == 16384, st
 
     # French: sizes with a comma, and Home's folders' French names in paths, typed and shown.
@@ -726,14 +726,14 @@ def storage_lessons(page, server_for, shots):
     game.click(pc + '[data-target="files-path"]')
     game.frame.locator(pc + '[data-target="files-path"]').fill("/home/aminata/Images")
     game.frame.locator(pc + '[data-target="files-path"]').press("Enter")
-    assert game.js("dsGame.device().state().apps.files.place") == "Pictures", "a French folder name typed"
+    assert game.js("emberGame.device().state().apps.files.place") == "Pictures", "a French folder name typed"
     assert game.text(pc + '[data-target="files-path"]') == "/home/aminata/Images", game.text(pc + '[data-target="files-path"]')
 
     # Paths by hand: Ctrl+L, a path that isn't there, the USB drive's own path, and the eject button.
     game = open_lesson(page, server_for, "drives-and-file-paths")
     game.click(pc + '[data-target="files-main"]')
     page.keyboard.press("Control+l")
-    assert game.js("dsGame.device().state().apps.files.typing"), "Ctrl+L types a path"
+    assert game.js("emberGame.device().state().apps.files.typing"), "Ctrl+L types a path"
     page.keyboard.press("Control+a")
     page.keyboard.type("/home/aminata/Nowhere")
     page.keyboard.press("Enter")
@@ -741,18 +741,18 @@ def storage_lessons(page, server_for, shots):
     game.click(pc + '[data-target="dialog:ok"]')
     game.click(pc + '[data-target="place:usb"]')
     assert game.text(pc + '[data-target="files-path"]') == "/media/aminata/FAYA USB", game.text(pc + '[data-target="files-path"]')
-    assert game.js("dsGame.device().state().apps.files.place") == "@usb"
+    assert game.js("emberGame.device().state().apps.files.place") == "@usb"
     shot(page, shots, "pc-usb-drive")
     bad = []
     for theme in ("light", "dark"):
         game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
         for dark in ("false", "true"):
-            game.js("dsGame.device().set('dark', %s)" % dark)
+            game.js("emberGame.device().set('dark', %s)" % dark)
             bad += ["%s %s: %s" % (theme, dark, b) for b in game.js(CONTRAST)]
     assert not bad, "hard to read: %s" % ", ".join(bad)
     game.click(pc + '[data-target="eject:usb"]')
-    assert game.js("dsGame.device().state().apps.files.place") == "", "ejecting the drive it's on goes Home"
-    assert not game.js("dsGame.device().state().usb"), "the drive is gone"
+    assert game.js("emberGame.device().state().apps.files.place") == "", "ejecting the drive it's on goes Home"
+    assert not game.js("emberGame.device().state().usb"), "the drive is gone"
     game.click(pc + '[data-target="dialog:ok"]')
     assert game.js("document.querySelector('#pc [data-target=\\'place:usb\\']') === null"), "no drive in the places"
 
@@ -766,7 +766,7 @@ def network_lessons(page, server_for, shots):
             game = open_lesson(page, server_for, lesson)
             if kind == "phone":
                 game.click("#use-phone")
-            assert game.js("dsGame.kind()") == kind
+            assert game.js("emberGame.kind()") == kind
             assert kolibri_play.do_learn(game) == (5 if lesson == "networks" else 4), (lesson, kind)
             game.wait_for(WORK)
             while not game.js(DONE):
@@ -787,8 +787,8 @@ def network_lessons(page, server_for, shots):
                 game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
                 game.click("#learn-next")
                 game.click("#learn-next")
-                game.wait_for("dsGame.page() === 2")
-                game.js("dsGame.device().set('dark', %s)" % dark)
+                game.wait_for("emberGame.page() === 2")
+                game.js("emberGame.device().set('dark', %s)" % dark)
                 kolibri_play.do_task(game)                  # Wikipedia on the internet: No internet
                 assert game.js("!!document.querySelector('[data-target=\"offline\"]')"), "%s: the page says why" % kind
                 name = "%s, %s page, dark %s" % (kind, theme, dark)
@@ -796,10 +796,10 @@ def network_lessons(page, server_for, shots):
                 shot(page, shots, "no-internet-%s-%s-%s" % (kind, theme, dark))
                 if kind == "desktop":
                     game.click('#pc [data-target="net-button"]')
-                    assert game.js("dsGame.device().state().networkPanel"), "the Wi-Fi button opens the networks"
+                    assert game.js("emberGame.device().state().networkPanel"), "the Wi-Fi button opens the networks"
                     bad += ["%s, networks: %s" % (name, b) for b in game.js(CONTRAST)]
                     game.click('#pc [data-target="net-button"]')
-                    assert not game.js("dsGame.device().state().networkPanel"), "and closes them"
+                    assert not game.js("emberGame.device().state().networkPanel"), "and closes them"
                 else:
                     game.tap("nav:home")
                     game.tap("app:settings")
@@ -827,7 +827,7 @@ def hardware_lessons(page, server_for, shots):
     for lesson, nxt in (("setting-up-a-computer", "Phone chargers, cables, and slots"), ("phone-chargers-cables-and-slots", "Power and plugs"),
                         ("power-and-plugs", "Inside a computer"), ("inside-a-computer", "Looking after devices")):
         game = open_lesson(page, server_for, lesson)
-        assert game.js("dsGame.kind()") == "bench"
+        assert game.js("emberGame.kind()") == "bench"
 
         def each(game, n):
             if n == 1:
@@ -845,12 +845,12 @@ def hardware_lessons(page, server_for, shots):
     b = "#bench "
     game = open_lesson(page, server_for, "power-and-plugs")
     game.click("#learn-next")
-    game.wait_for("dsGame.page() === 1")
+    game.wait_for("emberGame.page() === 1")
     # A Euro plug in a UK-style socket: it says to use an adapter, and the plug stays in hand.
     game.click(b + '[data-target="thing:charger-c"]')
-    assert game.js("dsGame.device().state().selected") == "charger-c", "a tap picks it up"
+    assert game.js("emberGame.device().state().selected") == "charger-c", "a tap picks it up"
     game.click(b + '[data-target="place:socket-g"]')
-    st = game.js("dsGame.device().state()")
+    st = game.js("emberGame.device().state()")
     assert st["message"] == "need_adapter" and not st["placed"], st
     assert game.wait_for("document.querySelector('#bench .egd-bench-say').textContent.indexOf('adapter') >= 0", 3), "it says to use an adapter"
     # Tapping: the adapter, then the plug in it.
@@ -858,28 +858,28 @@ def hardware_lessons(page, server_for, shots):
     game.click(b + '[data-target="place:socket-g"]')
     game.click(b + '[data-target="thing:charger-c"]')
     game.click(b + '[data-target="place:adapter-socket"]')
-    st = game.js("dsGame.device().state()")
+    st = game.js("emberGame.device().state()")
     assert st["placed"] == {"socket-g": "adapter-c-g", "adapter-socket": "charger-c"}, st
-    assert game.js("dsGame.over()"), "the task is done, by taps alone"
+    assert game.js("emberGame.over()"), "the task is done, by taps alone"
     # The adapter can't come out with the plug still in it; the plug can.
     game.click(b + '[data-target="place:socket-g"]')
-    assert game.js("dsGame.device().state().message") == "unplug_first"
+    assert game.js("emberGame.device().state().message") == "unplug_first"
     game.click(b + '[data-target="place:adapter-socket"]')
-    st = game.js("dsGame.device().state()")
+    st = game.js("emberGame.device().state()")
     assert st["selected"] == "charger-c" and "adapter-socket" not in st["placed"], st
 
     # Inside a computer: the cooler before the CPU says the CPU goes first.
     game = open_lesson(page, server_for, "inside-a-computer")
     game.click("#learn-next")
-    game.wait_for("dsGame.page() === 1")
+    game.wait_for("emberGame.page() === 1")
     game.click(b + '[data-target="thing:cooler"]')
     game.click(b + '[data-target="place:cpu-socket"]')
-    assert game.js("dsGame.device().state().message") == "cpu_first"
+    assert game.js("emberGame.device().state().message") == "cpu_first"
     bad = []
     for theme in ("light", "dark"):
         game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
         for dark in ("false", "true"):
-            game.js("dsGame.device().set('dark', %s)" % dark)
+            game.js("emberGame.device().set('dark', %s)" % dark)
             bad += ["%s page, dark bench %s: %s" % (theme, dark, x) for x in game.js(CONTRAST)]
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
@@ -902,7 +902,7 @@ def care_lessons(page, server_for, shots):
     play("choosing-a-used-phone-or-computer", None, "fr")
     play("looking-after-devices", "Writing a document")
     play("looking-after-devices", None, "fr")
-    b, state, bad = "#bench ", "dsGame.device().state()", []
+    b, state, bad = "#bench ", "emberGame.device().state()", []
 
     def use(thing, place):
         game.click(b + '[data-target="thing:%s"]' % thing)
@@ -958,16 +958,16 @@ def care_lessons(page, server_for, shots):
 def window_resize(page, server_for, shots):
     """Windows get bigger and smaller by their edges and corners, never smaller than the least they can be."""
     game = open_lesson(page, server_for, "desktop-and-windows")
-    game.js("dsGame.device().open('files')")
+    game.js("emberGame.device().open('files')")
     pc = "#pc "
-    before = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    before = game.js("emberGame.device().state().windows.filter(w => w.app === 'files')[0]")
     game.frame.locator(pc + '[data-target="win:files:resize-e"]').scroll_into_view_if_needed()
     box = game.frame.locator(pc + '[data-target="win:files:resize-e"]').bounding_box()
     page.mouse.move(box["x"] + 3, box["y"] + box["height"] / 2)
     page.mouse.down()
     page.mouse.move(box["x"] + 3 - 450, box["y"] + box["height"] / 2, steps=8)
     page.mouse.up()
-    after = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    after = game.js("emberGame.device().state().windows.filter(w => w.app === 'files')[0]")
     assert after["w"] == 220 and after["h"] == before["h"] and after["x"] == before["x"], (before, after)
     game.frame.locator(pc + '[data-target="win:files:resize-se"]').scroll_into_view_if_needed()
     box = game.frame.locator(pc + '[data-target="win:files:resize-se"]').bounding_box()
@@ -975,7 +975,7 @@ def window_resize(page, server_for, shots):
     page.mouse.down()
     page.mouse.move(box["x"] + 105, box["y"] + 65, steps=8)
     page.mouse.up()
-    bigger = game.js("dsGame.device().state().windows.filter(w => w.app === 'files')[0]")
+    bigger = game.js("emberGame.device().state().windows.filter(w => w.app === 'files')[0]")
     assert bigger["w"] == 320 and bigger["h"] == after["h"] + 60, (after, bigger)
     shot(page, shots, "pc-resized")
 
@@ -987,10 +987,10 @@ def browser_lesson(page, server_for, shots):
     for kind in ("desktop", "phone"):
         game = open_lesson(page, server_for, "using-a-browser")
         assert game.js("!document.getElementById('device-choice').hidden"), "the lesson says which device it's on"
-        assert game.js("dsGame.kind()") == "desktop", "a computer with a mouse starts on the computer"
+        assert game.js("emberGame.kind()") == "desktop", "a computer with a mouse starts on the computer"
         if kind == "phone":
             game.click("#use-phone")
-            assert game.js("dsGame.kind()") == "phone" and game.js("!document.getElementById('phone-box').hidden"), "the phone, when chosen"
+            assert game.js("emberGame.kind()") == "phone" and game.js("!document.getElementById('phone-box').hidden"), "the phone, when chosen"
             assert game.js("document.getElementById('use-phone').getAttribute('aria-pressed')") == "true"
         shot(page, shots, "browser-learn-%s" % kind)
 
@@ -1016,11 +1016,11 @@ def browser_lesson(page, server_for, shots):
     for kind, box in (("desktop", "#pc"), ("phone", "#phone")):
         game = open_lesson(page, server_for, "using-a-browser")
         game.click("#use-" + kind)
-        game.js("dsGame.device().open('browser', { url: 'https://simple.wikipedia.org/wiki/Sierra_Leone' })")
+        game.js("emberGame.device().open('browser', { url: 'https://simple.wikipedia.org/wiki/Sierra_Leone' })")
         game.wait_for("document.querySelector('%s .egd-web-page h1') !== null" % box, 10)
         bad = []
         for dark in ("false", "true"):
-            game.js("dsGame.device().set('dark', %s)" % dark)
+            game.js("emberGame.device().set('dark', %s)" % dark)
             game.wait_for("document.querySelector('%s .egd-web-page h1') !== null" % box, 10)
             bad += ["%s dark %s: %s" % (kind, dark, b) for b in game.js(CONTRAST)]
             shot(page, shots, "browser-page-%s-dark-%s" % (kind, dark))
@@ -1042,7 +1042,7 @@ def browser_pages(page, server_for, shots):
         with open(os.path.join(ROOT, "tools", "web-pages", lang + ".txt"), encoding="utf-8") as f:
             wanted = [line.strip() for line in f if line.strip() and not line.startswith("#")]
         game = open_lesson(page, server_for, "using-a-browser", lang=lang)
-        missing = [u for u in wanted if not game.js("window.dsWeb.has(%s)" % json.dumps(u))]
+        missing = [u for u in wanted if not game.js("window.emberWeb.has(%s)" % json.dumps(u))]
         assert not missing, "%s: pages not in web/%s: %s" % (lang, lang, missing)
         files = sorted(glob.glob(os.path.join(ROOT, "web", lang, "**", "*.html"), recursive=True))
         bad = game.js("""(async (files) => {
@@ -1055,7 +1055,7 @@ def browser_pages(page, server_for, shots):
           return bad;
         })(%s)""" % json.dumps([os.path.relpath(f, ROOT).replace(os.sep, "/") for f in files]))
         assert not bad, "%s: pages that don't show: %s" % (lang, bad)
-    game.js("dsGame.device().open('browser', { url: 'https://example.org/nowhere' })")
+    game.js("emberGame.device().open('browser', { url: 'https://example.org/nowhere' })")
     assert game.wait_for("document.querySelector('#pc .egd-web-missing') !== null", 5), "a missing page says so"
     shot(page, shots, "browser-missing")
 
@@ -1063,9 +1063,9 @@ def browser_pages(page, server_for, shots):
 def play_through(page, server_for, lesson, kind, nxt, lang=None, pages=4):
     """A lesson done right, start to end: every Learn page's tasks and the check, then 100%."""
     game = open_lesson(page, server_for, lesson, lang=lang)
-    if game.js("dsGame.kind()") != kind:
+    if game.js("emberGame.kind()") != kind:
         game.click("#use-" + kind)
-    assert game.js("dsGame.kind()") == kind, (lesson, game.js("dsGame.kind()"))
+    assert game.js("emberGame.kind()") == kind, (lesson, game.js("emberGame.kind()"))
     assert kolibri_play.do_learn(game) == pages, (lesson, kind)
     game.wait_for(WORK)
     while not game.js(DONE):
@@ -1085,7 +1085,7 @@ def themes_contrast(game, name, then=None):
     for theme in ("light", "dark"):
         for dark in ("false", "true"):
             game.js("document.documentElement.setAttribute('data-theme', %r)" % theme)
-            game.js("dsGame.device().set('dark', %s)" % dark)
+            game.js("emberGame.device().set('dark', %s)" % dark)
             if then:
                 then()
             bad += ["%s, %s page, dark %s: %s" % (name, theme, dark, b) for b in game.js(CONTRAST)]
@@ -1101,8 +1101,8 @@ def typing_lesson(page, server_for, shots):
 
     game = open_lesson(page, server_for, "typing-on-a-phone")
     game.click("#learn-next")
-    game.wait_for("dsGame.page() === 1")
-    state = "dsGame.device().state()"
+    game.wait_for("emberGame.page() === 1")
+    state = "emberGame.device().state()"
     game.tap("reply")
     assert game.js(state + ".keyboard.open"), "the reply box opens the keyboard"
     assert game.js(state + ".keyboard.shift") == "once", "a capital to start"
@@ -1166,7 +1166,7 @@ def settings_lessons(page, server_for, shots):
     play_through(page, server_for, "computer-settings", "desktop", None, lang="fr")
 
     game = open_lesson(page, server_for, "phone-settings")
-    state = "dsGame.device().state()"
+    state = "emberGame.device().state()"
     game.tap("app:settings")
     bad = []
     for name in ("display", "sound", "battery", "accessibility"):
@@ -1189,7 +1189,7 @@ def settings_lessons(page, server_for, shots):
 
     game = open_lesson(page, server_for, "computer-settings")
     game.frame.locator('#pc [data-target="icon:settings"]').dblclick()
-    game.wait_for("!!dsGame.device().state().apps.settings")
+    game.wait_for("!!emberGame.device().state().apps.settings")
     page.mouse.move(0, 0)                           # not hovering over the icon
     bad += themes_contrast(game, "computer settings")
     shot(page, shots, "computer-settings")
@@ -1222,7 +1222,7 @@ def computer_keyboard(page, server_for, shots):
     """The pretend computer's keyboard, with the learner's own: Shift, Caps Lock (the pretend one's), select, copy,
     paste, Undo and Redo; Ctrl+P and the arrow keys; and its own keys, clicked. Every new window stands out."""
     game = open_lesson(page, server_for, "the-keyboard")
-    state = "dsGame.device().state()"
+    state = "emberGame.device().state()"
     note = '#pc [data-target="note-text"]'
     text = state + ".apps.notes.text"
     keys = page.keyboard
@@ -1282,7 +1282,7 @@ def computer_keyboard(page, server_for, shots):
     game.click('#pc [data-target="menu-app:store"]')
     page.mouse.move(0, 0)
     bad += themes_contrast(game, "store")
-    game.js("dsGame.device().open('installer', { program: 'video', extras: ['coupons'] })")
+    game.js("emberGame.device().open('installer', { program: 'video', extras: ['coupons'] })")
     game.click('#pc [data-target="setup-next"]')
     bad += themes_contrast(game, "installer")
     game.click("#skip")
@@ -1328,7 +1328,7 @@ def computer_keyboard(page, server_for, shots):
 def computer_extras(page, server_for, shots):
     """The phone on the desk (its files go when it's unplugged), Alt+Tab, finding words with the learner's own keys,
     windows side by side and their size again after, desktops, and a frozen window. Everything new stands out."""
-    state = "dsGame.device().state()"
+    state = "emberGame.device().state()"
     keys = page.keyboard
 
     def tap(*targets):
@@ -1362,7 +1362,7 @@ def computer_extras(page, server_for, shots):
     assert game.js(state + ".switcher") is None and game.js(state + ".focus") == "notes", "Esc leaves it where it was"
     game.click("#learn-skip")
     game.wait_for(WORK)
-    game.js("dsGame.device().open('browser')")
+    game.js("emberGame.device().open('browser')")
     game.click("#pc .egd-web-page h1")
     keys.press("Control+f")
     keys.type("the")
@@ -1407,7 +1407,7 @@ def search_lesson(page, server_for, shots):
 
     game = open_lesson(page, server_for, "searching")
     game.click("#use-desktop")
-    b = "dsGame.device().state().apps.browser"
+    b = "emberGame.device().state().apps.browser"
 
     def search(words):
         game.frame.locator('#pc [data-target="address"]').fill(words)
@@ -1443,7 +1443,7 @@ def calls_lessons(page, server_for, shots):
         play_through(page, server_for, lesson, "phone", nxt, pages=5)
         play_through(page, server_for, lesson, "phone", None, lang="fr", pages=5)
 
-    state = "dsGame.device().state()"
+    state = "emberGame.device().state()"
     bad = []
     game = open_lesson(page, server_for, "calls-and-messages")
     game.tap("app:phone")
@@ -1509,7 +1509,7 @@ def calls_lessons(page, server_for, shots):
     game = open_lesson(page, server_for, "calls-and-messages")
     for _ in range(4):
         game.click("#learn-next")
-    game.wait_for("dsGame.page() === 4")
+    game.wait_for("emberGame.page() === 4")
     game.tap("lock-emergency")
     assert game.js(state + ".emergency"), "Emergency call opens on the locked phone"
     bad += themes_contrast(game, "emergency call")
@@ -1533,12 +1533,12 @@ def calls_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
-PHONE = "dsGame.device().state()"
+PHONE = "emberGame.device().state()"
 
 
 def fresh_phone(game, scenario):
     """The lesson's phone, started again with a scenario of the test's own."""
-    game.js("dsGame.device().reset(%s)" % json.dumps(scenario))
+    game.js("emberGame.device().reset(%s)" % json.dumps(scenario))
 
 
 def apps_lessons(page, server_for, shots):
@@ -1620,7 +1620,7 @@ def apps_lessons(page, server_for, shots):
     game.tap("store-app:old")
     game.tap("store-update")
     assert game.wait_for(PHONE + ".appState.status === 'installed'", 5), "an update"
-    game.js("dsGame.device().set('data', false)")
+    game.js("emberGame.device().set('data', false)")
     game.tap("store-tab:home")
     game.tap("store-app:mid")
     game.tap("store-install")
@@ -1675,14 +1675,14 @@ def chat_lesson(page, server_for, shots):
     game.tap("chat:ama")
     bad += themes_contrast(game, "a chat")
     shot(page, shots, "phone-chat")
-    game.js("dsGame.device().set('wifi', false)")
+    game.js("emberGame.device().set('wifi', false)")
     game.tap("chat-mic")
     assert game.js(PHONE + ".appState.recording") == "locked", "a tap keeps recording"
     bad += themes_contrast(game, "recording")
     game.tap("voice-send")
     assert game.js(PHONE + ".appState.last.status") == "waiting" and "Waiting" in game.text("#phone .egd-bubble.egd-me:last-child")
     bad += themes_contrast(game, "waiting")
-    game.js("dsGame.device().set('wifi', true)")
+    game.js("emberGame.device().set('wifi', true)")
     assert game.js(PHONE + ".appState.last.status") == "delivered", "it goes once there's the internet"
     game.frame.locator('#phone [data-target="chat-msg:0"]').press("Enter")
     assert game.js(PHONE + ".appState.selected") == 0, "Enter picks a message"
@@ -1795,7 +1795,7 @@ def office_lessons(page, server_for, shots):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
-    wr = "dsGame.device().state().apps.writer"
+    wr = "emberGame.device().state().apps.writer"
     bad = []
     game = open_lesson(page, server_for, "writing-a-document")
     game.frame.locator('#pc [data-target="icon:writer"]').dblclick()
@@ -1831,20 +1831,20 @@ def office_lessons(page, server_for, shots):
     game.click('#pc [data-target="w-file"]')
     game.click('#pc [data-target="w-export"]')
     game.click('#pc [data-target="w-save-ok"]')
-    assert game.js("dsGame.device().state().files.Documents['Hi.pdf'].type") == "pdf", "a PDF in Documents"
+    assert game.js("emberGame.device().state().files.Documents['Hi.pdf'].type") == "pdf", "a PDF in Documents"
     game.click('#pc [data-target="win:writer:close"]')
     # Files opens a PDF in the PDF reader, with the document's words; File > Print opens the print window.
     game.frame.locator('#pc [data-target="icon:files"]').dblclick()
     game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
     game.frame.locator('#pc [data-target="item:Hi.pdf"]').dblclick()
-    game.wait_for("dsGame.device().state().apps.pdf && dsGame.device().state().apps.pdf.path === 'Documents/Hi.pdf'")
+    game.wait_for("emberGame.device().state().apps.pdf && emberGame.device().state().apps.pdf.path === 'Documents/Hi.pdf'")
     assert "Hello" in game.text("#pc .egd-pdf-pages"), game.text("#pc .egd-pdf-pages")
     game.click('#pc [data-target="win:pdf:close"]')
     game.frame.locator('#pc [data-target="item:Hi.docx"]').dblclick()
     game.wait_for(wr + " && " + wr + ".path === 'Documents/Hi.docx'")
     game.click('#pc [data-target="w-file"]')
     game.click('#pc [data-target="w-print"]')
-    assert game.js("dsGame.device().state().print.open"), "File > Print opens the print window"
+    assert game.js("emberGame.device().state().print.open"), "File > Print opens the print window"
     game.click('#pc [data-target="dialog:cancel"]')
 
     # Spelling and Find and replace, in both themes.
@@ -1872,7 +1872,7 @@ def sheets_lessons(page, server_for, shots):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
-    sh = "dsGame.device().state().apps.sheets"
+    sh = "emberGame.device().state().apps.sheets"
     bad = []
     game = open_lesson(page, server_for, "spreadsheet-basics")
     game.frame.locator('#pc [data-target="icon:sheets"]').dblclick()
@@ -1951,13 +1951,13 @@ def software_lessons(page, server_for, shots):
         for kind in ("phone", "desktop"):
             play_through(page, server_for, lesson, kind, nxt)
             play_through(page, server_for, lesson, kind, None, lang="fr")
-    state = "dsGame.device().state()"
+    state = "emberGame.device().state()"
     bad = []
 
     def at(lesson, kind, n):
         """A lesson's page n, on a device."""
         game = open_lesson(page, server_for, lesson)
-        if game.js("dsGame.kind()") != kind:
+        if game.js("emberGame.kind()") != kind:
             game.click("#use-" + kind)
         for _ in range(n - 1):
             game.click("#learn-next")

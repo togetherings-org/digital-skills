@@ -1,7 +1,7 @@
 {
   "format": 1,
   "type": "scored",
-  "id": "org.togetherings.digital-skills",
+  "id": "org.togetherings.ember",
   "version": "0.7.0",
   "languages": [
     "en",

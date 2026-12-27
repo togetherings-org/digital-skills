@@ -36,7 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 WEB = os.path.join(ROOT, "web")
 GENERATOR = "Ember Digital Skills web pages tool"
-USER_AGENT = "EmberDigitalSkills-WebPages/1.0 (https://github.com/togetherings-org/digital-skills)"
+USER_AGENT = "EmberDigitalSkills-WebPages/1.0 (https://github.com/togetherings-org/ember)"
 MAX_PICTURES = 3
 PICTURE_WIDTH = 330            # one of Wikimedia's standard widths (https://w.wiki/GHai)
 
