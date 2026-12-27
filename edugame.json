@@ -90,7 +90,10 @@
         "inside-a-computer": "lesson.inside-a-computer",
         "writing-a-document": "lesson.writing-a-document",
         "formatting-text": "lesson.formatting-text",
-        "checking-a-document": "lesson.checking-a-document"
+        "checking-a-document": "lesson.checking-a-document",
+        "spreadsheet-basics": "lesson.spreadsheet-basics",
+        "formulas": "lesson.formulas",
+        "sorting-and-formatting": "lesson.sorting-and-formatting"
       },
       "total": {
         "label": "all_lessons_board",
@@ -593,6 +596,48 @@
       "description": "lesson.checking-a-document.about",
       "config": {
         "lesson": "checking-a-document",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "spreadsheet-basics",
+      "title": "lesson.spreadsheet-basics",
+      "description": "lesson.spreadsheet-basics.about",
+      "config": {
+        "lesson": "spreadsheet-basics",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "formulas",
+      "title": "lesson.formulas",
+      "description": "lesson.formulas.about",
+      "config": {
+        "lesson": "formulas",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "sorting-and-formatting",
+      "title": "lesson.sorting-and-formatting",
+      "description": "lesson.sorting-and-formatting.about",
+      "config": {
+        "lesson": "sorting-and-formatting",
         "menu": {
           "group": "office"
         }

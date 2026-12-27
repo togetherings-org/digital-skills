@@ -1466,7 +1466,7 @@ def office_lessons(page, server_for, shots):
     """Writing a document, Formatting text, and Checking a document: done right in English and French scores 100%.
     Faya Writer: typing, Ctrl+B, styles, Undo, saving as .docx and .odt (and a name it refuses), opening a document
     from Files, a PDF that opens to read only, Spelling, and Find and replace; it stands out in both themes."""
-    for lesson, nxt, pages in (("writing-a-document", "Formatting text", 4), ("formatting-text", "Checking a document", 4), ("checking-a-document", None, 3)):
+    for lesson, nxt, pages in (("writing-a-document", "Formatting text", 4), ("formatting-text", "Checking a document", 4), ("checking-a-document", "Spreadsheet basics", 3)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -1506,15 +1506,21 @@ def office_lessons(page, server_for, shots):
     game.click('#pc [data-target="w-file"]')
     game.click('#pc [data-target="w-export"]')
     game.click('#pc [data-target="w-save-ok"]')
-    assert game.js("dsGame.device().state().files.Documents['Hi.pdf'].format") == "pdf", "a PDF in Documents"
+    assert game.js("dsGame.device().state().files.Documents['Hi.pdf'].type") == "pdf", "a PDF in Documents"
     game.click('#pc [data-target="win:writer:close"]')
-    # Files opens documents in Faya Writer; a PDF opens to read, not to change.
+    # Files opens a PDF in the PDF reader, with the document's words; File > Print opens the print window.
     game.frame.locator('#pc [data-target="icon:files"]').dblclick()
     game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
     game.frame.locator('#pc [data-target="item:Hi.pdf"]').dblclick()
-    game.wait_for("!!" + wr)
-    assert game.js(wr + ".readOnly") and game.js("document.querySelector('#pc .egd-w-page').getAttribute('contenteditable')") == "false"
-    assert game.js("document.querySelector('#pc [data-target=\"w-bold\"]').disabled"), "nothing to format in a PDF"
+    game.wait_for("dsGame.device().state().apps.pdf && dsGame.device().state().apps.pdf.path === 'Documents/Hi.pdf'")
+    assert "Hello" in game.text("#pc .egd-pdf-pages"), game.text("#pc .egd-pdf-pages")
+    game.click('#pc [data-target="win:pdf:close"]')
+    game.frame.locator('#pc [data-target="item:Hi.docx"]').dblclick()
+    game.wait_for(wr + " && " + wr + ".path === 'Documents/Hi.docx'")
+    game.click('#pc [data-target="w-file"]')
+    game.click('#pc [data-target="w-print"]')
+    assert game.js("dsGame.device().state().print.open"), "File > Print opens the print window"
+    game.click('#pc [data-target="dialog:cancel"]')
 
     # Spelling and Find and replace, in both themes.
     game = open_lesson(page, server_for, "checking-a-document")
@@ -1529,6 +1535,83 @@ def office_lessons(page, server_for, shots):
     assert "2 replaced" in game.text("#pc .egd-w-found"), game.text("#pc .egd-w-found")
     assert "Tuesday" in game.js(wr + ".paragraphs[2].text")
     bad += themes_contrast(game, "find and replace")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def sheets_lessons(page, server_for, shots):
+    """Spreadsheet basics, Formulas, and Sorting and formatting a table: done right in English and French scores
+    100%. Faya Sheets: typing in the formula bar and in a cell, Enter and Tab, the arrow keys, Delete and Undo, a
+    range's sum, formulas and their errors, copy and paste moving a formula's cells, the fill handle, AutoSum, sorting
+    rows together, number formats in each language, and saving; it stands out in both themes."""
+    for lesson, nxt, pages in (("spreadsheet-basics", "Formulas", 4), ("formulas", "Sorting and formatting a table", 4), ("sorting-and-formatting", None, 3)):
+        play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
+        play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
+
+    sh = "dsGame.device().state().apps.sheets"
+    bad = []
+    game = open_lesson(page, server_for, "spreadsheet-basics")
+    game.frame.locator('#pc [data-target="icon:sheets"]').dblclick()
+    game.wait_for("!!" + sh)
+    page.mouse.move(0, 0)
+    game.click('#pc [data-target="cell:A1"]')
+    page.keyboard.type("5")                                   # typing in a cell goes in the formula bar
+    page.keyboard.press("Enter")
+    assert game.js(sh + ".cells.A1.value") == 5 and game.js(sh + ".selected") == "A2", "Enter puts it in and goes down"
+    page.keyboard.type("7")
+    page.keyboard.press("Tab")
+    assert game.js(sh + ".selected") == "B2", "Tab goes right"
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.type("=A1+A2*2")
+    page.keyboard.press("Enter")
+    assert game.js(sh + ".cells.A3.value") == 19, "* before +"
+    game.click('#pc [data-target="cell:A3"]')
+    page.keyboard.press("Control+c")
+    game.click('#pc [data-target="cell:B3"]')
+    page.keyboard.press("Control+v")
+    assert game.js(sh + ".cells.B3.raw") == "=B1+B2*2", "pasting moves a formula's cells"
+    game.click('#pc [data-target="cell:C1"]')
+    page.keyboard.type("=1/0")
+    page.keyboard.press("Enter")
+    assert game.text('#pc [data-target="cell:C1"]') == "#DIV/0!"
+    game.click('#pc [data-target="cell:C2"]')
+    page.keyboard.type("=SUMM(A1:A2)")
+    page.keyboard.press("Enter")
+    assert game.text('#pc [data-target="cell:C2"]') == "#NAME?"
+    page.keyboard.press("ArrowUp")
+    page.keyboard.press("Delete")
+    assert not game.js(sh + ".cells.C2"), "Delete empties it"
+    page.keyboard.press("Control+z")
+    assert game.js(sh + ".cells.C2.raw") == "=SUMM(A1:A2)", "Undo brings it back"
+    game.click('#pc [data-target="cell:A1"]')
+    game.frame.locator('#pc [data-target="cell:A1"]').click(modifiers=["Shift"])
+    game.frame.locator('#pc [data-target="cell:A3"]').click(modifiers=["Shift"])
+    assert game.js(sh + ".range") == "A1:A3" and game.js(sh + ".stats.sum") == 31, game.js(sh + ".stats")
+    bad += themes_contrast(game, "sheets")
+    shot(page, shots, "sheets")
+    for m in ("file", "format"):
+        game.click('#pc [data-target="s-%s"]' % m)
+        bad += themes_contrast(game, "sheets %s menu" % m)
+        game.click('#pc [data-target="s-%s"]' % m)
+    game.click('#pc [data-target="s-file"]')
+    game.click('#pc [data-target="s-save"]')
+    game.frame.locator('#pc [data-target="s-save-name"]').fill("Marks")
+    bad += themes_contrast(game, "sheets save")
+    game.click('#pc [data-target="s-save-ok"]')
+    assert game.js(sh + ".path") == "Documents/Marks.ods", "an .ods to start with"
+    game.click('#pc [data-target="win:sheets:close"]')
+    game.frame.locator('#pc [data-target="icon:files"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Marks.ods"]').dblclick()
+    game.wait_for("!!" + sh)
+    assert game.js(sh + ".cells.A3.value") == 19, "Files opens it in Faya Sheets"
+
+    # Number formats in French: a comma for decimals, and the kola after the number.
+    game = open_lesson(page, server_for, "sorting-and-formatting", lang="fr")
+    game.frame.locator('#pc [data-target="cell:B3"]').click()
+    game.click('#pc [data-target="s-format"]')
+    game.click('#pc [data-target="s-format:money"]')
+    assert game.text('#pc [data-target="cell:B3"]') == "12,00 KL", game.text('#pc [data-target="cell:B3"]')
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
@@ -1565,7 +1648,8 @@ def check_menu(page, shots):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
             assert name in lessons[4], lessons[4]
-        for name in ("Writing a document", "Formatting text", "Checking a document"):
+        for name in ("Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
+                     "Sorting and formatting a table"):
             assert name in lessons[5], lessons[5]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
@@ -1624,6 +1708,7 @@ def main():
                 ("search", lambda: search_lesson(page, server_for, shots)),
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
                 ("office", lambda: office_lessons(page, server_for, shots)),
+                ("sheets", lambda: sheets_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
@@ -1638,6 +1723,7 @@ def main():
                 ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
                 ("play-steps-codes", lambda: testing.play_steps(page, server_for("short-codes"), ROOT, shots=shots)),
                 ("play-steps-office", lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
+                ("play-steps-sheets", lambda: testing.play_steps(page, server_for("formulas"), ROOT, shots=shots)),
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):

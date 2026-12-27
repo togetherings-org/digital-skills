@@ -7,9 +7,10 @@
   text), the text size (10 to 36 points), Bold, Italic, Underline, the text colour, Align (left, centre, right),
   bulleted and numbered lists, Spelling, and Find and replace. Under the page: how many words.
 
-  Files: a document is { type: "doc", format: "odt" | "docx" | "pdf", html, text } in the computer's files (saved in
-  Documents, its name ending .odt, .docx or .pdf). Files opens a document that has a format here; a PDF opens to read,
-  not to change. pc.open("writer", { path: "Documents/Letter.docx" }), or { html } for a new document with text in it.
+  Files: a document is { type: "doc", format: "odt" | "docx", html, text } in the computer's files (saved in Documents,
+  its name ending .odt or .docx). Files opens it here. Export as PDF saves { type: "pdf", pages }, which the PDF reader
+  opens (apps/desktop-print.js); File › Print and Ctrl+P print it there too (printable()). An old { format: "pdf" }
+  document still opens here, to read, not to change. pc.open("writer", { path: "Documents/Letter.docx" }), or { html } for a new document with text in it.
   scenario.writer = { fixes: { "recieve": "receive" } }: the words Spelling doesn't know, and what it suggests.
 
   Events: writer.change (after typing or formatting), writer.format {what, value}, writer.undo, writer.redo,
@@ -47,7 +48,7 @@
   function words(text) { var m = String(text).trim().match(/\S+/g); return m ? m.length : 0; }
 
   D.registerDesktopApp({
-    id: "writer", name: "devices.app.writer", icon: "file", color: "#1a56db", width: 640, height: 470,
+    id: "writer", name: "devices.app.writer", icon: "file", color: "#1a56db", width: 640, height: 470, formats: ["odt", "docx"],
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, fs = ctx.fs;
       var path = null, format = null, saved = "", readOnly = false, menu = null, panel = null, ignored = [], saveAs = null, lastSel = "";
@@ -121,6 +122,7 @@
           list2.appendChild(item("w-save", w("save"), function () { save(false); }));
           list2.appendChild(item("w-save-as", w("save_as"), function () { save(true); }));
           list2.appendChild(item("w-export", w("export_pdf"), function () { startSave("pdf"); }));
+          if (ctx.print) list2.appendChild(item("w-print", t("devices.print.print"), function () { ctx.print.open(printable()); }));
         } else if (menu === "style") {
           ["title", "heading", "normal"].forEach(function (s) { list2.appendChild(item("w-style:" + s, w("style_" + s), function () { setStyle(s); }, f.style === s)); });
         } else if (menu === "size") {
@@ -425,8 +427,19 @@
         panel = null; saveAs = null; drawPanel();
         write("Documents", full, f, true);
       }
+      // What printing and a PDF get: the words, a page at a time (about 1,200 letters a page, whole paragraphs).
+      function pages() {
+        var out = [""];
+        paragraphs().forEach(function (p) {
+          if (out[out.length - 1].length + p.text.length > 1200 && out[out.length - 1]) out.push("");
+          out[out.length - 1] += (out[out.length - 1] ? "\n" : "") + p.text;
+        });
+        return out;
+      }
+      function printable() { return { name: path ? fs.base(path) : name(), pages: pages() }; }
       function write(folder, fname, f, as) {
-        var p = fs.put(folder, fname, { type: "doc", format: f, html: page.innerHTML, text: text() });
+        var p = f === "pdf" ? fs.put(folder, fname, { type: "pdf", pages: pages() })      // a PDF opens in the PDF reader
+                            : fs.put(folder, fname, { type: "doc", format: f, html: page.innerHTML, text: text() });
         if (f !== "pdf") { path = p; format = f; saved = page.innerHTML; }
         ctx.say(w(f === "pdf" ? "exported" : "saved", { name: fname }));
         ctx.emit("writer.save", { path: p, format: f, name: fname, as: as });
@@ -445,6 +458,7 @@
         el: el,
         show: function (a) { if (a && a.path && a.path !== path) load(a.path); },
         title: function () { return (dirty() ? "• " : "") + name() + " – " + t("devices.app.writer"); },
+        printable: printable,
         redraw: function () { drawTools(); drawPanel(); },
         close: function () {
           if (!dirty()) return true;
