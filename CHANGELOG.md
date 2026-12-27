@@ -66,6 +66,13 @@
   unit's review: a program that doesn't respond, a lost window, Caps Lock, no sound, no Wi-Fi, a loose USB drive, a file
   with no program, and restarting), and two optional lessons: **Keyboard shortcuts** (Alt+Tab, the desktop, finding
   words, tabs, and page size) and **More with windows** (side by side, and more than one desktop).
+- A new unit, **Office programs**, with pretend office apps (decided 2026-12-26). First, three Documents lessons in
+  Faya Writer, a pretend word processor: **Writing a document** (typing, paragraphs, selecting and changing text,
+  Undo, saving as .odt or .docx, opening a document again), **Formatting text** (bold and italic, Title and Heading
+  styles, centring, size, colour, and lists), and **Checking a document** (Spelling, find and replace, and a PDF to
+  share). Inside a computer now leads to Writing a document.
+- The course plan: Office programs uses pretend apps (real LibreOffice may come later), and installing and sharing
+  apps stay in Phones.
 
 ## 0.6.0
 

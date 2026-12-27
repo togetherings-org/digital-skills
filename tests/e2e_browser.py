@@ -817,7 +817,7 @@ def hardware_lessons(page, server_for, shots):
     a tap and then its place as well as by dragging; a wrong place says why, and nothing moves; a place with something
     in it gives it back. The bench and its words stand out in both themes."""
     for lesson, nxt in (("setting-up-a-computer", "Phone chargers, cables, and slots"), ("phone-chargers-cables-and-slots", "Power and plugs"),
-                        ("power-and-plugs", "Inside a computer"), ("inside-a-computer", None)):
+                        ("power-and-plugs", "Inside a computer"), ("inside-a-computer", "Writing a document")):
         game = open_lesson(page, server_for, lesson)
         assert game.js("dsGame.kind()") == "bench"
 
@@ -1462,6 +1462,76 @@ def calls_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def office_lessons(page, server_for, shots):
+    """Writing a document, Formatting text, and Checking a document: done right in English and French scores 100%.
+    Faya Writer: typing, Ctrl+B, styles, Undo, saving as .docx and .odt (and a name it refuses), opening a document
+    from Files, a PDF that opens to read only, Spelling, and Find and replace; it stands out in both themes."""
+    for lesson, nxt, pages in (("writing-a-document", "Formatting text", 4), ("formatting-text", "Checking a document", 4), ("checking-a-document", None, 3)):
+        play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
+        play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
+
+    wr = "dsGame.device().state().apps.writer"
+    bad = []
+    game = open_lesson(page, server_for, "writing-a-document")
+    game.frame.locator('#pc [data-target="icon:writer"]').dblclick()
+    game.wait_for("!!" + wr)
+    page.mouse.move(0, 0)
+    pg = game.frame.locator('#pc [data-target="w-page"]')
+    pg.click()
+    page.keyboard.type("Hello")
+    page.keyboard.press("Control+a")
+    page.keyboard.press("Control+b")
+    assert game.js(wr + ".paragraphs[0].bold"), "Ctrl+B makes it bold"
+    page.keyboard.press("Control+z")
+    assert not game.js(wr + ".paragraphs[0].bold"), "Ctrl+Z takes it back"
+    assert game.js(wr + ".words") == 1 and "Words: 1" in game.text('#pc [data-target="w-words"]')
+    bad += themes_contrast(game, "writer")
+    for m in ("file", "style", "size", "color"):
+        game.click('#pc [data-target="w-%s"]' % m)
+        assert game.js(wr + ".menu") == m
+        bad += themes_contrast(game, "writer %s menu" % m)
+        game.click('#pc [data-target="w-%s"]' % m)
+    game.click('#pc [data-target="w-file"]')
+    game.click('#pc [data-target="w-save"]')
+    assert game.js(wr + ".panel") == "save", "a new document asks for a name"
+    bad += themes_contrast(game, "save panel")
+    shot(page, shots, "writer-save")
+    game.click('#pc [data-target="w-save-ok"]')
+    assert game.js(wr + ".panel") == "save" and "name" in game.text("#pc .egd-w-panel").lower(), "no name: it says so"
+    game.frame.locator('#pc [data-target="w-save-name"]').fill("Hi")
+    game.click('#pc [data-target="w-type:docx"]')
+    game.click('#pc [data-target="w-save-ok"]')
+    assert game.js(wr + ".path") == "Documents/Hi.docx" and not game.js(wr + ".dirty")
+    assert "Hi.docx" in game.text("#pc .egd-pc-title-text"), game.text("#pc .egd-pc-title-text")
+    game.click('#pc [data-target="w-file"]')
+    game.click('#pc [data-target="w-export"]')
+    game.click('#pc [data-target="w-save-ok"]')
+    assert game.js("dsGame.device().state().files.Documents['Hi.pdf'].format") == "pdf", "a PDF in Documents"
+    game.click('#pc [data-target="win:writer:close"]')
+    # Files opens documents in Faya Writer; a PDF opens to read, not to change.
+    game.frame.locator('#pc [data-target="icon:files"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Hi.pdf"]').dblclick()
+    game.wait_for("!!" + wr)
+    assert game.js(wr + ".readOnly") and game.js("document.querySelector('#pc .egd-w-page').getAttribute('contenteditable')") == "false"
+    assert game.js("document.querySelector('#pc [data-target=\"w-bold\"]').disabled"), "nothing to format in a PDF"
+
+    # Spelling and Find and replace, in both themes.
+    game = open_lesson(page, server_for, "checking-a-document")
+    game.click('#pc [data-target="w-spelling"]')
+    assert game.js(wr + ".spelling.word") == "recieve"
+    bad += themes_contrast(game, "spelling")
+    shot(page, shots, "writer-spelling")
+    game.click('#pc [data-target="w-find"]')
+    game.frame.locator('#pc [data-target="w-find-text"]').fill("monday")
+    game.frame.locator('#pc [data-target="w-replace-text"]').fill("Tuesday")
+    game.click('#pc [data-target="w-replace-all"]')
+    assert "2 replaced" in game.text("#pc .egd-w-found"), game.text("#pc .egd-w-found")
+    assert "Tuesday" in game.js(wr + ".paragraphs[2].text")
+    bad += themes_contrast(game, "find and replace")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -1482,7 +1552,7 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards[:5] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware"], cards
+        assert cards[:6] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware", "Office programs"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
                      "Files on a phone", "Storage and SD cards", "Calls and messages", "Short codes", "Useful codes"):
@@ -1495,6 +1565,8 @@ def check_menu(page, shots):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
             assert name in lessons[4], lessons[4]
+        for name in ("Writing a document", "Formatting text", "Checking a document"):
+            assert name in lessons[5], lessons[5]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
     finally:
@@ -1551,6 +1623,7 @@ def main():
                 ("computer-extras", lambda: computer_extras(page, server_for, shots)),
                 ("search", lambda: search_lesson(page, server_for, shots)),
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
+                ("office", lambda: office_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
@@ -1564,6 +1637,7 @@ def main():
                 ("play-steps-typing", lambda: testing.play_steps(page, server_for("typing-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
                 ("play-steps-codes", lambda: testing.play_steps(page, server_for("short-codes"), ROOT, shots=shots)),
+                ("play-steps-office", lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):

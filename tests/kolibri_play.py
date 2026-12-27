@@ -66,6 +66,41 @@ def act(game, h):
         target.fill(h["text"])
         if h.get("enter"):
             target.press("Enter")
+    elif action == "select":                 # an editable page: select a piece of its text (as a drag would)
+        target.evaluate("""(el, h) => {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, nodes = [], all = "";
+          while ((n = w.nextNode())) { nodes.push([n, all.length]); all += n.nodeValue; }
+          var from = all.indexOf(h.text), to = from + h.text.length;
+          if (h.until) to = all.indexOf(h.until, from) + h.until.length;   // from one piece of text to the end of another
+          function at(i, end) { for (var k = 0; k < nodes.length; k++) { var len = nodes[k][0].nodeValue.length;
+            if (i < nodes[k][1] + len || (end && i === nodes[k][1] + len)) return [nodes[k][0], i - nodes[k][1]]; }
+            var last = nodes[nodes.length - 1]; return [last[0], last[0].nodeValue.length]; }
+          el.focus();
+          var a = at(from, false), b = at(to, true), r = document.createRange();
+          r.setStart(a[0], a[1]); r.setEnd(b[0], b[1]);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        }""", h)
+        game.page.wait_for_timeout(60)
+    elif action == "keys":                   # an editable page: type with the keyboard (at the end, or over everything)
+        target.evaluate("""(el, h) => {
+          el.focus();
+          if (!h.at && !h.clear) return;
+          var r = document.createRange(); r.selectNodeContents(el);
+          if (h.at === "end") {                 // after the last letter, inside the last paragraph
+            var n = el; while (n.lastChild) n = n.lastChild;
+            if (n.nodeType === 3) r.setStart(n, n.nodeValue.length);
+            else if (n.parentNode && n.nodeName === "BR") r.setStartBefore(n);
+            r.collapse(true);
+          }
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        }""", h)
+        if h.get("key"):
+            game.page.keyboard.press(h["key"])
+        for i, line in enumerate((h.get("text") or "").split("\n")):
+            if i:
+                game.page.keyboard.press("Enter")
+            if line:
+                game.page.keyboard.type(line)
     elif action == "drag":
         if h.get("to"):                      # both ends in view: the place, then the thing below it
             game.frame.locator(h["to"]).first.evaluate("el => el.scrollIntoView({ block: 'center' })")

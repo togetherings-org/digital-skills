@@ -22,6 +22,7 @@ we'd like to fix it.
 - **Text size:** text is sized in `rem`.
 - **Motion:** movement stops when the device asks for less motion.
 - **Show me:** every task has a hint that shows what to do.
+- **Faya Writer** (Office programs): its page is a real editable text box, so the keyboard works as in any word processor (arrows, Shift to select, Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+Z, Ctrl+S), and every toolbar button has a name.
 - **No time limits:** nothing in a lesson is timed. Real code menus (like `*555#`) close after a short while, and the lessons say so, but the pretend phone's menus wait as long as the learner needs.
 - **Not by colour alone:** missed calls are red in Recents and also say "Missed"; the call buttons have names (Answer, Decline, End call) as well as their green and red.
 

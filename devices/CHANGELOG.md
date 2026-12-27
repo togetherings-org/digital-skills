@@ -81,6 +81,14 @@
 - Messages at the bottom right of the computer (`ctx.toast`), and dialogs with a name, lines, a warning, or a body.
 - Icons: desktops, keyboard, power, sign_out, shield, printer, pdf, setup, brush, calc_sheet, coupon, rocket, private.
 
+- **Faya Writer** (devices/apps/desktop-writer.js), a pretend word processor for the computer: a real editable page,
+  File (New, Open, Save, Save as, Export as PDF), Undo and Redo, paragraph styles, text size in points, Bold, Italic,
+  Underline, text colour, alignment, lists, Spelling (`scenario.writer.fixes`), Find and replace, and a word count.
+  Documents are `{ type: "doc", format: "odt" | "docx" | "pdf", html, text }`; Files opens them in Faya Writer (a
+  PDF to read only). `state().apps.writer.paragraphs` describes each paragraph for lessons to check.
+- The computer's files: `fs.put(folder, name, item)` saves any file.
+- Icons: w_undo, w_redo, w_align_left, w_align_center, w_align_right, w_bullets, w_numbers, w_spelling, w_find.
+
 ## 0.5.0
 
 - The phone's About phone shows the Android version and the maker's look (scenario `android`, `makerLook`), like a

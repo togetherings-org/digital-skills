@@ -230,6 +230,7 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/desktop.js"></script>
 <script src="devices/apps/desktop-files.js"></script>   <!-- Files and the Bin -->
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
+<script src="devices/apps/desktop-writer.js"></script>  <!-- Faya Writer, a word processor -->
 <script src="devices/web.js"></script>                  <!-- before the browser -->
 <script src="devices/search.js"></script>               <!-- Faya Search -->
 <script src="devices/apps/desktop-browser.js"></script> <!-- the web browser -->
@@ -282,6 +283,21 @@ Sound (volume and mute; the taskbar's sound button opens them too), Power (scree
 Accessibility (a screen reader, which shows what it would say in a bar at the bottom and sends `reader.say`
 `{text}`; a magnifier that follows the pointer; high contrast). Targets `slider:<setting>`, `choice:<setting>:<value>`,
 `toggle:<setting>`, `sound-button`; `state().soundPanel`.
+
+### Faya Writer (a word processor)
+
+`devices/apps/desktop-writer.js` is a pretend word processor: a real editable page (so the keyboard, selecting,
+Ctrl+B, Ctrl+Z and the rest work as everywhere), with File (New, Open, Save, Save as, Export as PDF), Undo, Redo,
+paragraph styles (Title, Heading, Normal text), text size in points, Bold, Italic, Underline, text colour, alignment,
+bulleted and numbered lists, Spelling, Find and replace, and a word count. A document is
+`{ type: "doc", format: "odt" | "docx" | "pdf", html, text }`, saved in Documents with its type at the end of its
+name; Files opens a document that has a format in Faya Writer, a PDF to read only. `pc.open("writer", { path })`, or
+`{ html }` for a new document with something in it. `scenario.writer.fixes` (`{ "recieve": "receive" }`) is what
+Spelling finds and suggests. `state().apps.writer.paragraphs` gives each paragraph's style, list, alignment, text,
+and format (bold, italic, underline when all its letters are; `marks` for the letters that are), for lessons to
+check. Events: `writer.change`, `writer.format` `{what, value}`, `writer.save` `{path, format, name, as}`,
+`writer.open`, `writer.spell`, `writer.replace` `{find, with, count}`. The header of desktop-writer.js lists its
+targets. `fs.put(folder, name, item)` saves any file.
 
 ### State and events
 
