@@ -9,6 +9,8 @@
   signed in. Private windows (the menu's New private window) have their own signing in, forgotten when they close.
   Their events: site.signin {host, private}, site.signout {host}, site.refused {host}, password.save {host, saved};
   targets browser-menu, ctx:private, page:<data-id or name>, save-password:yes, save-password:no.
+  Shortcuts, with the pretend keyboard: Ctrl+T, W, Shift+T (reopen), F, L, R, +, -, and 0. Their events: page.find {text,
+  count, at}, tab.reopen {url}, page.zoom {zoom}; targets find-text, find-next, find-close, ctx:find.
   Events: page.open {url, tab, found, from: "link" | "address" | "back" | "forward" | "reload" | "home" | "new-tab" |
   "setup"}, link.tap {url, newTab}, tab.new {tab, from}, tab.switch {tab}, tab.close {tab}, page.button {url, id, filled}.
 */
@@ -82,11 +84,72 @@
         var tb = tab();
         return tb.url && shownPage ? { name: tb.title, pages: [shownPage.body.textContent.replace(/\s+/g, " ").trim().slice(0, 420)] } : null;
       }
+      // Find on the page (Ctrl+F): marks every place the words are, and moves from one to the next.
+      var findBar = h("div", { "class": "egd-web-offer egd-web-find", role: "search", hidden: true }), found = null, closed = [], zoom = 100;
+      el.insertBefore(findBar, view);
+      function unmark() {
+        Array.prototype.forEach.call(view.querySelectorAll("mark.egd-found"), function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+      }
+      function find(text, move) {
+        var marks = [];
+        if (!move || !found || found.text !== text) {
+          unmark();
+          found = { text: text, count: 0, at: 0 };
+          var low = text.toLowerCase(), walk = document.createTreeWalker(view, NodeFilter.SHOW_TEXT, null, false), nodes = [];
+          while (walk.nextNode()) nodes.push(walk.currentNode);
+          if (low) nodes.forEach(function (n) {
+            for (var i; (i = n.nodeValue.toLowerCase().indexOf(low)) >= 0;) {
+              var hit = n.splitText(i); n = hit.splitText(low.length);
+              var m = h("mark", { "class": "egd-found" }); hit.parentNode.replaceChild(m, hit); m.appendChild(hit);
+            }
+          });
+        } else found.at = (found.at + 1) % Math.max(1, found.count);
+        marks = view.querySelectorAll("mark.egd-found");
+        found.count = marks.length;
+        Array.prototype.forEach.call(marks, function (m, i) { m.classList.toggle("egd-here", i === found.at); });
+        if (marks[found.at]) view.scrollTop += marks[found.at].getBoundingClientRect().top - view.getBoundingClientRect().top - view.clientHeight / 3;
+        findBar.querySelector(".egd-find-count").textContent = !text ? "" : found.count ? t("devices.browser.find_at", { n: found.at + 1, total: found.count }) : t("devices.browser.find_none");
+        ctx.emit("page.find", { text: text, count: found.count, at: found.at + 1 });
+      }
+      function openFind() {
+        if (findBar.hidden) {
+          findBar.hidden = false; findBar.innerHTML = "";
+          var input = h("input", { type: "text", "class": "egd-pc-input", "data-target": "find-text", "aria-label": t("devices.browser.find"), placeholder: t("devices.browser.find"), autocomplete: "off" });
+          input.addEventListener("input", function () { find(input.value); });
+          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); find(input.value, true); } if (e.key === "Escape") { e.preventDefault(); closeFind(); } });
+          [input, h("span", { "class": "egd-find-count", role: "status" }),
+           h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "find-next", text: t("devices.setup.next"), onclick: function () { find(input.value, true); } }),
+           h("button", { type: "button", "class": "egd-tool", "data-target": "find-close", "aria-label": t("devices.pc.close"), html: ctx.icon("close"), onclick: closeFind })].forEach(function (x) { findBar.appendChild(x); });
+          ctx.emit("page.find_open");
+        }
+        findBar.querySelector("input").focus();
+      }
+      function closeFind() { unmark(); found = null; findBar.hidden = true; findBar.innerHTML = ""; }
+      function zoomTo(z) { zoom = Math.min(200, Math.max(50, z)); view.style.zoom = zoom / 100; ctx.toast({ name: "zoom", icon: "text_size", text: t("devices.browser.zoom", { n: zoom }) }); ctx.emit("page.zoom", { zoom: zoom }); }
+      function reopen() { if (closed.length) { var url = closed.pop(); newTab(url, "reopen"); ctx.emit("tab.reopen", { url: url }); } }
+      // The browser's shortcuts, on the pretend keyboard (a real browser keeps some of these for itself).
+      function shortcuts(e, ctrl, k) {
+        if (k === "F5") { if (tab().url) show(active, "reload"); return true; }
+        if (!ctrl || e.altKey) return false;
+        if (e.shiftKey && k === "t") reopen();
+        else if (e.shiftKey && k === "n") ctx.open("browser-private", null, "browser");
+        else if (k === "t") newTab(null, "keys");
+        else if (k === "w") closeTab(active);
+        else if (k === "f") openFind();
+        else if (k === "l") el.querySelector(".egd-addr-field").focus();
+        else if (k === "r") { if (tab().url) show(active, "reload"); }
+        else if (k === "+" || k === "=") zoomTo(zoom + 25);
+        else if (k === "-") zoomTo(zoom - 25);
+        else if (k === "0" || k === "à") zoomTo(100);
+        else return false;
+        return true;
+      }
       function openMenu(e) {
         e.stopPropagation();
         var r = e.currentTarget.getBoundingClientRect(), items = [
           { label: t("devices.browser.new_tab"), target: "ctx:tab", run: function () { newTab(null, "menu"); } },
-          { label: t("devices.browser.new_private"), target: "ctx:private", run: function () { ctx.open("browser-private", null, "browser"); } }];
+          { label: t("devices.browser.new_private"), target: "ctx:private", run: function () { ctx.open("browser-private", null, "browser"); } }, "-",
+          { label: t("devices.browser.find"), target: "ctx:find", run: openFind }];
         if (ctx.print && ctx.print.on()) items.push("-", { label: t("devices.print.print"), target: "ctx:print", run: function () { ctx.print.open(printable()); } });
         ctx.menu(r.left, r.bottom, "browser", items);
       }
@@ -189,6 +252,7 @@
       }
 
       function drawPage(p, url) {
+        if (found) closeFind();
         view.innerHTML = "";
         view.appendChild(p.body);
         wire(p.body, url);
@@ -298,6 +362,7 @@
         ctx.render();
       }
       function closeTab(i) {
+        if (tabs[i] && tabs[i].url) closed.push(tabs[i].url);
         tabs.splice(i, 1);
         if (!tabs.length) { tabs.push({ history: [], index: -1, title: "", url: null }); ctx.emit("tab.close", { tab: i }); ctx.closeMe(); return; }
         if (active >= tabs.length || i < active) active = Math.max(0, active - 1);
@@ -312,16 +377,19 @@
         if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); forward(); }
       });
 
-      newTab(args && args.url || (priv ? null : data.start || data.home) || null, "setup");
+      // args.tabs: the tabs open at first; args.closed: tabs closed a moment ago (Ctrl+Shift+T brings them back).
+      if (args && args.closed) closed = args.closed.slice();
+      if (args && args.tabs) args.tabs.forEach(function (u) { newTab(u, "setup"); });
+      else newTab(args && args.url || (priv ? null : data.start || data.home) || null, "setup");
       return {
-        el: el, printable: printable,
+        el: el, printable: printable, keys: shortcuts,
         show: function (a) { if (a && a.url) go(a.url, "setup"); },
         title: function () { return tab().title + " – " + t(priv ? "devices.app.browser_private" : "devices.app.browser"); },
         redraw: function () { draw(); if (tab().url) show(active, "switch"); },
         state: function () {
           var tb = tab();
           return { tabs: tabs.map(function (x) { return { url: x.url, title: x.title }; }), active: active, url: tb.url,
-                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60), offer: offer, "private": !!priv,
+                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60), offer: offer, "private": !!priv, find: found ? { text: found.text, count: found.count } : null, finding: !findBar.hidden, zoom: zoom, closed: closed.length,
                    filled: Array.prototype.filter.call(view.querySelectorAll("[data-form] input"), function (i) { return i.value !== ""; }).map(function (i) { return i.name; }) };
         }
       };

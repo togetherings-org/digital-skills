@@ -1137,10 +1137,12 @@ def settings_lessons(page, server_for, shots):
 
 
 def computers_lessons(page, server_for, shots):
-    """The keyboard, Installing programs, Shared computers, and Printing and PDFs: done right in English and French
-    scores 100%."""
+    """The keyboard, and the lessons from Installing programs to Fixing problems on a computer: done right in English
+    and French scores 100%. An optional lesson is never the next one."""
     for lesson, nxt, pages in (("the-keyboard", "Computer settings", 6), ("installing-programs", "Shared computers", 5),
-                               ("shared-computers", "Printing and PDFs", 5), ("printing-and-pdfs", "Using a browser", 4)):
+                               ("shared-computers", "Printing and PDFs", 5), ("printing-and-pdfs", "Phone and computer together", 4),
+                               ("phone-and-computer-together", "Fixing problems on a computer", 4), ("keyboard-shortcuts", "Fixing problems on a computer", 5),
+                               ("more-with-windows", "Fixing problems on a computer", 3), ("fixing-problems-on-a-computer", "Using a browser", 5)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -1249,6 +1251,78 @@ def computer_keyboard(page, server_for, shots):
     assert game.js(state + ".apps['browser-private'].offer") is None, "a private window doesn't offer to save the password"
     page.mouse.move(0, 0)
     bad += themes_contrast(game, "private window")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def computer_extras(page, server_for, shots):
+    """The phone on the desk (its files go when it's unplugged), Alt+Tab, finding words with the learner's own keys,
+    windows side by side and their size again after, desktops, and a frozen window. Everything new stands out."""
+    state = "dsGame.device().state()"
+    keys = page.keyboard
+
+    def tap(*targets):
+        for x in targets:
+            game.click('#pc [data-target="%s"]' % x)
+
+    def app(s):
+        return game.js("%s.windows.filter(function (w) { return w.app === '%s'; })[0]" % (state, s))
+    game = open_lesson(page, server_for, "phone-and-computer-together")
+    game.click("#learn-skip")
+    game.wait_for(WORK)
+    game.click("#skip")
+    tap("phone:plug", "phone:notice")
+    bad = themes_contrast(game, "phone, USB choices")
+    tap("phone:files")
+    game.frame.locator('#pc [data-target="icon:files"]').dblclick()
+    tap("place:phone")
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "phone in Files")
+    shot(page, shots, "computer-phone")
+    tap("phone:unplug")
+    assert game.js(state + ".apps.files.place") == "", "unplugged, Files goes back Home"
+    assert game.js(state + ".files['@phone'] === undefined"), "and the phone's files are gone"
+
+    game = open_lesson(page, server_for, "keyboard-shortcuts")
+    tap("key:Alt", "key:Tab")
+    assert game.js(state + ".switcher") == "files", "Alt+Tab marks the window before"
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "Alt+Tab")
+    tap("key:Escape")
+    assert game.js(state + ".switcher") is None and game.js(state + ".focus") == "notes", "Esc leaves it where it was"
+    game.click("#learn-skip")
+    game.wait_for(WORK)
+    game.js("dsGame.device().open('browser')")
+    game.click("#pc .egd-web-page h1")
+    keys.press("Control+f")
+    keys.type("the")
+    assert game.js(state + ".apps.browser.find.count") > 5, game.js(state + ".apps.browser.find")
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "find on the page")
+    shot(page, shots, "computer-find")
+    before = game.js("document.querySelector('#pc .egd-web-page').textContent")
+    keys.press("Escape")
+    assert game.js("document.querySelectorAll('#pc mark').length") == 0, "Esc takes the marks away"
+    assert game.js("document.querySelector('#pc .egd-web-page').textContent") == before, "and the page is as it was"
+
+    game = open_lesson(page, server_for, "more-with-windows")
+    size = app("notes")["w"]
+    kolibri_play.act(game, json.dumps({"action": "drag", "sel": '#pc [data-target="win:notes:title"]', "to": '#pc [data-target="edge:left"]'}))
+    assert app("notes")["snap"] == "left", app("notes")
+    kolibri_play.act(game, json.dumps({"action": "drag", "sel": '#pc [data-target="win:notes:title"]', "by": [60, 60]}))
+    assert app("notes")["snap"] is None and app("notes")["w"] == size, app("notes")
+    tap("desktops", "desktop-new")
+    assert game.js(state + ".desktops.at") == 1 and game.js(state + ".focus") is None, "a new desktop is empty"
+    tap("desktops")
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "desktops")
+    shot(page, shots, "computer-desktops")
+
+    game = open_lesson(page, server_for, "fixing-problems-on-a-computer")
+    tap("win:notes:close")
+    assert game.js(state + ".dialogName") == "frozen"
+    tap("dialog:wait")
+    assert app("notes")["frozen"], "waiting doesn't help"
+    bad += themes_contrast(game, "frozen window")
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
@@ -1414,7 +1488,8 @@ def check_menu(page, shots):
                      "Files on a phone", "Storage and SD cards", "Calls and messages", "Short codes", "Useful codes"):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
-                     "Drives and file paths", "The keyboard", "Installing programs", "Shared computers", "Printing and PDFs"):
+                     "Drives and file paths", "The keyboard", "Installing programs", "Shared computers", "Printing and PDFs",
+                     "Phone and computer together", "Keyboard shortcuts", "More with windows", "Fixing problems on a computer"):
             assert name in lessons[1], lessons[1]
         for name in ("Using a browser", "Networks", "Data: sizes and speeds", "Searching"):
             assert name in lessons[2], lessons[2]
@@ -1473,6 +1548,7 @@ def main():
                 ("settings", lambda: settings_lessons(page, server_for, shots)),
                 ("computers", lambda: computers_lessons(page, server_for, shots)),
                 ("computer-keyboard", lambda: computer_keyboard(page, server_for, shots)),
+                ("computer-extras", lambda: computer_extras(page, server_for, shots)),
                 ("search", lambda: search_lesson(page, server_for, shots)),
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),

@@ -33,6 +33,7 @@
       function placeName(p) {
         for (var i = 0; i < PLACES.length; i++) if (PLACES[i][0] === p) return t(PLACES[i][2]);
         if (p === "@usb" && fs.usb()) return fs.usb().name;
+        if (p === "@phone" && fs.phone()) return fs.phone().name;
         return fs.base(p);
       }
       // Paths in the learner's language: Home's own folders have their names in it, as on a real computer.
@@ -77,7 +78,8 @@
         draw(); ctx.render();
         ctx.emit("files.open", { place: place, from: "back" });
       }
-      function up() { if (place !== "" && place !== BIN && place !== "@usb") go(fs.parent(place)); }
+      function up() { if (place !== "" && place !== BIN && !topOfDrive()) go(fs.parent(place)); }
+      function topOfDrive() { return place === "@usb" || place === "@phone"; }
       // Typing a path: Enter goes there, Escape stops.
       function typePath() {
         if (place === BIN) return;
@@ -96,12 +98,13 @@
       // ------------------------------------------------------------ drawing
 
       function draw() {
+        if (place !== "" && place !== BIN && !fs.isFolder(place)) { place = ""; history = []; selected = null; }       // its drive has gone
         var had = el.contains(document.activeElement);       // keys keep working in Files after it redraws
         tools.innerHTML = "";
         tools.appendChild(h("button", { type: "button", "class": "egd-tool", "data-target": "files-back", "aria-label": t("devices.files.back"),
           disabled: !history.length, html: ctx.icon("arrow_back"), onclick: back }));
         tools.appendChild(h("button", { type: "button", "class": "egd-tool", "data-target": "files-up", "aria-label": t("devices.files.up"),
-          disabled: place === "" || place === BIN || place === "@usb", html: ctx.icon("up"), onclick: up }));
+          disabled: place === "" || place === BIN || topOfDrive(), html: ctx.icon("up"), onclick: up }));
         if (typing) {
           var field = h("input", { type: "text", "class": "egd-files-path egd-files-path-field", "data-target": "files-path", value: pathText(),
             "aria-label": t("devices.files.path_label"), autocomplete: "off", spellcheck: "false" });
@@ -140,8 +143,11 @@
             [h("span", { html: ctx.icon(p[1]) }), h("span", { text: t(p[2]) })]));
         });
         var usb = fs.usb();
+        var phone = fs.phone();
+        if (usb || phone) side.appendChild(h("p", { "class": "egd-files-side-head", text: t("devices.files.drives") }));
+        if (phone) side.appendChild(h("button", { type: "button", "class": "egd-place" + (place === "@phone" ? " egd-on" : ""), "data-target": "place:phone", "data-drop": "@phone",
+          "aria-current": place === "@phone" ? "true" : null, onclick: function () { go("@phone"); } }, [h("span", { html: ctx.icon("phone_storage") }), h("span", { text: phone.name })]));
         if (usb) {
-          side.appendChild(h("p", { "class": "egd-files-side-head", text: t("devices.files.drives") }));
           side.appendChild(h("div", { "class": "egd-place-row" }, [
             h("button", { type: "button", "class": "egd-place" + (onUsb() && place === "@usb" ? " egd-on" : ""), "data-target": "place:usb", "data-drop": "@usb",
               "aria-current": place === "@usb" ? "true" : null, onclick: function () { go("@usb"); } },
@@ -233,6 +239,8 @@
         if (it.type === "folder") { go(it.path); return; }
         if (it.type === "text") { ctx.open("notes", { path: it.path }, "files"); return; }
         if (it.type === "image") { ctx.open("photos", { path: it.path }, "files"); return; }
+        var needs = fs.get(it.path).needs;          // { type: "doc", needs: "tables" }: only that program opens it
+        if (needs && ctx.programs.has(needs)) { ctx.open(needs, { path: it.path }, "files"); return; }
         if (it.type === "pdf") { ctx.open("pdf", { path: it.path }, "files"); return; }
         if (it.type === "setup") {              // an installer asks for permission first (apps/desktop-programs.js)
           var x = fs.get(it.path);

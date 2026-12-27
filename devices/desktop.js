@@ -88,8 +88,8 @@
   // /media/<user>/<drive name>/... for the USB drive.
   function FileSystem(tree, bin, emit, usb, user) {
     var fs = this;
-    var USB = "@usb";
-    if (usb) tree[USB] = usb.files || {};
+    var USB = "@usb", names = {};                 // drives: "@usb", and a phone's files at "@phone" (fs.plug)
+    if (usb && !usb.loose) tree[USB] = usb.files || {};
     function isFolder(n) { return n && !n.type; }
     function parts(path) { return String(path || "").split("/").filter(function (p) { return p !== ""; }); }
     function node(path) {
@@ -221,7 +221,11 @@
 
     // Drives: the computer's own disk (Home is on it), and the USB drive while it's plugged in.
     fs.usb = function () { return tree[USB] ? { name: usb.name, path: USB } : null; };
-    fs.driveOf = function (path) { return String(path).split("/")[0] === USB ? "usb" : "disk"; };
+    fs.driveOf = function (path) { var p = String(path).split("/")[0]; return p === USB ? "usb" : p === "@phone" ? "phone" : "disk"; };
+    /** A drive plugged in (or a phone, showing its files), and taken out. */
+    fs.plug = function (id, name, files) { tree[id] = files; names[id] = name; emit("drive.add", { drive: id.slice(1), name: name }); };
+    fs.unplug = function (id) { if (tree[id]) { delete tree[id]; emit("drive.remove", { drive: id.slice(1) }); } };
+    fs.phone = function () { return tree["@phone"] ? { name: names["@phone"], path: "@phone" } : null; };
     fs.eject = function () {
       if (!tree[USB]) return;
       delete tree[USB];
@@ -231,6 +235,7 @@
     // A path as the computer writes it, and back.
     fs.pathText = function (path) {
       var ps = parts(path);
+      if (ps[0] === "@phone") return "/media/" + user + "/" + names["@phone"] + (ps.length > 1 ? "/" + ps.slice(1).join("/") : "");
       if (ps[0] === USB) return "/media/" + user + "/" + usb.name + (ps.length > 1 ? "/" + ps.slice(1).join("/") : "");
       return "/home/" + user + (ps.length ? "/" + ps.join("/") : "");
     };
@@ -286,7 +291,9 @@
     screen.appendChild(area);
     screen.appendChild(readerBar);
     screen.appendChild(bar);
-    root.appendChild(screen);
+    var desk = D.pcDesk ? D.pcDesk({ t: t, emit: function (a, b) { emit(a, b); }, scenario: function () { return sc; }, fs: function () { return fs; }, sendOpen: function () { return !!win("send"); },
+      dialog: function (d) { showDialog(d); }, toast: function (x) { toast(x); }, redraw: function () { redrawAll(); } }) : null;
+    root.appendChild(h("div", { "class": "egd-pc-mid" }, [screen, desk ? desk.el : null]));
     root.addEventListener("focusin", function (e) { readOut(e.target); });
     root.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") readOut(e.target); });
     root.addEventListener("click", function (e) { readOut(e.target); });
@@ -301,7 +308,7 @@
 
     // The keyboard (scenario.keyboard), locking and accounts (scenario.power, users), and printing (scenario.printers).
     var toastEl = null;
-    var kb = D.pcKeyboard ? D.pcKeyboard({ root: root, screen: screen, t: t, emit: function (a, b) { emit(a, b); }, menu: function (x, y, f, i) { showMenu(x, y, f, i); },
+    var kb = D.pcKeyboard ? D.pcKeyboard({ root: root, screen: screen, t: t, emit: function (a, b) { if (a === "key.caps" && session) session.redraw(); emit(a, b); }, held: function (m, down) { if (m === "alt" && !down) pickSwitch(); }, menu: function (x, y, f, i) { showMenu(x, y, f, i); },
       dialog: function () { return session && session.blocked() ? session.el : dialogEl || menuEl || (st.menu ? bar.querySelector(".egd-pc-menu") : null); },
       window: function () { var f = focused(); return f ? f.el : null; }, shortcut: function (e, real) { return shortcut(e, real); } }) : null;
     if (kb) root.appendChild(kb.el);
@@ -320,7 +327,8 @@
     }
     function say(text) { live.textContent = ""; setTimeout(function () { live.textContent = text; }, 30); }
 
-    function focused() { return wins.filter(function (w) { return w.id === st.focus && !w.min; })[0] || null; }
+    function here(w) { return (w.desk || 0) === st.desk; }            // on the desktop in view (scenario.desktops)
+    function focused() { return wins.filter(function (w) { return w.id === st.focus && !w.min && here(w); })[0] || null; }
     function win(id) { return wins.filter(function (w) { return w.id === id; })[0] || null; }
 
     function state() {
@@ -328,7 +336,8 @@
       return {
         menu: !!st.menu, contextMenu: menuEl ? menuEl.getAttribute("data-for") : null, dialog: !!dialogEl,
         selected: st.selected, focus: f ? f.id : null, settings: copy(st.settings),
-        windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y, w: w.w, h: w.h }; }),
+        windows: wins.map(function (w) { return { app: w.id, min: w.min, max: w.max, x: w.x, y: w.y, w: w.w, h: w.h, snap: w.snap || null, desk: w.desk || 0, frozen: st.frozen.indexOf(w.id) >= 0 }; }),
+        desk: desk ? desk.state() : null, desktops: { at: st.desk, count: st.desks, open: !!st.deskPanel }, switcher: st.switcher, bare: !!st.bare,
         apps: wins.reduce(function (o, w) { o[w.id] = w.inst.state ? w.inst.state() : {}; return o; }, {}),
         files: fs.tree(), bin: fs.bin(), usb: !!fs.usb(), networkPanel: !!st.net, soundPanel: !!st.sound,
         keys: kb ? kb.state() : null, session: session ? session.state() : null, print: print ? print.state() : null,
@@ -400,14 +409,14 @@
         if (!w.el) makeWindow(w);
         if (w.unsized && aw > 0) { fit(w, aw, ah); w.unsized = false; }
         var el = w.el;
-        el.hidden = w.min;
-        el.className = "egd-pc-win" + (w.max ? " egd-max" : "") + (w.id === st.focus ? " egd-focused" : "");
+        el.hidden = w.min || !here(w);
+        el.className = "egd-pc-win" + (w.max ? " egd-max" : "") + (w.snap ? " egd-snap-" + w.snap : "") + (w.id === st.focus ? " egd-focused" : "") + (isFrozen(w) ? " egd-frozen" : "");
         el.style.zIndex = String(w.z);
         if (!w.max) {
           el.style.left = w.x + "px"; el.style.top = w.y + "px";
           el.style.width = w.w + "px"; el.style.height = w.h + "px";
         }
-        el.querySelector(".egd-pc-title-text").textContent = w.inst.title ? w.inst.title() : appName(w.id);
+        el.querySelector(".egd-pc-title-text").textContent = isFrozen(w) ? appName(w.id) + " " + t("devices.pc.frozen") : w.inst.title ? w.inst.title() : appName(w.id);
         var mx = el.querySelector("[data-role=max]");
         mx.innerHTML = D.icon(w.max ? "restore" : "maximise");
         mx.setAttribute("aria-label", t(w.max ? "devices.pc.restore" : "devices.pc.maximise"));
@@ -431,6 +440,8 @@
       ]);
       var body = h("div", { "class": "egd-pc-body" }, [w.inst.el]);
       w.el = h("section", { "class": "egd-pc-win", role: "dialog", "data-win": w.id }, [title, body]);
+      if (isFrozen(w)) body.appendChild(h("div", { "class": "egd-pc-ice", "data-target": "win:" + w.id + ":frozen" }));       // nothing inside answers
+      title.addEventListener("contextmenu", function (e) { if (sc.desktops) { e.preventDefault(); e.stopPropagation(); windowMenu(w, e.clientX, e.clientY); } });
       w.el.addEventListener("pointerdown", function () { if (st.focus !== w.id) focus(w.id, "click"); }, true);
       title.addEventListener("dblclick", function (e) { if (!e.target.closest("button")) toggleMax(w.id, "title"); });
       dragTitle(w, title);
@@ -446,13 +457,18 @@
     function dragTitle(w, title) {
       title.addEventListener("pointerdown", function (e) {
         if (e.button !== 0 || e.target.closest("button") || w.max) return;
-        var x0 = e.clientX, y0 = e.clientY, left = w.x, top = w.y, moved = false;
+        var x0 = e.clientX, y0 = e.clientY, left = w.x, top = w.y, moved = false, edge = null;
         try { title.setPointerCapture(e.pointerId); } catch (err) { /* gone */ }
         function move(ev) {
           var dx = ev.clientX - x0, dy = ev.clientY - y0;
           if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
-          moved = true;
           var a = area.getBoundingClientRect();
+          if (!moved && w.snap) {                    // out of its half: its own size again, under the pointer
+            w.snap = null; left = Math.round(x0 - a.left - w.w / 2); top = Math.max(0, Math.round(y0 - a.top - 16));
+            renderWindows();
+          }
+          moved = true;
+          if (sc.snap) { edge = edgeAt(ev.clientX - a.left, ev.clientY - a.top, a.width); showEdge(edge); }
           w.x = Math.round(Math.min(Math.max(left + dx, 80 - w.w), a.width - 80));
           w.y = Math.round(Math.min(Math.max(top + dy, 0), a.height - 32));
           w.el.style.left = w.x + "px";
@@ -462,6 +478,8 @@
           title.removeEventListener("pointermove", move);
           title.removeEventListener("pointerup", up);
           title.removeEventListener("pointercancel", up);
+          showEdge(null);
+          if (moved && edge) { w.x = left; w.y = top; snap(w, edge, "drag"); return; }
           if (moved) emit("window.move", { app: w.id, dx: w.x - left, dy: w.y - top });
         }
         title.addEventListener("pointermove", move);
@@ -475,7 +493,7 @@
     var MIN_W = 220, MIN_H = 140;
     function dragEdge(w, grip, dir) {
       grip.addEventListener("pointerdown", function (e) {
-        if (e.button !== 0 || w.max) return;
+        if (e.button !== 0 || w.max || w.snap) return;
         e.preventDefault();
         e.stopPropagation();
         if (st.focus !== w.id) focus(w.id, "click");
@@ -519,7 +537,7 @@
         onclick: function (e) { e.stopPropagation(); if (st.menu) closeAppMenu(); else openAppMenu(); } });
       bar.appendChild(start);
       var tasks = h("div", { "class": "egd-pc-tasks" });
-      wins.forEach(function (w) {
+      wins.filter(here).forEach(function (w) {
         var on = w.id === st.focus && !w.min;
         tasks.appendChild(h("button", { type: "button", "class": "egd-pc-task" + (on ? " egd-on" : "") + (w.min ? " egd-min" : ""),
           "data-target": "task:" + w.id, "aria-pressed": on ? "true" : "false", onclick: function (e) { e.stopPropagation(); taskClick(w.id); } },
@@ -527,6 +545,7 @@
            h("span", { "class": "egd-pc-task-name", text: appName(w.id) })]));
       });
       bar.appendChild(tasks);
+      if (sc.desktops) desktopsButton();
       if (print) print.bar(bar, function () { closeMenus(true); });
       if (kb && kb.on()) bar.appendChild(h("button", { type: "button", "class": "egd-pc-net" + (kb.shown() ? " egd-on" : ""), "data-target": "kb-button", "aria-pressed": kb.shown() ? "true" : "false",
         "aria-label": t("devices.key.button"), title: t("devices.key.button"), html: D.icon("keyboard"),
@@ -660,7 +679,7 @@
         dialog: showDialog,
         say: say,
         scenario: sc, state: st,
-        toast: toast, admin: askAdmin, print: print, keyboard: kb,
+        toast: toast, admin: askAdmin, print: print, keyboard: kb, desk: desk,
         programs: { list: function () { return st.programs.slice(); }, has: function (p) { return st.programs.indexOf(p) >= 0; }, install: install, uninstall: uninstall },
         reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open
         closeMe: function () { closeApp(id); }
@@ -673,17 +692,18 @@
       closeMenus();
       var w = win(id);
       if (w) {
-        w.min = false;
+        w.min = false; w.desk = st.desk;
         if (args && w.inst.show) w.inst.show(args);
       } else {
-        w = { id: id, min: false, max: false, z: 0, el: null, n: wins.length };
+        w = { id: id, min: false, max: false, z: 0, el: null, n: wins.length, desk: st.desk };
         if (area.clientWidth > 0) fit(w, area.clientWidth, area.clientHeight); else w.unsized = true;
         w.inst = APPS[id].open(context(id), args);
         wins.push(w);
       }
       w.z = ++st.z;
       st.focus = id;
-      st.selected = null;
+      st.selected = null; st.bare = null;
+      if (id === "send" && desk) desk.draw();
       render();
       emit("app.open", { app: id, from: from || "setup" });
     }
@@ -698,6 +718,7 @@
     function focus(id, from) {
       var w = win(id);
       if (!w) return;
+      if (!here(w)) st.desk = w.desk || 0;
       w.min = false;
       w.z = ++st.z;
       st.focus = id;
@@ -705,7 +726,7 @@
       emit("window.focus", { app: id, from: from });
     }
     function topWindow() {
-      var open = wins.filter(function (w) { return !w.min; }).sort(function (a, b) { return b.z - a.z; });
+      var open = wins.filter(function (w) { return !w.min && here(w); }).sort(function (a, b) { return b.z - a.z; });
       return open[0] ? open[0].id : null;
     }
     function minimise(id, from) {
@@ -719,18 +740,20 @@
     function toggleMax(id, from) {
       var w = win(id);
       if (!w) return;
-      w.max = !w.max;
+      w.max = !w.max; w.snap = null;
       focus(id, "max");
       emit(w.max ? "window.max" : "window.restore", { app: id, from: from });
     }
     function closeApp(id) {
       var w = win(id);
       if (!w) return;
+      if (isFrozen(w)) { askForce(w); return; }
       if (w.inst.close && w.inst.close() === false) return;      // the app asked first (unsaved work)
       if (w.el && w.el.parentNode) w.el.parentNode.removeChild(w.el);
       wins = wins.filter(function (x) { return x !== w; });
       if (st.focus === id) st.focus = topWindow();
       renderWindows(); renderBar();
+      if (id === "send" && desk) desk.draw();
       emit("window.close", { app: id });
     }
     function taskClick(id) {
@@ -782,6 +805,101 @@
     }
     function closeToast() { if (toastEl && toastEl.parentNode) toastEl.parentNode.removeChild(toastEl); toastEl = null; }
 
+    // ---------------------------------------------------------------- windows: frozen, side by side, and more desktops
+
+    // scenario.frozen: apps that don't respond. Closing one asks: wait, or close it anyway (what wasn't saved is lost).
+    function isFrozen(w) { return st.frozen.indexOf(w.id) >= 0; }
+    function askForce(w) {
+      showDialog({ name: "frozen", icon: "warning", text: t("devices.pc.frozen_ask", { name: appName(w.id) }), buttons: [
+        { label: t("devices.pc.wait"), target: "dialog:wait", run: function () { emit("app.wait", { app: w.id }); } },
+        { label: t("devices.pc.force"), target: "dialog:force", main: true, run: function () {
+          st.frozen = st.frozen.filter(function (x) { return x !== w.id; });
+          w.inst.close = null;
+          emit("app.force", { app: w.id });
+          closeApp(w.id);
+        } }] });
+    }
+
+    // scenario.snap: a window dragged to the left or right edge fills that half; to the top, the whole screen. The
+    // Windows key and an arrow do the same.
+    function edgeAt(x, y, width) { return x <= 12 ? "left" : x >= width - 12 ? "right" : y <= 4 ? "top" : null; }
+    var edgeEl = h("div", { "class": "egd-pc-edge", hidden: true, "aria-hidden": "true" });
+    function showEdge(edge) { edgeEl.hidden = !edge; edgeEl.className = "egd-pc-edge egd-snap-" + edge; if (!edgeEl.parentNode) layer.appendChild(edgeEl); }
+    function snap(w, side, from) {
+      w.max = side === "top"; w.snap = side === "top" || side === "none" ? null : side;
+      focus(w.id, "snap");
+      emit(side === "top" ? "window.max" : side === "none" ? "window.unsnap" : "window.snap", { app: w.id, side: side, from: from });
+    }
+
+    // scenario.desktops: more than one desktop, each with its own windows. The taskbar's button shows them.
+    function desktopsButton() {
+      var words = t("devices.pc.desktops_at", { n: st.desk + 1, total: st.desks });
+      bar.appendChild(h("button", { type: "button", "class": "egd-pc-net" + (st.deskPanel ? " egd-on" : ""), "data-target": "desktops", "aria-expanded": st.deskPanel ? "true" : "false", "aria-label": words, title: words, html: D.icon("desktops"),
+        onclick: function (e) { e.stopPropagation(); var was = st.deskPanel; closeMenus(true); st.deskPanel = !was; renderBar(); glow(); if (st.deskPanel) emit("desktops.open"); } }));
+      if (!st.deskPanel) return;
+      var box = h("div", { "class": "egd-pc-menu egd-pc-netpanel egd-pc-desktops", role: "dialog", "aria-label": t("devices.pc.desktops") });
+      for (var i = 0; i < st.desks; i++) (function (n) {
+        box.appendChild(h("button", { type: "button", "class": "egd-pc-menu-app" + (n === st.desk ? " egd-on" : ""), "aria-current": n === st.desk ? "true" : null, "data-target": "desktop:" + (n + 1), onclick: function () { closeMenus(true); goDesktop(n, "panel"); } },
+          [h("span", { html: D.icon("desktop") }), h("span", { "class": "egd-pc-net-text" }, [h("strong", { text: t("devices.pc.desktop_n", { n: n + 1 }) }),
+            h("span", { text: wins.filter(function (w) { return (w.desk || 0) === n; }).map(function (w) { return appName(w.id); }).join(", ") || t("devices.pc.desktop_empty") })])]));
+      })(i);
+      if (st.desks < 4) box.appendChild(h("button", { type: "button", "class": "egd-pc-menu-app", "data-target": "desktop-new", onclick: function () { closeMenus(true); newDesktop(); } }, [h("span", { html: D.icon("plus") }), h("span", { text: t("devices.pc.desktop_new") })]));
+      box.addEventListener("click", function (e) { e.stopPropagation(); });
+      bar.appendChild(box);
+    }
+    function newDesktop() { st.desks++; st.desk = st.desks - 1; st.focus = topWindow(); render(); emit("desktop.new", { n: st.desk + 1 }); }
+    function goDesktop(n, from) {
+      if (n < 0 || n >= st.desks || n === st.desk) return;
+      st.desk = n; st.focus = topWindow();
+      render();
+      emit("desktop.switch", { n: n + 1, from: from });
+    }
+    function windowMenu(w, x, y) {
+      var items = [];
+      for (var i = 0; i < st.desks; i++) if (i !== (w.desk || 0)) (function (n) {
+        items.push({ label: t("devices.pc.move_to", { n: n + 1 }), target: "ctx:move-to:" + (n + 1), run: function () {
+          w.desk = n; if (st.focus === w.id) st.focus = topWindow(); renderWindows(); renderBar(); emit("window.desktop", { app: w.id, n: n + 1 }); } });
+      })(i);
+      items.push({ label: t("devices.pc.close"), target: "ctx:close", run: function () { closeApp(w.id); } });
+      showMenu(x, y, "window", items);
+    }
+
+    // The Windows key and D: everything out of the way, and back.
+    function showDesktop() {
+      if (st.bare) {
+        st.bare.forEach(function (id) { var w = win(id); if (w) w.min = false; });
+        st.bare = null; st.focus = topWindow();
+      } else {
+        st.bare = wins.filter(function (w) { return !w.min && here(w); }).map(function (w) { return w.id; });
+        wins.forEach(function (w) { if (here(w)) w.min = true; });
+        st.focus = null;
+      }
+      renderWindows(); renderBar(); glow();
+      emit("desktop.show", { on: !!st.bare });
+    }
+
+    // Alt+Tab: the open windows, newest first; Tab moves on, and letting go of Alt picks.
+    var switchEl = null;
+    function nextSwitch(back) {
+      var ids = wins.filter(here).sort(function (a, b) { return b.z - a.z; }).map(function (w) { return w.id; });
+      if (!ids.length) return;
+      var i = st.switcher ? ids.indexOf(st.switcher) : 0;
+      st.switcher = ids[(i + (back ? -1 : 1) + ids.length) % ids.length];
+      if (switchEl && switchEl.parentNode) switchEl.parentNode.removeChild(switchEl);
+      switchEl = h("div", { "class": "egd-pc-switch", role: "status" }, ids.map(function (id) {
+        return h("div", { "class": id === st.switcher ? "egd-on" : "" }, [h("span", { "class": "egd-pc-menu-icon", style: "background:" + APPS[id].color, html: D.icon(APPS[id].icon) }), h("span", { text: appName(id) })]);
+      }));
+      screen.appendChild(switchEl);
+      emit("switch.move", { app: st.switcher });
+    }
+    function pickSwitch(cancel) {
+      if (!st || !st.switcher) return;
+      var id = st.switcher;
+      st.switcher = null;
+      if (switchEl && switchEl.parentNode) switchEl.parentNode.removeChild(switchEl);
+      if (!cancel) focus(id, "alt-tab");
+    }
+
     // ---------------------------------------------------------------- the computer's own keys, and accounts
 
     /** Keys the computer uses itself (true when it did). real: the learner's own keyboard, whose Windows key and Alt+Tab
@@ -793,9 +911,18 @@
       if (k === "Meta" && !real) { if (st.menu) closeAppMenu(); else openAppMenu(); return true; }
       if (meta && low === "l" && session) { closeMenus(true); session.act("lock"); return true; }
       var w = focused();
+      if (!real && e.altKey && k === "Tab") { nextSwitch(e.shiftKey); return true; }
+      if (st.switcher && k === "Escape") { pickSwitch(true); return true; }
+      if (meta && low === "d") { showDesktop(); return true; }
+      if (meta && e.ctrlKey && sc.desktops && /^Arrow(Left|Right)$/.test(k)) { goDesktop(st.desk + (k === "ArrowLeft" ? -1 : 1), "keys"); return true; }
+      if (meta && sc.snap && w && /^Arrow/.test(k)) {
+        if (k === "ArrowDown" && !w.max && !w.snap) minimise(w.id, "keys");
+        else snap(w, k === "ArrowLeft" ? "left" : k === "ArrowRight" ? "right" : k === "ArrowUp" ? "top" : "none", "keys");
+        return true;
+      }
       if (!real && e.altKey && k === "F4") { if (w && !dialogEl) closeApp(w.id); return true; }
       if (ctrl && low === "p") { if (!dialogEl && print && w && w.inst.printable) print.open(w.inst.printable()); return true; }
-      if (!dialogEl && w && w.inst.keys && w.inst.keys(e, ctrl, low)) return true;
+      if (!dialogEl && w && !isFrozen(w) && w.inst.keys && w.inst.keys(e, ctrl, low)) return true;
       return false;
     }
     function screenshot() {
@@ -814,7 +941,7 @@
     // Leaving an account closes its windows; a guest's files go. Entering one starts a fresh desktop with its files.
     function shutWindows() {
       wins.forEach(function (w) { if (w.el && w.el.parentNode) w.el.parentNode.removeChild(w.el); });
-      wins = []; st.focus = null; st.selected = null;
+      wins = []; st.focus = null; st.selected = null; st.frozen = []; st.bare = null; pickSwitch(true);
       closeMenus(true); closeDialog(); closeToast();
     }
     function leave(u) {
@@ -897,6 +1024,7 @@
       if (st && st.menu) closeAppMenu(true);
       if (st && st.net) { st.net = false; renderBar(); }
       if (st && st.sound) { st.sound = false; renderBar(); }
+      if (st && st.deskPanel) { st.deskPanel = false; renderBar(); }
       if (st && print && print.close()) renderBar();
       if (had && !quiet) glow();
     }
@@ -993,9 +1121,11 @@
       Object.keys(DEFAULTS).forEach(function (k) { if (sc[k] === undefined) sc[k] = copy(DEFAULTS[k]); });
       st = { focus: null, z: 0, menu: false, selected: null, settings: copy(sc.settings), net: false, wifiName: sc.wifiName,
              programs: (sc.installed || []).slice(), shortcuts: (sc.installed || []).filter(function (p) { return APPS[p] && sc.icons.indexOf(p) < 0 && sc.shortcuts !== false; }),
+             frozen: (sc.frozen || []).slice(), desk: 0, desks: sc.desktops > 1 ? sc.desktops : 1, deskPanel: false, switcher: null, bare: null,
              sites: {}, saved: [], homes: {}, user: sc.users && sc.users[0] ? sc.users[0].name : null };
       ((sc.browser && sc.browser.signedIn) || []).forEach(function (x) { st.sites[x] = true; });
       if (kb) kb.reset(sc);
+      if (desk) desk.reset();
       if (print) print.reset(sc);
       Object.keys(DEFAULTS.settings).forEach(function (k) { if (st.settings[k] === undefined) st.settings[k] = DEFAULTS.settings[k]; });
       wins = [];
@@ -1008,6 +1138,11 @@
         if (o.max) { win(o.app).max = true; render(); }
       });
       if (session) session.reset();
+      ["left", "right", "top"].forEach(function (s) {                 // where a window can be dragged to (for a lesson's hints)
+        var old = area.querySelector(".egd-pc-edge-" + s);
+        if (old) area.removeChild(old);
+        if (sc.snap) area.appendChild(h("div", { "class": "egd-pc-edge-" + s, "data-target": "edge:" + s, "aria-hidden": "true" }));
+      });
       if (sc.ask) askAdmin(sc.ask);                 // a program asking for permission as the scenario starts
       return api;
     }
@@ -1019,7 +1154,7 @@
       state: state,
       reset: reset,
       highlight: function (target) { hint = target || null; glow(); return api; },
-      refresh: function () { wins.forEach(function (w) { if (w.inst.redraw) w.inst.redraw(); }); if (kb) kb.render(); if (session) session.redraw(); render(); return api; },
+      refresh: function () { wins.forEach(function (w) { if (w.inst.redraw) w.inst.redraw(); }); if (kb) kb.render(); if (desk) desk.draw(); if (session) session.redraw(); render(); return api; },
       open: function (id, args) { openApp(id, args, "setup"); return api; },
       set: set,
       fs: function () { return fs; },

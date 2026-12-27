@@ -61,6 +61,11 @@
   not saving passwords, private windows, locking, and guest accounts), and **Printing and PDFs** (choosing the
   printer, pages, and copies, saving as PDF, and the print queue). Desktop and windows now leads to The keyboard,
   and Drives and file paths to Installing programs.
+- The rest of the Computers unit: **Phone and computer together** (a USB cable, File transfer, copying photos, sending
+  files over the same Wi-Fi, and charging from a computer you don't know), **Fixing problems on a computer** (the
+  unit's review: a program that doesn't respond, a lost window, Caps Lock, no sound, no Wi-Fi, a loose USB drive, a file
+  with no program, and restarting), and two optional lessons: **Keyboard shortcuts** (Alt+Tab, the desktop, finding
+  words, tabs, and page size) and **More with windows** (side by side, and more than one desktop).
 
 ## 0.6.0
 

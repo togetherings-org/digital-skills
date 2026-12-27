@@ -59,6 +59,10 @@
         "installing-programs": "lesson.installing-programs",
         "shared-computers": "lesson.shared-computers",
         "printing-and-pdfs": "lesson.printing-and-pdfs",
+        "phone-and-computer-together": "lesson.phone-and-computer-together",
+        "keyboard-shortcuts": "lesson.keyboard-shortcuts",
+        "more-with-windows": "lesson.more-with-windows",
+        "fixing-problems-on-a-computer": "lesson.fixing-problems-on-a-computer",
         "using-a-browser": "lesson.using-a-browser",
         "networks": "lesson.networks",
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
@@ -369,6 +373,64 @@
       "description": "lesson.printing-and-pdfs.about",
       "config": {
         "lesson": "printing-and-pdfs",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "phone-and-computer-together",
+      "title": "lesson.phone-and-computer-together",
+      "description": "lesson.phone-and-computer-together.about",
+      "config": {
+        "lesson": "phone-and-computer-together",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "keyboard-shortcuts",
+      "title": "lesson.keyboard-shortcuts",
+      "description": "lesson.keyboard-shortcuts.about",
+      "config": {
+        "lesson": "keyboard-shortcuts",
+        "menu": {
+          "group": "computers",
+          "optional": true
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "more-with-windows",
+      "title": "lesson.more-with-windows",
+      "description": "lesson.more-with-windows.about",
+      "config": {
+        "lesson": "more-with-windows",
+        "menu": {
+          "group": "computers",
+          "optional": true
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "fixing-problems-on-a-computer",
+      "title": "lesson.fixing-problems-on-a-computer",
+      "description": "lesson.fixing-problems-on-a-computer.about",
+      "config": {
+        "lesson": "fixing-problems-on-a-computer",
         "menu": {
           "group": "computers"
         }
