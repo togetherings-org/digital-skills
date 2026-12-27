@@ -25,13 +25,14 @@
       ["toggle", "dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
     data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },
+    emergency: { word: "devices.settings.emergency", icon: "emergency" },
     about: { word: "devices.settings.about", icon: "phone" }
   };
 
   D.registerApp({
     id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568",
     open: function (ctx, args) {
-      var h = ctx.h, t = ctx.t, page = null;
+      var h = ctx.h, t = ctx.t, page = null, picking = false;
       var el = h("div", { "class": "egd-app egd-settings" });
 
       function bar(title, withBack) {
@@ -84,15 +85,52 @@
         if (page === "network" && nets && s.wifi && !s.airplane) wifiList(rows, nets, net.wifi);
         if (page === "storage" && ctx.storage) storagePage(rows);
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
+        if (page === "emergency") emergencyPage(rows);
         if (page === "about") {
           // Like most phones: Android underneath, with the phone maker's own look on top (Faya UI here).
           [["devices.settings.device_name", ctx.scenario.deviceName || "Faya A1"], ["devices.settings.android", ctx.scenario.android || "14"],
            ["devices.settings.maker_look", ctx.scenario.makerLook || "Faya UI 2"],
-           ["devices.settings.network_name", ctx.scenario.network]].forEach(function (r) {
+           ["devices.settings.network_name", ctx.scenario.network]].concat(simRows()).forEach(function (r) {
             rows.appendChild(h("div", { "class": "egd-row egd-info" }, [h("span", { "class": "egd-row-text" }, [h("strong", { text: t(r[0]) }), h("span", { text: r[1] })])]));
           });
         }
         el.appendChild(rows);
+      }
+
+      // About phone: each SIM's phone number, as the SIM knows it (often "Unknown": then the carrier's code tells you).
+      function simRows() {
+        var sims = (ctx.scenario.phone || {}).sims || [];
+        return sims.map(function (x, i) {
+          return [sims.length > 1 ? t("devices.settings.phone_number_n", { n: i + 1 }) : t("devices.settings.phone_number"), x.known === false || !x.number ? t("devices.settings.unknown") : x.number];
+        });
+      }
+
+      // Safety and emergency: emergency contacts, which the locked phone's Emergency call shows (Emergency information).
+      function emergencyPage(rows) {
+        var ph = ctx.scenario.phone = ctx.scenario.phone || {};
+        ph.contacts = ph.contacts || []; ph.emergencyContacts = ph.emergencyContacts || [];
+        function byId(id) { return ph.contacts.filter(function (c) { return c.id === id; })[0]; }
+        rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.settings.emergency_contacts_about") }));
+        if (picking) {
+          rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.settings.emergency_pick") }));
+          ph.contacts.filter(function (c) { return ph.emergencyContacts.indexOf(c.id) < 0; }).forEach(function (c) {
+            rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "emergency-pick:" + c.id, onclick: function () {
+              ph.emergencyContacts.push(c.id); picking = false; ctx.emit("emergency.contact", { id: c.id, name: c.name }); ctx.say(t("devices.settings.emergency_added", { name: c.name })); draw(); ctx.render();
+            } }, [h("span", { "class": "egd-avatar", "aria-hidden": "true", text: c.name.charAt(0).toUpperCase() }),
+              h("span", { "class": "egd-row-text" }, [h("strong", { text: c.name }), h("span", { text: c.number })])]));
+          });
+          return;
+        }
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.settings.emergency_contacts") }));
+        var ids = ph.emergencyContacts.filter(byId);
+        if (!ids.length) rows.appendChild(h("p", { "class": "egd-empty", text: t("devices.settings.emergency_none") }));
+        ids.forEach(function (id) {
+          var c = byId(id);
+          rows.appendChild(h("div", { "class": "egd-row egd-info" }, [h("span", { "class": "egd-avatar", "aria-hidden": "true", text: c.name.charAt(0).toUpperCase() }),
+            h("span", { "class": "egd-row-text" }, [h("strong", { text: c.name }), h("span", { text: c.number })])]));
+        });
+        rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "emergency-add", onclick: function () { picking = true; draw(); ctx.render(); } },
+          [h("span", { "class": "egd-row-icon", html: ctx.icon("person_add") }), h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.settings.emergency_add") })])]));
       }
 
       // How full each storage is, by kind of file (as phones show it), and the SD card's Eject button.
@@ -197,13 +235,14 @@
 
       function show(a) {
         page = a && PAGES[a.page] ? a.page : null;
+        picking = false;
         if (page) ctx.emit("settings.page", { page: page });
         draw();
       }
-      function back() { if (!page) return false; page = null; draw(); return true; }
+      function back() { if (picking) { picking = false; draw(); return true; } if (!page) return false; page = null; draw(); return true; }
 
       show(args);
-      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page }; } };
+      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking }; } };
     }
   });
 
@@ -224,7 +263,6 @@
       }
     });
   }
-  simple("phone", "phone", "#1e7a46");
   simple("camera", "camera", "#3c4043");
   simple("gallery", "gallery", "#a1421f");
   simple("clock", "clock", "#3949ab");

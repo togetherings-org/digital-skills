@@ -81,10 +81,10 @@
     function say(text) { live.textContent = ""; setTimeout(function () { live.textContent = text; }, 30); }
 
     function state() {
-      var inst = st.app && apps[st.app];
+      var inst = st.emergency || st.app && apps[st.app];
       return {
         locked: st.locked, pinPad: st.pinPad, pinEntered: st.entered.length, view: st.view, app: st.app, shade: st.shade,
-        recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog,
+        recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog, emergency: !!st.emergency,
         keyboard: kb ? kb.state() : null, clipboard: st.clipboard, zoomed: !!st.zoom,
         talkback: st.settings.talkback ? { focus: tbSel && root.contains(tbSel) ? tbSel.getAttribute("data-target") : null } : null,
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null,
@@ -181,7 +181,7 @@
       var inside = root.contains(document.activeElement) && document.activeElement !== document.body;
       main.innerHTML = "";
       main.className = "egd-main egd-view-" + st.view;
-      if (st.view === "lock") main.appendChild(st.pinPad ? pinView() : lockView());
+      if (st.view === "lock") main.appendChild(st.emergency ? st.emergency.el : st.pinPad ? pinView() : lockView());
       else if (st.view === "home") main.appendChild(homeView());
       else if (st.view === "drawer") main.appendChild(drawerView());
       else if (st.view === "recents") main.appendChild(recentsView());
@@ -213,7 +213,9 @@
         notes.length ? h("p", { "class": "egd-lock-notes", text: t("devices.phone.lock_notes", { n: notes.length }) }) : null,
         h("div", { "class": "egd-lock-bottom" }, [
           h("button", { "class": "egd-unlock", type: "button", "data-target": "lock", "data-focus": true, onclick: showPin },
-            [h("span", { html: D.icon("lock") }), h("span", { text: t("devices.phone.swipe_unlock") })])
+            [h("span", { html: D.icon("lock") }), h("span", { text: t("devices.phone.swipe_unlock") })]),
+          APPS.phone ? h("button", { "class": "egd-lock-emergency", type: "button", "data-target": "lock-emergency", onclick: openEmergency },
+            [h("span", { html: D.icon("emergency") }), h("span", { text: t("devices.phone.emergency_call") })]) : null
         ])
       ]);
       swipe(v, { up: showPin, down: openShade });
@@ -301,6 +303,15 @@
 
     // ---------------------------------------------------------------- actions
 
+    // The locked phone's Emergency call: the Phone app's emergency dialer, over the lock screen, with no PIN.
+    function openEmergency() {
+      if (!APPS.phone || st.view !== "lock") return;
+      st.pinPad = false;
+      st.emergency = APPS.phone.open(context("phone"), { emergency: true });
+      emit("emergency.open");
+      render();
+    }
+
     function showPin() {
       if (st.view !== "lock" || st.pinPad) return;
       st.pinPad = true; st.entered = ""; st.pinWrong = false;
@@ -368,6 +379,10 @@
       }
       if (button === "back") {
         if (st.shade) { closeShade(); emit("nav.back"); return; }
+        if (st.view === "lock" && st.emergency) {
+          if (!(st.emergency.back && st.emergency.back())) st.emergency = null;
+          emit("nav.back"); render(); return;
+        }
         if (st.view === "lock") { if (st.pinPad) { st.pinPad = false; st.afterUnlock = null; render(); } emit("nav.back"); return; }
         if (st.view === "app" && apps[st.app].back && apps[st.app].back()) { emit("nav.back", { app: st.app }); render(); return; }
         if (st.view === "recents" && st.app && apps[st.app]) { st.view = "app"; emit("nav.back"); render(); return; }
@@ -580,7 +595,7 @@
         settings: function () { return copy(st.settings); },
         set: set,
         emit: function (type, detail) { detail = detail || {}; detail.app = id; emit(type, detail); },
-        render: function () { if (st.app === id) { renderMain(); glow(); } },
+        render: function () { if (st.app === id || (id === "phone" && st.emergency)) { renderMain(); glow(); } },
         open: openApp,
         dialog: showDialog,
         say: say,
@@ -596,6 +611,7 @@
           b.on(function (type, detail) { detail.app = id; emit(type, detail); if (kb) kb.refresh(); glow(); });
           return b;
         },
+        hideKeyboard: function () { if (kb && kb.open()) kb.detach(); },
         copy: function (text) { st.clipboard = text; emit("text.copy", { text: text, app: id }); say(t("devices.kb.copied")); },
         network: function () { return { connection: connection(), wifi: st.wifiName, networks: sc.networks || null, join: joinWifi }; },
         reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open              // the phone's files and how full it is (devices/apps/files.js)
@@ -612,7 +628,7 @@
       sc.pin = String(sc.pin);
       st = { locked: !!sc.locked, pinPad: false, entered: "", pinWrong: false, view: sc.locked ? "lock" : "home",
              app: null, shade: false, recents: [], settings: copy(sc.settings), afterUnlock: null, wifiName: sc.wifiName,
-             clipboard: sc.clipboard || null, zoom: null };
+             clipboard: sc.clipboard || null, zoom: null, emergency: null };
       main.style.transform = ""; tbSel = null; if (tbSay) tbSay.hidden = true;
       if (kb) kb.detach();
       apps = {};

@@ -254,7 +254,7 @@
   };
 
   var STORAGE_AND_SD_CARDS = {
-    id: "storage-and-sd-cards", group: "phones", next: "kinds-of-computers",
+    id: "storage-and-sd-cards", group: "phones", next: "calls-and-messages",
     steps: [
       { learn: "st.learn_1", scenario: FULL_HOME, tasks: [
         { say: "st.try_storage", done: openStorage.done, hint: openStorage.hint },
@@ -921,7 +921,7 @@
   // ------------------------------------------------------------------ Typing on a phone
   // Messages with the pretend on-screen keyboard (devices/keyboard.js): the hints press its keys one at a time.
 
-  var NUMBER = "+232 76 555 0193";
+  var NUMBER = "555 0187";
   function typingPhone(extra) {
     return function (t) {
       var x = { locked: false, notifications: [], keyboard: true, open: { app: "messages", args: { thread: "mum" } },
@@ -941,27 +941,32 @@
       var a = s.appState;
       if (!a.thread) return "thread:" + (then && then.thread || "mum");
       var g = typeof goal === "function" ? goal() : goal;
-      var kb = kbOf(s);
-      if (!kb) return "reply";
-      var b = kb.box, text = b.text;
-      // The keyboard starts a sentence with a capital: either is right for the first letter.
-      if (text && text.charAt(0).toLowerCase() === g.charAt(0).toLowerCase()) g = text.charAt(0) + g.slice(1);
-      if (text === g) return then && then.after ? then.after(s) : "send";
-      if (b.caret !== text.length && !b.selection) return "reply:end";
-      if (g.indexOf(text) !== 0) return "key:backspace";
-      var c = g.charAt(text.length), low = c.toLowerCase();
-      if (kb.popup) return "accent:" + low;
-      if (c === " ") return "key:space";
-      if (c === "." || c === ",") return "key:" + c;
-      if (SYM.indexOf(c) >= 0) return kb.page === "abc" ? "key:sym" : kb.page === "sym2" ? "key:sym" : "key:" + c;
-      if (kb.page !== "abc") return "key:abc";
-      var upper = c !== low;
-      if (upper && kb.shift === "off") return "key:shift";
-      if (!upper && kb.shift !== "off" && text) return "key:shift";
-      var base = low.normalize ? low.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : low;
-      if (base !== low) return { target: "key:" + base, action: "hold" };
-      return "key:" + low;
+      return typeInto(s, "reply", g, function () { return then && then.after ? then.after(s) : "send"; });
     };
+  }
+  // The next key to press so that the text box `target` says `g` (typed from the end), then done(s).
+  function typeInto(s, target, g, done) {
+    var kb = kbOf(s);
+    if (!kb || kb.box.target !== target) return target;
+    var b = kb.box, text = b.text;
+    // The keyboard starts a sentence with a capital: either is right for the first letter.
+    if (text && text.charAt(0).toLowerCase() === g.charAt(0).toLowerCase()) g = text.charAt(0) + g.slice(1);
+    if (text === g) return done(s);
+    if (b.caret !== text.length && !b.selection) return target + ":end";
+    if (g.indexOf(text) !== 0) return "key:backspace";
+    var c = g.charAt(text.length), low = c.toLowerCase();
+    if (kb.page === "num") return "key:" + c;                  // a number pad: every key is there
+    if (kb.popup) return "accent:" + low;
+    if (c === " ") return "key:space";
+    if (c === "." || c === ",") return "key:" + c;
+    if (SYM.indexOf(c) >= 0) return kb.page === "abc" ? "key:sym" : kb.page === "sym2" ? "key:sym" : "key:" + c;
+    if (kb.page !== "abc") return "key:abc";
+    var upper = c !== low;
+    if (upper && kb.shift === "off") return "key:shift";
+    if (!upper && kb.shift !== "off" && text) return "key:shift";
+    var base = low.normalize ? low.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : low;
+    if (base !== low) return { target: "key:" + base, action: "hold" };
+    return "key:" + low;
   }
   function sent(goal) {
     return function (e) {
@@ -1225,6 +1230,272 @@
       options("sr.check_fake", "sr.a_", ["fake", "real"], "fake", "sr.why_fake"),
       options("sr.check_minus", "sr.a_", ["without", "with"], "without", "sr.why_minus"),
       options("sr.check_words", "sr.a_", ["keywords", "question"], "keywords", "sr.why_words")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Calls and messages, Short codes, Useful codes
+  // The Phone app (devices/apps/dialer.js). Numbers have 555 in them; carriers, their codes, and names are made up.
+
+  var NUM = { me: "555 0100", me2: "555 0177", mum: "555 0142", ama: "555 0193", musa: "555 0168", stranger: "555 0188", wrong: "555 0139" };
+  function plainNum(n) { return String(n || "").replace(/[^0-9*#+]/g, ""); }
+  var CARD = "482103975562", CARD2 = "730518264409", PAY_PIN = "2580";
+
+  // Faya Mobile's codes (made up): a menu at *555#, and loading airtime from a card at *555*<card number>#.
+  function fayaCodes(t) {
+    function bundle(id, what, price, left) {
+      return { id: id + "-confirm", text: t("sc.bundle_confirm", { what: what, price: price }), reply: {
+        "1": { id: id + "-done", text: t("sc.bundle_done", { what: what, left: left }) },
+        "2": { id: id + "-no", text: t("sc.nothing_bought") } } };
+    }
+    return {
+      "*555#": { id: "main", text: t("sc.menu_main"), reply: {
+        "1": { id: "balance", text: t("sc.balance") },
+        "2": { id: "bundles", text: t("sc.menu_bundles"), reply: { "1": bundle("bundle1", t("sc.bundle_small"), "KL 5", "KL 18.50"),
+                                                                   "2": bundle("bundle2", t("sc.bundle_big"), "KL 20", "KL 3.50") } },
+        "3": { id: "number", text: t("sc.my_number", { number: NUM.me }) },
+        "4": { id: "pay", text: t("sc.menu_pay"), reply: {
+          "1": { id: "send-number", text: t("sc.send_number"), any: { id: "send-amount", text: t("sc.send_amount"), any: {
+            id: "send-pin", text: t("sc.send_pin"), any: { id: "send-confirm", text: t("sc.send_confirm"), reply: {
+              "1": { id: "send-done", text: t("sc.send_done") }, "2": { id: "send-no", text: t("sc.send_no") } } } } } },
+          "2": { id: "pay-balance", text: t("sc.pay_balance") } } } } },
+      "*555*{n}#": { id: "card", text: t("sc.card_done") }
+    };
+  }
+  function fayaNames(t) { var n = {}; n[plainNum(NUM.ama)] = t("sc.name_ama"); n[plainNum(NUM.wrong)] = t("sc.name_wrong"); n[plainNum(NUM.mum)] = t("sc.name_mum"); return n; }
+  function telecomCodes(t) {
+    return { "*444#": { id: "t-main", text: t("sc.t_menu"), reply: { "1": { id: "t-balance", text: t("sc.t_balance") }, "2": { id: "t-bundles", text: t("sc.t_bundles") } } } };
+  }
+
+  // A phone with the Phone app: two SIMs (dual: true) or one, contacts, and what the step adds (phone: {...}, more).
+  function callScene(o) {
+    o = o || {};
+    return function (t) {
+      var sims = [{ carrier: "Faya Mobile", number: NUM.me, known: o.numberKnown !== false, codes: fayaCodes(t), names: fayaNames(t) }];
+      if (o.dual) sims.push({ carrier: "Faya Telecom", number: NUM.me2, codes: telecomCodes(t) });
+      var phone = { sims: sims, imei: ["35 291207 412836 4", "35 291207 412837 2"],
+        contacts: [{ id: "mum", name: t("cm.mum"), number: NUM.mum }, { id: "ama", name: "Ama", number: NUM.ama }],
+        calls: [{ number: NUM.mum, type: "in", time: t("day.yesterday") }], noAnswer: [], emergencyContacts: [] };
+      Object.keys(o.phone || {}).forEach(function (k) { phone[k] = typeof o.phone[k] === "function" ? o.phone[k](t) : o.phone[k]; });
+      var x = { locked: !!o.locked, pin: "2580", date: t("fs.date"), keyboard: true, phone: phone, network: "Faya Mobile",
+        home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"],
+        notifications: o.notifications ? o.notifications(t) : [],
+        messages: { threads: [{ id: "ama", name: "Ama", number: NUM.ama, messages: [{ text: t("cm.ama_text"), time: "08:20" }] }].concat(o.threads ? o.threads(t) : []) } };
+      if (o.open) x.open = o.open;
+      return x;
+    };
+  }
+
+  // In the Phone app, then then(state, the app's state).
+  function phoneApp(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.view !== "app" || s.app !== "phone") return s.view === "home" || s.view === "drawer" ? "app:phone" : "nav:home";
+      return then(s, s.appState);
+    };
+  }
+  // Away from anything in the way: a code's reply, the SIM question, a call, a page.
+  function clear(a, sim) {
+    if (a.ussd) return a.ussd.waiting ? "ussd-cancel" : "ussd-ok";
+    if (a.choosing) return "sim:" + ((sim || 0) + 1);
+    if (a.call) return a.call.state === "ringing" ? "call-decline" : "call-end";
+    return null;
+  }
+  function callContact(id, sim) {
+    return phoneApp(function (s, a) {
+      if (a.choosing) return "sim:" + ((sim || 0) + 1);
+      var c = clear(a, sim);
+      if (c) return c;
+      if (a.adding) return "app-back";
+      if (a.contact === id) return "contact-call";
+      if (a.contact) return "app-back";
+      return a.tab !== "contacts" ? "tab:contacts" : "contact:" + id;
+    });
+  }
+  function onKeypad(a, number) {
+    if (a.contact || a.adding) return "app-back";
+    if (a.tab !== "keypad") return "tab:keypad";
+    var typed = a.typed;
+    if (typed === number) return "dial-call";
+    if (number.indexOf(typed) === 0) return "dial:" + number.charAt(typed.length);
+    return "dial-delete";
+  }
+  function dialHint(number, sim) {
+    return phoneApp(function (s, a) {
+      if (a.choosing) return "sim:" + ((sim || 0) + 1);
+      return clear(a, sim) || onKeypad(a, plainNum(number));
+    });
+  }
+  // Dial a code and answer its menu: replies by the menu's id ({ main: "1" }).
+  function codeHint(code, replies, sim) {
+    return phoneApp(function (s, a) {
+      if (a.ussd && a.ussd.waiting) {
+        var r = replies && replies[a.ussd.id];
+        return r !== undefined ? typeInto(s, "ussd-reply", r, function () { return "ussd-send"; }) : "ussd-cancel";
+      }
+      if (a.choosing) return "sim:" + ((sim || 0) + 1);
+      return clear(a, sim) || onKeypad(a, code);
+    });
+  }
+  function started(number, extra) {
+    return function (e) {
+      return e.type === "call.start" && plainNum(e.number) === plainNum(number) && (!extra || extra(e));
+    };
+  }
+  var endCall = { done: function (e) { return e.type === "call.end"; }, hint: phoneApp(function (s, a) { return a.call ? "call-end" : null; }) };
+  function reached(id, test) { return function (e) { return e.type === "ussd.node" && e.id === id && (!test || test(e)); }; }
+
+  var CALLS = {
+    id: "calls-and-messages", group: "phones", next: "short-codes",
+    steps: [
+      { learn: "cm.learn_1", scenario: callScene(), tasks: [
+        { say: "cm.try_call", done: started(NUM.mum), hint: callContact("mum") },
+        { say: "cm.try_end", done: endCall.done, hint: endCall.hint },
+        { say: "cm.try_keypad", done: started(NUM.ama), hint: dialHint(NUM.ama) }] },
+      { learn: "cm.learn_2", pictures: ["sim-tray", "sim", "sd-card"], scenario: callScene({ dual: true }), tasks: [
+        { say: "cm.try_sim2", done: started(NUM.mum, function (e) { return e.sim === 1; }), hint: callContact("mum", 1) },
+        options("cm.try_tray", "cm.a_", ["sim_or_sd", "battery"], "sim_or_sd", "cm.why_tray")] },
+      { learn: "cm.learn_3", scenario: callScene({ open: { app: "phone", args: { incoming: { number: NUM.ama } } } }), tasks: [
+        { say: "cm.try_answer", done: function (e) { return e.type === "call.answer" && e.by === "you"; },
+          hint: phoneApp(function (s, a) { return a.call && a.call.state === "ringing" ? "call-answer" : null; }) },
+        { say: "cm.try_hang_up", done: endCall.done, hint: endCall.hint },
+        { say: "cm.try_missed", scenario: callScene({ phone: { calls: [{ number: NUM.musa, type: "missed", time: "09:38" }, { number: NUM.mum, type: "in", time: "08:02" }],
+            contacts: function (t) { return [{ id: "mum", name: t("cm.mum"), number: NUM.mum }, { id: "ama", name: "Ama", number: NUM.ama }, { id: "musa", name: "Musa", number: NUM.musa }]; } },
+            notifications: function (t) { return [{ id: "missed", app: "phone", title: t("cm.missed_title"), text: "Musa", open: { view: "recents" } }]; } }),
+          done: started(NUM.musa), hint: phoneApp(function (s, a) { return clear(a) || (a.contact || a.adding ? "app-back" : a.tab !== "recents" ? "tab:recents" : "recent:0"); }) },
+        options("cm.try_why_missed", "cm.a_", ["call_back", "broken"], "call_back", "cm.why_missed")] },
+      { learn: "cm.learn_4", scenario: callScene({ phone: { calls: [{ number: NUM.musa, type: "in", time: "09:15" }] } }), tasks: [
+        { say: "cm.try_save", done: function (e) { return e.type === "contact.add" && e.name.toLowerCase() === "musa" && plainNum(e.number) === plainNum(NUM.musa); },
+          hint: phoneApp(function (s, a) {
+            var c = clear(a);
+            if (c) return c;
+            if (a.adding) return typeInto(s, "contact-name", "Musa", function () { return "contact-save"; });
+            if (a.contact) return "app-back";
+            return a.tab !== "recents" ? "tab:recents" : "recent-add:0";
+          }) },
+        { say: "cm.try_message", done: function (e) { return e.type === "message.open" && e.thread === "ama"; },
+          hint: phoneApp(function (s, a) { return clear(a) || (a.adding ? "app-back" : a.contact === "ama" ? "contact-message" : a.contact ? "app-back" : a.tab !== "contacts" ? "tab:contacts" : "contact:ama"); }) },
+        { say: "cm.try_call_back", done: function (e) { return e.type === "thread.call" && e.thread === "ama"; },
+          hint: function (s) {
+            if (s.view === "app" && s.app === "messages" && s.appState) return s.appState.thread === "ama" ? "thread-call" : s.appState.thread ? "app-back" : "thread:ama";
+            return s.view === "home" || s.view === "drawer" ? "app:messages" : "nav:home";
+          } },
+        options("cm.try_sms", "cm.a_", ["one", "three"], "three", "cm.why_sms")] },
+      { learn: "cm.learn_5", scenario: callScene({ locked: true }), tasks: [
+        { say: "cm.try_emergency", done: function (e) { return e.type === "emergency.open"; },
+          hint: function (s) { return s.view === "lock" && !s.emergency ? (s.pinPad ? "nav:back" : "lock-emergency") : null; } },
+        { say: "cm.try_112", done: function (e) { return e.type === "call.start" && e.emergency; },
+          hint: function (s) {
+            if (!s.emergency) return s.view === "lock" ? (s.pinPad ? "nav:back" : "lock-emergency") : null;
+            var a = s.appState;
+            if (a.call) return null;
+            if (a.info) return "app-back";
+            return onKeypad({ tab: "keypad", typed: a.typed }, "112");
+          } },
+        { say: "cm.try_end_emergency", done: endCall.done, hint: function (s) { return s.appState && s.appState.call ? "call-end" : null; } },
+        { say: "cm.try_ice", scenario: callScene(), done: function (e) { return e.type === "emergency.contact" && e.id === "mum"; },
+          hint: phoneSettings("emergency", function (s) { return s.appState.picking ? "emergency-pick:mum" : "emergency-add"; }) },
+        options("cm.try_help", "cm.a_", ["save_local", "only_wait"], "save_local", "cm.why_help")] }
+    ],
+    check: [
+      { say: "cm.check_call", scenario: callScene(), done: started(NUM.ama), hint: callContact("ama") },
+      { say: "cm.check_end", done: endCall.done, hint: endCall.hint },
+      { say: "cm.check_answer", scenario: callScene({ open: { app: "phone", args: { incoming: { number: NUM.mum } } } }),
+        done: function (e) { return e.type === "call.answer" && e.by === "you"; },
+        hint: phoneApp(function (s, a) { return a.call && a.call.state === "ringing" ? "call-answer" : null; }) },
+      { say: "cm.check_save", scenario: callScene({ phone: { calls: [{ number: NUM.stranger, type: "missed", time: "10:02" }] } }),
+        done: function (e) { return e.type === "contact.add" && e.name.toLowerCase() === w("cm.check_name").toLowerCase(); },
+        hint: phoneApp(function (s, a) {
+          var c = clear(a);
+          if (c) return c;
+          if (a.adding) return typeInto(s, "contact-name", w("cm.check_name"), function () { return "contact-save"; });
+          if (a.contact) return "app-back";
+          return a.tab !== "recents" ? "tab:recents" : "recent-add:0";
+        }) },
+      { say: "cm.check_sim2", scenario: callScene({ dual: true }), done: started(NUM.ama, function (e) { return e.sim === 1; }), hint: callContact("ama", 1) },
+      { say: "cm.check_emergency", scenario: callScene({ locked: true }), done: function (e) { return e.type === "emergency.open"; },
+        hint: function (s) { return s.view === "lock" && !s.emergency ? (s.pinPad ? "nav:back" : "lock-emergency") : null; } },
+      options("cm.check_sms", "cm.a_", ["three", "one"], "three", "cm.why_sms"),
+      options("cm.check_ice", "cm.a_", ["finder", "nobody"], "finder", "cm.why_ice")
+    ]
+  };
+
+  var SHORT_CODES = {
+    id: "short-codes", group: "phones", next: "useful-codes",
+    steps: [
+      { learn: "sc.learn_1", scenario: callScene(), tasks: [
+        { say: "sc.try_balance", done: reached("balance"), hint: codeHint("*555#", { main: "1" }) },
+        options("sc.try_internet", "sc.a_", ["no_internet", "needs_data"], "no_internet", "sc.why_internet")] },
+      { learn: "sc.learn_2", scenario: callScene(), tasks: [
+        { say: "sc.try_bundle", done: reached("bundle1-done"), hint: codeHint("*555#", { main: "2", bundles: "1", "bundle1-confirm": "1" }) },
+        options("sc.try_gone", "sc.a_", ["again", "lost"], "again", "sc.why_gone")] },
+      { learn: "sc.learn_3", scenario: callScene(), tasks: [
+        { say: "sc.try_card", done: reached("card"), hint: codeHint("*555*" + CARD + "#") },
+        options("sc.try_card_safe", "sc.a_", ["keep_secret", "read_out"], "keep_secret", "sc.why_card")] },
+      { learn: "sc.learn_4", scenario: callScene(), tasks: [
+        { say: "sc.try_send", done: reached("send-done", function (e) { return plainNum(e.answers[2]) === plainNum(NUM.ama) && e.answers[3] === "20"; }),
+          hint: codeHint("*555#", { main: "4", pay: "1", "send-number": plainNum(NUM.ama), "send-amount": "20", "send-pin": PAY_PIN, "send-confirm": "1" }) },
+        { say: "sc.try_wrong", done: reached("send-no", function (e) { return plainNum(e.answers[2]) === plainNum(NUM.wrong); }),
+          hint: codeHint("*555#", { main: "4", pay: "1", "send-number": plainNum(NUM.wrong), "send-amount": "20", "send-pin": PAY_PIN, "send-confirm": "2" }) },
+        options("sc.try_pin", "sc.a_", ["never", "tell"], "never", "sc.why_pin")] },
+      { learn: "sc.learn_5", scenario: callScene({ dual: true }), tasks: [
+        { say: "sc.try_sim2", done: function (e) { return e.type === "ussd.end" && e.invalid && e.sim === 1 && e.code === "*555#"; }, hint: codeHint("*555#", {}, 1) },
+        { say: "sc.try_telecom", done: reached("t-balance"), hint: codeHint("*444#", { "t-main": "1" }, 1) },
+        options("sc.try_find", "sc.a_", ["ask_carrier", "same_everywhere"], "ask_carrier", "sc.why_find")] }
+    ],
+    check: [
+      { say: "sc.check_balance", scenario: callScene(), done: reached("balance"), hint: codeHint("*555#", { main: "1" }) },
+      { say: "sc.check_bundle", done: reached("bundle2-done"), hint: codeHint("*555#", { main: "2", bundles: "2", "bundle2-confirm": "1" }) },
+      { say: "sc.check_card", done: reached("card", function (e) { return e.answers[0] === CARD2; }), hint: codeHint("*555*" + CARD2 + "#") },
+      { say: "sc.check_send", done: reached("send-done", function (e) { return plainNum(e.answers[2]) === plainNum(NUM.mum) && e.answers[3] === "50"; }),
+        hint: codeHint("*555#", { main: "4", pay: "1", "send-number": plainNum(NUM.mum), "send-amount": "50", "send-pin": PAY_PIN, "send-confirm": "1" }) },
+      options("sc.check_internet", "sc.a_", ["needs_data", "no_internet"], "no_internet", "sc.why_internet"),
+      options("sc.check_pin", "sc.a_", ["tell", "never"], "never", "sc.why_pin"),
+      options("sc.check_find", "sc.a_", ["same_everywhere", "ask_carrier"], "ask_carrier", "sc.why_find")
+    ]
+  };
+
+  function mmiDone(kind, test) { return function (e) { return e.type === "mmi" && e.kind === kind && (!test || test(e)); }; }
+  var scamThread = function (t) { return [{ id: "prize", name: NUM.stranger, number: NUM.stranger, unread: true, messages: [{ text: t("uc.scam_text", { code: "**21*" + plainNum(NUM.stranger) + "#" }), time: "09:12" }] }]; };
+  var tipsThread = function (t) { return [{ id: "tips", name: "55500", number: "55500", unread: true, messages: [{ text: t("uc.tips_1"), time: t("day.yesterday") }, { text: t("uc.tips_2"), time: "07:00" }] }]; };
+  var forwarded = callScene({ phone: { forwarding: NUM.stranger } });
+  function deleteThread(id) {
+    return function (s) {
+      if (s.dialog) return "dialog:delete";
+      if (s.view === "app" && s.app === "messages" && s.appState) return s.appState.thread === id ? "thread-delete" : s.appState.thread ? "app-back" : "thread:" + id;
+      return s.view === "home" || s.view === "drawer" ? "app:messages" : "nav:home";
+    };
+  }
+  var USEFUL_CODES = {
+    id: "useful-codes", group: "phones", next: "kinds-of-computers",
+    steps: [
+      { learn: "uc.learn_1", scenario: callScene({ dual: true }), tasks: [
+        { say: "uc.try_imei", done: mmiDone("imei"), hint: codeHint("*#06#") },
+        options("uc.try_imei_use", "uc.a_", ["stolen", "airtime"], "stolen", "uc.why_imei")] },
+      { learn: "uc.learn_2", scenario: callScene({ numberKnown: false }), tasks: [
+        { say: "uc.try_about", done: function (e) { return e.type === "settings.page" && e.page === "about"; },
+          hint: phoneSettings("about", function () { return null; }) },
+        { say: "uc.try_number", done: reached("number"), hint: codeHint("*555#", { main: "3" }) }] },
+      { learn: "uc.learn_3", scenario: forwarded, tasks: [
+        { say: "uc.try_check", done: mmiDone("forwarding-check"), hint: codeHint("*#21#") },
+        { say: "uc.try_cancel", done: mmiDone("forwarding-off"), hint: codeHint("##002#") },
+        { say: "uc.try_check_again", done: mmiDone("forwarding-check", function (e) { return !e.forwarding; }), hint: codeHint("*#21#") }] },
+      { learn: "uc.learn_4", scenario: callScene({ threads: scamThread }), tasks: [
+        options("uc.try_what", "uc.a_", ["forward", "prize"], "forward", "uc.why_what"),
+        { say: "uc.try_delete", done: function (e) { return e.type === "message.delete" && e.thread === "prize"; }, hint: deleteThread("prize") },
+        options("uc.try_dialled", "uc.a_", ["check_cancel", "nothing"], "check_cancel", "uc.why_dialled")] },
+      { learn: "uc.learn_5", scenario: callScene({ threads: tipsThread }), tasks: [
+        { say: "uc.try_stop", done: function (e) { return e.type === "message.send" && e.thread === "tips" && e.text.toUpperCase() === w("uc.stop").toUpperCase(); },
+          hint: typeHint(function () { return w("uc.stop"); }, { thread: "tips" }) },
+        options("uc.try_short", "uc.a_", ["may_cost", "always_free"], "may_cost", "uc.why_short")] }
+    ],
+    check: [
+      { say: "uc.check_imei", scenario: callScene(), done: mmiDone("imei"), hint: codeHint("*#06#") },
+      { say: "uc.check_forwarding", scenario: forwarded, done: mmiDone("forwarding-off"), hint: codeHint("##002#") },
+      { say: "uc.check_number", scenario: callScene({ numberKnown: false }), done: reached("number"), hint: codeHint("*555#", { main: "3" }) },
+      options("uc.check_code", "uc.a_", ["nothing", "forward"], "forward", "uc.why_what"),
+      options("uc.check_stranger", "uc.a_", ["dial", "dont_dial"], "dont_dial", "uc.why_stranger"),
+      options("uc.check_imei_use", "uc.a_", ["airtime", "stolen"], "stolen", "uc.why_imei"),
+      options("uc.check_short", "uc.a_", ["always_free", "may_cost"], "may_cost", "uc.why_short")
     ]
   };
 
@@ -1577,6 +1848,7 @@
     ]
   };
 
-  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
+  window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
+    CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
 })();

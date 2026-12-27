@@ -13,6 +13,7 @@
   for one capital, tap twice to keep capitals on), ?123 and =\< for numbers and symbols, touch and hold for accents
   (é è ê ë ...) and the top row's numbers, a row of suggestions, and autocorrect (tap the word you typed, in the row,
   to put it back; Backspace right after does the same). Sliding a finger along the space bar moves the cursor.
+  A box made with numeric: true gets a number pad instead (0 to 9, * and #, Delete, and Enter).
   Words come from opts.t: devices.kb.words (common words, for suggestions) and devices.kb.fixes ("teh:the ...").
 
   Events: kb.key {key}, kb.shift {mode}, kb.page {page}, kb.accent {char}, kb.suggestion {word}, kb.autocorrect
@@ -30,7 +31,8 @@
   var ROWS = {
     abc: ["qwertyuiop", "asdfghjkl", ["shift"].concat("zxcvbnm".split("")).concat(["backspace"]), ["sym", ",", "space", ".", "enter"]],
     sym: ["1234567890", "@#%_&-+()/", ["sym2"].concat("*\"':;!?".split("")).concat(["backspace"]), ["abc", ",", "space", ".", "enter"]],
-    sym2: ["~`|•√π÷×¶∆", "£€¥^°={}\\", ["sym"].concat("%©®™✓[]".split("")).concat(["backspace"]), ["abc", "<", "space", ">", "enter"]]
+    sym2: ["~`|•√π÷×¶∆", "£€¥^°={}\\", ["sym"].concat("%©®™✓[]".split("")).concat(["backspace"]), ["abc", "<", "space", ">", "enter"]],
+    num: ["123", "456", "789", "*0#", ["backspace", "enter"]]          // a box for numbers (o.numeric): a number pad
   };
   var MORE = {
     q: "1", w: "2", e: "3éèêëē", r: "4", t: "5", y: "6ÿ", u: "7ùûüú", i: "8îïíì", o: "9ôöóòœ", p: "0",
@@ -147,6 +149,7 @@
     var emit = function () {};
     box.el = el;
     box.target = o.target;
+    box.numeric = !!o.numeric;
     box.on = function (fn) { emit = fn; return box; };
     box.text = function () { return text; };
     box.set = function (v) { text = String(v); caret = text.length; sel = null; menu = false; changed(); };
@@ -261,13 +264,13 @@
       el.hidden = false;
       el.setAttribute("aria-label", t("devices.kb.name"));
       var bar = h("div", { "class": "egd-kb-suggest", role: "group", "aria-label": t("devices.kb.suggestions") });
-      suggestions().forEach(function (s, n) {
+      if (page !== "num") suggestions().forEach(function (s, n) {
         bar.appendChild(h("button", { type: "button", "class": "egd-kb-word" + (s.typed || s.undo ? " egd-typed" : ""), "data-target": "suggestion:" + n,
           "data-word": s.word, text: s.typed || s.undo ? "“" + s.word + "”" : s.word, onclick: function () { pickWord(s); } }));
       });
       el.appendChild(bar);
       ROWS[page].forEach(function (row, r) {
-        var line = h("div", { "class": "egd-kb-row egd-kb-row-" + r });
+        var line = h("div", { "class": "egd-kb-row egd-kb-row-" + r + (page === "num" ? " egd-kb-num" : "") });
         (typeof row === "string" ? row.split("") : row).forEach(function (k) { line.appendChild(key(k)); });
         el.appendChild(line);
       });
@@ -339,7 +342,7 @@
     function typeChar(c) {
       if (!box) return;
       // Autocorrect: a space or a full stop after a word it knows is wrong.
-      if (/[\s.,!?]/.test(c)) {
+      if (/[\s.,!?]/.test(c) && page !== "num") {
         lists();
         var w = box.wordBefore();
         var fix = fixes[plain(w.word)];
@@ -415,8 +418,8 @@
     var kb = {
       el: el,
       attach: function (b) {
-        box = b; page = "abc"; popup = null; last = null;
-        shift = startOfSentence() ? "once" : "off";
+        box = b; page = b.numeric ? "num" : "abc"; popup = null; last = null;
+        shift = !b.numeric && startOfSentence() ? "once" : "off";
         draw();
         emit("kb.show", { target: b.target });
       },

@@ -17,6 +17,7 @@ Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 <script src="devices/keyboard.js"></script>       <!-- text boxes and the on-screen keyboard -->
 <script src="devices/phone.js"></script>
 <script src="devices/apps/messages.js"></script>   <!-- the apps the lesson needs -->
+<script src="devices/apps/dialer.js"></script>     <!-- Phone: calls, contacts, codes, and Emergency call -->
 <script src="devices/web.js"></script>            <!-- for real web pages in Browser -->
 <script src="devices/search.js"></script>         <!-- Faya Search, after web.js -->
 <script src="devices/apps/browser.js"></script>
@@ -99,7 +100,8 @@ autocorrect from `devices.kb.fixes` (tap the typed word, or Delete straight afte
 the space bar to move the cursor. In a box, a tap moves the cursor and touch and hold selects a word and shows Cut,
 Copy, Paste, and Select all. Apps get one with `ctx.textBox(o)`, and copy with `ctx.copy(text)`;
 `state().keyboard` is `{ open, page, shift, popup, suggestions, box: { text, caret, selection, menu } }` and
-`state().clipboard` what was copied.
+`state().clipboard` what was copied. A box with `numeric: true` gets a number pad (0 to 9, * and #), as phones
+show for a number; `ctx.hideKeyboard()` puts the keyboard away.
 
 ### Settings
 
@@ -108,6 +110,36 @@ Silent; ring, media, and alarm volumes; Do not disturb), Battery (Battery saver)
 magnification, live caption). Text size and brightness change the whole screen. With TalkBack on, a tap picks
 something and reads it out (in a bar at the bottom), and a double tap uses it; with magnification on, three taps
 zoom in and out (`magnify.zoom` `{on}`).
+
+### Phone (calls, contacts, and codes)
+
+`devices/apps/dialer.js` is the Phone app: Keypad, Recents, and Contacts (add one, Call, Message), calls (Answer,
+Decline, Mute, Speaker, End; a call is answered after a moment unless its number is in `noAnswer`), and codes.
+
+```js
+phone: {
+  sims: [{ carrier: "Faya Mobile", number: "555 0100", known: true,       // known: false makes About phone say Unknown
+           codes: { "*555#": { id: "main", text: "Faya Mobile\n1. My balance", reply: { "1": { id: "balance", text: "..." } } },
+                    "*555*{n}#": { id: "card", text: "Card {1} loaded" } },
+           names: { "5550193": "Ama B." } },                               // {name3}: the name for answer 3's number
+         { carrier: "Faya Telecom", number: "555 0177", codes: {} }],     // two SIMs: it asks which to use
+  imei: ["35 291207 412836 4", "35 291207 412837 2"],
+  contacts: [{ id: "mum", name: "Mum", number: "555 0142" }],
+  calls: [{ number: "555 0168", type: "missed", time: "09:38" }],         // Recents, newest first
+  noAnswer: [], forwarding: null, emergency: [], emergencyContacts: ["mum"]
+}
+```
+
+A number that starts with * or # and ends with # is a code. The phone answers its own standard codes, the same on
+every GSM network: `*#06#` (the IMEI, at once), `*#21#` (is call forwarding on?), `**21*number#` (forward calls),
+and `##21#` or `##002#` (stop). Other codes go to the chosen SIM's carrier: a menu of nodes `{ id, text, reply,
+any }`, answered on a number pad; a node with neither `reply` nor `any` ends it. An unknown code says "Connection
+problem or invalid MMI code", as Android does. Menus here never close by themselves.
+
+The lock screen has **Emergency call**: the Phone app's emergency dialer over the lock screen (only 112, 911, and
+`emergency` numbers), with Emergency information (the emergency contacts, to call without unlocking). Settings has
+Safety and emergency, where emergency contacts are added, and About phone shows each SIM's number. In Messages, a
+thread with a `number`, or a contact's name, has a Call button.
 
 ### Faya Search
 
@@ -129,6 +161,7 @@ Ad) and `search.also`. It understands "quotes", `-word`, and `site:host`, and su
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
 | `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
 | `wifi.connect` `{name, internet}`, and `page.open` `{offline}` (`offline`, `no-internet`, or `not-here`) | networks |
+| `dial.key` `{key}`, `call.start` `{number, name, sim, emergency}`, `call.ring`, `call.answer` `{number, by}`, `call.decline`, `call.end` `{number, talked}`, `sim.choose` `{sim}`, `contact.open` `{id}`, `contact.add` `{name, number}`, `ussd.start` `{code, sim}`, `ussd.node` `{code, id, answers}`, `ussd.reply` `{text}`, `ussd.end` `{id, invalid, cancelled}`, `mmi` `{code, kind, forwarding}`, `emergency.open`, `emergency.info`, `emergency.contact` `{id}`, `thread.call` `{thread}` | Phone, Emergency call, and calling from Messages |
 | `kb.key` `{key}`, `kb.shift` `{shift}`, `kb.page`, `kb.accent`, `kb.suggestion` `{word}`, `kb.autocorrect` `{from, to}`, `kb.undo`, `kb.cursor`, `text.input` `{text}`, `text.select`, `text.copy` `{text}`, `text.cut`, `text.paste` `{text}` | the keyboard and text boxes |
 | `talkback.say` `{text}`, `magnify.zoom` `{on}` | Accessibility |
 | `files.open` `{path}` (or `{category}`, `{view}`), `file.select`, `file.move` `{from, to}`, `file.copy`, `file.rename`, `file.delete` `{path, size}`, `file.restore`, `trash.empty` `{count, size}`, `sd.eject` | Files, and Settings > Storage |
@@ -145,12 +178,17 @@ folder>`, `pick:here`, `pick-cancel`, `restore:<name>`, `trash-empty`; in Settin
 usage `toggle:saver`, `data-used`, `data-app:<name>`; in the Browser `offline`; the keyboard's `key:<key>` (`shift`,
 `backspace`, `space`, `enter`, `sym`, `abc`), `accent:<letter>`, `suggestion:<n>`, and in a text box
 `<box>:char:<n>`, `<box>:end`, `edit:<cut|copy|paste|select-all>`; in Messages `copy:<n>` and `copy-it`; in
-Settings `slider:<setting>`, `choice:<setting>:<value>`, `battery-level`, and the page's title `app-title`.
+Settings `slider:<setting>`, `choice:<setting>:<value>`, `battery-level`, and the page's title `app-title`; in
+Phone `tab:<keypad|recents|contacts>`, `dial:<0-9, *, #>`, `dial-delete`, `dial-call`, `recent:<n>`,
+`recent-add:<n>`, `contact:<id>`, `contact-new`, `contact-call`, `contact-message`, `contact-name`, `contact-number`,
+`contact-save`, `call-answer`, `call-decline`, `call-mute`, `call-speaker`, `call-end`, `sim:<1|2>`, `sim-cancel`,
+`ussd-reply`, `ussd-send`, `ussd-cancel`, `ussd-ok`, `emergency-info`, `emergency-contact:<id>`; the lock screen's
+`lock-emergency`; Settings' `emergency-add` and `emergency-pick:<id>`; Messages' `thread-call`.
 
 ## Apps
 
-`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), and apps that are there to find, open, switch to and close:
-`phone`, `camera`, `gallery`, `clock`, `store` (Faya Store), `plenty-heaps`, `bobo-na-mi`. Another game can add its
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), and apps that are there to find, open, switch to and close:
+`camera`, `gallery`, `clock`, `store` (Faya Store), `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 
 ```js
@@ -172,7 +210,7 @@ EdugameDevices.registerApp({
 
 The phone asks for its words through `opts.t(key, vars)`, keys starting `devices.`: `devices.phone.*`,
 `devices.nav.*`, `devices.tile.*`, `devices.app.*`, `devices.messages.*`, `devices.browser.*`, `devices.settings.*`,
-`devices.pay.*`, `devices.kb.*`, `devices.search.*`. Faya Digital Skills keeps them in its `lang/*.json`.
+`devices.pay.*`, `devices.kb.*`, `devices.search.*`, `devices.call.*`. Faya Digital Skills keeps them in its `lang/*.json`.
 
 ## Made up, on purpose
 

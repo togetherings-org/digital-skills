@@ -48,6 +48,17 @@
 - **Faya Search** (devices/search.js), for both browsers: words in the address bar search the pages of
   `opts.web.searchIndex()`, with ads and other results from `scenario.search`; quotes, minus, `site:`, and Did you
   mean.
+- The **Phone** app (devices/apps/dialer.js, was only there to open): Keypad (a real keyboard types too), Recents,
+  Contacts (adding one, Call, Message), calls (Answer, Decline, Mute, Speaker, End), one or two SIMs
+  (`scenario.phone.sims`; with two, it asks which), codes: the phone's own (`*#06#`, `*#21#`, `**21*number#`,
+  `##002#`) and each SIM's carrier's menus (`sims[n].codes`, with `{1}` and `{name1}` for what was answered), and
+  emergency numbers (112 and 911, and `scenario.phone.emergency`).
+- The lock screen has **Emergency call**: the Phone app's emergency dialer, with Emergency information (the
+  emergency contacts, to call without unlocking). Settings has **Safety and emergency** (emergency contacts), and
+  About phone shows each SIM's number (or Unknown).
+- Messages: a Call button on a thread with a number or a contact's name, and `open("messages", { contact })`.
+- The keyboard has a number pad, for a text box with `numeric: true`. Apps can hide the keyboard (`ctx.hideKeyboard`).
+- Icons: call_end, call_in, call_out, call_missed, dialpad, person, person_add, sim, emergency, mic_off, forward.
 
 ## 0.5.0
 
