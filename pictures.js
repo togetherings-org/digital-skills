@@ -54,7 +54,11 @@
       rect(15, 34, 34, 10, 1, "#8e929b") + rect(15, 47, 34, 9, 1, "#8e929b") +
       dot(20, 13, 1.6, "#2ecc71") + dot(25, 13, 1.6, "#ffcc33") + dot(20, 26, 1.6, "#2ecc71") + dot(20, 39, 1.6, "#2ecc71") +
       dot(25, 39, 1.6, "#2ecc71") + dot(20, 51.5, 1.6, "#2ecc71") +
-      '<path stroke="#1b1c1f" stroke-width="1.2" d="M32 11v4M35 11v4M38 11v4M41 11v4M32 24v4M35 24v4M38 24v4M41 24v4M32 37v4M35 37v4M38 37v4M41 37v4"/>'
+      '<path stroke="#1b1c1f" stroke-width="1.2" d="M32 11v4M35 11v4M38 11v4M41 11v4M32 24v4M35 24v4M38 24v4M41 24v4M32 37v4M35 37v4M38 37v4M41 37v4"/>',
+    // A dual-SIM tray: one place for a SIM, and one for a second SIM or a memory card (an SD card).
+    "sim-tray": rect(4, 22, 56, 20, 3, "#b9bdc6") + dot(9, 32, 1.6, "#1b1c1f") +
+      '<path ' + O + ' fill="#ffffff" d="M16 25h14l3 3v11H16z"/>' + rect(19, 29, 8, 7, 1, "#e3c56b") +
+      '<path ' + O + ' fill="#2b2f36" d="M37 25h17l3 3v11H37z"/>' + rect(40, 27, 2, 4, 0.4, "#e3c56b") + rect(44, 27, 2, 4, 0.4, "#e3c56b") + rect(48, 27, 2, 4, 0.4, "#e3c56b")
   };
 
   window.DS_PICTURES = {

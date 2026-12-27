@@ -6,6 +6,9 @@
   With scenario.keyboard: true, the reply box types with the pretend on-screen keyboard (devices/keyboard.js), and
   touch and hold on a message copies it (its target is copy:<n>, n counting from 0; the menu's button copy-it).
   A draft (scenario.messages.draft: { thread: text }) starts in the reply box.
+  A thread can have a number ({ id, name, number }); with the Phone app (devices/apps/dialer.js), a thread whose
+  number or name is a contact's has a Call button (thread-call), and phone.open("messages", { contact: { name,
+  number } }) opens that person's thread (a new one if there's none).
 */
 (function () {
   "use strict";
@@ -19,6 +22,13 @@
       var open = null, drafts = JSON.parse(JSON.stringify(ctx.data.draft || {})), holding = null, box = null;
       var el = h("div", { "class": "egd-app egd-messages" });
 
+      function contacts() { return (ctx.scenario.phone || {}).contacts || []; }
+      function plainNumber(n) { return String(n || "").replace(/[^0-9+]/g, ""); }
+      function numberOf(th) {
+        if (th.number) return th.number;
+        var c = contacts().filter(function (x) { return x.name === th.name; })[0];
+        return c ? c.number : null;
+      }
       function find(id) { return threads.filter(function (x) { return x.id === id; })[0] || null; }
       function last(th) { return th.messages.length ? th.messages[th.messages.length - 1] : null; }
       function initial(name) { var c = String(name).trim().charAt(0); return !c || /[0-9+*#]/.test(c) ? "#" : c.toUpperCase(); }
@@ -53,6 +63,8 @@
           h("button", { "class": "egd-icon-btn", type: "button", "data-target": "app-back", "aria-label": t("devices.nav.back"),
             html: ctx.icon("arrow_back"), onclick: function () { back(); ctx.render(); } }),
           h("h2", { text: th.name, tabindex: "-1", "data-focus": true }),
+          numberOf(th) && D.apps.phone ? h("button", { "class": "egd-icon-btn", type: "button", "data-target": "thread-call", "aria-label": t("devices.call.call_name", { name: th.name }),
+            html: ctx.icon("phone"), onclick: function () { ctx.emit("thread.call", { thread: th.id }); ctx.open("phone", { call: { number: numberOf(th), name: th.name } }); } }) : null,
           h("button", { "class": "egd-icon-btn", type: "button", "data-target": "thread-delete", "aria-label": t("devices.messages.delete"),
             html: ctx.icon("delete"), onclick: askDelete })
         ]));
@@ -135,6 +147,11 @@
       }
 
       function show(a) {
+        if (a && a.contact) {               // from the Phone app's contact page: their thread, or a new one
+          var c = a.contact, th = threads.filter(function (x) { return (x.number && plainNumber(x.number) === plainNumber(c.number)) || x.name === c.name; })[0];
+          if (!th) { th = { id: "n" + plainNumber(c.number), name: c.name, number: c.number, messages: [] }; threads.unshift(th); }
+          a = { thread: th.id };
+        }
         if (a && a.thread && find(a.thread)) {
           open = a.thread;
           find(open).unread = false;

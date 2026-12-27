@@ -47,6 +47,9 @@
         "phone-settings": "lesson.phone-settings",
         "files-on-a-phone": "lesson.files-on-a-phone",
         "storage-and-sd-cards": "lesson.storage-and-sd-cards",
+        "calls-and-messages": "lesson.calls-and-messages",
+        "short-codes": "lesson.short-codes",
+        "useful-codes": "lesson.useful-codes",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
         "computer-settings": "lesson.computer-settings",
@@ -180,6 +183,48 @@
       "description": "lesson.storage-and-sd-cards.about",
       "config": {
         "lesson": "storage-and-sd-cards",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "calls-and-messages",
+      "title": "lesson.calls-and-messages",
+      "description": "lesson.calls-and-messages.about",
+      "config": {
+        "lesson": "calls-and-messages",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "short-codes",
+      "title": "lesson.short-codes",
+      "description": "lesson.short-codes.about",
+      "config": {
+        "lesson": "short-codes",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "useful-codes",
+      "title": "lesson.useful-codes",
+      "description": "lesson.useful-codes.about",
+      "config": {
+        "lesson": "useful-codes",
         "menu": {
           "group": "phones"
         }
@@ -391,7 +436,8 @@
     }
   ],
   "exclude": [
-    "README.md", "ACCESSIBILITY.md",
+    "README.md",
+    "ACCESSIBILITY.md",
     "CHANGELOG.md",
     "CLAUDE.md",
     "tests/*",
@@ -436,5 +482,19 @@
   "content": [
     "web"
   ],
-  "catalogue": {"category": "lesson", "kolibri": {"categories": ["digital_literacy"], "activities": ["practice"]}, "themes": ["computers"], "players": "solo"}
+  "catalogue": {
+    "category": "lesson",
+    "kolibri": {
+      "categories": [
+        "digital_literacy"
+      ],
+      "activities": [
+        "practice"
+      ]
+    },
+    "themes": [
+      "computers"
+    ],
+    "players": "solo"
+  }
 }

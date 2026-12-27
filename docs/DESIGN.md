@@ -84,12 +84,28 @@ says what needs a SIM card (calls, text messages, short codes).
    unknown apps", the risks (tampered or incomplete copies), Android's developer verification (from 2027 worldwide:
    unregistered apps need extra steps), and open alternatives (LocalSend, F-Droid's Nearby, an F-Droid library on an
    Internet-in-a-Box).
-10. **Calls and messages** (planned): calls, text messages, touch and hold on a message.
+10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and
+    ending a call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a
+    microSD card, and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose
+    to ask for a call back (explained, without a local name for it); saving a contact from Recents, Message from a
+    contact, calling from Messages, and what a text costs (160 letters a message); **emergency calls**: Emergency
+    call on the locked phone, 112 (built into mobile phones, and passed on by many networks, but not everywhere: learn
+    your own country's numbers), realistic expectations (help can be far, slow, or not come; save the numbers of help
+    nearby; never test or joke), emergency contacts (Settings › Safety and emergency) shown on the locked phone, and
+    information and service numbers in general (no country's numbers).
 11. **Chat apps** (planned): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less than
     text messages); groups, voice notes, forwarding; WhatsApp, Telegram, Signal.
-12. **Short codes** (planned): dialling a code, answering its menu, airtime, data bundles, mobile money by code.
-13. **Useful codes** (planned): your own number, the IMEI (*#06#), short numbers for messages, and never dialling a
-    code someone sends you (call forwarding).
+12. **Short codes** (done, `short-codes`): what a short code is (works on any phone, no internet); each carrier
+    has its own, so these are made up (Faya Mobile's `*555#`, Faya Telecom's `*444#`) and learners find their own
+    carrier's; answering a menu, confirming before paying, Back, and menus that close (said, never timed: learners
+    have all the time they need); a data bundle; airtime from a scratch card (`*555*number#`) and keeping its number
+    secret; mobile money by code (reading the name on the confirm screen, saying No to a wrong number, never telling
+    anyone the PIN); on a dual-SIM phone, a code goes to the chosen SIM's carrier.
+13. **Useful codes** (done, `useful-codes`): codes that are the same on every GSM phone and network (`*#06#` for the
+    IMEI, two on a dual-SIM phone; `*#21#`, `##002#`, and `**21*number#` for call forwarding); finding your own
+    number (About phone often says Unknown, then the carrier's code); never dialling a code someone sends you, and
+    what to do if you did; short numbers that send texts (subscriptions that cost airtime; STOP often ends them, or
+    ask the carrier). To add, maybe: the SIM PIN and PUK (three wrong tries lock the SIM).
 14. **Phone shortcuts** (planned, optional): split screen, editing quick settings, double-press shortcuts (the
     camera, the flashlight (or torch)), sliding a finger along the space bar to move the cursor while typing, and
     gesture navigation (many real phones use it; the pretend phone keeps its three buttons).

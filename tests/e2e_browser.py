@@ -651,7 +651,7 @@ def storage_lessons(page, server_for, shots):
     """Files on a phone, Storage and SD cards, and Drives and file paths: every Learn page's tasks and the check
     done the right way score 100%, and each lesson leads to the next. The phone's Files app, its Trash, and Settings >
     Storage stand out in both themes; sizes and paths are written as each language writes them."""
-    for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Kinds of computers"),
+    for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Calls and messages"),
                                ("drives-and-file-paths", 4, "Using a browser")):
         game = open_lesson(page, server_for, lesson)
 
@@ -1173,6 +1173,105 @@ def search_lesson(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def calls_lessons(page, server_for, shots):
+    """Calls and messages, Short codes, and Useful codes: done right in English and French scores 100%. The Phone
+    app: the keypad (and a real keyboard), Recents, Contacts, a call, two SIMs, a code's menu and its number pad, the
+    phone's own codes, the locked phone's Emergency call, emergency contacts, and calling from Messages; they stand
+    out in both themes."""
+    for lesson, nxt in (("calls-and-messages", "Short codes"), ("short-codes", "Useful codes"), ("useful-codes", "Kinds of computers")):
+        play_through(page, server_for, lesson, "phone", nxt, pages=5)
+        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=5)
+
+    state = "dsGame.device().state()"
+    bad = []
+    game = open_lesson(page, server_for, "calls-and-messages")
+    game.tap("app:phone")
+    bad += themes_contrast(game, "keypad")
+    game.frame.locator('#phone [data-target="dial:1"]').press("5")   # a real keyboard types on the keypad too
+    assert game.js(state + ".appState.typed") == "5", game.js(state + ".appState.typed")
+    game.tap("dial-delete")
+    for k in "5550142":
+        game.tap("dial:" + k)
+    assert "Mum" in game.text('#phone .egd-dial-number'), "the keypad says whose number it is"
+    game.tap("dial-call")
+    assert game.js(state + ".appState.call.state") == "calling"
+    game.wait_for(state + ".appState.call.state === 'talking'")
+    game.tap("call-mute")
+    assert game.js(state + ".appState.call.muted")
+    bad += themes_contrast(game, "call")
+    shot(page, shots, "phone-call")
+    game.tap("call-end")
+    game.tap("tab:recents")
+    assert game.js(state + ".appState.calls[0].type") == "out", "the call is in Recents"
+    bad += themes_contrast(game, "recents")
+    game.tap("tab:contacts")
+    bad += themes_contrast(game, "contacts")
+    game.tap("contact:ama")
+    game.tap("contact-message")
+    assert game.js(state + ".app") == "messages" and game.js(state + ".appState.thread") == "ama", "Message opens her thread"
+    game.tap("thread-call")
+    assert game.js(state + ".app") == "phone" and game.js(state + ".appState.call.number") == "555 0193", "Messages calls her"
+    game.tap("call-end")
+    game.tap("app-back")                                        # back from Ama's contact page
+
+    # A code: its menu, and the number pad to answer it.
+    game.tap("tab:keypad")
+    for k in "*555#":
+        game.tap("dial:" + k)
+    game.tap("dial-call")
+    assert game.js(state + ".appState.ussd.id") == "main"
+    game.tap("ussd-reply")
+    assert game.js(state + ".keyboard.page") == "num", "a number pad to answer"
+    bad += themes_contrast(game, "code menu")
+    shot(page, shots, "phone-code")
+    game.tap("key:9")
+    game.tap("ussd-send")
+    assert "not one of the choices" in game.text("#phone .egd-ussd-text"), game.text("#phone .egd-ussd-text")
+    game.tap("ussd-ok")
+    assert not game.js(state + ".keyboard.open"), "the keyboard goes with the menu"
+    for k in "*999#":
+        game.tap("dial:" + k)
+    game.tap("dial-call")
+    assert "invalid MMI code" in game.text("#phone .egd-ussd-text"), "an unknown code"
+    game.tap("ussd-ok")
+    for k in "**21*5550188#":
+        game.tap("dial:" + k)
+    game.tap("dial-call")
+    assert game.js(state + ".appState.forwarding") == "5550188", "**21*number# forwards calls"
+    game.tap("ussd-ok")
+    for k in "*#06#":
+        game.tap("dial:" + k)
+    assert "IMEI" in game.text("#phone .egd-ussd-text"), "*#06# shows the IMEI at once"
+    game.tap("ussd-ok")
+
+    # The locked phone: Emergency call, its emergency contacts, and Settings' Safety and emergency.
+    game = open_lesson(page, server_for, "calls-and-messages")
+    for _ in range(4):
+        game.click("#learn-next")
+    game.wait_for("dsGame.page() === 4")
+    game.tap("lock-emergency")
+    assert game.js(state + ".emergency"), "Emergency call opens on the locked phone"
+    bad += themes_contrast(game, "emergency call")
+    shot(page, shots, "phone-emergency")
+    for k in "5550142":
+        game.tap("dial:" + k)
+    game.tap("dial-call")
+    assert not game.js(state + ".appState.call"), "only emergency numbers from the locked phone"
+    game.tap("emergency-info")
+    assert "No emergency contacts" in game.text("#phone .egd-dialer")
+    game.tap("nav:back")
+    game.tap("nav:back")
+    assert not game.js(state + ".emergency") and game.js(state + ".locked"), "Back leaves it, still locked"
+    game = open_lesson(page, server_for, "calls-and-messages")
+    game.tap("app:settings")
+    game.tap("settings:emergency")
+    game.tap("emergency-add")
+    game.tap("emergency-pick:mum")
+    bad += themes_contrast(game, "safety and emergency")
+    assert game.js(state + ".settings") is not None
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -1196,7 +1295,7 @@ def check_menu(page, shots):
         assert cards[:5] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
-                     "Files on a phone", "Storage and SD cards"):
+                     "Files on a phone", "Storage and SD cards", "Calls and messages", "Short codes", "Useful codes"):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
                      "Drives and file paths"):
@@ -1257,6 +1356,7 @@ def main():
                 ("typing", lambda: typing_lesson(page, server_for, shots)),
                 ("settings", lambda: settings_lessons(page, server_for, shots)),
                 ("search", lambda: search_lesson(page, server_for, shots)),
+                ("calls", lambda: calls_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
@@ -1269,6 +1369,7 @@ def main():
                 ("play-steps-browser", lambda: testing.play_steps(page, server_for("using-a-browser"), ROOT, shots=shots)),
                 ("play-steps-typing", lambda: testing.play_steps(page, server_for("typing-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
+                ("play-steps-codes", lambda: testing.play_steps(page, server_for("short-codes"), ROOT, shots=shots)),
             ]
             for name, run in parts:
                 if not args.only or name in args.only.split(","):

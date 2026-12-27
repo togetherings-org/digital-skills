@@ -48,6 +48,13 @@
 - The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 - **Edugame Kit 0.8.1** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
 - The README starts with the icon beside the name, and links to what's next.
+- Three new lessons in Phones: **Calls and messages** (the Phone app, two SIM cards, answering and missed calls,
+  contacts, calling from messages, what a text costs, emergency calls and emergency contacts), **Short codes**
+  (made-up carrier codes for balances, bundles, airtime cards, and mobile money, and codes on a dual-SIM phone), and
+  **Useful codes** (the IMEI, your own number, call forwarding, codes never to dial for a stranger, and short
+  numbers). Storage and SD cards now leads to Calls and messages, and Useful codes to Kinds of computers.
+- Typing on a phone: Auntie Fatu's number is 555 0187 (no country code).
+- ACCESSIBILITY.md: no time limits, and missed calls aren't told apart by colour alone.
 
 ## 0.6.0
 
