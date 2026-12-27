@@ -47,9 +47,14 @@
         "phone-settings": "lesson.phone-settings",
         "files-on-a-phone": "lesson.files-on-a-phone",
         "storage-and-sd-cards": "lesson.storage-and-sd-cards",
+        "installing-apps": "lesson.installing-apps",
+        "sharing-apps": "lesson.sharing-apps",
         "calls-and-messages": "lesson.calls-and-messages",
+        "chat-apps": "lesson.chat-apps",
         "short-codes": "lesson.short-codes",
         "useful-codes": "lesson.useful-codes",
+        "phone-shortcuts": "lesson.phone-shortcuts",
+        "fixing-problems-on-a-phone": "lesson.fixing-problems-on-a-phone",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
         "the-keyboard": "lesson.the-keyboard",
@@ -210,11 +215,53 @@
       ]
     },
     {
+      "id": "installing-apps",
+      "title": "lesson.installing-apps",
+      "description": "lesson.installing-apps.about",
+      "config": {
+        "lesson": "installing-apps",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "sharing-apps",
+      "title": "lesson.sharing-apps",
+      "description": "lesson.sharing-apps.about",
+      "config": {
+        "lesson": "sharing-apps",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "calls-and-messages",
       "title": "lesson.calls-and-messages",
       "description": "lesson.calls-and-messages.about",
       "config": {
         "lesson": "calls-and-messages",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "chat-apps",
+      "title": "lesson.chat-apps",
+      "description": "lesson.chat-apps.about",
+      "config": {
+        "lesson": "chat-apps",
         "menu": {
           "group": "phones"
         }
@@ -243,6 +290,35 @@
       "description": "lesson.useful-codes.about",
       "config": {
         "lesson": "useful-codes",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "phone-shortcuts",
+      "title": "lesson.phone-shortcuts",
+      "description": "lesson.phone-shortcuts.about",
+      "config": {
+        "lesson": "phone-shortcuts",
+        "menu": {
+          "group": "phones",
+          "optional": true
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "fixing-problems-on-a-phone",
+      "title": "lesson.fixing-problems-on-a-phone",
+      "description": "lesson.fixing-problems-on-a-phone.about",
+      "config": {
+        "lesson": "fixing-problems-on-a-phone",
         "menu": {
           "group": "phones"
         }

@@ -25,6 +25,9 @@
       ["toggle", "dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
     data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },
+    gestures: { word: "devices.settings.gestures", icon: "touch", when: function (ctx) { return !!ctx.scenario.buttons; }, rows: [
+      ["choice", "doublePower", "devices.settings.doublePower", ["camera", "torch", "off"]]] },
+    apps: { word: "devices.settings.apps", icon: "apps", when: function (ctx) { return !!ctx.installer; } },
     emergency: { word: "devices.settings.emergency", icon: "emergency" },
     defaults: { word: "devices.settings.defaults", icon: "apps", when: function (ctx) { return !!ctx.scenario.openWith; } },
     update: { word: "devices.settings.update", icon: "download", when: function (ctx) { return !!ctx.scenario.updates; } },
@@ -35,6 +38,7 @@
     id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568",
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, page = null, picking = false;
+      var appId = null, unknown = false;           // Apps: one app's page, or "Install unknown apps"
       var el = h("div", { "class": "egd-app egd-settings" });
 
       function bar(title, withBack) {
@@ -64,7 +68,7 @@
           return;
         }
         var p = PAGES[page];
-        el.appendChild(bar(t(p.word), true));
+        el.appendChild(bar(appId ? ctx.installer.name(appId) : unknown ? t("devices.installer.unknown") : t(p.word), true));
         var rows = h("div", { "class": "egd-list" });
         var net = ctx.network ? ctx.network() : null, nets = net && net.networks;
         var toggles = (p.toggles || []).concat(page === "network" && nets ? [["hotspot", "devices.settings.hotspot"]] : []);
@@ -87,6 +91,7 @@
         if (page === "network" && nets && s.wifi && !s.airplane) wifiList(rows, nets, net.wifi);
         if (page === "storage" && ctx.storage) storagePage(rows);
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
+        if (page === "apps" && ctx.installer) { if (appId) onePage(rows); else if (unknown) unknownPage(rows); else appsPage(rows); }
         if (page === "emergency") emergencyPage(rows);
         if (page === "defaults") defaultsPage(rows);
         if (page === "update") D.updates.page(ctx, { redraw: draw, network: updateNetwork }).forEach(function (x) { rows.appendChild(x); });
@@ -135,6 +140,60 @@
         });
       }
 
+      // Apps: the installed ones, biggest first, then the ones that came with the phone; and Install unknown apps.
+      function appRow(id, sub) {
+        var a = ctx.installer.app(id) || D.apps[id];
+        return h("button", { "class": "egd-row", type: "button", "data-target": "settings-app:" + id, onclick: function () { show({ page: "apps", app: id }); ctx.render(); } }, [
+          h("span", { "class": "egd-card-icon", style: "background:" + a.color, html: ctx.icon(a.icon) }),
+          h("span", { "class": "egd-row-text" }, [h("strong", { text: ctx.installer.name(id) }), h("span", { text: sub })]),
+          h("span", { "class": "egd-row-go", html: ctx.icon("chevron") })]);
+      }
+      function appsPage(rows) {
+        var P = ctx.installer, mine = P.ids().sort(function (a, b) { return P.space(b) - P.space(a); });
+        if (mine.length) rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.installer.installed") }));
+        mine.forEach(function (id) { rows.appendChild(appRow(id, D.size(P.space(id), t))); });
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.installer.special") }));
+        rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "unknown-apps", onclick: function () { show({ page: "apps", unknown: true }); ctx.render(); } }, [
+          h("span", { "class": "egd-row-icon", html: ctx.icon("app_file") }),
+          h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.installer.unknown") }), h("span", { text: t("devices.installer.unknown_about") })]),
+          h("span", { "class": "egd-row-go", html: ctx.icon("chevron") })]));
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.installer.built_in") }));
+        P.builtIn().forEach(function (id) { rows.appendChild(appRow(id, t("devices.installer.came_with"))); });
+      }
+      function switchRow(target, name, sub, on, fn) {
+        return h("button", { "class": "egd-row egd-toggle-row", type: "button", role: "switch", "aria-checked": on ? "true" : "false", "data-target": target, onclick: fn }, [
+          h("span", { "class": "egd-row-text" }, [h("strong", { text: name }), h("span", { text: sub })]),
+          h("span", { "class": "egd-switch" + (on ? " egd-on" : ""), "aria-hidden": "true" })]);
+      }
+      function onePage(rows) {
+        var P = ctx.installer, id = appId;
+        if (!P.has(id)) { appId = null; appsPage(rows); return; }          // it was uninstalled
+        var mine = P.installed(id), perms = P.permissions(id);
+        rows.appendChild(h("div", { "class": "egd-app-buttons" }, [
+          h("button", { type: "button", "class": "egd-button", "data-target": "app-open", text: t("devices.installer.open"), onclick: function () { ctx.open(id, null, "settings"); } }),
+          mine ? h("button", { type: "button", "class": "egd-button egd-plain", "data-target": "app-uninstall", text: t("devices.installer.uninstall"), onclick: function () { P.askUninstall(id, "settings"); } }) : null]));
+        if (!mine) rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.installer.came_with_about") }));
+        else rows.appendChild(h("div", { "class": "egd-row egd-info", "data-target": "app-space" }, [h("span", { "class": "egd-row-text" }, [
+          h("strong", { text: t("devices.installer.space") }), h("span", { text: D.size(P.space(id), t) })])]));
+        if (!mine) return;
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.installer.permissions") }));
+        if (!perms.length) rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.installer.no_permissions") }));
+        perms.forEach(function (x) {
+          rows.appendChild(switchRow("perm:" + x.id, t("devices.installer.perm_" + x.id), t("devices.installer.is_" + x.value), x.value === "allow",
+            function () { P.setPermission(id, x.id, x.value === "allow" ? "deny" : "allow", "settings"); draw(); ctx.render(); }));
+        });
+      }
+      function unknownPage(rows) {
+        var P = ctx.installer, on = P.sources();
+        rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.installer.unknown_note") }));
+        P.sourceApps().forEach(function (id) {
+          var yes = on.indexOf(id) >= 0;
+          rows.appendChild(switchRow("source:" + id, P.name(id), t(yes ? "devices.installer.is_allow" : "devices.installer.is_deny"), yes, function () {
+            P.allowSource(id, !yes); draw(); ctx.render();
+          }));
+        });
+      }
+
       // Safety and emergency: emergency contacts, which the locked phone's Emergency call shows (Emergency information).
       function emergencyPage(rows) {
         var ph = ctx.scenario.phone = ctx.scenario.phone || {};
@@ -179,7 +238,7 @@
           rows.appendChild(box);
           var kinds = [["video", u.kinds.video], ["image", u.kinds.image], ["audio", u.kinds.audio], ["doc", u.kinds.doc], ["apk", u.kinds.apk],
                        ["trash", u.trash]];
-          if (r === "internal") kinds.unshift(["system", u.system]);
+          if (r === "internal") kinds.unshift([u.apps ? "system_only" : "system", u.system], ["apps", u.apps]);
           kinds.forEach(function (k) {
             if (!(k[1] > 0)) return;
             rows.appendChild(h("div", { "class": "egd-row egd-info egd-store-kind", "data-target": "storage-kind:" + r + ":" + k[0] }, [
@@ -266,17 +325,21 @@
       function show(a) {
         page = a && PAGES[a.page] ? a.page : null;
         picking = false;
-        if (page) ctx.emit("settings.page", { page: page });
+        appId = page === "apps" && a.app && ctx.installer && ctx.installer.has(a.app) ? a.app : null;
+        unknown = page === "apps" && !!a.unknown;
+        if (page) ctx.emit("settings.page", { page: page, id: appId, unknown: unknown });
         draw();
       }
-      function back() { if (picking) { picking = false; draw(); return true; } if (!page) return false; page = null; draw(); return true; }
+      function back() { if (picking) { picking = false; draw(); return true; }
+        if (appId || unknown) { appId = null; unknown = false; draw(); return true; }
+        if (!page) return false; page = null; draw(); return true; }
 
       show(args);
-      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking }; } };
+      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking, app: appId, unknown: unknown }; } };
     }
   });
 
-  // Apps that open to a plain page: they're there to find, open, switch to, and close.
+  // Apps that open to a plain page (Faya Store is in devices/apps/store.js): they're there to find, open, switch to, and close.
   function simple(id, icon, color) {
     D.registerApp({
       id: id, name: "devices.app." + id, icon: icon, color: color,
@@ -293,10 +356,8 @@
       }
     });
   }
-  simple("camera", "camera", "#3c4043");
   simple("gallery", "gallery", "#a1421f");
   simple("clock", "clock", "#3949ab");
-  simple("store", "store", "#8a4b14");
   simple("plenty-heaps", "sprout", "#2e7d32");
   simple("bobo-na-mi", "smile", "#b0306a");
 })();

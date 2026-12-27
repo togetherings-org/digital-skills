@@ -255,7 +255,7 @@
   };
 
   var STORAGE_AND_SD_CARDS = {
-    id: "storage-and-sd-cards", group: "phones", next: "calls-and-messages",
+    id: "storage-and-sd-cards", group: "phones", next: "installing-apps",
     steps: [
       { learn: "st.learn_1", scenario: FULL_HOME, tasks: [
         { say: "st.try_storage", done: openStorage.done, hint: openStorage.hint },
@@ -1909,7 +1909,7 @@
   function reached(id, test) { return function (e) { return e.type === "ussd.node" && e.id === id && (!test || test(e)); }; }
 
   var CALLS = {
-    id: "calls-and-messages", group: "phones", next: "short-codes",
+    id: "calls-and-messages", group: "phones", next: "chat-apps",
     steps: [
       { learn: "cm.learn_1", scenario: callScene(), tasks: [
         { say: "cm.try_call", done: started(NUM.mum), hint: callContact("mum") },
@@ -2030,7 +2030,7 @@
     };
   }
   var USEFUL_CODES = {
-    id: "useful-codes", group: "phones", next: "kinds-of-computers",
+    id: "useful-codes", group: "phones", next: "fixing-problems-on-a-phone",
     steps: [
       { learn: "uc.learn_1", scenario: callScene({ dual: true }), tasks: [
         { say: "uc.try_imei", done: mmiDone("imei"), hint: codeHint("*#06#") },
@@ -2477,6 +2477,541 @@
       { say: "sf.check_percent", done: fmtRange("E2", "E6", "percent").done, hint: fmtRange("E2", "E6", "percent").hint },
       options("sf.check_same", "sf.a_", ["text", "same"], "same", "sf.why_same"),
       options("sf.check_sort_q", "sf.a_", ["one_column", "all_columns"], "all_columns", "sf.why_mixed")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Installing apps, and Sharing apps
+  // Faya Store (devices/apps/store.js), installed apps and their permissions (installer.js), and Faya Send (share.js).
+  // The apps, their makers, and their reviews are made up; Plenty Heaps and Bobo na Mi are our own games.
+
+  function storeApps(t) {
+    function app(id, icon, color, size, o) {
+      var a = { id: id, name: t("app." + id), icon: icon, color: color, size: size, maker: "Faya Apps", about: t("app." + id + "_about"), words: t("app." + id + "_words"), permissions: [] };
+      Object.keys(o).forEach(function (k) { a[k] = o[k]; });
+      return a;
+    }
+    function said(name, stars, key) { return { name: name, stars: stars, text: t(key) }; }
+    function act(id) { return [{ id: id, label: t("app." + id + "_do"), needs: { weather: "location", scan: "camera" }[id], yes: t("app." + id + "_yes"), no: t("app." + id + "_no") }]; }
+    return [
+      app("dictionary", "book", "#6a1b9a", 24, { rating: 4.6, ratings: 12000, downloads: 1000000, permissions: ["microphone"], page: { text: t("app.dictionary_page") },
+        reviews: [said("Mariama", 5, "app.dictionary_r1"), said("Kofi", 4, "app.dictionary_r2")] }),
+      app("weather", "weather", "#1565c0", 18, { rating: 4.4, ratings: 8300, downloads: 500000, permissions: ["location"], page: { text: t("app.weather_page"), actions: act("weather") }, reviews: [said("Issa", 5, "app.weather_r1")] }),
+      app("scan", "scan", "#00695c", 15, { rating: 4.5, ratings: 5100, downloads: 500000, permissions: ["camera"], openSource: true, page: { text: t("app.scan_page"), actions: act("scan") }, reviews: [said("Awa", 5, "app.scan_r1")] }),
+      app("video", "video", "#c62828", 380, { rating: 4.1, ratings: 64000, downloads: 10000000, ads: t("app.ads"), reviews: [said("Moussa", 4, "app.video_r1")] }),
+      app("light", "torch", "#8d5a00", 32, { maker: t("app.light_maker"), rating: 2.1, ratings: 940, downloads: 50000, ads: t("app.light_ads"), permissions: ["contacts", "microphone", "location"], asks: ["contacts"],
+        page: { text: t("app.light_page") }, reviews: [said("Fanta", 1, "app.light_r1"), said("John", 2, "app.light_r2")] }),
+      app("cars", "car", "#37474f", 1200, { maker: t("app.cars_maker"), rating: 4.0, ratings: 210000, downloads: 5000000, buys: true, ads: t("app.ads"), reviews: [said("Sekou", 4, "app.cars_r1")] }),
+      { id: "plenty-heaps", name: "Plenty Heaps", maker: "Faya Games", size: 92, rating: 4.7, ratings: 3200, downloads: 100000, about: t("app.heaps_about"), words: t("app.heaps_words"), permissions: [], reviews: [said("Hawa", 5, "app.heaps_r1")] },
+      { id: "bobo-na-mi", name: "Bobo na Mi", maker: "Faya Games", size: 38, rating: 4.6, ratings: 1500, downloads: 50000, about: t("app.bobo_about"), words: t("app.bobo_words"), permissions: [], reviews: [said("Lamin", 5, "app.bobo_r1")] }
+    ];
+  }
+  // A phone on Wi-Fi with Faya Store. o: { installed, storage, home (more icons), open, share, sources, extra }.
+  function appPhone(o) {
+    o = o || {};
+    return function (t) {
+      var installed = o.installed || [], x = {
+        locked: false, notifications: [], keyboard: true, storage: (o.storage || phoneFiles)(t), settings: { wifi: true },
+        store: { apps: storeApps(t), sponsored: [{ app: "light", words: t("app.light_words") }] }, installed: installed, sources: o.sources || [],
+        home: ["clock", "gallery", "files", "settings", "store"].concat(o.home || [], installed.map(function (i) { return i.id || i; })) };
+      if (o.open) x.open = o.open;
+      if (o.share) x.share = o.share(t);
+      if (o.packages) x.packages = o.packages(t);
+      return firstSteps(t, x);
+    };
+  }
+  // Nearly full: about 210 MB free of 16 GB.
+  function fullOfApps(t) {
+    var s = phoneFiles(t);
+    s.internal.total = 16384;
+    s.internal.system = 11300;
+    s.internal.files.Movies["VID_0305.mp4"] = file("video", 205);
+    return s;
+  }
+  // An app's icon on the home screen (or among all apps), from anywhere.
+  function iconHint(id, action) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.view !== "home" && s.view !== "drawer") return "nav:home";
+      return action ? { target: "app:" + id, action: action } : "app:" + id;
+    };
+  }
+  function inStore(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.dialog) return "dialog:cancel";
+      if (s.view !== "app" || s.app !== "store") return iconHint("store")(s);
+      return then(s, s.appState);
+    };
+  }
+  // To an app's page, by searching for the words in `query` (a word key), then then(state, the store's state).
+  function storePage(id, query, then) {
+    return inStore(function (s, a) {
+      if (a.view === "app") return a.id !== id ? "app-back" : then ? then(s, a) : null;
+      if (a.results.indexOf(id) >= 0 || !query) return a.view === "mine" ? "store-tab:home" : "store-app:" + id;
+      if (a.view === "mine") return "store-tab:home";
+      return typeInto(s, "store-search", w(query), function () { return "store-go"; });
+    });
+  }
+  function installed(id, from) { return function (e) { return e.type === "app.install" && e.app === id && (!from || e.from === from); }; }
+  function storeInstall(id, query) {
+    return { done: installed(id), hint: storePage(id, query, function (s, a) { return a.status === "none" ? "store-install" : "store-state"; }) };
+  }
+  // An app's page in Settings › Apps, then then(state).
+  function appSettings(id, then) {
+    var list = phoneSettings("apps", function (s) { return s.appState.app === id ? then(s) : s.appState.app || s.appState.unknown ? "app-back" : "settings-app:" + id; });
+    return function (s) { return s.dialog ? (s.dialogKind === "uninstall" ? "dialog:uninstall" : "dialog:cancel") : list(s); };
+  }
+  function uninstalled(id, why) {
+    return { done: function (e) { return e.type === "app.uninstall" && e.app === id; }, fail: function (e) { return e.type === "app.uninstall" && e.app !== id ? why : null; },
+             hint: appSettings(id, function () { return "app-uninstall"; }) };
+  }
+  // The permission question an app asks: open it, tap its button (if it has one), and answer.
+  function answered(id, permission, yes, why) {
+    return { done: function (e) { return e.type === "permission.set" && e.app === id && e.permission === permission && (e.value !== "deny") === yes; },
+             fail: function (e) { return e.type === "permission.set" && e.app === id && e.permission === permission && (e.value !== "deny") !== yes ? why : null; },
+             hint: function (s) {
+               if (s.dialogKind === "permission") return yes ? "dialog:allow" : "dialog:deny";
+               if (s.dialog) return "dialog:cancel";
+               if (s.view === "app" && s.app === id) return yes ? "do:" + id : "nav:home";
+               return iconHint(id)(s);
+             } };
+  }
+  function permissionOff(id, permission) {
+    return { done: function (e) { return e.type === "permission.set" && e.app === id && e.permission === permission && e.value === "deny" && e.from === "settings"; },
+             hint: appSettings(id, function () { return "perm:" + permission; }) };
+  }
+  function taskOf(say, x, scenario) { return { say: say, scenario: scenario, done: x.done, fail: x.fail, hint: x.hint }; }
+
+  var LIGHT_ON = { id: "light", permissions: { contacts: "deny", microphone: "allow", location: "allow" } };
+  var INSTALLING = {
+    id: "installing-apps", group: "phones", next: "sharing-apps",
+    steps: [
+      { learn: "ia.learn_1", scenario: appPhone(), tasks: [
+        { say: "ia.try_search", done: function (e) { return e.type === "store.search" && e.found.indexOf("dictionary") >= 0; },
+          hint: inStore(function (s, a) { return a.view === "app" ? "app-back" : a.view === "mine" ? "store-tab:home" : typeInto(s, "store-search", w("ia.q_dictionary"), function () { return "store-go"; }); }) },
+        { say: "ia.try_page", done: function (e) { return e.type === "store.open" && e.id === "dictionary"; }, hint: storePage("dictionary", "ia.q_dictionary") },
+        options("ia.try_size", "ia.a_", ["mb24", "mb240", "gb2"], "mb24", "ia.why_size")] },
+      { learn: "ia.learn_2", scenario: appPhone({ open: { app: "store", args: { app: "dictionary" } } }), tasks: [
+        taskOf("ia.try_install", storeInstall("dictionary")),
+        { say: "ia.try_open", done: function (e) { return e.type === "app.open" && e.app === "dictionary"; },
+          hint: function (s) { return s.view === "app" && s.app === "store" && s.appState.id === "dictionary" ? "store-open" : iconHint("dictionary")(s); } },
+        options("ia.try_wifi", "ia.a_", ["data", "wifi", "airplane"], "wifi", "ia.why_wifi")] },
+      { learn: "ia.learn_3", scenario: appPhone({ storage: fullOfApps, installed: ["scan", { id: "cars", data: 600 }, "weather"] }), tasks: [
+        { say: "ia.try_nospace", done: function (e) { return e.type === "install.stopped" && e.app === "video"; }, hint: storeInstall("video").hint },
+        taskOf("ia.try_make_room", uninstalled("cars", "ia.why_other_app")),
+        taskOf("ia.try_again", storeInstall("video"))] },
+      { learn: "ia.learn_4", scenario: appPhone({ installed: ["scan", "light", { id: "weather", permissions: { location: "allow" } }] }), tasks: [
+        taskOf("ia.try_scan", answered("scan", "camera", true, "ia.why_scan")),
+        taskOf("ia.try_light", answered("light", "contacts", false, "ia.why_light")),
+        taskOf("ia.try_location", permissionOff("weather", "location"))] },
+      { learn: "ia.learn_5", scenario: appPhone({ installed: ["scan", LIGHT_ON, "weather"] }), tasks: [
+        { say: "ia.try_hold", done: uninstalled("light").done, fail: uninstalled("light", "ia.why_wrong_app").fail, hint: function (s) {
+          if (s.dialogKind === "icon-menu") return "icon:uninstall";
+          if (s.dialog) return s.dialogKind === "uninstall" ? "dialog:uninstall" : "dialog:cancel";
+          return iconHint("light", "hold")(s);
+        } },
+        options("ia.try_data", "ia.a_", ["notes_stay", "notes_go"], "notes_go", "ia.why_data")] }
+    ],
+    check: [
+      taskOf("ia.check_install", storeInstall("weather", "ia.q_weather"), appPhone({ installed: [LIGHT_ON, "scan"] })),
+      taskOf("ia.check_allow", answered("weather", "location", true, "ia.why_weather")),
+      options("ia.check_wifi", "ia.a_", ["wifi", "airplane", "data"], "wifi", "ia.why_wifi"),
+      options("ia.check_space", "ia.a_", ["close", "dark", "uninstall"], "uninstall", "ia.why_space"),
+      options("ia.check_contacts", "ia.a_", ["allow", "dont_allow"], "dont_allow", "ia.why_light"),
+      taskOf("ia.check_mic", permissionOff("light", "microphone")),
+      taskOf("ia.check_uninstall", uninstalled("light", "ia.why_wrong_app"))
+    ]
+  };
+
+  // Install files in Download: one that isn't whole, and one from a stranger.
+  function sharedFiles(t) {
+    var s = phoneFiles(t), dl = s.internal.files.Download;
+    delete dl["plenty-heaps.apk"];
+    dl["bobo-na-mi.apk"] = { type: "apk", size: 21, app: "bobo-na-mi", broken: true };
+    dl[t("sa.f_bonus")] = { type: "apk", size: 6, app: "pay-bonus", harmful: t("sa.why_harmful") };
+    return s;
+  }
+  function noHeaps(t) { var s = phoneFiles(t); delete s.internal.files.Download["plenty-heaps.apk"]; return s; }
+  function bonus(t) { return [{ id: "pay-bonus", name: t("sa.p_bonus"), icon: "wallet", color: "#0b6e4f", size: 6, permissions: ["sms", "contacts"] }]; }
+  function apk(id, size) { return { name: id + ".apk", file: { type: "apk", size: size, app: id } }; }
+  function sharing(o) {
+    return function (t) {
+      var x = { phones: [{ id: "ama", name: t("sa.ama") }, { id: "musa", name: t("sa.musa") }] };
+      if (o.from) { x.incoming = apk(o.app, o.size); x.incoming.from = o.from; }
+      if (o.received) x.received = [o.received];
+      return x;
+    };
+  }
+  function inShare(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.dialogKind === "unknown-source") return "dialog:settings";
+      if (s.dialogKind === "package-install") return "dialog:install";
+      if (s.dialog) return s.dialogKind === "package-done" ? "dialog:ok" : "dialog:cancel";
+      if (s.view !== "app" || s.app !== "share") return iconHint("share")(s);
+      return then(s, s.appState);
+    };
+  }
+  function receive(name) {
+    return { done: function (e) { return e.type === "share.accept" && e.name === name; }, fail: function (e) { return e.type === "share.refuse" ? "sa.why_accept" : null; },
+             hint: inShare(function (s, a) { return a.view === "home" ? "share-receive" : a.view === "receive" ? "share-accept" : "app-back"; }) };
+  }
+  function installShared(id) {
+    var there = inShare(function (s, a) { return a.view === "home" ? "share-receive" : a.view === "receive" ? "share-install:0" : "app-back"; });
+    return { done: installed(id, "share"), hint: function (s) {
+      if (s.view === "app" && s.app === "settings" && s.appState.unknown && s.sources.indexOf("share") < 0) return "source:share";
+      return there(s);
+    } };
+  }
+  var closeDoor = {
+    done: function (e) { return e.type === "source.allow" && e.source === "share" && !e.value; },
+    hint: function (s) {
+      if (s.dialog) return "dialog:" + (s.dialogKind === "package-done" ? "ok" : "cancel");
+      return phoneSettings("apps", function (s2) { return s2.appState.unknown ? "source:share" : s2.appState.app ? "app-back" : "unknown-apps"; })(s);
+    }
+  };
+  function sendApp(id, to) {
+    return { done: function (e) { return e.type === "share.send" && e.id === id && e.to === to; },
+             hint: inShare(function (s, a) { return a.view === "home" ? "share-send" : a.view === "send" ? "share-pick:" + id : a.view === "phones" && a.sending === id ? "share-phone:" + to : "app-back"; }) };
+  }
+  var openBroken = {
+    done: function (e) { return e.type === "package.stopped" && e.app === "bobo-na-mi" && e.why === "broken"; },
+    hint: function (s) { return s.dialog ? "dialog:cancel" : phoneGo("internal/Download", function () { return "item:bobo-na-mi.apk"; })(s); }
+  };
+  function deleteBonus(say, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "file.delete" && e.path.split("/").pop() === w("sa.f_bonus"); },
+             fail: function (e) { return e.type === "package.open" && e.app === "pay-bonus" ? "sa.why_opened" : null; },
+             hint: function (s) { return phoneDelete(w("sa.f_bonus"), "internal/Download")(s); } };
+  }
+  var FILES_SHARED = appPhone({ home: ["share"], storage: sharedFiles, packages: bonus, sources: ["files"], open: { app: "files" } });
+
+  var SHARING = {
+    id: "sharing-apps", group: "phones", next: "calls-and-messages",
+    steps: [
+      { learn: "sa.learn_1", scenario: appPhone({ home: ["share"], storage: noHeaps, share: sharing({ from: "ama", app: "plenty-heaps", size: 92 }) }), tasks: [
+        taskOf("sa.try_receive", receive("plenty-heaps.apk")),
+        options("sa.try_data", "sa.a_", ["mb92", "none"], "none", "sa.why_data")] },
+      { learn: "sa.learn_2", scenario: appPhone({ home: ["share"], share: sharing({ received: apk("plenty-heaps", 92) }), open: { app: "share", args: { view: "receive" } } }), tasks: [
+        taskOf("sa.try_install", installShared("plenty-heaps")),
+        taskOf("sa.try_close_door", closeDoor)] },
+      { learn: "sa.learn_3", scenario: FILES_SHARED, tasks: [
+        taskOf("sa.try_broken", openBroken),
+        options("sa.try_why_broken", "sa.a_", ["keep_trying", "send_again"], "send_again", "sa.why_broken"),
+        deleteBonus("sa.try_delete", FILES_SHARED)] },
+      { learn: "sa.learn_4", scenario: appPhone({ home: ["share"], installed: ["plenty-heaps", "scan"], share: sharing({}) }), tasks: [
+        taskOf("sa.try_send", sendApp("plenty-heaps", "musa")),
+        options("sa.try_open", "sa.a_", ["playstore", "localsend", "sms"], "localsend", "sa.why_open"),
+        options("sa.try_hurry", "sa.a_", ["do_it", "hang_up"], "hang_up", "sa.why_hurry")] }
+    ],
+    check: [
+      taskOf("sa.check_receive", receive("dictionary.apk"), appPhone({ home: ["share"], share: sharing({ from: "musa", app: "dictionary", size: 24 }) })),
+      taskOf("sa.check_install", installShared("dictionary")),
+      taskOf("sa.check_close_door", closeDoor),
+      taskOf("sa.check_send", sendApp("dictionary", "ama")),
+      options("sa.check_bank", "sa.a_", ["stranger", "store"], "store", "sa.why_bank"),
+      options("sa.check_broken", "sa.a_", ["not_whole", "phone_old"], "not_whole", "sa.why_broken"),
+      deleteBonus("sa.check_delete", FILES_SHARED)
+    ]
+  };
+
+  // ------------------------------------------------------------------ Chat apps (FayaChat: devices/apps/chat.js)
+
+  function chatPhone(o) {
+    o = o || {};
+    return function (t) {
+      var x = { locked: false, notifications: [], keyboard: true, home: ["clock", "gallery", "settings", "store", "chat", "pay"], settings: { wifi: !o.offline, data: false },
+        chat: { photos: [{ id: "goat", label: t("ca.p_goat"), size: 2.1 }, { id: "school", label: t("ca.p_school"), size: 2.8 }], contacts: [
+          { id: "ama", name: "Ama" }, { id: "mum", name: t("ca.mum") }, { id: "musa", name: "Musa" }],
+          chats: [
+            { id: "ama", name: "Ama", unread: 1, messages: [{ text: t("ca.m_ama_1"), time: "08:15" }, { me: true, text: t("ca.m_me_1"), time: "08:16", status: "read" }, { text: t("ca.m_ama_2"), time: "09:30" }] },
+            { id: "market", name: t("ca.market"), group: true, unread: 3, members: ["Fatu", "Ibrahim", "Ama", "555 0171"], messages: [
+              { from: "Fatu", text: t("ca.m_market_1"), time: "07:45" }, { from: "Ibrahim", text: t("ca.m_market_2"), time: "08:02" }, { from: "555 0171", text: t("ca.m_rumour"), time: "08:40", forwarded: "many" }] },
+            { id: "mum", name: t("ca.mum"), messages: [{ text: t("ca.m_mum_1"), time: t("day.yesterday") }] },
+            { id: "musa", name: "Musa", messages: [{ voice: 14, time: t("day.monday") }] }] } };
+      if (o.easy) x.chat.chats.unshift({ id: "easy", name: t("ca.unknown_group"), group: true, addedBy: NUM.stranger, members: [NUM.stranger, "555 0170", "555 0175"], messages: [{ from: NUM.stranger, text: t("ca.m_easy"), time: "09:20" }] });
+      if (o.stranger) x.chat.chats.unshift({ id: "stranger", name: NUM.stranger, stranger: true, unread: 1, messages: [{ text: t("ca.m_stranger"), time: "09:36" }] });
+      if (o.open) x.open = { app: "chat", args: o.open === true ? null : { chat: o.open } };
+      return firstSteps(t, x);
+    };
+  }
+  function inChat(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.view !== "app" || s.app !== "chat") return s.dialog ? "dialog:cancel" : iconHint("chat")(s);
+      return then(s, s.appState);
+    };
+  }
+  // In one chat, with nothing picked or open over it, then then(state, the app's state).
+  function theChat(id, then) {
+    return inChat(function (s, a) {
+      if (s.dialog) return "dialog:cancel";
+      if (a.recording === "locked") return "voice-cancel";
+      if (a.view === "list") return "chat:" + id;
+      if (a.chat !== id || a.view !== "chat") return "app-back";
+      return a.selected !== null ? "msg-cancel" : then(s, a);
+    });
+  }
+  function chatSend(id, key) {
+    return { done: function (e) { return e.type === "chat.send" && e.chat === id && e.text.toLowerCase() === w(key).toLowerCase(); },
+             hint: theChat(id, function (s) { return typeInto(s, "chat-box", w(key), function () { return "chat-send"; }); }) };
+  }
+  var emptyBox = function (s, then) { var k = kbOf(s); return k && k.box.target === "chat-box" && k.box.text ? "key:backspace" : then; };
+  function chatVoice(id) {
+    return { done: function (e) { return e.type === "chat.voice" && e.chat === id; },
+             hint: function (s) {
+               if (s.app === "chat" && s.appState && s.appState.recording === "locked" && s.appState.chat === id) return "voice-send";
+               return theChat(id, function (s2) { return emptyBox(s2, { target: "chat-mic", action: "hold" }); })(s);
+             } };
+  }
+  // Touch and hold message n of a chat, then a button at the top.
+  function pickMessage(id, n, button) {
+    return inChat(function (s, a) {
+      if (a.view === "chat" && a.chat === id && a.selected === n) return button;
+      return theChat(id, function () { return { target: "chat-msg:" + n, action: "hold" }; })(s);
+    });
+  }
+  function chatForward(id, n, to) {
+    var pick = pickMessage(id, n, "msg-forward");
+    return { done: function (e) { return e.type === "chat.forward" && e.from === id && e.text === w("ca.m_ama_2") && e.to.indexOf(to) >= 0; },
+             hint: inChat(function (s, a) {
+               if (a.view !== "forward") return pick(s);
+               var wrong = a.to.filter(function (x) { return x !== to; })[0];
+               return wrong ? "forward-to:" + wrong : a.to.length ? "forward-send" : "forward-to:" + to;
+             }) };
+  }
+  // A page about a chat (its name at the top), then then().
+  function chatInfo(id, then) {
+    return inChat(function (s, a) {
+      if (a.view === "info" && a.chat === id) return then(s, a);
+      return theChat(id, function () { return "chat-title"; })(s);
+    });
+  }
+  var muteMarket = { done: function (e) { return e.type === "chat.mute" && e.chat === "market" && e.value; }, hint: chatInfo("market", function () { return "chat-mute"; }) };
+  var reportStranger = {
+    done: function (e) { return e.type === "chat.block" && e.chat === "stranger"; },
+    fail: function (e) { return e.type === "chat.send" && e.chat === "stranger" ? "ca.why_replied" : null; },
+    hint: inChat(function (s, a) { return s.dialogKind === "block" ? "dialog:block" : theChat("stranger", function () { return "chat-report"; })(s); })
+  };
+  var goOnline = {
+    done: function (e) { return e.type === "chat.delivered" && e.chat === "mum" && e.text.toLowerCase() === w("ca.ok").toLowerCase(); },
+    hint: function (s) {
+      var a = s.app === "chat" && s.appState, waiting = a && a.chat === "mum" && a.last && a.last.status === "waiting";
+      if (waiting) return s.shade ? "tile:wifi" : "status-bar";
+      return chatSend("mum", "ca.ok").hint(s);
+    }
+  };
+  var makeGroup = {
+    done: function (e) { return e.type === "group.create" && e.name.toLowerCase() === w("ca.team").toLowerCase() && e.members.indexOf("ama") >= 0 && e.members.indexOf("musa") >= 0; },
+    hint: inChat(function (s, a) {
+      if (s.dialog) return "dialog:cancel";
+      if (a.view === "list") return "chat-new";
+      if (a.view === "new") return "new-group";
+      if (a.view === "members") {
+        if (a.members.indexOf("mum") >= 0) return "member:mum";
+        return a.members.indexOf("ama") < 0 ? "member:ama" : a.members.indexOf("musa") < 0 ? "member:musa" : "members-next";
+      }
+      if (a.view === "name") return typeInto(s, "group-name", w("ca.team"), function () { return "group-create"; });
+      return "app-back";
+    })
+  };
+
+  var CHAT_APPS = {
+    id: "chat-apps", group: "phones", next: "short-codes",
+    steps: [
+      { learn: "ca.learn_1", scenario: chatPhone(), tasks: [
+        taskOf("ca.try_send", chatSend("ama", "ca.hello")),
+        taskOf("ca.try_offline", goOnline, chatPhone({ offline: true, open: true })),
+        options("ca.try_cheaper", "ca.a_", ["texts", "chat"], "chat", "ca.why_cheaper")] },
+      { learn: "ca.learn_2", scenario: chatPhone({ open: "mum" }), tasks: [
+        taskOf("ca.try_voice", chatVoice("mum")),
+        { say: "ca.try_photo", done: function (e) { return e.type === "chat.photo" && e.chat === "mum" && e.photo === "goat"; },
+          hint: inChat(function (s, a) { return a.view === "attach" && a.chat === "mum" ? "attach:goat" : theChat("mum", function () { return "chat-attach"; })(s); }) },
+        options("ca.try_most", "ca.a_", ["voice_note", "video_call", "message"], "video_call", "ca.why_most")] },
+      { learn: "ca.learn_3", scenario: chatPhone({ open: true, easy: true }), tasks: [
+        taskOf("ca.try_group", makeGroup),
+        taskOf("ca.try_mute", muteMarket),
+        { say: "ca.try_leave", done: function (e) { return e.type === "chat.leave" && e.chat === "easy"; },
+          hint: inChat(function (s) { return s.dialogKind === "leave" ? "dialog:leave" : chatInfo("easy", function () { return "chat-leave"; })(s); }) }] },
+      { learn: "ca.learn_4", scenario: chatPhone({ open: true }), tasks: [
+        taskOf("ca.try_forward", chatForward("ama", 2, "mum")),
+        { say: "ca.try_rumour", scenario: chatPhone({ open: true }), done: function (e) { return e.type === "chat.delete" && e.chat === "market" && e.n === 2; },
+          fail: function (e) { return e.type === "chat.forward" ? "ca.why_rumour" : null; },
+          hint: function (s) { return s.dialogKind === "delete" ? "dialog:delete" : pickMessage("market", 2, "msg-delete")(s); } }] },
+      { learn: "ca.learn_5", scenario: chatPhone({ open: true, stranger: true }), tasks: [
+        taskOf("ca.try_report", reportStranger),
+        options("ca.try_code", "ca.a_", ["mistake", "take"], "take", "ca.why_code"),
+        options("ca.try_same", "ca.a_", ["any_app", "same_app"], "same_app", "ca.why_same")] }
+    ],
+    check: [
+      taskOf("ca.check_forward", chatForward("ama", 2, "musa"), chatPhone({ stranger: true })),
+      taskOf("ca.check_send", chatSend("ama", "ca.thanks")),
+      taskOf("ca.check_voice", chatVoice("ama")),
+      taskOf("ca.check_mute", muteMarket),
+      options("ca.check_ticks", "ca.a_", ["was_read", "waiting", "alarm"], "waiting", "ca.why_ticks"),
+      taskOf("ca.check_report", reportStranger),
+      options("ca.check_code", "ca.a_", ["send_code", "never"], "never", "ca.why_friend"),
+      options("ca.check_group", "ca.a_", ["everyone", "only_friend"], "everyone", "ca.why_group")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Phone shortcuts (optional)
+
+  function shortcutPhone(extra) {
+    return function (t) {
+      var x = { locked: false, notifications: [], buttons: true, keyboard: true };
+      Object.keys(extra || {}).forEach(function (k) { x[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return firstSteps(t, x);
+    };
+  }
+  var splitTwo = {
+    done: function (e) { return e.type === "split.open" && e.top === "browser" && e.bottom === "messages"; },
+    hint: function (s) {
+      if (s.dialogKind === "card-menu") return "card:split";
+      if (s.dialog) return "dialog:cancel";
+      if (s.shade) return "nav:back";
+      if (s.splitPick) return s.splitPick === "browser" ? "app:messages" : "nav:home";
+      if (s.recents.indexOf("browser") < 0) return s.view === "home" || s.view === "drawer" ? "app:browser" : "nav:home";
+      return s.view === "recents" ? "card-menu:browser" : "nav:recent";
+    }
+  };
+  function addTile(key) {
+    return { done: function (e) { return e.type === "tiles.change" && e.key === key && e.added; },
+             hint: function (s) { return !s.shade ? "status-bar" : s.editingTiles ? "tile-add:" + key : "tiles-edit"; } };
+  }
+  function twicePower(opens) {
+    return { done: function (e) { return e.type === "power.double" && e.opens === opens; },
+             hint: function (s) { return s.dialog ? "dialog:cancel" : { target: "power", action: "double" }; } };
+  }
+  var DRAFT_PHONE = shortcutPhone({ open: { app: "messages", args: { thread: "mum" } }, messages: function (t) {
+    return { threads: [{ id: "mum", name: t("ty.mum"), messages: [{ text: t("ty.mum_1"), time: "08:02" }] }], draft: { mum: t("pt.draft") } }; } });
+  // Where the letter is missing: as far as the draft and the right message are the same.
+  function missingAt() { var a = w("pt.draft"), b = w("pt.fixed"), i = 0; while (a.charAt(i) === b.charAt(i)) i++; return i; }
+  function draftHint(then) {
+    return function (s) {
+      if (s.view !== "app" || s.app !== "messages") return s.view === "home" || s.view === "drawer" ? "app:messages" : "nav:home";
+      if (s.appState.thread !== "mum") return s.appState.thread ? "app-back" : "thread:mum";
+      var k = kbOf(s);
+      if (!k) return "reply:end";
+      if (k.box.text !== w("pt.draft")) return typeHint(w("pt.fixed"))(s);
+      var by = missingAt() - k.box.caret;
+      return by === 0 ? then : { target: "key:space", action: "drag", by: [by * 14 + (by < 0 ? -4 : 4), 0] };
+    };
+  }
+  var slideThere = { done: function (e) { return e.type === "kb.cursor" && e.at === missingAt(); }, hint: draftHint("key:space") };
+  var addLetter = { done: function (e) { return e.type === "text.input" && e.text === w("pt.fixed"); },
+                    hint: function (s) { return draftHint("key:" + w("pt.fixed").charAt(missingAt()))(s); } };
+
+  var PHONE_SHORTCUTS = {
+    id: "phone-shortcuts", group: "phones", next: "fixing-problems-on-a-phone",
+    steps: [
+      { learn: "pt.learn_1", scenario: shortcutPhone({ recents: ["browser", "messages"] }), tasks: [
+        task("pt.try_split", splitTwo),
+        { say: "pt.try_unsplit", done: function (e) { return e.type === "split.close" && e.kept === "messages"; }, hint: function (s) { return s.split ? "split-close:top" : splitTwo.hint(s); } }] },
+      { learn: "pt.learn_2", scenario: shortcutPhone(), tasks: [
+        task("pt.try_tile", addTile("dnd")),
+        { say: "pt.try_use_tile", done: function (e) { return e.type === "setting.change" && e.key === "dnd" && e.value && e.from === "tile"; },
+          hint: function (s) { return !s.shade ? "status-bar" : s.tiles.indexOf("dnd") < 0 ? (s.editingTiles ? "tile-add:dnd" : "tiles-edit") : s.editingTiles ? "tiles-done" : "tile:dnd"; } }] },
+      { learn: "pt.learn_3", scenario: shortcutPhone(), tasks: [
+        task("pt.try_double", twicePower("camera")),
+        task("pt.try_gesture", setTo("gestures", "doublePower", "torch")),
+        task("pt.try_torch", twicePower("torch"))] },
+      { learn: "pt.learn_4", scenario: DRAFT_PHONE, tasks: [
+        task("pt.try_slide", slideThere),
+        task("pt.try_letter", addLetter),
+        options("pt.try_home", "pt.a_", ["side", "up", "shake"], "up", "pt.why_home")] }
+    ],
+    check: [
+      taskOf("pt.check_split", splitTwo, shortcutPhone({ recents: ["messages", "browser"] })),
+      taskOf("pt.check_tile", addTile("hotspot"), shortcutPhone()),
+      task("pt.check_double", twicePower("camera")),
+      taskOf("pt.check_letter", addLetter, DRAFT_PHONE),
+      options("pt.check_back", "pt.a_", ["recent", "off", "back"], "back", "pt.why_back")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Fixing problems on a phone (the unit's review)
+  // Each task's phone has something wrong. Any way of fixing it counts.
+
+  function brokenPhone(extra) {
+    var o = { networks: function (t) { return [{ name: "Faya Home", internet: true }, { name: t("nw.net_library"), internet: false, local: ["box.lan"] }]; },
+      browser: function (t) {
+        var b = firstSteps(t).browser;
+        b.pages["box.lan"] = { title: t("px.box_title"), secure: false, blocks: [{ h: t("px.box_title") }, { p: t("px.box_text") }] };
+        return b;
+      } };
+    Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; });
+    return shortcutPhone(o);
+  }
+  // A page that opens once the connection is right: seen in the browser, however it was fixed.
+  function pageBack(url, fix) {
+    return { done: function (e, s) { return s.view === "app" && s.app === "browser" && s.appState && s.appState.url === url && !s.appState.offline; },
+             hint: function (s) {
+               if (s.dialog) return "dialog:cancel";
+               var f = fix(s);
+               if (f) return s.shade ? "tile:" + f : "status-bar";
+               if (s.shade) return "nav:back";
+               if (s.view !== "app" || s.app !== "browser") return s.view === "home" || s.view === "drawer" ? "app:browser" : "nav:home";
+               return s.appState.url === null ? "bookmark:news.faya" : null;
+             } };
+  }
+  var pageFixed = pageBack("news.faya", function (s) { return s.settings.airplane ? "airplane" : !s.network.internet ? "wifi" : null; });
+  var boxFixed = pageBack("box.lan", function (s) { return s.settings.data ? "data" : null; });
+  // No room for even one photo (4 MB).
+  function packedPhone(t) { var p = fullPhone(t); p.internal.system = 12086; return p; }
+  function freed(name) {
+    var remove = phoneDelete(name, "internal/DCIM/Camera");
+    return { done: function (e) { return e.type === "trash.empty" && e.size > 1000; },
+             hint: function (s) { return onPhone(s, "internal/DCIM/Camera/" + name) ? remove(s) : emptyTrash(s); } };
+  }
+  var takePhoto = function (s) { return s.dialog ? "dialog:ok" : s.view === "app" && s.app === "camera" ? "camera-shutter" : iconHint("camera")(s); };
+  var closeFrozen = {
+    done: function (e) { return (e.type === "app.close" && e.app === "browser") || e.type === "phone.restart" || e.type === "recents.clear"; },
+    hint: function (s) {
+      if (s.dialogKind === "frozen") return "dialog:close";
+      if (s.dialog) return "dialog:cancel";
+      if (s.shade) return "nav:back";
+      if (s.view === "app" && s.app === "browser") return "frozen";
+      return s.view === "recents" ? "close:browser" : "nav:recent";
+    }
+  };
+  var restartPhone = {
+    done: function (e) { return e.type === "phone.restart"; },
+    hint: function (s) { return s.dialogKind === "power" ? "power:restart" : s.dialog ? "dialog:cancel" : { target: "power", action: "hold" }; }
+  };
+  var mediaUp = { done: function (e) { return e.type === "setting.change" && e.key === "media" && e.value > 0; }, hint: function () { return "volume-up"; } };
+  var FROZEN = { frozen: ["browser"], recents: ["browser", "messages"], open: { app: "browser", args: { url: "news.faya" } } };
+
+  var FIXING_A_PHONE = {
+    id: "fixing-problems-on-a-phone", group: "phones", next: "kinds-of-computers",
+    steps: [
+      { learn: "px.learn_1", scenario: brokenPhone({ settings: { airplane: true }, open: { app: "browser", args: { url: "news.faya" } } }), tasks: [
+        task("px.try_airplane", pageFixed),
+        taskOf("px.try_off", pageFixed, brokenPhone({ settings: { wifi: false, data: false }, open: { app: "browser", args: { url: "news.faya" } } })),
+        taskOf("px.try_local", boxFixed, brokenPhone({ settings: { wifi: true, data: true }, dataFirst: true, wifiName: function (t) { return t("nw.net_library"); }, open: { app: "browser", args: { url: "box.lan" } } }))] },
+      { learn: "px.learn_2", scenario: brokenPhone({ storage: packedPhone, home: ["clock", "gallery", "files", "settings", "store", "pay"] }), tasks: [
+        { say: "px.try_photo", done: function (e) { return e.type === "camera.full"; }, hint: takePhoto },
+        task("px.try_space", freed("VID_0510.mp4")),
+        { say: "px.try_photo_again", done: function (e) { return e.type === "camera.photo"; }, hint: takePhoto }] },
+      { learn: "px.learn_3", scenario: brokenPhone(FROZEN), tasks: [
+        task("px.try_frozen", closeFrozen),
+        { say: "px.try_reopen", done: function (e) { return e.type === "app.open" && e.app === "browser"; }, hint: function (s) { return s.locked ? pinHint(s) : s.dialog ? "dialog:cancel" : iconHint("browser")(s); } },
+        task("px.try_restart", restartPhone)] },
+      { learn: "px.learn_4", scenario: brokenPhone({ settings: { media: 0, mode: "silent" } }), tasks: [
+        task("px.try_media", mediaUp),
+        task("px.try_ring", setTo("sound", "mode", "sound")),
+        taskOf("px.try_talkback", talkbackOff, brokenPhone({ settings: { talkback: true } }))] },
+      { learn: "px.learn_5", scenario: brokenPhone(), tasks: [
+        options("px.try_ask", "px.a_", ["broken", "exact"], "exact", "px.why_ask"),
+        options("px.try_reset", "px.a_", ["restarts", "erases"], "erases", "px.why_reset")] }
+    ],
+    check: [
+      taskOf("px.check_internet", pageFixed, brokenPhone({ settings: { airplane: true }, open: { app: "browser", args: { url: "news.faya" } } })),
+      options("px.check_bundle", "px.a_", ["photos", "bundle", "screen"], "bundle", "px.why_bundle"),
+      taskOf("px.check_camera", freed("VID_0511.mp4"), brokenPhone({ storage: packedPhone, home: ["clock", "gallery", "files", "settings", "store", "pay"] })),
+      taskOf("px.check_frozen", closeFrozen, brokenPhone(FROZEN)),
+      taskOf("px.check_ring", setTo("sound", "mode", "sound"), brokenPhone({ settings: { mode: "vibrate" } })),
+      options("px.check_first", "px.a_", ["ignore", "reset", "read"], "read", "px.why_first"),
+      taskOf("px.check_slow", restartPhone, brokenPhone())
     ]
   };
 
@@ -3142,7 +3677,7 @@
   };
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
-    CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
+    INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, PHONE_SHORTCUTS, FIXING_A_PHONE, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];

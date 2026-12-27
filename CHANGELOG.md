@@ -77,12 +77,22 @@
   columns, rows, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx), **Formulas** (=,
   + - * /, SUM and AutoSum, the fill handle, and errors), and **Sorting and formatting a table** (a bold heading row,
   money and percent formats, and sorting rows together). Checking a document now leads to Spreadsheet basics.
+- Three new lessons in Phones: **Installing apps** (Faya Store: searching, an app's page, installing on Wi-Fi, making
+  space, permissions, and uninstalling), **Sharing apps** (install files from phone to phone with Faya Send, "Install
+  unknown apps", files that are changed, not whole, or harmful, LocalSend and F-Droid, and Android's new check on apps'
+  makers), and **Chat apps** (FayaChat: why it costs less than text messages, ticks, voice notes, photos, groups,
+  forwarding, and blocking and reporting strangers). Storage and SD cards now leads to Installing apps, and Calls and
+  messages to Chat apps.
+- The Phones unit is complete, with two more lessons: **Phone shortcuts** (optional: split screen, choosing your quick
+  settings, pressing Power twice, sliding on the space bar to move the cursor, and gesture navigation), and **Fixing
+  problems on a phone** (the unit's review: no internet, a local page behind mobile data, a full phone, a frozen app,
+  restarting, no sound, TalkBack on by mistake, asking for help well, and what a factory reset does). Useful codes now
+  leads to Fixing problems on a phone, and that to Kinds of computers.
 - A new unit, **Software**, on a phone or a computer: **What software is** (hardware and software, the system and its
   apps, versions, and closing an app that's stuck), **Open source software** (reading an app's code and its licence,
   why it matters, what "free" can mean, and pirated copies), **File types and default apps** (extensions, programs
   disguised as photos, Open with, and default apps), and **Updates** (why, over Wi-Fi or a metered connection,
-  restarting, devices that no longer get them, drivers, and false warnings). Choosing apps comes later, once the Faya
-  Store is there.
+  restarting, devices that no longer get them, drivers, and false warnings).
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
 
 ## 0.6.0

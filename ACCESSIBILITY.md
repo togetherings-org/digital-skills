@@ -25,7 +25,8 @@ we'd like to fix it.
 - **Faya Writer** (Office programs): its page is a real editable text box, so the keyboard works as in any word processor (arrows, Shift to select, Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+Z, Ctrl+S), and every toolbar button has a name.
 - **Faya Sheets** (Office programs): the grid works with the keyboard (arrow keys, Shift+arrows to select, Enter, Tab, Delete, F2 or typing to edit, Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S), and each cell's name and value are given to screen readers. Copying a formula down is also possible with Ctrl+C and Ctrl+V, for anyone who can't drag the fill handle.
 - **No time limits:** nothing in a lesson is timed. Real code menus (like `*555#`) close after a short while, and the lessons say so, but the pretend phone's menus wait as long as the learner needs.
-- **Not by colour alone:** missed calls are red in Recents and also say "Missed"; the call buttons have names (Answer, Decline, End call) as well as their green and red.
+- **Touch and hold:** where the pretend phone needs it (an app's icon, a file, a message), a right-click works too, and restarting is also in the notification panel, without holding the Power button. In FayaChat, Enter picks a message, and a tap or Enter on the microphone records without holding it.
+- **Not by colour alone:** FayaChat's last message says Waiting, Sent, Delivered, or Read beside its ticks. Missed calls are red in Recents and also say "Missed"; the call buttons have names (Answer, Decline, End call) as well as their green and red.
 - **Warnings in words:** Updates says in words when a download would use mobile data or a metered connection, as well as in red, and choosing an app in Open with works with the keyboard.
 
 ## Known gaps

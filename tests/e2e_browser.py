@@ -651,7 +651,7 @@ def storage_lessons(page, server_for, shots):
     """Files on a phone, Storage and SD cards, and Drives and file paths: every Learn page's tasks and the check
     done the right way score 100%, and each lesson leads to the next. The phone's Files app, its Trash, and Settings >
     Storage stand out in both themes; sizes and paths are written as each language writes them."""
-    for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Calls and messages"),
+    for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Installing apps"),
                                ("drives-and-file-paths", 4, "Installing programs")):
         game = open_lesson(page, server_for, lesson)
 
@@ -1368,7 +1368,7 @@ def calls_lessons(page, server_for, shots):
     app: the keypad (and a real keyboard), Recents, Contacts, a call, two SIMs, a code's menu and its number pad, the
     phone's own codes, the locked phone's Emergency call, emergency contacts, and calling from Messages; they stand
     out in both themes."""
-    for lesson, nxt in (("calls-and-messages", "Short codes"), ("short-codes", "Useful codes"), ("useful-codes", "Kinds of computers")):
+    for lesson, nxt in (("calls-and-messages", "Chat apps"), ("short-codes", "Useful codes"), ("useful-codes", "Fixing problems on a phone")):
         play_through(page, server_for, lesson, "phone", nxt, pages=5)
         play_through(page, server_for, lesson, "phone", None, lang="fr", pages=5)
 
@@ -1459,6 +1459,260 @@ def calls_lessons(page, server_for, shots):
     game.tap("emergency-pick:mum")
     bad += themes_contrast(game, "safety and emergency")
     assert game.js(state + ".settings") is not None
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+PHONE = "dsGame.device().state()"
+
+
+def fresh_phone(game, scenario):
+    """The lesson's phone, started again with a scenario of the test's own."""
+    game.js("dsGame.device().reset(%s)" % json.dumps(scenario))
+
+
+def apps_lessons(page, server_for, shots):
+    """Installing apps and Sharing apps: done right in English and French scores 100%. Faya Store: ads above the
+    results, not enough space, mobile data, no internet, stopping a download, and updates; permissions asked once, and
+    changed in Settings; touch and hold on an icon; install files that need a permission, aren't whole, or are harmful;
+    and an app that isn't installed isn't on the phone. Everything stands out in both themes."""
+    for lesson, nxt, pages in (("installing-apps", "Sharing apps", 5), ("sharing-apps", "Calls and messages", 4)):
+        play_through(page, server_for, lesson, "phone", nxt, pages=pages)
+        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=pages)
+
+    bad = []
+    game = open_lesson(page, server_for, "installing-apps")
+    game.tap("all-apps")
+    assert not game.js("!!document.querySelector('#phone [data-target=\\'app:plenty-heaps\\']')"), "not installed: not on the phone"
+    game.tap("nav:home")
+    game.tap("app:store")
+    bad += themes_contrast(game, "store")
+    game.tap("store-search")
+    for k in "torch":
+        game.tap("key:" + k)
+    game.tap("key:enter")
+    assert game.js(PHONE + ".appState.results")[0] == "light", game.js(PHONE + ".appState.results")
+    assert "Ad" in game.text('#phone [data-target="store-app:light"]'), "a paid result says Ad"
+    bad += themes_contrast(game, "store results")
+    game.tap("app-back")
+    game.tap("store-app:dictionary")
+    bad += themes_contrast(game, "store app")
+    shot(page, shots, "phone-store")
+    game.tap("store-install")
+    game.tap("store-cancel")
+    assert game.js(PHONE + ".appState.status") == "none", "Cancel stops the download"
+    page.wait_for_timeout(1200)
+    assert not game.js(PHONE + ".installed.dictionary"), "and it stays stopped"
+
+    apps = [{"id": "big", "name": "Big", "icon": "video", "color": "#c62828", "size": 900}, {"id": "mid", "name": "Mid", "icon": "scan", "color": "#00695c", "size": 60,
+             "permissions": ["camera"], "page": {"actions": [{"id": "go", "label": "Go", "needs": "camera", "yes": "Yes", "no": "No"}]}},
+            {"id": "old", "name": "Old", "icon": "book", "color": "#6a1b9a", "size": 10}]
+    sc = {"locked": False, "settings": {"wifi": False, "data": True}, "store": {"apps": apps}, "installed": [{"id": "old", "update": 5}], "home": ["store", "settings", "files", "old"],
+          "storage": {"internal": {"total": 1000, "system": 500, "files": {"Download": {
+              "bad.apk": {"type": "apk", "size": 5, "app": "mid", "harmful": "It reads your messages."}, "half.apk": {"type": "apk", "size": 5, "app": "mid", "broken": True}}}}}}
+    fresh_phone(game, sc)
+    game.tap("app:store")
+    game.tap("store-app:big")
+    game.tap("store-install")
+    assert game.js(PHONE + ".dialogKind") == "no-space", "bigger than the free space"
+    bad += themes_contrast(game, "no space")
+    game.tap("dialog:cancel")
+    game.tap("app-back")
+    game.tap("store-app:mid")
+    game.tap("store-install")
+    assert game.js(PHONE + ".dialogKind") == "mobile-data", "it asks before using mobile data"
+    game.tap("dialog:anyway")
+    assert game.wait_for(PHONE + ".installed.mid", 5), "then installs"
+    game.tap("store-open")
+    game.tap("do:go")
+    bad += themes_contrast(game, "permission")
+    game.tap("dialog:once")
+    assert game.js(PHONE + ".installed.mid.permissions.camera") == "ask", "Only this time asks again"
+    game.tap("do:go")
+    game.tap("dialog:deny")
+    game.tap("do:go")
+    assert not game.js(PHONE + ".dialog") and "No" in game.text("#phone .egd-app-said"), "Don't allow isn't asked again"
+    bad += themes_contrast(game, "an installed app")
+    game.tap("nav:home")
+    game.hold('#phone [data-target="app:mid"]')
+    assert game.js(PHONE + ".dialogKind") == "icon-menu"
+    game.tap("icon:info")
+    game.tap("perm:camera")
+    assert game.js(PHONE + ".installed.mid.permissions.camera") == "allow", "Settings changes it"
+    bad += themes_contrast(game, "app info")
+    game.tap("app-uninstall")
+    game.tap("dialog:uninstall")
+    assert not game.js(PHONE + ".installed.mid") and game.js(PHONE + ".appState.page") == "apps", "gone, and back at the list of apps"
+    bad += themes_contrast(game, "apps in settings")
+    game.tap("nav:home")
+    game.tap("app:store")
+    game.tap("store-tab:mine")
+    game.tap("store-app:old")
+    game.tap("store-update")
+    assert game.wait_for(PHONE + ".appState.status === 'installed'", 5), "an update"
+    game.js("dsGame.device().set('data', false)")
+    game.tap("store-tab:home")
+    game.tap("store-app:mid")
+    game.tap("store-install")
+    assert game.js(PHONE + ".dialogKind") == "offline"
+    game.tap("dialog:ok")
+    # Install files, from Files.
+    game.tap("nav:home")
+    game.tap("app:files")
+    game.tap("cat:download")
+    game.tap("item:half.apk")
+    assert game.js(PHONE + ".dialogKind") == "unknown-source"
+    game.tap("dialog:settings")
+    bad += themes_contrast(game, "install unknown apps")
+    game.tap("source:files")
+    assert game.js(PHONE + ".app") == "files" and game.js(PHONE + ".dialogKind") == "package-broken", "allowed: back to the file, which isn't whole"
+    game.tap("dialog:ok")
+    game.tap("item:bad.apk")
+    game.tap("dialog:install")
+    assert game.js(PHONE + ".dialogKind") == "package-harmful"
+    bad += themes_contrast(game, "harmful app")
+    shot(page, shots, "phone-harmful-app")
+    game.tap("dialog:ok")
+    assert not game.js(PHONE + ".installed.mid"), "Don't install"
+    game.tap("nav:home")
+    game.tap("app:settings")                  # still on Install unknown apps
+    game.tap("app-back")
+    game.tap("app-back")
+    game.tap("settings:storage")
+    assert "10 MB" in game.text('#phone [data-target="storage-kind:internal:apps"]'), "installed apps take space"
+
+    game = open_lesson(page, server_for, "sharing-apps")
+    game.tap("app:share")
+    bad += themes_contrast(game, "faya send")
+    game.tap("share-receive")
+    bad += themes_contrast(game, "an offer")
+    game.tap("share-accept")
+    assert "internal/Download/plenty-heaps.apk" in game.js(PHONE + ".storage.internal.paths"), "what's received is in Download"
+    bad += themes_contrast(game, "received")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def chat_lesson(page, server_for, shots):
+    """Chat apps: done right in English and French scores 100%. FayaChat: a message waits without the internet and goes
+    with it, a tap on the microphone records until Send, a group's info, forwarding to one chat at a time, and blocking;
+    it stands out in both themes, and its messages can be picked with the keyboard."""
+    play_through(page, server_for, "chat-apps", "phone", "Short codes", pages=5)
+    play_through(page, server_for, "chat-apps", "phone", None, lang="fr", pages=5)
+    bad = []
+    game = open_lesson(page, server_for, "chat-apps")
+    game.tap("app:chat")
+    bad += themes_contrast(game, "chats")
+    game.tap("chat:ama")
+    bad += themes_contrast(game, "a chat")
+    shot(page, shots, "phone-chat")
+    game.js("dsGame.device().set('wifi', false)")
+    game.tap("chat-mic")
+    assert game.js(PHONE + ".appState.recording") == "locked", "a tap keeps recording"
+    bad += themes_contrast(game, "recording")
+    game.tap("voice-send")
+    assert game.js(PHONE + ".appState.last.status") == "waiting" and "Waiting" in game.text("#phone .egd-bubble.egd-me:last-child")
+    bad += themes_contrast(game, "waiting")
+    game.js("dsGame.device().set('wifi', true)")
+    assert game.js(PHONE + ".appState.last.status") == "delivered", "it goes once there's the internet"
+    game.frame.locator('#phone [data-target="chat-msg:0"]').press("Enter")
+    assert game.js(PHONE + ".appState.selected") == 0, "Enter picks a message"
+    bad += themes_contrast(game, "a message picked")
+    game.tap("msg-copy")
+    assert game.js(PHONE + ".clipboard") == "Are you coming to practice?"
+    game.tap("chat-attach")
+    bad += themes_contrast(game, "photos")
+    game.tap("attach:goat")
+    bad += themes_contrast(game, "a photo")
+    game.tap("app-back")
+    game.tap("chat:market")
+    game.hold('#phone [data-target="chat-msg:2"]')
+    game.tap("msg-forward")
+    game.tap("forward-to:ama")
+    game.tap("forward-to:mum")
+    assert game.js(PHONE + ".appState.to") == ["mum"], "forwarded many times: one chat at a time"
+    bad += themes_contrast(game, "forward")
+    game.tap("app-back")
+    game.tap("msg-cancel")
+    game.tap("chat-title")
+    bad += themes_contrast(game, "group info")
+    game.tap("app-back")
+    game.tap("app-back")
+    game.tap("chat-new")
+    bad += themes_contrast(game, "new chat")
+    game.tap("contact:musa")
+    game.tap("chat-title")
+    game.tap("chat-block")
+    game.tap("dialog:block")
+    assert "You blocked Musa" in game.text("#phone .egd-chat-offline"), "blocked: nothing to write in"
+    bad += themes_contrast(game, "blocked")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def phone_review_lessons(page, server_for, shots):
+    """Phone shortcuts and Fixing problems on a phone: done right in English and French scores 100%. Two apps at once,
+    editing the quick settings, the side buttons (Power once, twice, and held), restarting, a frozen app, the camera
+    with no room, and a local page behind mobile data; they stand out in both themes, and the phone still fits."""
+    for lesson, nxt, pages in (("phone-shortcuts", "Fixing problems on a phone", 4), ("fixing-problems-on-a-phone", "Kinds of computers", 5)):
+        play_through(page, server_for, lesson, "phone", nxt, pages=pages)
+        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=pages)
+    bad = []
+    game = open_lesson(page, server_for, "phone-shortcuts")
+    game.tap("nav:recent")
+    bad += themes_contrast(game, "recent apps")
+    game.tap("card-menu:browser")
+    game.tap("card:split")
+    game.tap("nav:back")
+    assert game.js(PHONE + ".view") == "recents" and not game.js(PHONE + ".splitPick"), "Back changes your mind"
+    game.tap("card-menu:browser")
+    game.tap("card:split")
+    game.tap("app:messages")
+    assert game.js(PHONE + ".split") == {"top": "browser", "bottom": "messages"}
+    game.tap("bookmark:news.faya")
+    assert "Faya News" in game.text('#phone [data-target="split:top"]'), "the top app still works"
+    game.tap("thread:aminata")
+    assert game.js("!!document.querySelector('#phone [data-target=\\'split:bottom\\'] .egd-reply')"), "and so does the bottom one"
+    bad += themes_contrast(game, "split screen")
+    shot(page, shots, "phone-split")
+    game.tap("split-close:bottom")
+    assert game.js(PHONE + ".app") == "browser" and not game.js(PHONE + ".split")
+    game.tap("status-bar")
+    bad += themes_contrast(game, "quick settings")
+    game.tap("tiles-edit")
+    bad += themes_contrast(game, "editing quick settings")
+    game.tap("tile-remove:torch")
+    game.tap("tile-add:batterySaver")
+    game.tap("tiles-done")
+    assert game.js(PHONE + ".tiles") == ["wifi", "data", "airplane", "dark", "batterySaver"], game.js(PHONE + ".tiles")
+    game.tap("tile:batterySaver")
+    assert game.js(PHONE + ".settings.batterySaver")
+    game.tap("nav:back")
+    game.tap("volume-down")
+    assert game.js(PHONE + ".settings.media") == 6
+    game.tap("power")
+    assert game.wait_for(PHONE + ".locked", 3), "one press locks it"
+    game.frame.locator('#phone [data-target="power"]').dblclick()
+    assert game.js(PHONE + ".app") == "camera" and not game.js(PHONE + ".locked"), "two presses open the camera"
+    bad += themes_contrast(game, "camera")
+    game.hold('#phone [data-target="power"]')
+    page.wait_for_timeout(600)
+    assert game.js(PHONE + ".dialogKind") == "power" and not game.js(PHONE + ".locked"), "holding it opens its menu, and nothing else"
+    bad += themes_contrast(game, "power menu")
+    game.tap("power:restart")
+    assert game.js(PHONE + ".view") == "boot" and game.js(PHONE + ".recents") == [], "a restart closes everything"
+    assert game.wait_for(PHONE + ".view === 'lock'", 5), "then asks for the PIN"
+    page.set_viewport_size({"width": 390, "height": 800})
+    assert testing.fits(game.frame), "with its side buttons, it fits a phone"
+    page.set_viewport_size({"width": 1100, "height": 900})
+
+    game = open_lesson(page, server_for, "fixing-problems-on-a-phone")
+    assert "No internet" in game.text('#phone [data-target="offline"]')
+    bad += themes_contrast(game, "no internet")
+    fresh_phone(game, {"locked": False, "networks": [], "frozen": ["browser"], "recents": ["browser"], "open": {"app": "browser"}})
+    game.tap("frozen")
+    bad += themes_contrast(game, "not responding")
+    game.tap("dialog:wait")
+    game.tap("frozen")
+    game.tap("dialog:close")
+    assert game.js(PHONE + ".view") == "home" and game.js(PHONE + ".frozen") == [], "closed, and it works again"
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
@@ -1753,7 +2007,8 @@ def check_menu(page, shots):
         assert cards[:7] == ["Phones", "Computers", "Internet", "Safety and security", "Software", "Hardware", "Office programs"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
-                     "Files on a phone", "Storage and SD cards", "Calls and messages", "Short codes", "Useful codes"):
+                     "Files on a phone", "Storage and SD cards", "Installing apps", "Sharing apps", "Calls and messages", "Chat apps",
+                     "Short codes", "Useful codes", "Phone shortcuts", "Fixing problems on a phone"):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
                      "Drives and file paths", "The keyboard", "Installing programs", "Shared computers", "Printing and PDFs",
@@ -1824,6 +2079,9 @@ def main():
                 ("computer-extras", lambda: computer_extras(page, server_for, shots)),
                 ("search", lambda: search_lesson(page, server_for, shots)),
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
+                ("apps", lambda: apps_lessons(page, server_for, shots)),
+                ("chat", lambda: chat_lesson(page, server_for, shots)),
+                ("phone-review", lambda: phone_review_lessons(page, server_for, shots)),
                 ("office", lambda: office_lessons(page, server_for, shots)),
                 ("sheets", lambda: sheets_lessons(page, server_for, shots)),
                 ("software", lambda: software_lessons(page, server_for, shots)),
@@ -1840,6 +2098,8 @@ def main():
                 ("play-steps-typing", lambda: testing.play_steps(page, server_for("typing-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
                 ("play-steps-codes", lambda: testing.play_steps(page, server_for("short-codes"), ROOT, shots=shots)),
+                ("play-steps-apps", lambda: testing.play_steps(page, server_for("installing-apps"), ROOT, shots=shots)),
+                ("play-steps-fixing", lambda: testing.play_steps(page, server_for("fixing-problems-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-office", lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
                 ("play-steps-sheets", lambda: testing.play_steps(page, server_for("formulas"), ROOT, shots=shots)),
             ]

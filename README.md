@@ -37,9 +37,14 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, and magnification |
 | Files on a phone | Phones | The Files app, categories and folders (DCIM, Download), touch and hold to select, move, copy, rename, delete, and the Trash (or Bin); freeing space |
 | Storage and SD cards | Phones | Settings › Storage (used and free, GB and MB), the SD card, moving videos to it, ejecting it safely, and fake cards |
+| Installing apps | Phones | Faya Store: searching, an app's page (maker, size, rating, reviews), installing on Wi-Fi, making space, permissions, and uninstalling |
+| Sharing apps | Phones | Apps from phone to phone (Faya Send), "Install unknown apps", the risks (changed, not whole, or harmful files), and open alternatives (LocalSend, F-Droid) |
 | Calls and messages | Phones | The Phone app: calling from contacts and the keypad, two SIM cards, answering, missed calls, saving contacts, calling from messages, what a text costs, emergency calls, and emergency contacts |
+| Chat apps | Phones | FayaChat: messages over the internet and why they cost less than texts, ticks, voice notes, photos, groups, forwarding, and blocking and reporting strangers |
 | Short codes | Phones | Codes like *555# (made up: each carrier has its own): balances, data bundles, airtime cards, mobile money and its confirm screen and PIN, and codes on a dual-SIM phone |
 | Useful codes | Phones | The IMEI (*#06#), finding your own number, checking and turning off call forwarding (*#21#, ##002#), codes never to dial for a stranger, and short numbers that send texts |
+| Phone shortcuts (optional) | Phones | Split screen, choosing the quick settings, pressing Power twice for the camera or the flashlight, sliding on the space bar to move the cursor, and gesture navigation |
+| Fixing problems on a phone | Phones | The unit's review: no internet, a full phone, a frozen app, restarting, no sound, TalkBack on by mistake, asking for help, and factory resets |
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |

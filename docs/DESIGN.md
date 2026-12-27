@@ -79,11 +79,17 @@ says what needs a SIM card (calls, text messages, short codes).
 7. **Storage and SD cards** (done, `storage-and-sd-cards`): Settings › Storage (used, free, and what's using it;
    GB and MB), the SD card in Files, moving videos to it (move, not copy; apps mostly can't go there), ejecting it,
    and fake cards.
-8. **Installing apps** (planned): the store (Faya Store), and uninstalling.
-9. **Sharing apps** (planned): getting apps from other people, the way most do (Xender and the like): "install
-   unknown apps", the risks (tampered or incomplete copies), Android's developer verification (from 2027 worldwide:
-   unregistered apps need extra steps), and open alternatives (LocalSend, F-Droid's Nearby, an F-Droid library on an
-   Internet-in-a-Box).
+8. **Installing apps** (done, `installing-apps`): what a store is (Google Play and the App Store named; Faya Store is
+   made up); searching, and reading an app's page (maker, size, rating, downloads, reviews, ads); installing on Wi-Fi;
+   not enough space (uninstall what isn't used); permissions (does it need this for what I want? a flashlight (or
+   torch) that asks for contacts; changing them in Settings › Apps); uninstalling, three ways. Fake apps (Safety and
+   security) and Choosing apps (Software) reuse the store and its apps (`storeApps` in lessons.js).
+9. **Sharing apps** (done, `sharing-apps`): getting apps from other people, the way most do (Xender and Quick Share
+   named; Faya Send, made up, is the same one as on the computer): no mobile data, install files (`.apk`), "Install
+   unknown apps" (allow one app, then turn it off again), the risks (changed, incomplete, or old copies; money apps only
+   from the store), Android's developer verification (a few countries from September 2026, others from 2027:
+   unregistered apps need a setting, a restart, and a day's wait), and open alternatives (LocalSend, F-Droid's Nearby, a
+   library of apps on an Internet-in-a-Box).
 10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and
     ending a call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a
     microSD card, and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose
@@ -93,8 +99,11 @@ says what needs a SIM card (calls, text messages, short codes).
     your own country's numbers), realistic expectations (help can be far, slow, or not come; save the numbers of help
     nearby; never test or joke), emergency contacts (Settings › Safety and emergency) shown on the locked phone, and
     information and service numbers in general (no country's numbers).
-11. **Chat apps** (planned): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less than
-    text messages); groups, voice notes, forwarding; WhatsApp, Telegram, Signal.
+11. **Chat apps** (done, `chat-apps`): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less
+    than text messages); ticks, and a message that waits for the internet; voice notes and photos, and what uses the
+    most data; groups (who sees what, mute, leave one you didn't ask for); forwarding, and "Forwarded many times";
+    WhatsApp, Telegram, and Signal, and end-to-end encryption; blocking and reporting a stranger, and never sending a
+    code (Codes and account theft goes further).
 12. **Short codes** (done, `short-codes`): what a short code is (works on any phone, no internet); each carrier
     has its own, so these are made up (Faya Mobile's `*555#`, Faya Telecom's `*444#`) and learners find their own
     carrier's; answering a menu, confirming before paying, Back, and menus that close (said, never timed: learners
@@ -106,12 +115,16 @@ says what needs a SIM card (calls, text messages, short codes).
     number (About phone often says Unknown, then the carrier's code); never dialling a code someone sends you, and
     what to do if you did; short numbers that send texts (subscriptions that cost airtime; STOP often ends them, or
     ask the carrier). To add, maybe: the SIM PIN and PUK (three wrong tries lock the SIM).
-14. **Phone shortcuts** (planned, optional): split screen, editing quick settings, double-press shortcuts (the
-    camera, the flashlight (or torch)), sliding a finger along the space bar to move the cursor while typing, and
-    gesture navigation (many real phones use it; the pretend phone keeps its three buttons).
-15. **Fixing problems on a phone** (planned, the unit's review): no internet (airplane mode, Wi-Fi off, no data),
-    storage full so the camera won't save, a frozen app (close it from Recent apps), no sound, a slow phone (restart
-    it); the habits: read the message, restart, check the connection and the space, update, search the error, ask.
+14. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
+    (the camera, or the flashlight (or torch), in Settings › Gestures), sliding a finger along the space bar to move the
+    cursor while typing, and gesture navigation (explained: the pretend phone keeps its three buttons, since a real back
+    swipe would leave Kolibri).
+15. **Fixing problems on a phone** (done, `fixing-problems-on-a-phone`, the unit's review): no internet (airplane mode,
+    Wi-Fi and data off, a finished bundle), a local page (`box.lan`) that won't open while mobile data is on (reported
+    on many Android phones: when the Wi-Fi has no internet, everything goes by mobile data), a full phone whose camera
+    won't save, a frozen app, no sound, a phone that doesn't ring, TalkBack on by mistake, and a slow phone (restart
+    it); the habits: read the message, one thing at a time, restart, update, search for its exact words, and ask well; a
+    factory reset is last, and erases everything. Any way of fixing a problem counts.
 
 ### 2. Computers
 

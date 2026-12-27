@@ -97,6 +97,28 @@
   gives each cell's formula, value, and how it shows.
 - Apps say which file types they open (`formats`), and Files opens a document in the app for it.
 - Icons: w_table.
+- **Apps to install** on the phone (devices/apps/installer.js: `scenario.installed`, `scenario.packages`,
+  `scenario.sources`): each takes storage, asks for permissions (once, and changed in Settings), and can be uninstalled.
+  Touch and hold an icon for App info and Uninstall. Settings has **Apps** (each app's space and permissions, and
+  Install unknown apps), and Storage shows how much apps take. Install files open from Files. An app that can be
+  installed is on the phone only once it is.
+- **Faya Store** (devices/apps/store.js, was only there to open): search, ads marked Ad, an app's page (maker, rating,
+  downloads, size, ads, permissions, and reviews), Install, Update, and My apps.
+- **Faya Send** (devices/apps/share.js): sending and receiving apps and files, phone to phone.
+- **FayaChat** (devices/apps/chat.js): chats and groups over the internet, ticks, voice notes, photos, forwarding,
+  muting, leaving, blocking, and messages that wait for the internet.
+- For apps: `ctx.installer`, `ctx.online()`, `ctx.dialog(text, buttons, { title, icon, kind, stack })`, `shown()` (called
+  once an app is on the screen), `hidden: true` (on the phone only when it's in `home` or `dock`), `EdugameDevices.hold`,
+  and the storage's `add(folder, name, file)`. `state()` has `installed`, `installing`, `sources`, and `dialogKind`.
+- Icons: share, book, scan, weather, car, chat, mic, play, attach, checks, group, leave.
+- The phone has **split screen** (from an app's icon in Recent apps), quick settings to **edit** (`scenario.tiles`), a
+  **power menu** and restarting, buttons on its side (`scenario.buttons`: Volume up, Volume down, and Power, which
+  locks, opens the camera or the flashlight with two presses, and opens the power menu when held), Settings › Gestures,
+  and apps that freeze (`scenario.frozen`).
+- **Camera** (devices/apps/camera.js, was only there to open) takes photos into DCIM › Camera, until the phone is full.
+- With `networks`, Browser's made-up pages say "No internet" too, and `scenario.dataFirst` sends everything by mobile
+  data when the Wi-Fi has no internet, so a local server can't be reached (as many phones do).
+- Icons: off, volume_down, pencil, touch, shutter.
 - **Opening files by their extension** (`scenario.openWith`, devices/apps/software.js), on both devices: each kind's
   apps and its default app, Open with (just once, or always), the phone's Settings > Default apps, and, on the
   computer, showing or hiding extensions (`showExt`). Programs for another system (.exe, .apk ...) don't open. Three
