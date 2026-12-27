@@ -557,7 +557,12 @@ hand. Tapping a full place takes its thing back out, unless an adapter still has
 | --- | --- |
 | `bench.pick` `{thing}`, `bench.put` `{thing, place, type}`, `bench.miss` `{thing, place, why}`, `bench.remove` | things moved |
 | `bench.tap` `{place}` | an empty place tapped with nothing in hand ("find the ...") |
+| `bench.press` `{place}` | a button pressed that does its job once (`turn-off`) |
 | `bench.power` `{ok, missing}`, `bench.ground`, `tray.open`, `tray.close` `{sim, sd}` | buttons |
 
-`state()` is `{ selected, placed: { place: thing }, things, tray, power, grounded, message }`. Targets are
+Some places take a tool, which comes back to the bench (`dirty-screen` takes the `cloth`; `dusty-vents` and `dusty-port`
+the `brush`), after `turn-off` when the unit has it. `collection` and `trash-can` take many things.
+
+`state()` is `{ selected, placed: { place: thing }, things, tray, power, grounded, message, done: [places], sorted:
+{ thing: place } }`. Targets are
 `thing:<id>`, `place:<id>`, `screen`, and `bench-say`. `EdugameDevices.art(name)` gives any drawing as SVG markup.

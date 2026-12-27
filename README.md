@@ -67,6 +67,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
 | Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
 | Inside a computer | Hardware | Safety, the motherboard, CPU and cooler, RAM and storage, drives, the power supply, and the graphics card; putting one together |
+| Choosing a used phone or computer (optional) | Hardware | RAM and storage, whether it still gets updates, trying a phone and a laptop before paying, a phone that's locked, and prices too good to be true |
+| Looking after devices | Hardware | Batteries and heat, cleaning safely, water and falls, e-waste, and looking after your back and your eyes |
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |
 | Checking a document | Office programs | Spelling (and names it doesn't know), find and replace, and exporting a PDF to share |

@@ -11,7 +11,9 @@
   audio-blue), power-iec. Mains plugs and sockets: plug-g, plug-c, plug-d, plug-a, socket-g, socket-c, socket-d,
   socket-a, socket-universal. Things: keyboard, mouse, speakers, monitor, tower, printer, usb-drive, sim-tool, sim,
   sd-card, otg, charger, power-bank, power-strip, adapter-c-g, cpu, cooler, ram, nvme, ssd, hdd, gpu, psu,
-  psu-cables, motherboard, laptop-inside, phone-inside, label.
+  psu-cables, motherboard, laptop-inside, phone-inside, label. For looking after devices: cloth, brush, spray, pin,
+  screen-dirty, screen-clean, port-dusty, vents-dusty, vents-clean, sunny-window, pillow, table, collection, trash-can,
+  charging-phone, old-phone, old-battery, torn-box, phone-flat, phone-swollen, phone-scratched, sit-badly, sit-well.
 */
 (function () {
   "use strict";
@@ -105,6 +107,35 @@
     "laptop-inside": rect(4, 10, 56, 44, 3, DARK) + rect(8, 14, 22, 36, 1, "#5f6670", O1) + rect(34, 14, 22, 14, 1, "#2e7d4f", O1) + rect(38, 17, 7, 7, 0.5, METAL, O1) +
       rect(34, 32, 22, 6, 0.5, "#3c7d4c", O1) + rect(34, 42, 22, 6, 0.5, "#2e7d4f", O1),
     "phone-inside": rect(16, 4, 32, 56, 5, DARK) + rect(20, 8, 24, 30, 2, "#5f6670", O1) + rect(20, 40, 24, 16, 2, "#2e7d4f", O1) + rect(27, 44, 10, 8, 1, METAL, O1),
+    // Looking after devices: tools, places, and e-waste.
+    cloth: path("M8 18 L40 10 L56 34 L22 50 Z", "#7fb8e8") + path("M22 50 L20 40 L8 18", "#a9d1f2", O1) + path("M20 22 L44 16 M24 30 L48 24 M27 38 L50 31", "none", O1),
+    brush: path("M40 8 L56 24 L36 40 L24 28 Z", "#c98a2b") + path("M24 28 L36 40 L18 54 Q10 56 10 48 Z", "#f4e3c1") + path("M14 48 L26 36 M18 51 L30 39", "none", O1),
+    spray: rect(18, 26, 26, 32, 4, "#7fd0c0") + rect(26, 16, 10, 10, 1, "#f4f4f4") + path("M22 8 H42 V16 H28 L22 14 Z", "#e2483d") + dot(14, 7, 1.6) + dot(9, 11, 1.6) + dot(14, 14, 1.6) + rect(22, 36, 18, 10, 1, "#ffffff", O1),
+    pin: circle(48, 14, 7, "#e2483d") + path("M43 19 L12 52", "none", 'stroke="' + K + '" stroke-width="4" stroke-linecap="round"') + path("M43 19 L12 52", "none", 'stroke="' + METAL + '" stroke-width="1.5" stroke-linecap="round"'),
+    "screen-dirty": rect(6, 10, 52, 36, 3, DARK) + rect(10, 14, 44, 28, 1, "#4f95ef", O1) + path("M18 22 Q24 16 28 24 T38 26 Q44 20 48 30 Q44 38 36 33 T22 34 Q14 32 18 22 Z", "#b79a6b", O1) + path("M20 54 H44"),
+    "screen-clean": rect(6, 10, 52, 36, 3, DARK) + rect(10, 14, 44, 28, 1, "#4f95ef", O1) + path("M16 34 L28 20 M24 36 L34 24", "none", 'stroke="#ffffff" stroke-width="3" stroke-linecap="round"') + path("M20 54 H44"),
+    "port-dusty": rect(14, 25, 36, 14, 7, METAL) + rect(20, 30, 24, 4, 2, HOLE, O1) + dot(23, 31, 2.4, "#b79a6b") + dot(29, 33, 2.6, "#b79a6b") + dot(36, 31, 2.6, "#b79a6b") + dot(41, 33, 2.2, "#b79a6b"),
+    "vents-dusty": rect(8, 14, 48, 36, 4, "#5f6670") + path("M16 22 H48 M16 29 H48 M16 36 H48 M16 43 H48", "none", 'stroke="' + K + '" stroke-width="3" stroke-linecap="round"') +
+      dot(22, 25, 4, "#d9c7a3") + dot(30, 33, 5, "#d9c7a3") + dot(41, 27, 4.5, "#d9c7a3") + dot(38, 40, 4, "#d9c7a3") + dot(23, 40, 3.5, "#d9c7a3"),
+    "vents-clean": rect(8, 14, 48, 36, 4, "#5f6670") + path("M16 22 H48 M16 29 H48 M16 36 H48 M16 43 H48", "none", 'stroke="' + K + '" stroke-width="3" stroke-linecap="round"'),
+    "sunny-window": rect(8, 6, 48, 46, 2, "#bfe3ff") + circle(32, 26, 9, "#ffcc33") + path("M32 11 V14 M32 38 V41 M17 26 H20 M44 26 H47 M21.5 15.5 L24 18 M40 34 L42.5 36.5 M42.5 15.5 L40 18 M24 34 L21.5 36.5", "none", O1) + rect(4, 52, 56, 6, 1, "#c98a2b"),
+    pillow: path("M8 22 Q12 14 20 18 Q32 14 44 18 Q52 14 56 22 Q52 34 56 46 Q50 54 42 50 Q32 54 22 50 Q14 54 8 46 Q12 34 8 22 Z", "#d8c9ee") + path("M18 26 Q24 30 22 38 M46 26 Q40 30 42 38", "none", O1),
+    table: path("M6 26 H58 L54 34 H10 Z", "#c98a2b") + path("M14 34 V56 M50 34 V56") + path("M24 34 V46 M40 34 V46", "none", O1),
+    collection: rect(10, 20, 44, 38, 3, "#2e7d4f") + rect(18, 12, 28, 8, 2, "#8fd19e") + rect(20, 25, 24, 5, 1, HOLE, O1) + path("M34 34 L25 46 H32 L30 54 L40 42 H33 Z", "#ffcc33", O1),
+    "trash-can": path("M14 20 H50 L46 58 H18 Z", "#8e929b") + rect(10, 13, 44, 7, 2, "#b9bdc6") + rect(26, 7, 12, 6, 2, "#b9bdc6") + path("M25 28 L27 50 M32 28 V50 M39 28 L37 50", "none", O1),
+    "charging-phone": rect(20, 4, 24, 46, 4, DARK) + rect(23, 9, 18, 34, 1, "#4f95ef", O1) + path("M34 14 L27 27 H32 L30 38 L38 23 H33 Z", "#ffcc33", O1) + path("M32 50 V62", "none", 'stroke="' + K + '" stroke-width="3" stroke-linecap="round"'),
+    "old-phone": rect(19, 4, 26, 56, 4, DARK) + rect(22, 10, 20, 38, 1, "#8e929b", O1) + path("M22 16 L30 24 L26 32 L36 38 L34 48 M30 24 L42 18 M26 32 L22 36", "none", 'stroke="#ffffff" stroke-width="1.5"'),
+    "old-battery": rect(14, 14, 36, 44, 4, "#b9bdc6") + rect(26, 8, 12, 6, 1, "#e3c56b") + path("M14 22 Q6 36 14 50 M50 22 Q58 36 50 50", "#b9bdc6") + path("M24 32 H30 M27 29 V35 M34 32 H41", "none"),
+    "torn-box": path("M8 24 L32 14 L56 24 V48 L32 58 L8 48 Z", "#d9b382") + path("M8 24 L32 34 L56 24 M32 34 V58", "none") + path("M20 19 L26 26 L31 22 L36 29 L44 19", "#f0d7b0", O1),
+    // Phones from the side: a flat back, and one that a swollen battery bends.
+    "phone-flat": rect(26, 4, 12, 56, 4, DARK) + rect(26, 6, 3, 52, 1, "#4f95ef", O1) + rect(38, 12, 3, 9, 1, "#5f6670", O1),
+    "phone-swollen": path("M26 6 Q26 4 30 4 H34 Q38 4 38 8 Q56 32 38 56 Q38 60 34 60 H30 Q26 60 26 58 Q20 32 26 6 Z", DARK) + path("M26 6 Q20 32 26 58 L29 58 Q23 32 29 6 Z", "#4f95ef", O1) + path("M46 20 L52 16 M49 32 H56 M46 44 L52 48", "none"),
+    "phone-scratched": rect(26, 4, 12, 56, 4, DARK) + rect(26, 6, 3, 52, 1, "#4f95ef", O1) + rect(38, 12, 3, 9, 1, "#5f6670", O1) + path("M31 30 L36 26 M31 36 L35 32 M32 48 L36 45", "none", 'stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"'),
+    // Someone sitting at a computer: bent over a low screen, and upright with it at eye level.
+    "sit-badly": circle(33, 17, 6, "#8a5a3b") + path("M30 23 Q14 28 16 46 H32 V60", "none", 'stroke="#2f6fd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"') + path("M24 32 L42 42", "none", 'stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"') +
+      path("M8 30 V60 M8 50 H24") + path("M36 46 H62 M58 46 V60") + rect(48, 34, 4, 12, 1, DARK),
+    "sit-well": circle(19, 12, 6, "#8a5a3b") + path("M18 20 V44 H34 V58 H40", "none", 'stroke="#2f6fd6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"') + path("M19 28 L24 38 H42", "none", 'stroke="#2f6fd6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"') +
+      path("M8 18 V60 M8 50 H28") + path("M38 42 H62 M58 42 V60") + rect(52, 8, 4, 24, 1, DARK) + path("M54 32 V42"),
     // A charger's label: what goes in (any mains from 100 to 240 volts) and what comes out.
     label: rect(3, 8, 58, 48, 3, "#f4f4f4") +
       '<g font-family="DejaVu Sans, Arial, sans-serif" font-size="6.2" font-weight="700" fill="' + K + '">' +

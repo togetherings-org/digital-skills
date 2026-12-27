@@ -93,6 +93,8 @@
         "phone-chargers-cables-and-slots": "lesson.phone-chargers-cables-and-slots",
         "power-and-plugs": "lesson.power-and-plugs",
         "inside-a-computer": "lesson.inside-a-computer",
+        "choosing-a-used-phone-or-computer": "lesson.choosing-a-used-phone-or-computer",
+        "looking-after-devices": "lesson.looking-after-devices",
         "writing-a-document": "lesson.writing-a-document",
         "formatting-text": "lesson.formatting-text",
         "checking-a-document": "lesson.checking-a-document",
@@ -630,6 +632,35 @@
       "description": "lesson.inside-a-computer.about",
       "config": {
         "lesson": "inside-a-computer",
+        "menu": {
+          "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "choosing-a-used-phone-or-computer",
+      "title": "lesson.choosing-a-used-phone-or-computer",
+      "description": "lesson.choosing-a-used-phone-or-computer.about",
+      "config": {
+        "lesson": "choosing-a-used-phone-or-computer",
+        "menu": {
+          "group": "hardware",
+          "optional": true
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "looking-after-devices",
+      "title": "lesson.looking-after-devices",
+      "description": "lesson.looking-after-devices.about",
+      "config": {
+        "lesson": "looking-after-devices",
         "menu": {
           "group": "hardware"
         }
