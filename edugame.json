@@ -79,7 +79,10 @@
         "setting-up-a-computer": "lesson.setting-up-a-computer",
         "phone-chargers-cables-and-slots": "lesson.phone-chargers-cables-and-slots",
         "power-and-plugs": "lesson.power-and-plugs",
-        "inside-a-computer": "lesson.inside-a-computer"
+        "inside-a-computer": "lesson.inside-a-computer",
+        "writing-a-document": "lesson.writing-a-document",
+        "formatting-text": "lesson.formatting-text",
+        "checking-a-document": "lesson.checking-a-document"
       },
       "total": {
         "label": "all_lessons_board",
@@ -433,6 +436,48 @@
       "exclude": [
         "web/*"
       ]
+    },
+    {
+      "id": "writing-a-document",
+      "title": "lesson.writing-a-document",
+      "description": "lesson.writing-a-document.about",
+      "config": {
+        "lesson": "writing-a-document",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "formatting-text",
+      "title": "lesson.formatting-text",
+      "description": "lesson.formatting-text.about",
+      "config": {
+        "lesson": "formatting-text",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "checking-a-document",
+      "title": "lesson.checking-a-document",
+      "description": "lesson.checking-a-document.about",
+      "config": {
+        "lesson": "checking-a-document",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
     }
   ],
   "exclude": [
@@ -474,6 +519,9 @@
         },
         {
           "id": "hardware"
+        },
+        {
+          "id": "office"
         }
       ],
       "numbers": "card"

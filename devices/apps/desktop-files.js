@@ -233,6 +233,8 @@
         if (it.type === "folder") { go(it.path); return; }
         if (it.type === "text") { ctx.open("notes", { path: it.path }, "files"); return; }
         if (it.type === "image") { ctx.open("photos", { path: it.path }, "files"); return; }
+        var n = fs.get(it.path);           // a document with a format opens in Faya Writer, when it's there
+        if (it.type === "doc" && n && n.format && D.desktopApps && D.desktopApps.writer) { ctx.open("writer", { path: it.path }, "files"); return; }
         problem("devices.files.no_program", it.name);
       }
       function newFolder() {

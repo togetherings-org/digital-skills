@@ -253,10 +253,27 @@ drawings, no makers' names. Each lesson starts with what keeps you and the devic
 
 ### 7. Office programs (planned)
 
-Several lessons for each program, in real LibreOffice or Collabora Office, with a "check my file" task.
+Several lessons for each program, on the computer, in **pretend office apps** in Edugame Devices (owner,
+2026-12-26): Faya Writer first, then a spreadsheet and slides. Like every other lesson, each task is checked as the
+learner works, with Show me, offline, on any device. Real LibreOffice, with a "check my file" task, may come later
+(at the end of lessons); for now the lessons rely only on the pretend apps. Office basics (opening, saving, file
+types, PDF) is part of the first lessons of each program; printing is Computers' Printing and PDFs.
 
-1. **Office basics** (proposed): opening, saving, file types (.docx, .odt), PDF, printing.
-2. **Documents** (several lessons).
+1. **Office basics** (proposed): opening, saving, file types (.docx, .odt), PDF, printing. Covered so far by the
+   Documents lessons.
+2. **Documents** (Faya Writer, a pretend word processor: a real editable page):
+   1. **Writing a document** (done, `writing-a-document`): what a word processor is (Faya Writer is made up; real
+      ones named: LibreOffice Writer, Microsoft Word, Google Docs, WPS Writer), typing, Enter for a new paragraph,
+      the cursor, selecting and typing over, Backspace, Undo and Redo, saving (a name, Documents, .odt or .docx),
+      opening a document from Files, and saving again.
+   2. **Formatting text** (done, `formatting-text`): select first, then Bold, Italic (Underline said, used little);
+      paragraph styles (Title, Heading, Normal text) rather than big bold text; centring, text size in points, text
+      colour; bulleted and numbered lists.
+   3. **Checking a document** (done, `checking-a-document`): Spelling (Change, and Ignore for names), find and
+      replace (and reading it over after), and exporting a PDF to share while keeping the .odt or .docx to change.
+   4. **Pictures and tables** (planned): inserting a picture, a simple table.
+   5. **Page layout** (planned): margins, page size, page breaks, headers and footers, page numbers.
+   6. **A letter and a CV** (planned): putting it together, from a template.
 3. **Spreadsheets** (several lessons).
 4. **Presentations** (several lessons).
 
