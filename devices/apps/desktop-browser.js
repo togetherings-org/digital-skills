@@ -3,6 +3,12 @@
   from the game (opts.web, see devices/web.js), and links open in the same tab, or in a new one with a middle click,
   Ctrl+click, or the link's right-click menu. A page the computer doesn't have says so.
   scenario.browser = { home: "http://box.lan/home", insecure: ["box.lan"], start: url }
+  scenario.browser.sites = { "https://mail.faya": { title, user, password, in: html, out: html } }: made-up websites with
+  accounts. A form's button with data-id "sign-in" signs in when its fields (name="user", name="password") are right,
+  then the browser offers to save the password; data-id "sign-out" signs out. browser.signedIn = ["mail.faya"] starts
+  signed in. Private windows (the menu's New private window) have their own signing in, forgotten when they close.
+  Their events: site.signin {host, private}, site.signout {host}, site.refused {host}, password.save {host, saved};
+  targets browser-menu, ctx:private, page:<data-id or name>, save-password:yes, save-password:no.
   Events: page.open {url, tab, found, from: "link" | "address" | "back" | "forward" | "reload" | "home" | "new-tab" |
   "setup"}, link.tap {url, newTab}, tab.new {tab, from}, tab.switch {tab}, tab.close {tab}, page.button {url, id, filled}.
 */
@@ -11,18 +17,79 @@
   var D = window.EdugameDevices;
   var W = D.web;
 
-  D.registerDesktopApp({
-    id: "browser", name: "devices.app.browser", icon: "browser", color: "#1e7a46", width: 780, height: 470,
+  function browser(id, priv) { D.registerDesktopApp({
+    id: id, name: priv ? "devices.app.browser_private" : "devices.app.browser", icon: priv ? "private" : "browser", color: priv ? "#5b3f8c" : "#1e7a46", width: 780, height: 470,
+    menu: priv ? false : undefined,
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, web = D.search && ctx.web ? D.search.wrap(ctx.web, ctx) : ctx.web || {};
-      var data = ctx.data || {}, insecure = data.insecure || [];
+      var data = (priv ? ctx.scenario.browser : ctx.data) || {}, mine = {}, offer = null, sites = data.sites || {};
+      if (data.sites) web = withSites(web);
+      var insecure = data.insecure || [];
       var tabs = [], active = 0, shownPage = null, hover = null;
 
       var strip = h("div", { "class": "egd-tabs", role: "tablist" });
       var bar = h("div", { "class": "egd-browser-bar" });
       var view = h("div", { "class": "egd-web", tabindex: "-1" });
       var status = h("div", { "class": "egd-web-status", "aria-hidden": "true" });
-      var el = h("div", { "class": "egd-pc-browser" }, [strip, bar, view, status]);
+      var offerBar = h("div", { "class": "egd-web-offer", role: "group", hidden: true });
+      var el = h("div", { "class": "egd-pc-browser" + (priv ? " egd-private" : "") }, [strip, bar, offerBar, view, status]);
+
+      // Made-up websites with accounts: which page they show depends on who's signed in.
+      function site(url) { var o = String(url || "").match(/^[a-z]+:\/\/[^\/?#]+/i); return o && Object.prototype.hasOwnProperty.call(sites, o[0]) ? sites[o[0]] : null; }
+      function host(url) { return String(url || "").split("/")[2]; }
+      function signed() { return priv ? mine : ctx.state.sites; }
+      function withSites(w) {
+        var x = {};
+        Object.keys(w).forEach(function (k) { x[k] = w[k]; });
+        x.has = function (url) { return !!site(url) || !!(w.has && w.has(url)); };
+        x.load = function (url) {
+          var s = site(url);
+          return s ? Promise.resolve("<title>" + s.title + "</title>" + (signed()[host(url)] ? s["in"] : s.out)) : w.load(url);
+        };
+        return x;
+      }
+      function field(form, name) { return form.querySelector('[name="' + name + '"]'); }
+      function siteButton(id, form, url) {
+        var s = site(url), at = host(url);
+        if (!s) return;
+        if (id === "sign-out") { signed()[at] = false; showOffer(null); show(active, "signout"); ctx.emit("site.signout", { host: at, "private": !!priv }); return; }
+        if (id !== "sign-in") return;
+        var u = field(form, "user"), p = field(form, "password");
+        if ((u && s.user && u.value.trim().toLowerCase() !== s.user.toLowerCase()) || (p && s.password && p.value !== s.password)) {
+          var said = form.querySelector(".egd-pc-error") || form.appendChild(h("p", { "class": "egd-pc-error", role: "alert" }));
+          said.textContent = t("devices.browser.wrong_password");
+          if (p) p.value = "";
+          ctx.emit("site.refused", { host: at });
+          return;
+        }
+        signed()[at] = true;
+        show(active, "signin");
+        if (!priv && ctx.state.saved.indexOf(at) < 0) showOffer(at);
+        ctx.emit("site.signin", { host: at, "private": !!priv });
+      }
+      // "Save password?", under the address bar, until it's answered.
+      function showOffer(at) {
+        offer = at;
+        offerBar.hidden = !at;
+        offerBar.innerHTML = "";
+        if (!at) return;
+        function answer(saved) { showOffer(null); if (saved) ctx.state.saved.push(at); ctx.render(); ctx.emit("password.save", { host: at, saved: saved }); }
+        offerBar.appendChild(h("span", { text: t("devices.browser.save_password", { host: at }) }));
+        offerBar.appendChild(h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "save-password:no", text: t("devices.browser.dont_save"), onclick: function () { answer(false); } }));
+        offerBar.appendChild(h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "save-password:yes", text: t("devices.notes.save"), onclick: function () { answer(true); } }));
+      }
+      function printable() {
+        var tb = tab();
+        return tb.url && shownPage ? { name: tb.title, pages: [shownPage.body.textContent.replace(/\s+/g, " ").trim().slice(0, 420)] } : null;
+      }
+      function openMenu(e) {
+        e.stopPropagation();
+        var r = e.currentTarget.getBoundingClientRect(), items = [
+          { label: t("devices.browser.new_tab"), target: "ctx:tab", run: function () { newTab(null, "menu"); } },
+          { label: t("devices.browser.new_private"), target: "ctx:private", run: function () { ctx.open("browser-private", null, "browser"); } }];
+        if (ctx.print && ctx.print.on()) items.push("-", { label: t("devices.print.print"), target: "ctx:print", run: function () { ctx.print.open(printable()); } });
+        ctx.menu(r.left, r.bottom, "browser", items);
+      }
 
       function tab() { return tabs[active]; }
       function newTab(url, from, background) {
@@ -117,6 +184,8 @@
           if (e.key === "Escape") { input.value = tb.url ? W.shown(tb.url) : ""; input.blur(); }
         });
         bar.appendChild(h("div", { "class": "egd-addr-box" }, [sign, label, input]));
+        if (priv) bar.appendChild(h("span", { "class": "egd-private-mark", text: t("devices.browser.private") }));
+        bar.appendChild(tool("browser-menu", "more", "devices.browser.menu", true, openMenu));
       }
 
       function drawPage(p, url) {
@@ -148,7 +217,8 @@
       }
       function drawNewTab() {
         view.innerHTML = "";
-        var kids = [h("h1", { "class": "egd-web-newtab-title", text: t("devices.browser.new_tab") })];
+        var kids = [h("h1", { "class": "egd-web-newtab-title", text: t(priv ? "devices.browser.private_title" : "devices.browser.new_tab") })];
+        if (priv) kids.push(h("p", { text: t("devices.browser.private_about") }));
         (data.shortcuts || []).forEach(function (s) {
           kids.push(h("button", { type: "button", "class": "egd-web-shortcut", "data-target": "shortcut:" + s.url, onclick: function () { go(s.url, "shortcut"); } },
             [h("strong", { text: s.title }), h("span", { text: W.shown(W.normal(s.url, null, insecure)) })]));
@@ -184,6 +254,18 @@
           a.addEventListener("focus", function () { status.textContent = W.shown(to); status.hidden = false; });
           a.addEventListener("blur", function () { status.hidden = true; });
         });
+        if (site(url)) {
+          Array.prototype.forEach.call(body.querySelectorAll("button, input"), function (x) {
+            x.setAttribute("data-target", "page:" + (x.getAttribute("data-id") || x.getAttribute("name")));
+            if (x.tagName === "INPUT") x.setAttribute("autocomplete", "off");
+          });
+          var pw = body.querySelector('[name="password"]');
+          if (pw && pw.closest("[data-form]")) pw.closest("[data-form]").classList.add("egd-column");
+          if (pw && ctx.state.saved.indexOf(host(url)) >= 0 && !priv) pw.value = site(url).password;       // saved: anyone here can sign in
+          Array.prototype.forEach.call(body.querySelectorAll("[data-form] input"), function (i) {
+            i.addEventListener("keydown", function (e) { var go1 = i.closest("[data-form]").querySelector("button"); if (e.key === "Enter" && go1) { e.preventDefault(); go1.click(); } });
+          });
+        }
         if (D.search) D.search.bind(body, function (to) { go(to, "search"); });
         Array.prototype.forEach.call(body.querySelectorAll("button"), function (b) {
           b.addEventListener("click", function () {
@@ -191,6 +273,7 @@
             var filled = Array.prototype.filter.call(form.querySelectorAll("input, textarea"), function (i) { return i.value !== ""; })
               .map(function (i) { return i.getAttribute("name") || i.getAttribute("data-id") || ""; });
             ctx.emit("page.button", { url: url, id: b.getAttribute("data-id") || b.textContent.trim(), filled: filled });
+            siteButton(b.getAttribute("data-id"), form, url);
           });
         });
       }
@@ -229,18 +312,21 @@
         if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); forward(); }
       });
 
-      newTab(args && args.url || data.start || data.home || null, "setup");
+      newTab(args && args.url || (priv ? null : data.start || data.home) || null, "setup");
       return {
-        el: el,
+        el: el, printable: printable,
         show: function (a) { if (a && a.url) go(a.url, "setup"); },
-        title: function () { return tab().title + " – " + t("devices.app.browser"); },
+        title: function () { return tab().title + " – " + t(priv ? "devices.app.browser_private" : "devices.app.browser"); },
         redraw: function () { draw(); if (tab().url) show(active, "switch"); },
         state: function () {
           var tb = tab();
           return { tabs: tabs.map(function (x) { return { url: x.url, title: x.title }; }), active: active, url: tb.url,
-                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60) };
+                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60), offer: offer, "private": !!priv,
+                   filled: Array.prototype.filter.call(view.querySelectorAll("[data-form] input"), function (i) { return i.value !== ""; }).map(function (i) { return i.name; }) };
         }
       };
     }
-  });
+  }); }
+  browser("browser", false);
+  browser("browser-private", true);
 })();

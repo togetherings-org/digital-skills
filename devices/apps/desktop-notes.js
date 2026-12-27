@@ -2,6 +2,8 @@
   Edugame Devices: the computer's small apps. Notes (write and save text files), Photos (look at a picture),
   Settings (background and dark theme), and games that are only there to find and open.
   Notes: pc.open("notes", { path: "Documents/Price list" }); a new note is saved in Documents. Ctrl+S saves.
+  pc.open("notes", { path, before: "..." }): the note as if it had just been changed from those words (Undo brings them
+  back). With scenario.printers it has a Print button.
   Events: note.save {path}, note.type, and setting.change (from the computer).
 */
 (function () {
@@ -16,8 +18,9 @@
       var area = h("textarea", { "class": "egd-notes-text", "data-target": "note-text", "aria-label": t("devices.notes.text"), spellcheck: "false" });
       var el = h("div", { "class": "egd-notes-app" }, [
         h("div", { "class": "egd-files-tools" }, [
-          h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "notes-new", text: t("devices.notes.new"), onclick: function () { load(null); } }),
-          h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "notes-save", text: t("devices.notes.save"), onclick: function () { save(); } })
+          h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "notes-new", text: t("devices.notes.new"), onclick: function () { load(null); area.focus(); } }),
+          h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "notes-save", text: t("devices.notes.save"), onclick: function () { save(); } }),
+          ctx.print && ctx.print.on() ? h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "notes-print", text: t("devices.print.print"), onclick: function () { ctx.print.open(printable()); } }) : null
         ]),
         area
       ]);
@@ -29,6 +32,8 @@
         if ((e.ctrlKey || e.metaKey) && (e.key || "").toLowerCase() === "s") { e.preventDefault(); save(); }
       });
 
+      // As it prints: a line of three dashes starts a new page.
+      function printable() { return { name: name(), pages: area.value.split(/\n---\n/) }; }
       function dirty() { return area.value !== saved; }
       function name() { return path ? fs.base(path) : t("devices.notes.untitled"); }
 
@@ -78,8 +83,10 @@
       }
 
       load(args && args.path);
+      if (args && args.before !== undefined && ctx.keyboard) ctx.keyboard.before(area, args.before);
+      if (args && args.caret !== undefined) area.setSelectionRange(args.caret, args.caret);
       return {
-        el: el,
+        el: el, printable: printable,
         show: function (a) { if (a && a.path && a.path !== path) load(a.path); },
         title: function () { return (dirty() ? "• " : "") + name() + " – " + t("devices.app.notes"); },
         redraw: function () { if (path && !fs.exists(path)) path = null; },
@@ -92,7 +99,7 @@
             { label: t("devices.notes.save"), target: "dialog:save", main: true, run: function () { save(function () { ctx.closeMe(); }); } }] });
           return false;
         },
-        state: function () { return { path: path, length: area.value.length, text: area.value, dirty: dirty(), asking: asking }; }
+        state: function () { return { path: path, length: area.value.length, text: area.value, dirty: dirty(), asking: asking, from: area.selectionStart, to: area.selectionEnd }; }
       };
     }
   });
@@ -107,6 +114,14 @@
       '<path d="M0 70 Q40 ' + (35 + n % 20) + ' 80 65 T160 60 V100 H0z" fill="' + hills[n % 4] + '"/>' +
       '<path d="M0 88 Q60 78 160 90 V100 H0z" fill="#2f86c9"/></svg>';
   }
+  // A screenshot: the desktop with its windows, small.
+  function shotOf(s) {
+    return '<svg viewBox="0 0 160 100" role="img" aria-hidden="true"><rect width="160" height="100" fill="' + s.background + '"/>' + s.windows.map(function (w) {
+      var x = w[0] * 160, y = w[1] * 92, ww = w[2] * 160, hh = w[3] * 92;
+      return '<rect x="' + x + '" y="' + y + '" width="' + ww + '" height="' + hh + '" rx="1.5" fill="#fff" stroke="#333" stroke-width=".5"/><rect x="' + x + '" y="' + y + '" width="' + ww + '" height="6" rx="1.5" fill="#b9cdf0"/>' +
+        '<path d="M' + (x + 5) + " " + (y + 14) + "h" + ww * 0.6 + "M" + (x + 5) + " " + (y + 20) + "h" + ww * 0.7 + '" stroke="#777" stroke-width="1.5"/>';
+    }).join("") + '<rect y="92" width="160" height="8" fill="#15171a"/><rect x="3" y="93.5" width="5" height="5" rx="1" fill="#fff"/></svg>';
+  }
   D.registerDesktopApp({
     id: "photos", name: "devices.app.photos", icon: "image", color: "#a1421f", width: 420, height: 320,
     open: function (ctx, args) {
@@ -115,11 +130,12 @@
       function draw() {
         el.innerHTML = "";
         if (!path || !ctx.fs.exists(path)) { el.appendChild(h("p", { "class": "egd-files-empty", text: t("devices.photos.none") })); return; }
-        el.appendChild(h("div", { "class": "egd-photo", html: scene(ctx.fs.base(path)) }));
+        var n = ctx.fs.get(path);
+        el.appendChild(h("div", { "class": "egd-photo", html: n.shot ? shotOf(n.shot) : scene(ctx.fs.base(path)) }));
       }
       function show(a) { path = a && a.path ? a.path : path; draw(); }
       show(args);
-      return { el: el, show: show, redraw: draw,
+      return { el: el, show: show, redraw: draw, printable: function () { return path ? { name: ctx.fs.base(path), pages: [""] } : null; },
         title: function () { return (path ? ctx.fs.base(path) + " – " : "") + t("devices.app.photos"); },
         state: function () { return { path: path }; } };
     }
@@ -189,6 +205,23 @@
             el.appendChild(list);
           }
         }
+        // The programs installed here (scenario.installed), to uninstall.
+        if (ctx.scenario && ctx.scenario.installed) {
+          el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": programs ? "true" : "false", "data-target": "settings:apps",
+            onclick: function () { programs = !programs; draw(); if (programs) ctx.emit("settings.page", { page: "apps" }); } },
+            [h("span", { text: t("devices.pc.apps") }), h("span", { "aria-hidden": "true", text: programs ? "▴" : "▾" })]));
+          if (programs) {
+            var mine = ctx.programs.list();
+            if (!mine.length) el.appendChild(h("p", { text: t("devices.pc.no_apps") }));
+            mine.forEach(function (id) {
+              var app = D.desktopApps[id], name = t(app.name);
+              el.appendChild(h("div", { "class": "egd-pc-program" }, [h("span", { "class": "egd-pc-menu-icon", style: "background:" + app.color, html: ctx.icon(app.icon) }), h("span", { text: name }),
+                h("button", { type: "button", "class": "egd-tool egd-tool-text", "data-target": "uninstall:" + id, "aria-label": t("devices.pc.uninstall") + ": " + name, text: t("devices.pc.uninstall"),
+                  onclick: function () { ctx.dialog({ name: "uninstall", text: t("devices.pc.uninstall_ask", { name: name }), buttons: [{ label: t("devices.pc.cancel"), target: "dialog:cancel" },
+                    { label: t("devices.pc.uninstall"), target: "dialog:uninstall", main: true, run: function () { ctx.programs.uninstall(id); } }] }); } })]));
+            });
+          }
+        }
         // About this computer: its name, its system, and its memory and storage (scenario.about overrides them).
         el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": about ? "true" : "false",
           "data-target": "settings:about", onclick: function () { about = !about; if (about) ctx.emit("settings.page", { page: "about" }); draw(); } },
@@ -229,9 +262,9 @@
         box.appendChild(row);
         return box;
       }
-      var about = false, usage = false;
+      var about = false, usage = false, programs = false;
       draw();
-      return { el: el, redraw: draw, show: function () { draw(); }, state: function () { return {}; } };
+      return { el: el, redraw: draw, show: function () { draw(); }, state: function () { return { apps: programs }; } };
     }
   });
 

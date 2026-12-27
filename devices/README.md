@@ -224,6 +224,8 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <link rel="stylesheet" href="devices/desktop.css">
 <div id="pc" style="width: 48rem; height: 30rem"></div>
 <script src="devices/icons.js"></script>
+<script src="devices/desktop-keyboard.js"></script>     <!-- the keyboard, before desktop.js -->
+<script src="devices/desktop-session.js"></script>      <!-- locking and accounts, before desktop.js -->
 <script src="devices/desktop.js"></script>
 <script src="devices/apps/desktop-files.js"></script>   <!-- Files and the Bin -->
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
@@ -231,6 +233,8 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/web.js"></script>                  <!-- before the browser -->
 <script src="devices/search.js"></script>               <!-- Faya Search -->
 <script src="devices/apps/desktop-browser.js"></script> <!-- the web browser -->
+<script src="devices/apps/desktop-print.js"></script>   <!-- printing, and the PDF reader -->
+<script src="devices/apps/desktop-programs.js"></script> <!-- Faya Store, installers, and programs -->
 ```
 
 ```js
@@ -322,6 +326,36 @@ dirty, asking } }, files, bin, usb }`. The USB drive's files are under `files["@
 `bin-item:<name>`, `rename`, `note-text`, `notes-new`, `notes-save`, `save-name`, `bg:<colour>`, `toggle:dark`.
 A lesson's hint can say what to do with its target too: `{ target, action: "double" | "right" | "type" | "drag" |
 "ctrl-click" | "hold", text, enter, to, by }`; the ring goes round the target, on the phone and on the computer.
+
+### The keyboard, accounts, programs, and printing
+
+Each is off until its scenario field is there, and the top of its file lists its targets, events, and state.
+
+```js
+{
+  keyboard: true,                  // or { shown: false }: a taskbar button shows it. caps: true starts with Caps Lock on
+  power: true,                     // Lock, Sign out, Restart, and Shut down in the app menu
+  users: [{ name: "Aminata", password: "..." }, { name: "Guest", guest: true }], locked: false,
+  store: { programs: ["draw", "tables"] }, installed: ["coupons"],   // Faya Store; Settings' Installed programs
+  ask: { name: "free-credit-now", maker: null },                     // the admin prompt, out of nowhere
+  printers: [{ id: "desk", name: "Faya Print 200", place: "beside you", problem: "paper" }],
+  jobs: [{ name: "Poster", printer: "desk" }],                       // waiting in the print queue
+  browser: { sites: { "https://mail.faya": { title, user, password, in: "<html>", out: "<html>" } }, signedIn: ["mail.faya"] }
+}
+```
+
+- **Keys** (desktop-keyboard.js): `key.press`, `key.caps`, `text.change`, `text.select`, `text.copy`, `text.cut`,
+  `text.paste`, `text.undo`, `text.redo`, and `screenshot` `{path}`. Targets `key:<key>` and `kb-button`. A key pressed
+  with others: click `key:Control`, then `key:c`. `EdugameDevices.keyFor(character, layout)` says which key types it.
+  An app answers keys of its own with `keys(event, ctrl, key)`, and Ctrl+P with `printable()` (`{ name, pages }`).
+- **Accounts** (desktop-session.js): `pc.lock`, `pc.unlock`, `pc.wrong_password`, `pc.signout`, `pc.signin`,
+  `pc.restart`, `pc.shutdown`, `pc.start`; `state().session`.
+- **Programs** (apps/desktop-programs.js): `program.install` `{id, from, extras}`, `program.uninstall`, `admin.ask`,
+  `admin.yes`, `admin.no`, `icon.remove`. A file of type `setup` (`{ program, maker, extras }`) is an installer.
+- **Printing** (apps/desktop-print.js): `print.open`, `print.job`, `print.pdf`, `print.cancel`, `job.cancel`,
+  `printer.fix`, `print.done`; `state().print`. A file of type `pdf` (`{ pages: [...] }`) opens in the PDF reader.
+- **Websites with accounts and private windows** (apps/desktop-browser.js): `site.signin`, `site.signout`,
+  `site.refused`, `password.save` `{host, saved}`.
 
 ### The web browser
 

@@ -55,6 +55,12 @@
   numbers). Storage and SD cards now leads to Calls and messages, and Useful codes to Kinds of computers.
 - Typing on a phone: Auntie Fatu's number is 555 0187 (no country code).
 - ACCESSIBILITY.md: no time limits, and missed calls aren't told apart by colour alone.
+- Four new lessons in Computers: **The keyboard** (Enter, Backspace, Esc, Shift, Caps Lock, Home, and Delete; select
+  all, copy, cut, paste, Undo, and save with the keyboard; screenshots), **Installing programs** (the store,
+  installers, the admin prompt, unwanted extras, and uninstalling), **Shared computers** (your files, signing out,
+  not saving passwords, private windows, locking, and guest accounts), and **Printing and PDFs** (choosing the
+  printer, pages, and copies, saving as PDF, and the print queue). Desktop and windows now leads to The keyboard,
+  and Drives and file paths to Installing programs.
 - A new unit, **Office programs**, with pretend office apps (decided 2026-12-26). First, three Documents lessons in
   Faya Writer, a pretend word processor: **Writing a document** (typing, paragraphs, selecting and changing text,
   Undo, saving as .odt or .docx, opening a document again), **Formatting text** (bold and italic, Title and Heading
