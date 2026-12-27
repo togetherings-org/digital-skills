@@ -97,6 +97,20 @@
   gives each cell's formula, value, and how it shows.
 - Apps say which file types they open (`formats`), and Files opens a document in the app for it.
 - Icons: w_table.
+- **Apps to install** on the phone (devices/apps/installer.js: `scenario.installed`, `scenario.packages`,
+  `scenario.sources`): each takes storage, asks for permissions (once, and changed in Settings), and can be uninstalled.
+  Touch and hold an icon for App info and Uninstall. Settings has **Apps** (each app's space and permissions, and
+  Install unknown apps), and Storage shows how much apps take. Install files open from Files. An app that can be
+  installed is on the phone only once it is.
+- **Faya Store** (devices/apps/store.js, was only there to open): search, ads marked Ad, an app's page (maker, rating,
+  downloads, size, ads, permissions, and reviews), Install, Update, and My apps.
+- **Faya Send** (devices/apps/share.js): sending and receiving apps and files, phone to phone.
+- **FayaChat** (devices/apps/chat.js): chats and groups over the internet, ticks, voice notes, photos, forwarding,
+  muting, leaving, blocking, and messages that wait for the internet.
+- For apps: `ctx.installer`, `ctx.online()`, `ctx.dialog(text, buttons, { title, icon, kind, stack })`, `shown()` (called
+  once an app is on the screen), `hidden: true` (on the phone only when it's in `home` or `dock`), `EdugameDevices.hold`,
+  and the storage's `add(folder, name, file)`. `state()` has `installed`, `installing`, `sources`, and `dialogKind`.
+- Icons: share, book, scan, weather, car, chat, mic, play, attach, checks, group, leave.
 
 ## 0.5.0
 

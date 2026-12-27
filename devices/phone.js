@@ -20,6 +20,22 @@
 
   var h = D.h;
 
+  /** A tap, and a touch and hold (or a right-click), on one element: D.hold(el, onHold, onTap). Enter is a tap. */
+  D.hold = function (el, onHold, onTap) {
+    var timer = null, held = false, x0 = 0, y0 = 0;
+    function cancel() { if (timer !== null) { clearTimeout(timer); timer = null; } }
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      held = false; x0 = e.clientX; y0 = e.clientY;
+      cancel();
+      timer = setTimeout(function () { timer = null; held = true; onHold(); }, 550);
+    });
+    el.addEventListener("pointermove", function (e) { if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 12) cancel(); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { el.addEventListener(n, cancel); });
+    el.addEventListener("contextmenu", function (e) { e.preventDefault(); cancel(); if (!held) { held = true; onHold(); } });
+    if (onTap) el.addEventListener("click", function (e) { if (held) { held = false; e.preventDefault(); return; } onTap(e); });
+  };
+
   function copy(v) { return v === undefined ? v : JSON.parse(JSON.stringify(v)); }
 
   var DEFAULTS = {
@@ -59,7 +75,7 @@
     var shade = h("div", { "class": "egd-shade", hidden: true });
     var nav = h("div", { "class": "egd-nav", role: "toolbar" });
     var live = h("div", { "class": "egd-live", "aria-live": "polite" });
-    var dialog = null, storage = null;
+    var dialog = null, dialogKind = null, storage = null, pm = null;      // pm: the installed apps (devices/apps/installer.js)
     screen.appendChild(status);
     screen.appendChild(main);
     screen.appendChild(shade);
@@ -84,24 +100,39 @@
       var inst = st.emergency || st.app && apps[st.app];
       return {
         locked: st.locked, pinPad: st.pinPad, pinEntered: st.entered.length, view: st.view, app: st.app, shade: st.shade,
-        recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog, emergency: !!st.emergency,
+        recents: st.recents.slice(), settings: copy(st.settings), dialog: !!dialog, dialogKind: dialog ? dialogKind : null, emergency: !!st.emergency,
         keyboard: kb ? kb.state() : null, clipboard: st.clipboard, zoomed: !!st.zoom,
         talkback: st.settings.talkback ? { focus: tbSel && root.contains(tbSel) ? tbSel.getAttribute("data-target") : null } : null,
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null,
         storage: storage ? storage.summary() : null,
+        installed: pm ? pm.summary() : null, installing: pm ? pm.installing() : null, sources: pm ? pm.sources() : null,
         appState: inst && inst.state ? inst.state() : null
       };
     }
 
     // ------------------------------------------------------------------ the parts
 
-    function appName(id) { return APPS[id] ? t(APPS[id].name) : id; }
+    // An app that's on the phone: one of the devices' own, or one that was installed (devices/apps/installer.js).
+    function appOf(id) {
+      if (pm && !pm.has(id)) return null;
+      return (pm && pm.app(id)) || APPS[id] || null;
+    }
+    function appName(id) { var a = appOf(id) || APPS[id]; return !a ? id : a.label || t(a.name); }
 
     function appIcon(id, label, target, onclick) {
-      var a = APPS[id] || {};
-      return h("button", { "class": "egd-appicon", type: "button", "data-target": target || "app:" + id, onclick: onclick },
+      var a = appOf(id) || {};
+      var b = h("button", { "class": "egd-appicon", type: "button", "data-target": target || "app:" + id, onclick: pm ? null : onclick },
         [h("span", { "class": "egd-appicon-img", style: "background:" + (a.color || "#555"), html: D.icon(a.icon) }),
          label === false ? null : h("span", { "class": "egd-appicon-name", text: appName(id) })]);
+      if (pm) D.hold(b, function () { iconMenu(id); }, onclick);
+      return b;
+    }
+    // Touch and hold an app's icon: App info, and Uninstall for an app that was installed.
+    function iconMenu(id) {
+      emit("icon.menu", { app: id });
+      var items = [{ label: t("devices.installer.app_info"), target: "icon:info", run: function () { openApp("settings", { page: "apps", app: id }, "icon"); } }];
+      if (pm.installed(id)) items.push({ label: t("devices.installer.uninstall"), target: "icon:uninstall", run: function () { pm.askUninstall(id, "icon"); } });
+      showDialog("", items, { title: appName(id), icon: appOf(id), kind: "icon-menu", stack: true });
     }
 
     function renderStatus() {
@@ -164,7 +195,7 @@
       notes.forEach(function (n) {
         list.appendChild(h("div", { role: "listitem" }, [h("button", { "class": "egd-note", type: "button", "data-target": "note:" + n.id,
           onclick: function () { tapNote(n); } },
-          [h("span", { "class": "egd-note-icon", style: "background:" + ((APPS[n.app] || {}).color || "#555"), html: D.icon((APPS[n.app] || {}).icon) }),
+          [h("span", { "class": "egd-note-icon", style: "background:" + ((appOf(n.app) || {}).color || "#555"), html: D.icon((appOf(n.app) || {}).icon) }),
            h("span", { "class": "egd-note-text" }, [h("strong", { text: n.title }), h("span", { text: n.text })])])]));
       });
       var panel = h("div", { "class": "egd-shade-panel", role: "dialog", "aria-label": t("devices.phone.shade") }, [tiles, list,
@@ -251,10 +282,10 @@
 
     function homeView() {
       var grid = h("div", { "class": "egd-grid" });
-      sc.home.forEach(function (id) { if (APPS[id]) grid.appendChild(appIcon(id, null, null, function () { openApp(id); })); });
+      sc.home.forEach(function (id) { if (appOf(id)) grid.appendChild(appIcon(id, null, null, function () { openApp(id); })); });
       var dock = h("div", { "class": "egd-dock" });
-      sc.dock.forEach(function (id) { if (APPS[id]) dock.appendChild(appIcon(id, false, null, function () { openApp(id); })); });
-      Array.prototype.forEach.call(dock.querySelectorAll("button"), function (b, i) { b.setAttribute("aria-label", appName(sc.dock[i])); });
+      sc.dock.forEach(function (id) { if (appOf(id)) dock.appendChild(appIcon(id, false, null, function () { openApp(id); })); });
+      Array.prototype.forEach.call(dock.querySelectorAll("button"), function (b) { b.setAttribute("aria-label", appName(b.getAttribute("data-target").slice(4))); });
       var v = h("div", { "class": "egd-home" }, [grid,
         h("button", { "class": "egd-all-apps", type: "button", "data-target": "all-apps", "aria-label": t("devices.phone.all_apps"),
           html: D.icon("up"), onclick: openDrawer }),
@@ -264,7 +295,8 @@
     }
 
     function drawerView() {
-      var ids = Object.keys(APPS).filter(function (id) { return !sc.only || sc.only.indexOf(id) >= 0; });
+      var ids = Object.keys(APPS).concat(pm ? pm.ids().filter(function (id) { return !APPS[id]; }) : [])
+        .filter(function (id) { return appOf(id) && (!sc.only || sc.only.indexOf(id) >= 0 || (pm && pm.installed(id))) && !(appOf(id).hidden && sc.home.concat(sc.dock).indexOf(id) < 0); });
       ids.sort(function (a, b) { return appName(a).localeCompare(appName(b)); });
       var grid = h("div", { "class": "egd-grid" });
       ids.forEach(function (id) { grid.appendChild(appIcon(id, null, null, function () { openApp(id); })); });
@@ -282,7 +314,7 @@
       }
       var row = h("div", { "class": "egd-cards" });
       st.recents.forEach(function (id) {
-        var a = APPS[id];
+        var a = appOf(id);
         row.appendChild(h("div", { "class": "egd-card" }, [
           h("div", { "class": "egd-card-top" }, [
             h("span", { "class": "egd-card-icon", style: "background:" + a.color, html: D.icon(a.icon) }),
@@ -354,15 +386,17 @@
     }
 
     function openApp(id, args, from) {
-      if (!APPS[id]) return;
+      var a = appOf(id);
+      if (!a) return;
       st.shade = false;
       if (kb) kb.detach();
-      if (!apps[id]) apps[id] = APPS[id].open(context(id), args);
+      if (!apps[id]) apps[id] = a.open(context(id), args);
       else if (args && apps[id].show) apps[id].show(args);
       st.recents = [id].concat(st.recents.filter(function (r) { return r !== id; }));
       st.view = "app"; st.app = id;
       emit("app.open", { app: id, from: from || "home" });
       render();
+      if (apps[id] && apps[id].shown) apps[id].shown();       // it's on the screen now: it may ask for a permission
     }
     function closeApp(id, quiet) {
       delete apps[id];
@@ -442,6 +476,12 @@
       var w = wifiNow(), s = st.settings;
       return { wifi: w, internet: !!(w && w.internet) || (s.data && !s.airplane && sc.signal !== false) };
     }
+    /** Whether apps can use the internet, and whether it's Wi-Fi (or mobile data, which costs): { internet, wifi }. */
+    function online() {
+      var c = connection(), s = st.settings;
+      if (c) return { internet: c.internet, wifi: !!(c.wifi && c.wifi.internet) };
+      return { internet: (s.wifi || s.data) && !s.airplane, wifi: s.wifi && !s.airplane };
+    }
     function joinWifi(name) {
       var n = (sc.networks || []).filter(function (x) { return x.name === name; })[0];
       if (!n) return;
@@ -475,11 +515,18 @@
       render();
     }
 
-    // A dialog inside the phone (Android's confirm boxes): showDialog(text, [{label, target, run}]).
-    function showDialog(text, buttons) {
-      dialog = h("div", { "class": "egd-dialog-wrap" }, [h("div", { "class": "egd-dialog", role: "alertdialog", "aria-label": text }, [
-        h("p", { text: text, tabindex: "-1", "data-focus": true }),
-        h("div", { "class": "egd-dialog-buttons" }, buttons.map(function (b) {
+    // A dialog inside the phone (Android's confirm boxes): showDialog(text, [{label, target, run}]). more: { title,
+    // icon: an app, kind: what it's about (state().dialogKind), stack: the buttons under each other }.
+    function showDialog(text, buttons, more) {
+      more = more || {};
+      if (kb) kb.detach();
+      dialogKind = more.kind || null;
+      dialog = h("div", { "class": "egd-dialog-wrap" }, [h("div", { "class": "egd-dialog", role: "alertdialog", "aria-label": more.title ? more.title + ". " + text : text }, [
+        more.title ? h("div", { "class": "egd-dialog-title" }, [
+          more.icon ? h("span", { "class": "egd-card-icon", style: "background:" + more.icon.color, html: D.icon(more.icon.icon) }) : null,
+          h("h3", { text: more.title, tabindex: "-1", "data-focus": text ? null : true })]) : null,
+        text ? h("p", { text: text, tabindex: "-1", "data-focus": true }) : null,
+        h("div", { "class": "egd-dialog-buttons" + (more.stack ? " egd-stack" : "") }, buttons.map(function (b) {
           return h("button", { type: "button", "data-target": b.target, text: b.label, onclick: function () { closeDialog(); if (b.run) b.run(); } });
         }))
       ])]);
@@ -601,6 +648,7 @@
         say: say,
         scenario: sc,
         storage: storage,
+        installer: pm,                 // the installed apps, installing, uninstalling, and permissions (devices/apps/installer.js)
         // A text box that types with the on-screen keyboard (devices/keyboard.js), and the phone's clipboard.
         textBox: function (o) {
           o.t = t;
@@ -614,6 +662,7 @@
         hideKeyboard: function () { if (kb && kb.open()) kb.detach(); },
         copy: function (text) { st.clipboard = text; emit("text.copy", { text: text, app: id }); say(t("devices.kb.copied")); },
         network: function () { return { connection: connection(), wifi: st.wifiName, networks: sc.networks || null, join: joinWifi }; },
+        online: online,
         reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open              // the phone's files and how full it is (devices/apps/files.js)
         web: opts.web || null          // the pages the Browser can show (devices/web.js)
       };
@@ -635,7 +684,12 @@
       storage = D.PhoneStorage ? new D.PhoneStorage(sc.storage, function (type, detail) { emit(type, detail); }) : null;
       notes = copy(sc.notifications);
       dialog = null;
-      (sc.recents || []).slice().reverse().forEach(function (id) { if (APPS[id]) { apps[id] = APPS[id].open(context(id)); st.recents.unshift(id); } });
+      if (pm) pm.stop();
+      pm = D.PhoneApps ? new D.PhoneApps(sc, storage, { t: t, emit: emit, say: say, dialog: showDialog, open: openApp, name: appName, online: online,
+        apps: APPS, render: render,
+        redraw: function () { Object.keys(apps).forEach(function (id) { if (apps[id].redraw) apps[id].redraw(); }); },
+        gone: function (id) { closeApp(id, true); if (st.view === "app" && !st.app) st.view = "home"; } }) : null;
+      (sc.recents || []).slice().reverse().forEach(function (id) { if (appOf(id)) { apps[id] = appOf(id).open(context(id)); st.recents.unshift(id); } });
       if (sc.open && !st.locked) { openApp(sc.open.app, sc.open.args, "setup"); return api; }
       render();
       return api;

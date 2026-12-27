@@ -65,6 +65,17 @@
       for (var i = 2; ; i++) if (!Object.prototype.hasOwnProperty.call(f, stem + " (" + i + ")" + ext)) return stem + " (" + i + ")" + ext;
     }
 
+    // Installed apps take internal storage too: appsSize() gives their MB (devices/apps/installer.js sets it).
+    s.appsSize = function () { return 0; };
+    /** Saves a file into a folder (a received or downloaded one): { path }, or { bad: a word key } when there's no room. */
+    s.add = function (folder, name, item) {
+      if (!isFolder(node(folder))) return { bad: "devices.files.not_folder" };
+      if ((item.size || 0) > s.usage(parts(folder)[0]).free) return { bad: "devices.files.no_room" };
+      var dest = free(folder, name);
+      node(folder)[dest] = copy(item);
+      emit("file.add", { path: join(folder, dest), size: item.size || 0 });
+      return { path: join(folder, dest) };
+    };
     s.has = function (name) { return !!roots[name]; };
     s.get = node;
     s.parent = parent;
@@ -80,8 +91,9 @@
         Object.keys(n).forEach(function (k) { if (isFolder(n[k])) walk(n[k]); else kinds[n[k].type] = (kinds[n[k].type] || 0) + (n[k].size || 0); });
       })(r.files);
       var inTrash = trash.filter(function (x) { return parts(x.from)[0] === name; }).reduce(function (t, x) { return t + size(x.item); }, 0);
-      var used = (r.system || 0) + size(r.files) + inTrash;
-      return { total: r.total, used: used, free: Math.max(0, r.total - used), system: r.system || 0, trash: inTrash, kinds: kinds };
+      var appsMb = name === "internal" ? s.appsSize() : 0;
+      var used = (r.system || 0) + appsMb + size(r.files) + inTrash;
+      return { total: r.total, used: used, free: Math.max(0, r.total - used), system: r.system || 0, apps: appsMb, trash: inTrash, kinds: kinds };
     };
     /** What's in a folder: [{ name, path, type, size }], folders first. */
     s.list = function (path) {
@@ -295,6 +307,8 @@
         hold(b, function () { choose(it.path); }, function () {
           if (selected.length) { choose(it.path); return; }
           if (it.type === "folder") goTo("folder", it.path);
+          // An install file opens the phone's installer (devices/apps/installer.js) when the scenario says what's in it.
+          else if (it.type === "apk" && ctx.installer && S.get(it.path).app) ctx.installer.openPackage(S.get(it.path), "files", it.name);
           else ctx.say(t("devices.files.opens_in_app", { name: it.name }));
         });
         return b;

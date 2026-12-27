@@ -398,3 +398,76 @@
 .egd-phone .egd-lock-bottom { display: flex; flex-direction: column; align-items: center; }
 .egd-phone .egd-kb-row.egd-kb-num { padding: 0 1.2rem; }
 .egd-phone .egd-kb-row.egd-kb-num .egd-kb-key { font-size: 1.1rem; }
+
+/* Installing apps: dialogs with a title, Faya Store, app pages, and Faya Send (devices/apps/installer.js, store.js, share.js) */
+.egd-phone .egd-dialog-title { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.7rem; }
+.egd-phone .egd-dialog-title h3 { font-size: 1.05rem; }
+.egd-phone .egd-dialog-title .egd-card-icon, .egd-phone .egd-row .egd-card-icon { flex: none; width: 2.2rem; height: 2.2rem; }
+.egd-phone .egd-dialog-buttons.egd-stack { flex-direction: column; gap: 0.4rem; }
+.egd-phone .egd-dialog-buttons.egd-stack button { width: 100%; padding: 0.65rem 0.9rem; background: var(--egd-them); text-align: center; }
+.egd-phone .egd-icon-btn[hidden] { display: none; }
+.egd-phone .egd-icon-btn { min-width: 2.5rem; }
+.egd-phone .egd-app-buttons { display: flex; gap: 0.6rem; padding: 0.3rem 1rem 0.6rem; }
+.egd-phone .egd-app-buttons .egd-button { flex: 1; margin-top: 0.3rem; }
+.egd-phone .egd-button.egd-plain { background: transparent; border: 2px solid var(--egd-line); color: var(--egd-accent) !important; }
+.egd-phone .egd-button:disabled { background: var(--egd-them); color: var(--egd-muted) !important; }
+.egd-phone .egd-app-said { min-height: 1.4rem; padding: 0.4rem 1rem; color: var(--egd-text); text-align: center; font-weight: 600; }
+.egd-phone .egd-simple-icon.egd-appicon-img { width: 5rem; height: 5rem; }
+.egd-phone .egd-simple-icon.egd-appicon-img svg { width: 2.6rem; height: 2.6rem; }
+.egd-phone .egd-ad { display: inline-block; margin-right: 0.35rem; padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 0.3rem; font-size: 0.7rem !important; font-weight: 700; color: var(--egd-text) !important; }
+.egd-phone .egd-ad-strip { flex: none; padding: 0.6rem 0.8rem; background: var(--egd-them); border-top: 1px solid var(--egd-line); font-size: 0.85rem; }
+.egd-phone .egd-store-search { display: flex; align-items: center; gap: 0.3rem; flex: none; padding: 0.5rem 0.6rem; }
+.egd-phone .egd-store-search .egd-textbox { flex: 1; min-width: 0; padding: 0.5rem 0.9rem; border: 2px solid var(--egd-line); border-radius: 1.4rem; background: var(--egd-surface); }
+.egd-phone .egd-page.egd-store-list { padding: 0 0 1rem; }
+.egd-phone .egd-page.egd-store-page-app { padding: 0.2rem 0 1rem; }
+.egd-phone .egd-store-page-app > p, .egd-phone .egd-store-page-app > h4, .egd-phone .egd-store-review, .egd-phone .egd-store-perms { margin: 0 1rem 0.4rem !important; }
+.egd-phone .egd-store-page-app > h4 { margin-top: 0.8rem !important; font-size: 0.95rem; }
+.egd-phone .egd-store-row { min-height: 4.4rem; }
+.egd-phone .egd-store-icon { display: flex; align-items: center; justify-content: center; flex: none; width: 2.9rem; height: 2.9rem; border-radius: 0.8rem; color: #fff; }
+.egd-phone .egd-store-icon svg { width: 1.6rem; height: 1.6rem; }
+.egd-phone .egd-store-icon.egd-big { width: 4rem; height: 4rem; }
+.egd-phone .egd-store-icon.egd-big svg { width: 2.2rem; height: 2.2rem; }
+.egd-phone .egd-store-top { display: flex; align-items: center; gap: 0.9rem; padding: 0.3rem 1rem 0.6rem; }
+.egd-phone .egd-store-top h3 { font-size: 1.2rem; }
+.egd-phone .egd-store-top p { margin: 0 !important; }
+.egd-phone .egd-store-maker { color: var(--egd-accent); font-weight: 600; }
+.egd-phone .egd-store-small { font-size: 0.78rem; color: var(--egd-muted); }
+.egd-phone .egd-store-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin: 0 1rem 0.6rem; }
+.egd-phone .egd-store-facts div { padding: 0.35rem 0.6rem; border-radius: 0.6rem; background: var(--egd-them); }
+.egd-phone .egd-store-facts dt { font-size: 0.75rem; color: var(--egd-muted); }
+.egd-phone .egd-store-facts dd { margin: 0; font-weight: 700; }
+.egd-phone .egd-store-state { color: var(--egd-muted); font-size: 0.88rem; }
+.egd-phone .egd-store-page-app > .egd-store-bar { margin: 0 1rem 0.4rem; }
+.egd-phone .egd-store-perms { padding-left: 1.2rem; }
+.egd-phone .egd-store-review { padding: 0.5rem 0.7rem; border-radius: 0.7rem; background: var(--egd-them); font-size: 0.88rem; }
+.egd-phone .egd-store-review p { margin: 0 !important; }
+.egd-phone .egd-share-two { display: flex; gap: 0.8rem; margin-top: 0.8rem; }
+.egd-phone .egd-share-big { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.2rem 0.5rem; border-radius: 1.2rem; background: #00695c; color: #ffffff !important; font-weight: 600; text-align: center; }
+.egd-phone .egd-share-big svg { width: 2.2rem; height: 2.2rem; }
+.egd-phone .egd-share-offer { padding: 0.8rem; border-radius: 1rem; background: var(--egd-them); overflow-wrap: anywhere; }
+.egd-phone .egd-share-offer .egd-app-buttons { padding: 0; }
+
+/* FayaChat (devices/apps/chat.js) */
+.egd-phone .egd-chat-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; }
+.egd-phone .egd-chat-title .egd-row-text { min-width: 0; }
+.egd-phone .egd-chat .egd-avatar svg { width: 1.4rem; height: 1.4rem; }
+.egd-phone .egd-chat-offline { flex: none; padding: 0.6rem 1rem; background: var(--egd-them); font-size: 0.85rem; text-align: center; }
+.egd-phone .egd-chat-note { align-self: center; max-width: 92%; padding: 0.4rem 0.7rem; border-radius: 0.7rem; background: var(--egd-them); color: var(--egd-text); font-size: 0.78rem; text-align: center; }
+.egd-phone .egd-chat-stranger { padding: 0.6rem; border-radius: 0.9rem; border: 2px solid var(--egd-line); font-size: 0.88rem; }
+.egd-phone .egd-chat-stranger .egd-app-buttons { padding: 0.2rem 0 0; }
+.egd-phone .egd-chat-from { display: block; font-size: 0.8rem; color: var(--egd-accent); }
+.egd-phone .egd-chat-forwarded { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.2rem; font-size: 0.78rem; font-style: italic; }
+.egd-phone .egd-chat-forwarded svg { width: 0.9rem; height: 0.9rem; }
+.egd-phone .egd-chat-voice { display: flex !important; align-items: center; gap: 0.5rem; min-height: 2.4rem; }
+.egd-phone .egd-chat-wave { width: 6rem; height: 1rem; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6px); }
+.egd-phone .egd-chat-photo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; width: 11rem; max-width: 100%; min-height: 7rem; padding: 0.5rem; border-radius: 0.7rem; background: #35506b; color: #ffffff; font-size: 0.85rem; text-align: center; }
+.egd-phone .egd-chat-photo svg { width: 2.4rem; height: 2.4rem; }
+.egd-phone .egd-chat .egd-bubble-time { display: flex; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+.egd-phone .egd-chat-ticks svg { width: 1rem; height: 1rem; }
+.egd-phone .egd-chat-ticks.egd-read { color: #a5e8ff; }
+.egd-phone[data-dark] .egd-chat-ticks.egd-read { color: #00488a; }
+.egd-phone .egd-chat-muted svg { display: inline-block; width: 1rem; height: 1rem; }
+.egd-phone .egd-chat-count { display: inline-block; min-width: 1.3rem; margin-left: 0.3rem; padding: 0.05rem 0.35rem; border-radius: 0.7rem; background: var(--egd-accent); color: var(--egd-on-accent) !important; font-weight: 700; text-align: center; }
+.egd-phone .egd-chat-recording { flex: 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; color: var(--egd-warn); font-weight: 600; }
+.egd-phone .egd-icon-btn.egd-recording { background: var(--egd-warn) !important; color: var(--egd-surface) !important; transform: scale(1.2); }
+.egd-phone .egd-chat-danger { color: var(--egd-warn) !important; }
