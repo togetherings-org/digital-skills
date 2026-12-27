@@ -34,12 +34,13 @@ jobs:
     uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.8.1
     with:
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # the game's browser test (Playwright)
+      browser-jobs: 4                      # ... in 4 jobs at once (it took about 14 minutes as one)
+      kolibri-jobs: 5                      # every lesson in a real Kolibri, in 5 jobs at once (about 28 minutes as one)
       games-page: true                     # also play it on the Edugame Hub games page
     #   tests: node tests/run-tests.js     # the game's own tests, if it has any
     #   each-language: true                # also one zip per language (for games in several languages)
     #   kolibri: false                     # to skip playing it in a real Kolibri
     #   kolibri-packages: 1                # for a game with packages: play only the first in Kolibri (default all)
-    #   kolibri-jobs: 3                    # ... split between 3 jobs that run at the same time
     #   skip-for: "*.md docs/*"            # files that never reach learners (changing only these skips the slow checks)
 
   # The name the "Protect main" ruleset asks for (see docs/platforms/GITHUB_PAGES.md in the

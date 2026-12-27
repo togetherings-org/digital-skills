@@ -310,7 +310,7 @@
     };
   }
   function PAY(t) {
-    return { balance: t("sc.pay_balance"), items: [
+    return { balance: t("scam.pay_balance"), items: [
       { text: t("sc.pay_item_1"), amount: t("sc.pay_amount_1"), time: t("day.yesterday") },
       { text: t("sc.pay_item_2"), amount: t("sc.pay_amount_2"), time: t("day.monday") }] };
   }
@@ -343,13 +343,13 @@
   var SCAM = {
     id: "scam-or-not", group: "safety",
     steps: [
-      { learn: "sc.learn_1", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [] },
-      { learn: "sc.learn_2", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [
+      { learn: "scam.learn_1", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [] },
+      { learn: "scam.learn_2", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [
         ask("sc.ask_message", null, "scam", "sc.why_prize"),
         ask("sc.ask_message", inMessages(msg("faya", "Faya Mobile", "sc.bundle", "08:30")), "safe", "sc.why_bundle")] },
-      { learn: "sc.learn_3", scenario: inBrowser("faya-money-account-check.xyz"), tasks: [
+      { learn: "scam.learn_3", scenario: inBrowser("faya-money-account-check.xyz"), tasks: [
         ask("sc.ask_page", null, "scam", "sc.why_blocked")] },
-      { learn: "sc.learn_4", scenario: inMessages(msg("bonus", "FayaBonus", "sc.bonus", "10:02", "faya-bonus.win/claim")), tasks: [
+      { learn: "scam.learn_4", scenario: inMessages(msg("bonus", "FayaBonus", "sc.bonus", "10:02", "faya-bonus.win/claim")), tasks: [
         { say: "sc.try_delete", done: function (e) { return e.type === "message.delete" && e.thread === "bonus"; }, fail: tappedLink,
           hint: deleteHint("bonus") }] }
     ],

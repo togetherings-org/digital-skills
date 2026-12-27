@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import sys
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -239,6 +240,13 @@ def scam_lesson(page, server_for, shots):
     """Scam or not? done right scores 100%; then mistakes: a link tapped in the delete task, and wrong answers."""
     game = open_lesson(page, server_for, "scam-or-not")
     shot(page, shots, "scam-learn")
+    # Short codes' words once took the place of these (both lessons used the same word keys).
+    for n in range(1, 5):
+        words = game.text("#learn-text")
+        assert ("trick", "Signs of a scam", "never ask for your PIN", "don't tap the link")[n - 1] in words, (n, words)
+        if n < 4:
+            game.click("#learn-next")
+    game = open_lesson(page, server_for, "scam-or-not")
     kolibri_play.do_check(game)
     game.wait_for(DONE)
     assert "100%" in game.text("#result"), game.text("#result")
@@ -2115,48 +2123,51 @@ def main():
             errors = testing.watch(context)
             page = context.new_page()
             shots = args.screenshots
+            # (name, about how many seconds it takes, the check). game.yml's browser-jobs runs the test in several jobs
+            # at once: testing.part gives this job's share (EDUGAME_PART, like "2/4"), the jobs about the same length.
+            # Most of these times are guesses from how long each check is: each run prints the real ones.
             parts = [
-                ("languages", lambda: check_languages(page, server_for, shots)),
-                ("themes", lambda: check_themes(page, server_for, shots)),
-                ("learn-and-try", lambda: learn_and_try(page, server_for, shots)),
-                ("gestures", lambda: gestures(page, server_for, shots)),
-                ("show-me", lambda: show_me(page, server_for, shots)),
-                ("scam", lambda: scam_lesson(page, server_for, shots)),
-                ("wrong", lambda: check_wrong(page, server_for)),
-                ("french", lambda: check_french(page, server_for, shots)),
-                ("phone-size", lambda: check_phone_size(page, server_for, shots)),
-                ("computer", lambda: computer_lesson(page, server_for, shots)),
-                ("files", lambda: files_lesson(page, server_for, shots)),
-                ("files-by-hand", lambda: files_by_hand(page, server_for, shots)),
-                ("computer-themes", lambda: computer_themes(page, server_for, shots)),
-                ("computer-touch", lambda: computer_touch(browser, server_for, shots)),
-                ("kinds", lambda: kinds_lessons(page, server_for, shots)),
-                ("storage", lambda: storage_lessons(page, server_for, shots)),
-                ("resize", lambda: window_resize(page, server_for, shots)),
-                ("networks", lambda: network_lessons(page, server_for, shots)),
-                ("hardware", lambda: hardware_lessons(page, server_for, shots)),
-                ("care", lambda: care_lessons(page, server_for, shots)),
-                ("browser", lambda: browser_lesson(page, server_for, shots)),
-                ("browser-pages", lambda: browser_pages(page, server_for, shots)),
-                ("typing", lambda: typing_lesson(page, server_for, shots)),
-                ("settings", lambda: settings_lessons(page, server_for, shots)),
-                ("computers", lambda: computers_lessons(page, server_for, shots)),
-                ("computer-keyboard", lambda: computer_keyboard(page, server_for, shots)),
-                ("computer-extras", lambda: computer_extras(page, server_for, shots)),
-                ("search", lambda: search_lesson(page, server_for, shots)),
-                ("calls", lambda: calls_lessons(page, server_for, shots)),
-                ("apps", lambda: apps_lessons(page, server_for, shots)),
-                ("chat", lambda: chat_lesson(page, server_for, shots)),
-                ("phone-review", lambda: phone_review_lessons(page, server_for, shots)),
-                ("office", lambda: office_lessons(page, server_for, shots)),
-                ("sheets", lambda: sheets_lessons(page, server_for, shots)),
-                ("software", lambda: software_lessons(page, server_for, shots)),
-                ("practice", lambda: practice_levels(page, server_for, shots)),
-                ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
-                ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
-                ("practice-themes", lambda: practice_themes(page, server_for, shots)),
-                ("touch-practice", lambda: touch_practice(page, server_for, shots)),
-                ("menu", lambda: check_menu(page, shots)),
+                ("languages", 5, lambda: check_languages(page, server_for, shots)),
+                ("themes", 10, lambda: check_themes(page, server_for, shots)),
+                ("learn-and-try", 14, lambda: learn_and_try(page, server_for, shots)),
+                ("gestures", 11, lambda: gestures(page, server_for, shots)),
+                ("show-me", 7, lambda: show_me(page, server_for, shots)),
+                ("scam", 17, lambda: scam_lesson(page, server_for, shots)),
+                ("wrong", 6, lambda: check_wrong(page, server_for)),
+                ("french", 5, lambda: check_french(page, server_for, shots)),
+                ("phone-size", 7, lambda: check_phone_size(page, server_for, shots)),
+                ("computer", 12, lambda: computer_lesson(page, server_for, shots)),
+                ("files", 5, lambda: files_lesson(page, server_for, shots)),
+                ("files-by-hand", 22, lambda: files_by_hand(page, server_for, shots)),
+                ("computer-themes", 13, lambda: computer_themes(page, server_for, shots)),
+                ("computer-touch", 11, lambda: computer_touch(browser, server_for, shots)),
+                ("kinds", 15, lambda: kinds_lessons(page, server_for, shots)),
+                ("storage", 42, lambda: storage_lessons(page, server_for, shots)),
+                ("resize", 10, lambda: window_resize(page, server_for, shots)),
+                ("networks", 26, lambda: network_lessons(page, server_for, shots)),
+                ("hardware", 30, lambda: hardware_lessons(page, server_for, shots)),
+                ("care", 26, lambda: care_lessons(page, server_for, shots)),
+                ("browser", 22, lambda: browser_lesson(page, server_for, shots)),
+                ("browser-pages", 11, lambda: browser_pages(page, server_for, shots)),
+                ("typing", 26, lambda: typing_lesson(page, server_for, shots)),
+                ("settings", 21, lambda: settings_lessons(page, server_for, shots)),
+                ("computers", 5, lambda: computers_lessons(page, server_for, shots)),
+                ("computer-keyboard", 44, lambda: computer_keyboard(page, server_for, shots)),
+                ("computer-extras", 30, lambda: computer_extras(page, server_for, shots)),
+                ("search", 15, lambda: search_lesson(page, server_for, shots)),
+                ("calls", 42, lambda: calls_lessons(page, server_for, shots)),
+                ("apps", 50, lambda: apps_lessons(page, server_for, shots)),
+                ("chat", 23, lambda: chat_lesson(page, server_for, shots)),
+                ("phone-review", 29, lambda: phone_review_lessons(page, server_for, shots)),
+                ("office", 31, lambda: office_lessons(page, server_for, shots)),
+                ("sheets", 32, lambda: sheets_lessons(page, server_for, shots)),
+                ("software", 48, lambda: software_lessons(page, server_for, shots)),
+                ("practice", 10, lambda: practice_levels(page, server_for, shots)),
+                ("practice-mistakes", 13, lambda: practice_mistakes(page, server_for, shots)),
+                ("practice-touch", 12, lambda: practice_touch(browser, server_for, shots)),
+                ("practice-themes", 7, lambda: practice_themes(page, server_for, shots)),
+                ("touch-practice", 16, lambda: touch_practice(page, server_for, shots)),
+                ("menu", 19, lambda: check_menu(page, shots)),
                 ("play-steps", lambda: testing.play_steps(page, server_for("scam-or-not"), ROOT, shots=shots)),
                 ("play-steps-practice", lambda: testing.play_steps(page, server_for("mouse-and-touchpad"), ROOT, shots=shots)),
                 ("play-steps-touch", lambda: testing.play_steps(page, server_for("touch-screens"), ROOT, shots=shots)),
@@ -2169,10 +2180,12 @@ def main():
                 ("play-steps-office", lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
                 ("play-steps-sheets", lambda: testing.play_steps(page, server_for("formulas"), ROOT, shots=shots)),
             ]
-            for name, run in parts:
-                if not args.only or name in args.only.split(","):
+            mine = testing.part([(name, seconds) for name, seconds, _ in parts])
+            for name, _, run in parts:
+                if name in mine and (not args.only or name in args.only.split(",")):
+                    began = time.time()
                     run()
-                    print("ok   " + name)
+                    print("ok   %s (%d s)" % (name, time.time() - began), flush=True)
             browser.close()
     finally:
         for server, _ in servers.values():
