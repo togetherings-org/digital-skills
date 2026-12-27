@@ -298,7 +298,22 @@ types, PDF) is part of the first lessons of each program; printing is Computers'
    4. **Pictures and tables** (planned): inserting a picture, a simple table.
    5. **Page layout** (planned): margins, page size, page breaks, headers and footers, page numbers.
    6. **A letter and a CV** (planned): putting it together, from a template.
-3. **Spreadsheets** (several lessons).
+3. **Spreadsheets** (Faya Sheets, a pretend spreadsheet: columns A to H, rows 1 to 15):
+   1. **Spreadsheet basics** (done, `spreadsheet-basics`): what a spreadsheet is (real ones named: LibreOffice Calc,
+      Microsoft Excel, Google Sheets, WPS Spreadsheets), cells, columns, rows, and cell names; typing words and
+      numbers (numbers without the money's name), Enter and Tab, changing a cell, the formula bar; ranges and the
+      Sum, Average, and Count under the grid; saving as .ods or .xlsx, and what .csv is.
+   2. **Formulas** (done, `formulas`): = and `+ - * /`, using cells' names; SUM (and AVERAGE, MIN, MAX, COUNT),
+      ranges, AutoSum; the fill handle, and formulas that change their cells as they're copied; answers that update;
+      errors (#NAME?, #DIV/0!, #ERROR!). Functions have English names; the lesson says real spreadsheets in other
+      languages may name them in that language.
+   3. **Sorting and formatting a table** (done, `sorting-and-formatting`): a bold, centred heading row; number
+      formats (money in kola, percent) that change the look, not the number; sorting rows with every column
+      selected, never one column alone.
+   4. **Charts** (planned): a column chart and a pie chart from a table.
+   5. **$ and bigger tables** (planned): absolute cells ($D$7, already used in Sorting's share column), freezing the
+      heading row, filters.
+   6. **A budget** (planned): a spreadsheet of money in and out, from start to end.
 4. **Presentations** (several lessons).
 
 ### Command line and coding: a separate project (planned)

@@ -73,6 +73,10 @@
   share). Inside a computer now leads to Writing a document.
 - The course plan: Office programs uses pretend apps (real LibreOffice may come later), and installing and sharing
   apps stay in Phones.
+- Office programs: three Spreadsheets lessons in Faya Sheets, a pretend spreadsheet: **Spreadsheet basics** (cells,
+  columns, rows, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx), **Formulas** (=,
+  + - * /, SUM and AutoSum, the fill handle, and errors), and **Sorting and formatting a table** (a bold heading row,
+  money and percent formats, and sorting rows together). Checking a document now leads to Spreadsheet basics.
 - A new unit, **Software**, on a phone or a computer: **What software is** (hardware and software, the system and its
   apps, versions, and closing an app that's stuck), **Open source software** (reading an app's code and its licence,
   why it matters, what "free" can mean, and pirated copies), **File types and default apps** (extensions, programs
