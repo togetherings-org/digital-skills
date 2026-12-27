@@ -65,6 +65,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
 | Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
+| Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
 | File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
 | Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
 | Setting up a computer | Hardware | On a workbench: USB-A, USB-B, and USB-C, HDMI, DisplayPort, and VGA, Ethernet, the sound sockets, power, and older ports |

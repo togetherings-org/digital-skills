@@ -1874,7 +1874,7 @@ def software_lessons(page, server_for, shots):
     another app, once or always, and the phone's Default apps; hidden extensions; updates over mobile data; the
     mistakes the lessons watch for (opening a disguised program, pressing a false warning's button); every new page
     stands out in both themes."""
-    chain = [("what-software-is", "Open source software"), ("open-source-software", "File types and default apps"),
+    chain = [("what-software-is", "Open source software"), ("open-source-software", "Choosing apps"),
              ("file-types-and-default-apps", "Updates"), ("updates", "Setting up a computer")]
     for lesson, nxt in chain:
         for kind in ("phone", "desktop"):
@@ -1984,6 +1984,27 @@ def software_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def choosing_apps(page, server_for, shots):
+    """Choosing apps, done right in English and French: 100%. Installing the wrong one of two ends the task and says
+    why, the ad shows as one, and the store stands out in both themes."""
+    play_through(page, server_for, "choosing-apps", "phone", "File types and default apps")
+    play_through(page, server_for, "choosing-apps", "phone", None, lang="fr")
+    game = open_lesson(page, server_for, "choosing-apps")
+    kolibri_play.do_task(game)
+    page.mouse.move(0, 0)
+    bad = themes_contrast(game, "Two notes apps")
+    shot(page, shots, "choosing-results")
+    assert game.js("document.querySelector('#phone [data-target=\"store-app:supernotes\"] .egd-ad') !== null"), "the ad says so"
+    game.click("#learn-next")
+    game.tap("app:store")
+    game.tap("store-app:supernotes")
+    bad += themes_contrast(game, "Super Notes Free")
+    shot(page, shots, "choosing-page")
+    game.tap("store-install")
+    assert game.wait_for("document.getElementById('try-why').textContent !== ''", 5) and "ads" in game.text("#try-why"), game.text("#try-why")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -2018,7 +2039,7 @@ def check_menu(page, shots):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
             assert name in lessons[5], lessons[5]
-        for name in ("What software is", "Open source software", "File types and default apps", "Updates"):
+        for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates"):
             assert name in lessons[4], lessons[4]
         for name in ("Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
                      "Sorting and formatting a table"):
@@ -2085,6 +2106,7 @@ def main():
                 ("office", lambda: office_lessons(page, server_for, shots)),
                 ("sheets", lambda: sheets_lessons(page, server_for, shots)),
                 ("software", lambda: software_lessons(page, server_for, shots)),
+                ("choosing-apps", lambda: choosing_apps(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),
