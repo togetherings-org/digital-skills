@@ -149,7 +149,7 @@
       return join(folder, n);
     };
     /** Puts something in a folder (a screenshot, a PDF), under a free name. Returns its path. */
-    fs.put = function (folder, name, item) {
+    fs.add = function (folder, name, item) {
       if (!isFolder(node(folder))) fs.makePath(folder);
       var n = free(folder, name);
       node(folder)[n] = item;
@@ -806,7 +806,7 @@
       void area.offsetWidth;                                  // starts the flash again
       area.classList.add("egd-flash");
       closeMenus(true);
-      var path = fs.put(folder, t("devices.pc.screenshot_name", { n: n }), { type: "image",
+      var path = fs.add(folder, t("devices.pc.screenshot_name", { n: n }), { type: "image",
         shot: { background: BACKGROUNDS[st.settings.background] || BACKGROUNDS.blue, windows: wins.filter(function (w) { return !w.min; }).map(function (w) { return [w.x / Math.max(1, area.clientWidth), w.y / Math.max(1, area.clientHeight), w.w / Math.max(1, area.clientWidth), w.h / Math.max(1, area.clientHeight)]; }) } });
       toast({ name: "screenshot", icon: "image", text: t("devices.pc.screenshot_saved"), action: { label: t("devices.pc.open"), target: "toast:open", run: function () { openApp("photos", { path: path }, "toast"); } } });
       emit("screenshot", { path: path });

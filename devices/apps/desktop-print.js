@@ -112,7 +112,7 @@
       var x = open;
       open = null;
       if (x.printer === "pdf") {
-        var path = pc.fs().put("Documents", x.doc.name.replace(/\.pdf$/, "") + ".pdf", { type: "pdf", pages: pages.map(function (n) { return x.doc.pages[n - 1]; }) });
+        var path = pc.fs().add("Documents", x.doc.name.replace(/\.pdf$/, "") + ".pdf", { type: "pdf", pages: pages.map(function (n) { return x.doc.pages[n - 1]; }) });
         pc.toast({ name: "pdf", icon: "pdf", text: t("devices.print.pdf_saved", { name: pc.fs().base(path) }) });
         pc.emit("print.pdf", { path: path });
         return;
