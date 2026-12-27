@@ -285,8 +285,16 @@ drawings, no makers' names. Each lesson starts with what keeps you and the devic
    motherboard, the CPU and cooler (in that order), RAM compared with storage, drives (HDD, SATA SSD, NVMe) and their
    speeds, the power supply and its cables, the graphics card (built-in graphics are enough for most), and laptops
    and phones (soldered RAM and storage, one chip). Putting a desktop together is the check.
-5. **Choosing a used phone or computer** (proposed, optional): what its numbers mean.
-6. **Looking after devices** (planned): battery care, heat, cleaning, e-waste; posture and eye strain.
+5. **Choosing a used phone or computer** (done, optional, `choosing-a-used-phone-or-computer`): RAM and storage in an
+   advert (with a guide for 2026: change it as the years go by), and looking in Settings, not at the sticker; whether
+   it still gets updates (Windows 10 stopped in October 2025; Linux on older computers; an SSD for a slow one); trying
+   a phone (your own charger and SIM card, a swollen back, `*#06#`, and never one locked to the last owner's account)
+   and a laptop (power, USB ports, sound, keys, the battery) before paying; and prices too good to be true. Prices
+   are made up, in kola.
+6. **Looking after devices** (done, `looking-after-devices`): heat, the battery's worst enemy, and charging habits;
+   cleaning (off and unplugged, a soft cloth and a dry brush, never spray or metal); water (off, no charging, no rice)
+   and falls; e-waste (mend or give first; a repair shop where there's no collection; erase it before it goes);
+   posture, eyes, and ears.
 
 ### 7. Office programs (planned)
 

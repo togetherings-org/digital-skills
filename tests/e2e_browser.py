@@ -817,7 +817,7 @@ def hardware_lessons(page, server_for, shots):
     a tap and then its place as well as by dragging; a wrong place says why, and nothing moves; a place with something
     in it gives it back. The bench and its words stand out in both themes."""
     for lesson, nxt in (("setting-up-a-computer", "Phone chargers, cables, and slots"), ("phone-chargers-cables-and-slots", "Power and plugs"),
-                        ("power-and-plugs", "Inside a computer"), ("inside-a-computer", "Writing a document")):
+                        ("power-and-plugs", "Inside a computer"), ("inside-a-computer", "Looking after devices")):
         game = open_lesson(page, server_for, lesson)
         assert game.js("dsGame.kind()") == "bench"
 
@@ -882,6 +882,69 @@ def hardware_lessons(page, server_for, shots):
     assert game.js("document.querySelectorAll('#bench .egd-bench-place .egd-bench-name').length") == 1, "only the power button is named"
     game.click(b + '[data-target="place:hdmi"]')
     assert game.wait_for("document.querySelector('#bench .egd-bench-say').textContent.indexOf('HDMI') >= 0", 3), "it says what the place is"
+
+
+def care_lessons(page, server_for, shots):
+    """Looking after devices, and Choosing a used phone or computer, done right in English and French: 100%. On the
+    bench, cleaning waits until the computer is off; a spray says why not; a tool comes back; e-waste never goes in
+    the trash; and in the check, a harmful mistake counts. Everything stands out in both themes."""
+    def play(lesson, nxt, lang=None):
+        return play_through(page, server_for, lesson, "bench", nxt, lang=lang, pages=5)
+    play("choosing-a-used-phone-or-computer", "Looking after devices")
+    play("choosing-a-used-phone-or-computer", None, "fr")
+    play("looking-after-devices", "Writing a document")
+    play("looking-after-devices", None, "fr")
+    b, state, bad = "#bench ", "dsGame.device().state()", []
+
+    def use(thing, place):
+        game.click(b + '[data-target="thing:%s"]' % thing)
+        game.click(b + '[data-target="place:%s"]' % place)
+        return game.js(state)
+    game = open_lesson(page, server_for, "looking-after-devices")
+    bad += themes_contrast(game, "Where to charge")
+    assert use("charging-phone", "spot-window")["message"] == "too_sunny"
+    shot(page, shots, "care-charge")
+    game.click("#learn-next")
+    st = use("cloth", "dirty-screen")
+    assert st["message"] == "off_first" and not st["done"], st
+    game.click(b + '[data-target="thing:cloth"]')
+    game.click(b + '[data-target="place:turn-off"]')
+    st = use("spray", "dirty-screen")
+    assert st["message"] == "no_spray" and st["done"] == ["turn-off"], st
+    game.click(b + '[data-target="thing:spray"]')
+    st = use("brush", "dusty-vents")
+    assert "dusty-vents" in st["done"] and "brush" in st["things"], "the brush comes back: %s" % st
+    bad += themes_contrast(game, "Cleaning")
+    shot(page, shots, "care-clean")
+    for _ in range(2):
+        game.click("#learn-next")
+    assert use("old-battery", "trash-can")["message"] == "never_trash"
+    game.click(b + '[data-target="place:collection"]')
+    assert game.js(state)["sorted"] == {"old-battery": "collection"}, game.js(state)
+    bad += themes_contrast(game, "E-waste")
+    shot(page, shots, "care-waste")
+    game.click("#learn-next")
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "Sitting well")
+    shot(page, shots, "care-sit")
+    game.click("#learn-next")
+    game.wait_for(WORK)
+    use("charging-phone", "spot-bed")
+    assert game.text("#feedback").startswith("\u2717") and "hot" in game.text("#why"), game.text("#why")
+    game = open_lesson(page, server_for, "choosing-a-used-phone-or-computer")
+    for _ in range(2):
+        game.click("#learn-next")
+    for _ in range(2):
+        kolibri_play.do_task(game)
+        game.click("#try-next")
+    bad += themes_contrast(game, "Used phones")
+    shot(page, shots, "used-back")
+    game.click("#learn-next")
+    shot(page, shots, "used-laptop")
+    page.set_viewport_size({"width": 390, "height": 800})
+    assert testing.fits(game.frame), "wider than a phone"
+    page.set_viewport_size({"width": 1100, "height": 900})
+    assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
 def window_resize(page, server_for, shots):
@@ -2006,6 +2069,8 @@ def check_menu(page, shots):
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
         assert cards[:7] == ["Phones", "Computers", "Internet", "Safety and security", "Software", "Hardware", "Office programs"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
+        for name in ("Choosing a used phone or computer", "Looking after devices"):
+            assert name in lessons[cards.index("Hardware")], name
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
                      "Files on a phone", "Storage and SD cards", "Installing apps", "Sharing apps", "Calls and messages", "Chat apps",
                      "Short codes", "Useful codes", "Phone shortcuts", "Fixing problems on a phone"):
@@ -2070,6 +2135,7 @@ def main():
                 ("resize", lambda: window_resize(page, server_for, shots)),
                 ("networks", lambda: network_lessons(page, server_for, shots)),
                 ("hardware", lambda: hardware_lessons(page, server_for, shots)),
+                ("care", lambda: care_lessons(page, server_for, shots)),
                 ("browser", lambda: browser_lesson(page, server_for, shots)),
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
                 ("typing", lambda: typing_lesson(page, server_for, shots)),

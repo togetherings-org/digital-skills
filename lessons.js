@@ -3557,7 +3557,7 @@
   };
 
   var INSIDE = {
-    id: "inside-a-computer", group: "hardware", device: "bench", next: "writing-a-document",
+    id: "inside-a-computer", group: "hardware", device: "bench", next: "looking-after-devices",
     steps: [
       { learn: "ic.learn_1", pictures: ["motherboard"], scenario: build([]), tasks: [
         { say: "ic.try_ground", done: ground.done, hint: ground.hint },
@@ -3591,6 +3591,122 @@
       options("ic.check_gpu", "ic.a_", ["needs_card", "built_in"], "built_in", "ic.why_gpu"),
       options("ic.check_static", "ic.a_", ["touch_metal", "wear_wool"], "touch_metal", "ic.why_static"),
       options("ic.check_laptop", "ic.a_", ["often_not", "always"], "often_not", "ic.why_laptop")
+    ]
+  };
+
+  // ---- Looking after devices
+
+  var CARE = unit("desk", ["turn-off", "dirty-screen", "dusty-vents", "dusty-port"]);
+  var TOOLS = ["spray", "cloth", "pin", "brush"];
+  function careBench() { return benchScene([CARE], TOOLS); }
+  function chargeBench() { return benchScene([unit("room", ["spot-window", "spot-bed", "spot-table"])], ["charging-phone"]); }
+  function wasteBench(things) { return benchScene([unit("away", ["trash-can", "collection"])], things); }
+  // A tool on a place, with the computer off first.
+  function careWith(tool, place) {
+    return function (s) {
+      if (s.done.indexOf("turn-off") < 0) return s.selected ? "thing:" + s.selected : "place:turn-off";
+      if (s.selected && s.selected !== tool) return "thing:" + s.selected;
+      return s.selected === tool ? "place:" + place : { target: "thing:" + tool, action: "drag", to: "place:" + place };
+    };
+  }
+  function careFor(say, tool, place, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "bench.put" && e.place === place; }, hint: careWith(tool, place) };
+  }
+  var CLEAN = [["cloth", "dirty-screen"], ["brush", "dusty-vents"], ["brush", "dusty-port"]];
+  var cleanAll = {
+    done: function (e, s) { return CLEAN.every(function (c) { return s.done.indexOf(c[1]) >= 0; }); },
+    hint: function (s) {
+      var left = CLEAN.filter(function (c) { return s.done.indexOf(c[1]) < 0; })[0];
+      return left ? careWith(left[0], left[1])(s) : null;
+    }
+  };
+  // The mistake that would do harm ends the task: water or metal in a device, a phone charging in the heat, e-waste in the trash.
+  function harm(why, whats) { return function (e) { return e.type === "bench.miss" && whats.indexOf(e.why) >= 0 ? why : null; }; }
+  function sortWaste(say, things, scenario, fail) {
+    var home = { "torn-box": "trash-can" };
+    return { say: say, scenario: scenario, fail: fail, done: function (e, s) { return e.type === "bench.put" && !s.things.length; },
+             hint: function (s) {
+               var next = s.selected || things.filter(function (x) { return s.things.indexOf(x) >= 0; })[0];
+               if (!next) return null;
+               var to = "place:" + (home[next] || "collection");
+               return s.selected ? to : { target: "thing:" + next, action: "drag", to: to };
+             } };
+  }
+  var LOOKING_AFTER = {
+    id: "looking-after-devices", group: "hardware", device: "bench", next: "writing-a-document",
+    steps: [
+      { learn: "la.learn_1", scenario: chargeBench(), tasks: [
+        benchPut("la.try_spot", "charging-phone", "spot-table"),
+        options("la.try_store", "la.a_", ["empty", "half", "full"], "half", "la.why_store")] },
+      { learn: "la.learn_2", scenario: careBench(), tasks: [
+        { say: "la.try_off", done: function (e) { return e.type === "bench.press"; }, hint: function (s) { return s.selected ? "thing:" + s.selected : "place:turn-off"; } },
+        careFor("la.try_screen", "cloth", "dirty-screen"),
+        careFor("la.try_vents", "brush", "dusty-vents")] },
+      { learn: "la.learn_3", scenario: chargeBench(), tasks: [
+        options("la.try_wet", "la.a_", ["charge_it", "rice", "off_dry"], "off_dry", "la.why_wet")] },
+      { learn: "la.learn_4", scenario: wasteBench(["old-phone", "torn-box", "old-battery"]), tasks: [
+        sortWaste("la.try_sort", ["old-phone", "torn-box", "old-battery"]),
+        options("la.try_before", "la.a_", ["erase", "nothing"], "erase", "la.why_before")] },
+      { learn: "la.learn_5", pictures: ["sit-well"], scenario: careBench(), tasks: [
+        pick("la.try_sit", ["sit-badly", "sit-well"], "sit-well", "la.why_sit"),
+        options("la.try_eyes", "la.a_", ["closer", "look_far"], "look_far", "la.why_eyes")] }
+    ],
+    check: [
+      benchPut("la.check_spot", "charging-phone", "spot-table", { scenario: chargeBench(), fail: harm("la.why_heat", ["too_sunny", "too_warm"]) }),
+      { say: "la.check_clean", scenario: careBench(), done: cleanAll.done, hint: cleanAll.hint, fail: harm("la.why_clean", ["no_spray", "no_metal"]) },
+      options("la.check_wet", "la.a_", ["off_dry", "charge_it", "rice"], "off_dry", "la.why_wet"),
+      options("la.check_battery", "la.a_", ["heat", "short_charges", "dark_theme"], "heat", "la.why_battery"),
+      sortWaste("la.check_sort", ["old-charger", "torn-box", "old-battery"], wasteBench(["old-battery", "old-charger", "torn-box"]), harm("la.why_waste", ["never_trash"])),
+      options("la.check_burn", "la.a_", ["burn", "repair_shop"], "repair_shop", "la.why_burn"),
+      pick("la.check_sit", ["sit-well", "sit-badly"], "sit-well", "la.why_sit"),
+      options("la.check_eyes", "la.a_", ["look_far", "closer"], "look_far", "la.why_eyes")
+    ]
+  };
+
+  // ---- Choosing a used phone or computer: what its numbers mean, and what to try before paying
+
+  var LAPTOP = unit("laptop", ["usbc", "usb1", "usb2", "audio-out", "power-button"]);
+  function usedLaptop(things) { return benchScene([LAPTOP], things, { powerNeeds: ["usbc"] }); }
+  var startLaptop = {
+    done: function (e) { return e.type === "bench.power" && e.ok; },
+    hint: benchAll([["cable-usb-c", "usbc"]], function (s) { return s.selected ? "thing:" + s.selected : "place:power-button"; })
+  };
+  // Everything a buyer brings, tried in the laptop.
+  var tryLaptop = {
+    done: function (e, s) { return s.power && filled(s, ["usbc", "audio-out"]) && (s.placed.usb1 === "usb-drive" || s.placed.usb2 === "usb-drive"); },
+    hint: benchAll([["cable-usb-c", "usbc"], ["usb-drive", ["usb1", "usb2"]], ["speakers", "audio-out"]], function (s) { return s.selected ? "thing:" + s.selected : "place:power-button"; })
+  };
+  var CHOOSING_USED = {
+    id: "choosing-a-used-phone-or-computer", group: "hardware", device: "bench", next: "looking-after-devices",
+    steps: [
+      { learn: "cu.learn_1", pictures: ["ram", "ssd"], scenario: usedLaptop([]), tasks: [
+        options("cu.try_storage", "cu.a_", ["n6", "n128", "n14"], "n128", "cu.why_storage"),
+        options("cu.try_photos", "cu.a_", ["phone_big", "phone_fast"], "phone_big", "cu.why_photos")] },
+      { learn: "cu.learn_2", pictures: ["hdd", "ssd"], scenario: usedLaptop([]), tasks: [
+        options("cu.try_updates", "cu.a_", ["looks_new", "still_updates"], "still_updates", "cu.why_updates"),
+        options("cu.try_slow", "cu.a_", ["new_screen", "add_ssd"], "add_ssd", "cu.why_slow")] },
+      { learn: "cu.learn_3", pictures: ["phone-flat", "phone-swollen"], scenario: phoneBench("usb-c", ["sim-tool", "sim", "cable-usb-c"]), tasks: [
+        benchPut("cu.try_charge", "cable-usb-c", "phone-port"),
+        { say: "cu.try_sim", done: trayIn.done, hint: trayIn.hint },
+        pick("cu.try_back", ["phone-scratched", "phone-swollen", "phone-flat"], "phone-swollen", "cu.why_back"),
+        options("cu.try_account", "cu.a_", ["buy_unlock", "seller_removes"], "seller_removes", "cu.why_account")] },
+      { learn: "cu.learn_4", scenario: usedLaptop(["cable-usb-c", "usb-drive", "speakers"]), tasks: [
+        { say: "cu.try_start", done: startLaptop.done, hint: startLaptop.hint },
+        benchPut("cu.try_usb", "usb-drive", ["usb1", "usb2"]),
+        benchPut("cu.try_sound", "speakers", "audio-out")] },
+      { learn: "cu.learn_5", scenario: usedLaptop([]), tasks: [
+        options("cu.try_cheap", "cu.a_", ["lucky", "suspicious"], "suspicious", "cu.why_cheap"),
+        options("cu.try_pay", "cu.a_", ["pay_first", "try_first"], "try_first", "cu.why_pay")] }
+    ],
+    check: [
+      options("cu.check_ram", "cu.a_", ["n256", "n8", "n15"], "n8", "cu.why_ram"),
+      options("cu.check_phone", "cu.a_", ["old_shiny", "newer_scratched"], "newer_scratched", "cu.why_phone"),
+      pick("cu.check_back", ["phone-flat", "phone-scratched", "phone-swollen"], "phone-swollen", "cu.why_back"),
+      { say: "cu.check_sim", scenario: phoneBench("usb-c", ["sim", "sim-tool"]), done: trayIn.done, hint: trayIn.hint },
+      options("cu.check_account", "cu.a_", ["seller_removes", "buy_unlock"], "seller_removes", "cu.why_account"),
+      { say: "cu.check_laptop", scenario: usedLaptop(["speakers", "usb-drive", "cable-usb-c"]), done: tryLaptop.done, hint: tryLaptop.hint },
+      options("cu.check_battery", "cu.a_", ["battery_fine", "battery_cost"], "battery_cost", "cu.why_battery"),
+      options("cu.check_cheap", "cu.a_", ["suspicious", "lucky"], "suspicious", "cu.why_cheap")
     ]
   };
 
@@ -3679,7 +3795,7 @@
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
     INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, PHONE_SHORTCUTS, FIXING_A_PHONE, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
-                       KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
+                       KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
   window.DS_LESSONS = window.DS_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, FILE_TYPES, UPDATES]);
 })();

@@ -77,6 +77,10 @@
   columns, rows, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx), **Formulas** (=,
   + - * /, SUM and AutoSum, the fill handle, and errors), and **Sorting and formatting a table** (a bold heading row,
   money and percent formats, and sorting rows together). Checking a document now leads to Spreadsheet basics.
+- Two more lessons in Hardware, on the workbench: **Looking after devices** (batteries and heat, cleaning safely, water
+  and falls, e-waste, and your back and eyes), and **Choosing a used phone or computer** (optional: RAM and storage,
+  updates, what to try before paying, a locked phone, and prices too good to be true). Inside a computer now leads to
+  Looking after devices.
 - Three new lessons in Phones: **Installing apps** (Faya Store: searching, an app's page, installing on Wi-Fi, making
   space, permissions, and uninstalling), **Sharing apps** (install files from phone to phone with Faya Send, "Install
   unknown apps", files that are changed, not whole, or harmful, LocalSend and F-Droid, and Android's new check on apps'

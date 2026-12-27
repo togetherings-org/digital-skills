@@ -21,7 +21,11 @@
   place that has something in it takes it out again. Only what's done counts, never how. A unit with `when: place`
   shows once something is in that place (the cooler's mount, once the CPU is in); a place's `when` works the same.
 
-  Events: bench.pick {thing}, bench.put {thing, place, type}, bench.miss {thing, place, why}, bench.remove {thing,
+  Some places take a tool (tool: true: a cloth, a brush): it does its job, and comes back to the bench. Some take many
+  things (many: true: e-waste, the trash). A button with `did` is pressed once (turn off and unplug), and a place's
+  `needs` is a button to press first. state().done lists the places and buttons done, and state().sorted what went where.
+
+  Events: bench.press {place} (a button with `did`), bench.pick {thing}, bench.put {thing, place, type}, bench.miss {thing, place, why}, bench.remove {thing,
   place}, bench.tap {place} (an empty place tapped with nothing in hand), bench.power {ok, missing}, bench.ground,
   tray.open, tray.close. state() is { selected, placed: { place: thing }, things: [on the bench], tray, power,
   grounded }. Targets: thing:<id>, place:<id>.
@@ -79,7 +83,20 @@
     pcie: { type: "gpu", word: "p_pcie", spot: true },
     "psu-bay": { type: "psu", word: "p_psu_bay", spot: true },
     "drive-bay": { type: ["hdd", "ssd"], word: "p_drive_bay", spot: true },
-    "board-power": { type: "psu-cables", word: "p_board_power", when: "psu-bay", spot: true, first: "psu_first" }
+    "board-power": { type: "psu-cables", word: "p_board_power", when: "psu-bay", spot: true, first: "psu_first" },
+    // looking after devices: turning off, cleaning, a good place to charge, and e-waste
+    "turn-off": { button: true, word: "p_turn_off", did: "turned_off" },
+    "dirty-screen": { type: "cloth", art: "screen-dirty", clean: "screen-clean", word: "p_dirty_screen", tool: true, did: "wiped", needs: "turn-off",
+      wrong: { spray: "no_spray", pin: "no_metal", brush: "use_cloth" } },
+    "dusty-port": { type: "brush", art: "port-dusty", clean: "usb-c", word: "p_dusty_port", tool: true, did: "brushed", needs: "turn-off",
+      wrong: { spray: "no_spray", pin: "no_metal", cloth: "use_brush" } },
+    "dusty-vents": { type: "brush", art: "vents-dusty", clean: "vents-clean", word: "p_dusty_vents", tool: true, did: "brushed", needs: "turn-off",
+      wrong: { spray: "no_spray", pin: "no_metal", cloth: "use_brush" } },
+    "spot-window": { type: "nothing", art: "sunny-window", word: "p_spot_window", spot: true, wrong: { phone: "too_sunny" } },
+    "spot-bed": { type: "nothing", art: "pillow", word: "p_spot_bed", spot: true, wrong: { phone: "too_warm" } },
+    "spot-table": { type: "phone", art: "table", word: "p_spot_table", spot: true },
+    collection: { type: "ewaste", art: "collection", word: "p_collection", many: true, did: "sorted", wrong: { rubbish: "not_ewaste" } },
+    "trash-can": { type: "rubbish", art: "trash-can", word: "p_trash_can", many: true, did: "sorted", wrong: { ewaste: "never_trash" } }
   };
   // Things: their type (what places take them), drawing, and name (devices.bench.t_<name>); an adapter `gives`
   // new places of its own once it's in.
@@ -119,7 +136,16 @@
     hdd: { type: "hdd", art: "hdd" },
     gpu: { type: "gpu", art: "gpu" },
     psu: { type: "psu", art: "psu" },
-    "psu-cables": { type: "psu-cables", art: "psu-cables" }
+    "psu-cables": { type: "psu-cables", art: "psu-cables" },
+    cloth: { type: "cloth", art: "cloth" },
+    brush: { type: "brush", art: "brush" },
+    spray: { type: "spray", art: "spray" },
+    pin: { type: "pin", art: "pin" },
+    "charging-phone": { type: "phone", art: "charging-phone" },
+    "old-phone": { type: "ewaste", art: "old-phone" },
+    "old-battery": { type: "ewaste", art: "old-battery" },
+    "old-charger": { type: "ewaste", art: "charger" },
+    "torn-box": { type: "rubbish", art: "torn-box" }
   };
   function word(id) { return id.replace(/-/g, "_").replace(/_\d$/, ""); }
 
@@ -144,7 +170,7 @@
 
     function state() {
       return { selected: st.selected, placed: copy(st.placed), things: st.things.slice(), tray: st.tray, power: st.power,
-               grounded: st.grounded, message: st.message };
+               grounded: st.grounded, message: st.message, done: Object.keys(st.done), sorted: copy(st.sorted) };
     }
     function emit(type, detail) {
       var e = detail || {};
@@ -173,6 +199,7 @@
       if (!p || !th || st.things.indexOf(thingId) < 0) return;
       var why = null;
       if (p.button) why = "not_here";
+      else if (p.needs && inScene(p.needs) && !st.done[p.needs]) why = "off_first";
       else if (st.placed[placeId]) why = "taken";
       else if (!accepts(p, th.type)) {
         why = p.wrong && p.wrong[th.type] ? p.wrong[th.type] : "no_fit";
@@ -187,6 +214,15 @@
         draw();
         say(why, { thing: thingName(thingId), place: name(placeId) });
         emit("bench.miss", { thing: thingId, place: placeId, why: why });
+        return;
+      }
+      if (p.tool || p.many) {
+        st.selected = null;
+        if (p.tool) st.done[placeId] = true;
+        else { st.things.splice(st.things.indexOf(thingId), 1); st.sorted[thingId] = placeId; }
+        draw();
+        say(p.did, { thing: thingName(thingId), place: name(placeId) });
+        emit("bench.put", { thing: thingId, place: placeId, type: th.type });
         return;
       }
       st.placed[placeId] = thingId;
@@ -244,6 +280,14 @@
         emit("bench.ground");
         return;
       }
+      var pressed = place(id);
+      if (pressed.did) {
+        st.done[id] = true;
+        draw();
+        say(pressed.did);
+        emit("bench.press", { place: id });
+        return;
+      }
       if (id === "power-button") {
         var missing = (sc.powerNeeds || []).filter(function (p) { return !st.placed[p]; });
         st.power = !missing.length;
@@ -294,9 +338,9 @@
       var label = labels || p.button ? t("devices.bench." + p.word) : t("devices.bench.place_n", { n: Object.keys(PLACES).indexOf(id) + 1 });
       var kids = [];
       if (p.button) kids.push(h("span", { "class": "egd-bench-knob", "aria-hidden": "true" }));
-      else kids.push(h("span", { "class": "egd-bench-art", html: D.art(thing ? THINGS[thing].art : p.art || "") }));
+      else kids.push(h("span", { "class": "egd-bench-art", html: D.art(thing ? THINGS[thing].art : st.done[id] && p.clean || p.art || "") }));
       if (labels || p.button) kids.push(h("span", { "class": "egd-bench-name", text: label }));
-      return h("button", { type: "button", "class": "egd-bench-place" + (thing ? " egd-full" : "") + (p.button ? " egd-button" : "") + (p.spot ? " egd-spot" : "") +
+      return h("button", { type: "button", "class": "egd-bench-place" + (thing || st.done[id] ? " egd-full" : "") + (p.button ? " egd-button" : "") + (p.spot ? " egd-spot" : "") +
         (st.selected ? " egd-ready" : ""), "data-place": id, "data-target": "place:" + id,
         "aria-label": thing ? t("devices.bench.place_with", { place: label, thing: thingName(thing) }) : label,
         onclick: function () { tapPlace(id); } }, kids);
@@ -364,7 +408,7 @@
     function reset(scenario) {
       sc = copy(scenario || {});
       extra = {};
-      st = { selected: null, placed: copy(sc.placed || {}), things: (sc.things || []).slice(), tray: !!sc.tray, power: false, grounded: false, message: null };
+      st = { selected: null, placed: copy(sc.placed || {}), things: (sc.things || []).slice(), tray: !!sc.tray, power: false, grounded: false, message: null, done: {}, sorted: {} };
       Object.keys(st.placed).forEach(function (p) {
         (THINGS[st.placed[p]].gives || []).forEach(function (g) { extra[g.id] = { type: g.type, art: g.art, word: g.word, on: p, by: st.placed[p] }; });
       });
