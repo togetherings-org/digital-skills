@@ -14,7 +14,7 @@
   var BIN = "@bin";
   var PLACES = [["", "home_folder", "devices.files.home"], ["Documents", "file", "devices.files.documents"],
     ["Pictures", "image", "devices.files.pictures"], ["Downloads", "download", "devices.files.downloads"], [BIN, "bin", "devices.app.bin"]];
-  var TYPE_ICON = { folder: "folder", text: "file", image: "image", doc: "file", pdf: "pdf", setup: "setup" };
+  var TYPE_ICON = { folder: "folder", text: "file", image: "image", doc: "file", pdf: "pdf", setup: "setup", audio: "audio", video: "video", program: "app_file" };
 
   D.registerDesktopApp({ id: "bin", name: "devices.app.bin", icon: "bin", color: "#5f6368", menu: false, opens: { app: "files", args: { place: BIN } } });
 
@@ -203,7 +203,7 @@
           return h("div", { "class": "egd-files-item egd-selected", role: "listitem" }, kids);
         }
         // Home's own folders show their names in the learner's language.
-        kids.push(h("span", { "class": "egd-files-name", text: place === "" && it.bin === undefined ? placeName(it.path) : it.name }));
+        kids.push(h("span", { "class": "egd-files-name", text: place === "" && it.bin === undefined ? placeName(it.path) : shownName(it) }));
         if (it.bin !== undefined) kids.push(h("span", { "class": "egd-files-from", text: t("devices.files.was_in", { place: placeName(it.from) }) }));
         var b = h("button", { type: "button", "class": "egd-files-item" + (selected === key ? " egd-selected" : "") + (clip && clip.mode === "cut" && clip.path === it.path ? " egd-cut" : ""),
           role: "listitem", "data-target": (it.bin !== undefined ? "bin-item:" : "item:") + it.name, "data-key": key,
@@ -235,8 +235,17 @@
 
       // ------------------------------------------------------------ what you can do
 
+      // Files' extensions can be hidden, as some computers do (Settings' showExt; the folder's right-click menu).
+      function shownName(it) { return it.type !== "folder" && ctx.settings().showExt === false && D.withoutExtension ? D.withoutExtension(it.name) : it.name; }
       function openItem(it) {
         if (it.type === "folder") { go(it.path); return; }
+        var o = D.openers ? D.openers.forFile(ctx.scenario, it.name) : null;       // scenario.openWith (apps/software.js)
+        if (o && (o.program || !o.apps.length)) {
+          problem(o.program ? "devices.files.program_other" : "devices.files.no_program", it.name);
+          ctx.emit("file.open", { path: it.path, "with": null, program: o.program });
+          return;
+        }
+        if (o) { openIn(it, o.use || o.apps[0]); return; }
         if (it.type === "text") { ctx.open("notes", { path: it.path }, "files"); return; }
         if (it.type === "image") { ctx.open("photos", { path: it.path }, "files"); return; }
         var needs = fs.get(it.path).needs;          // { type: "doc", needs: "tables" }: only that program opens it
@@ -251,6 +260,41 @@
         if (it.type === "doc" && n && n.format && D.desktopApps && D.desktopApps.writer) { ctx.open("writer", { path: it.path }, "files"); return; }
         problem("devices.files.no_program", it.name);
       }
+      function openIn(it, app) {
+        ctx.open(app, { path: it.path }, "files");
+        ctx.emit("file.open", { path: it.path, "with": app });
+      }
+      // Open with: the apps that can open this kind of file, and a box to always use the one chosen.
+      function openWith(it) {
+        var o = D.openers.forFile(ctx.scenario, it.name), always = false, app = o.use || o.apps[0];
+        if (o.program || !o.apps.length) { openItem(it); return; }
+        var box = h("div", { "class": "egd-openwith" });
+        function drawBox() {
+          box.innerHTML = "";
+          var list = h("div", { "class": "egd-openwith", role: "radiogroup", "aria-label": t("devices.files.open_with") });
+          o.apps.forEach(function (a) {
+            list.appendChild(h("button", { type: "button", role: "radio", "aria-checked": app === a ? "true" : "false", "data-target": "open-app:" + a,
+              onclick: function () { app = a; drawBox(); box.querySelector('[data-target="open-app:' + a + '"]').focus(); } },
+              [h("span", { html: ctx.icon(D.desktopApps[a].icon) }), h("span", { text: t(D.desktopApps[a].name) })]));
+          });
+          box.appendChild(list);
+          box.appendChild(h("button", { type: "button", role: "checkbox", "aria-checked": always ? "true" : "false", "data-target": "open-always",
+            onclick: function () { always = !always; drawBox(); box.querySelector('[data-target="open-always"]').focus(); } },
+            [h("span", { "class": "egd-openwith-box", html: always ? ctx.icon("check") : "" }), h("span", { text: t("devices.files.always_ext", { ext: "." + o.ext }) })]));
+          choice = { path: it.path, app: app, always: always };
+          ctx.render();
+        }
+        drawBox();
+        ctx.dialog({ text: t("devices.files.open_name_with", { name: it.name }), body: box, buttons: [
+          { label: t("devices.pc.cancel"), target: "dialog:cancel", run: function () { choice = null; } },
+          { label: t("devices.pc.open"), target: "dialog:open", main: true, run: function () {
+            choice = null;
+            if (always) D.openers.setDefault(ctx, o.ext, app);
+            openIn(it, app);
+          } }] });
+        ctx.emit("openwith.open", { path: it.path });
+      }
+      var choice = null;
       function newFolder() {
         if (place === BIN) return;
         var path = fs.newFolder(place, t("devices.files.new_folder"));
@@ -290,14 +334,15 @@
           return;
         }
         ctx.menu(x, y, "item", [
-          { label: t("devices.pc.open"), target: "ctx:open", run: function () { openItem(it); } },
+          { label: t("devices.pc.open"), target: "ctx:open", run: function () { openItem(it); } }
+        ].concat(ctx.scenario.openWith && it.type !== "folder" ? [{ label: t("devices.files.open_with"), target: "ctx:open-with", run: function () { openWith(it); } }] : []).concat([
           "-",
           { label: t("devices.files.cut"), target: "ctx:cut", run: function () { cut(it, "cut"); } },
           { label: t("devices.files.copy"), target: "ctx:copy", run: function () { cut(it, "copy"); } },
           { label: t("devices.files.rename"), target: "ctx:rename", run: function () { rename(it); } },
           "-",
           { label: t("devices.files.to_bin"), target: "ctx:to-bin", run: function () { toBin(it); } }
-        ]);
+        ]));
       }
       ctx.bindItem(main, {
         menu: function (x, y, e) {
@@ -306,7 +351,8 @@
           ctx.menu(x, y, "folder", [
             { label: t("devices.files.new_folder_button"), target: "ctx:new-folder", run: newFolder },
             { label: t("devices.files.paste"), target: "ctx:paste", disabled: !clip, run: paste }
-          ]);
+          ].concat(ctx.scenario.openWith ? ["-", { label: t(ctx.settings().showExt === false ? "devices.files.show_ext" : "devices.files.hide_ext"), target: "ctx:extensions",
+            run: function () { ctx.set("showExt", ctx.settings().showExt === false); } }] : []));
         }
       });
       main.addEventListener("click", function (e) { if (e.target === main && selected !== null) select(null); });
@@ -388,7 +434,7 @@
         title: function () { return place === BIN ? t("devices.app.bin") : placeName(place) || t("devices.files.home"); },
         state: function () {
           return { place: place, path: place === BIN ? null : shownPath(place), typing: typing, usb: !!fs.usb(),
-                   selected: selected, renaming: renaming, clipboard: clip ? clip.mode : null,
+                   selected: selected, renaming: renaming, clipboard: clip ? clip.mode : null, opening: choice,
                    items: place === BIN ? fs.bin().map(function (b) { return b.name; }) : fs.list(place).map(function (i) { return i.name; }) };
         }
       };

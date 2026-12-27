@@ -222,19 +222,30 @@ the skill and point here.
 8. **Digital wellbeing** (planned): screen time, notifications, bullying and harassment online, blocking and
    reporting.
 
-### 5. Software (planned)
+### 5. Software
 
-1. **What software is**: operating systems and apps, in more depth than the Kinds lessons; versions.
-2. **Open source software**: what it is and why it matters; free, "free with ads", and pirated.
-3. **Choosing apps**: common ones and open alternatives, permissions, ads, Lite versions.
-4. **File types and default apps**: .pdf, .docx, .mp3, .apk, .exe; Open with.
-5. **Updates** (last, leading into Hardware): why they matter, saving data, phones that stop getting them. A page
-   on **drivers**: small programs that let the computer use a piece of hardware; most come with updates or when you
-   plug something in; when one is missing, something just doesn't work (no sound, no Wi-Fi after reinstalling, a
-   printer it can't find); get them only from the system's updates or the maker's own site; never a "driver
-   updater" or "PC booster" (scareware: a fake "Your drivers are out of date!" pop-up to spot). On phones they come
-   with system updates; Faya OS, like Linux, has most built in. Not a lesson of its own: too little to practise.
-   Setting up a computer, Printing and PDFs, and Fixing problems on a computer mention drivers where they come up.
+On a phone or a computer (the learner chooses), with tasks for each where they differ.
+
+1. **What software is** (done, `what-software-is`): hardware and software; the operating system and apps, in more depth
+   than the Kinds lessons (an app is made for a system); versions, and comparing them (4.12 is newer than 4.9);
+   closing an app that's stuck, restarting, and telling a software problem from a hardware one.
+2. **Open source software** (done, `open-source-software`): source code, read in a small made-up app (Faya Sums); why
+   it matters, and why it isn't always better; free, "free with ads", free to start, and pirated; licences (MIT and
+   GPL), read in the app's LICENSE file. LibreOffice, GIMP, and VLC are named beside the paid programs they replace.
+3. **Choosing apps** (planned, once the Faya Store is there): common ones and open alternatives, permissions, ads, Lite
+   versions. Installing, uninstalling, and sharing apps are in Phones and Computers.
+4. **File types and default apps** (done, `file-types-and-default-apps`): extensions (.jpg, .mp3, .pdf, .docx ...);
+   programs (.apk, .exe, .deb, .dmg), one disguised as a photo (`photo.jpg.apk`), and hidden extensions on a computer;
+   Open with, once or always; default apps; a new name doesn't change what's inside.
+5. **Updates** (done, `updates`; last, leading into Hardware): why they matter (security holes first), where real ones
+   come from; over Wi-Fi on a phone, and Metered connection on a computer; restarting, and never turning it off in the
+   middle; devices that stop getting them. A page on **drivers**: small programs that let the computer use a piece of
+   hardware; most come with updates or when you plug something in; when one is missing, something just doesn't work (no
+   sound after reinstalling, a printer it can't find); get them only from the system's updates or the maker's own
+   site; never a "driver updater" or "PC booster" (a false "Your drivers are out of date!" pop-up to close; on the
+   phone, a web page that says it found viruses). On phones they come with system updates. Not a lesson of its own:
+   too little to practise. Setting up a computer, Printing and PDFs, and Fixing problems on a computer mention drivers
+   where they come up.
 
 ### 6. Hardware
 

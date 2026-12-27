@@ -222,6 +222,14 @@
             });
           }
         }
+        // Updates (scenario.updates, apps/software.js): the system's, and drivers'.
+        if (ctx.scenario && ctx.scenario.updates) {
+          el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": updates ? "true" : "false",
+            "data-target": "settings:updates", onclick: function () { updates = !updates; draw(); if (updates) ctx.emit("settings.page", { page: "updates" }); } },
+            [h("span", { text: t("devices.settings.updates") }), h("span", { "aria-hidden": "true", text: updates ? "▴" : "▾" })]));
+          if (updates) D.updates.page(ctx, { computer: true, redraw: draw, network: function () { return ctx.settings().metered ? "metered" : ctx.settings().wifi ? "wifi" : null; } })
+            .forEach(function (x) { el.appendChild(x); });
+        }
         // About this computer: its name, its system, and its memory and storage (scenario.about overrides them).
         el.appendChild(h("button", { type: "button", "class": "egd-pc-toggle egd-pc-about-btn", "aria-expanded": about ? "true" : "false",
           "data-target": "settings:about", onclick: function () { about = !about; if (about) ctx.emit("settings.page", { page: "about" }); draw(); } },
@@ -229,7 +237,7 @@
         if (about) {
           var a = (ctx.scenario && ctx.scenario.about) || {};
           var rows = h("dl", { "class": "egd-pc-about" });
-          [["devices.pc.computer_name", a.name || "Faya Desk"], ["devices.settings.system", a.system || "Faya OS 1 (Linux)"],
+          [["devices.pc.computer_name", a.name || "Faya Desk"], ["devices.settings.system", updated() || a.system || "Faya OS 1 (Linux)"],
            ["devices.pc.memory", a.memory || "4 GB"], ["devices.pc.storage", a.storage || "256 GB"]].forEach(function (r) {
             rows.appendChild(h("dt", { text: t(r[0]) }));
             rows.appendChild(h("dd", { text: r[1] }));
@@ -262,9 +270,10 @@
         box.appendChild(row);
         return box;
       }
-      var about = false, usage = false, programs = false;
+      function updated() { var u = ctx.scenario && ctx.scenario.updates; return u && u.system && u.system.state === "installed" ? u.system.version + " (Linux)" : null; }
+      var about = false, usage = false, updates = false, programs = false;
       draw();
-      return { el: el, redraw: draw, show: function () { draw(); }, state: function () { return { apps: programs }; } };
+      return { el: el, redraw: draw, show: function () { draw(); }, state: function () { return { apps: programs, updates: updates }; } };
     }
   });
 

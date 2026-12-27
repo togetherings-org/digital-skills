@@ -1,0 +1,40 @@
+/*
+  Edugame Devices: the looks of devices/apps/software.js (Updates, Open with, the apps that open files, and Notice),
+  on the phone and on the computer, in each one's own colours. Sizes are in rem.
+*/
+.egd-phone .egd-upd, .egd-phone .egd-view, .egd-phone .egd-sheet { --sw-text: var(--egd-text); --sw-muted: var(--egd-muted); --sw-line: var(--egd-line); --sw-accent: var(--egd-accent); --sw-on-accent: var(--egd-on-accent); --sw-surface: var(--egd-surface); --sw-warn: var(--egd-warn); }
+.egd-pc .egd-upd, .egd-pc .egd-view, .egd-pc .egd-openwith { --sw-text: var(--pc-text); --sw-muted: var(--pc-muted); --sw-line: var(--pc-line); --sw-accent: var(--pc-accent); --sw-on-accent: var(--pc-on-accent); --sw-surface: var(--pc-surface); --sw-warn: #b3261e; }
+.egd-pc[data-dark] .egd-upd, .egd-pc[data-dark] .egd-view, .egd-pc[data-dark] .egd-openwith { --sw-warn: #ffb4ab; }
+
+/* Updates */
+.egd-upd { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0; padding: 0.8rem; border: 1px solid var(--sw-line); border-radius: 0.8rem; background: var(--sw-surface); color: var(--sw-text); }
+.egd-phone .egd-upd { margin: 0.6rem 0.8rem; }
+.egd-upd .egd-upd-strong { font-weight: 700; }
+.egd-upd-warn { color: var(--sw-warn); font-weight: 600; }
+.egd-upd-head { margin: 0.8rem 0 0; font-size: 0.9rem; }
+.egd-phone .egd-upd-head { margin: 0.8rem 1rem 0; }
+.egd-phone button.egd-upd-btn, .egd-pc button.egd-upd-btn { padding: 0.5rem 1.1rem; border: 1px solid var(--sw-accent); border-radius: 1.2rem; background: var(--sw-accent); color: var(--sw-on-accent); font-weight: 600; }
+.egd-phone button.egd-upd-btn.egd-upd-quiet, .egd-pc button.egd-upd-btn.egd-upd-quiet { background: var(--sw-surface); color: var(--sw-accent); }
+
+/* The apps that open files, and Notice */
+.egd-view { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; flex: 1; min-height: 0; padding: 0.8rem; background: var(--sw-surface); color: var(--sw-text); text-align: center; overflow: auto; }
+.egd-pc .egd-view { height: 100%; }
+.egd-view-name { font-weight: 700; overflow-wrap: anywhere; }
+.egd-view-note { color: var(--sw-muted); }
+.egd-view-text { width: 100%; flex: 1; margin: 0; padding: 0.7rem; overflow: auto; white-space: pre-wrap; text-align: left; font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 0.85rem; border: 1px solid var(--sw-line); border-radius: 0.4rem; }
+.egd-phone .egd-view-page svg, .egd-pc .egd-view-page svg { width: 9rem; height: 12rem; }
+.egd-notice .egd-simple-icon { color: var(--sw-warn); }
+
+.egd-phone .egd-files-act { text-align: center; }
+/* Open with: a sheet at the bottom of the phone's Files, and part of a dialog on the computer */
+.egd-phone .egd-sheet-wrap { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; background: #0009; }
+.egd-phone .egd-sheet { padding: 1rem 0.6rem; border-radius: 1.4rem 1.4rem 0 0; background: var(--sw-surface); color: var(--sw-text); }
+.egd-phone .egd-sheet h3 { padding: 0 0.6rem 0.5rem; font-size: 1rem; overflow-wrap: anywhere; }
+.egd-phone .egd-sheet-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; padding: 0.6rem 0.4rem 0; }
+.egd-phone .egd-sheet button.egd-upd-btn:disabled { opacity: 0.45; }
+.egd-pc .egd-openwith { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.6rem; }
+.egd-pc .egd-openwith button { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border: 1px solid var(--sw-line); border-radius: 0.3rem; }
+.egd-pc .egd-openwith button[aria-checked="true"] { border-color: var(--sw-accent); box-shadow: inset 0 0 0 1px var(--sw-accent); background: var(--pc-select); }
+.egd-pc .egd-openwith-box { flex: none; width: 1.1rem; height: 1.1rem; border: 2px solid var(--sw-line); border-radius: 0.2rem; }
+.egd-pc .egd-openwith-box svg { width: 100%; height: 100%; color: var(--sw-on-accent); }
+.egd-pc [aria-checked="true"] > .egd-openwith-box { background: var(--sw-accent); border-color: var(--sw-accent); }

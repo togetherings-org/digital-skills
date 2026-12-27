@@ -89,6 +89,7 @@
         talkback: st.settings.talkback ? { focus: tbSel && root.contains(tbSel) ? tbSel.getAttribute("data-target") : null } : null,
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null,
         storage: storage ? storage.summary() : null,
+        openWith: D.openers ? D.openers.summary(sc) : null, updates: D.updates ? D.updates.summary(sc) : null,   // apps/software.js
         appState: inst && inst.state ? inst.state() : null
       };
     }
@@ -264,7 +265,7 @@
     }
 
     function drawerView() {
-      var ids = Object.keys(APPS).filter(function (id) { return !sc.only || sc.only.indexOf(id) >= 0; });
+      var ids = Object.keys(APPS).filter(function (id) { return (!sc.only || sc.only.indexOf(id) >= 0) && (!D.hasExtra || D.hasExtra(APPS[id], sc)); });
       ids.sort(function (a, b) { return appName(a).localeCompare(appName(b)); });
       var grid = h("div", { "class": "egd-grid" });
       ids.forEach(function (id) { grid.appendChild(appIcon(id, null, null, function () { openApp(id); })); });

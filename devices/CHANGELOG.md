@@ -88,6 +88,13 @@
   PDF to read only). `state().apps.writer.paragraphs` describes each paragraph for lessons to check.
 - The computer's files: `fs.put(folder, name, item)` saves any file.
 - Icons: w_undo, w_redo, w_align_left, w_align_center, w_align_right, w_bullets, w_numbers, w_spelling, w_find.
+- **Opening files by their extension** (`scenario.openWith`, devices/apps/software.js), on both devices: each kind's
+  apps and its default app, Open with (just once, or always), the phone's Settings > Default apps, and, on the
+  computer, showing or hiding extensions (`showExt`). Programs for another system (.exe, .apk ...) don't open. Three
+  small apps to open files with: Faya Reader (on the phone), Faya Music, and Faya Player.
+- **Updates** (`scenario.updates`) in both Settings: checking, downloading (saying when it would use mobile data or a
+  metered connection), restarting to install, drivers on the computer, and a device that no longer gets any.
+- **Notice** (`scenario.notice`): a pop-up window on the computer, like the ones that try to frighten people.
 
 ## 0.5.0
 

@@ -276,6 +276,34 @@ A file's type is `text` (Notes opens it), `image` (Photos), or `doc` (nothing he
 with no type. Names are what learners see, so a lesson writes them in the learner's language; `Documents`,
 `Pictures`, and `Downloads` keep these names inside, and Files shows them translated.
 
+### Opening files, and updates (both devices)
+
+`devices/apps/software.js` and `devices/software.css` add these to the phone and the computer (load them after both
+devices' own apps). Each is off until its scenario field is there.
+
+```js
+{
+  openWith: { mp3: { apps: ["music", "player"], use: "music" },      // which apps open .mp3, and the default one
+              pdf: { apps: ["reader"] } },                           // no default yet: the phone asks
+  updates: { system: { version: "Android 15", size: 1240, ready: false },   // MB; ready: already downloaded
+             drivers: [{ id: "sound", name: "Sound card", about: "...", size: 42, sound: true }],   // the computer
+             checked: false, ended: false },                         // ended: this device gets no more updates
+  notice: { title: "...", text: "...", button: "..." }               // the computer: open: [{ app: "notice" }]
+}
+```
+
+- A file with an extension that isn't in `openWith` has no app to open it, and one for another system (.apk, .exe,
+  .msi, .deb, .dmg) says so. Faya Reader (`reader`, on the phone; the computer has its PDF reader, `pdf`), Faya Music (`music`),
+  and Faya Player (`player`) are there only when `openWith` names them. A file's `text` shows in Faya Reader.
+- Events: `file.open` `{path, with, program}`, `openwith.open` `{path}`, `default.set` `{ext, with}`, `update.check`,
+  `update.download` `{network}` (`wifi`, `data`, or `metered`), `update.install` `{id}`, `update.restart`, and
+  `notice.press`; the computer's `setting.change` `{key: "showExt"}`.
+- State: `openWith` (`{ mp3: "music" }`) and `updates` (`{ checked, system: "found", "ready", or "installed", drivers }`);
+  Files' `opening` while it asks which app.
+- Targets: `act:open-with`, `open-app:<app>`, `open-once`, `open-always`, `settings:defaults`, `default:<ext>:<app or
+  ask>`, and `settings:update` on the phone; `ctx:open-with`, `ctx:extensions`, `dialog:open`, and `settings:updates` on
+  the computer; `update-check`, `update-download`, `update-restart`, `update-install:<id>`, and `notice-button`.
+
 ### Settings
 
 The computer's Settings has Display (brightness, text and app size: 100, 125, or 150%, night light, dark mode),

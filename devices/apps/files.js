@@ -199,7 +199,7 @@
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, S = ctx.storage;
       // view: "home", "folder" (path), "category" (category), "trash", "pick" (moving or copying: pickPath)
-      var view = "home", path = null, category = null, selected = [], picking = null, pickPath = null, renaming = null;
+      var view = "home", path = null, category = null, selected = [], picking = null, pickPath = null, renaming = null, opening = null;
       var history = [];
       var el = h("div", { "class": "egd-app egd-files-app" });
 
@@ -242,6 +242,7 @@
         }
         el.appendChild(body);
         if (selected.length) el.appendChild(actionBar());
+        if (opening) el.appendChild(openSheet());
       }
 
       function drawHome(body) {
@@ -295,9 +296,50 @@
         hold(b, function () { choose(it.path); }, function () {
           if (selected.length) { choose(it.path); return; }
           if (it.type === "folder") goTo("folder", it.path);
-          else ctx.say(t("devices.files.opens_in_app", { name: it.name }));
+          else openFile(it);
         });
         return b;
+      }
+
+      // Opening a file (scenario.openWith, apps/software.js): its default app opens it, or a sheet asks which.
+      function openFile(it, ask) {
+        var o = D.openers ? D.openers.forFile(ctx.scenario, it.name) : null;
+        if (!o) { ctx.say(t("devices.files.opens_in_app", { name: it.name })); return; }
+        if (o.program || !o.apps.length) {
+          ctx.dialog(t(o.program ? (o.ext === "apk" ? "devices.files.install_blocked" : "devices.files.program_other") : "devices.files.no_app", { name: it.name }),
+            [{ label: t("devices.pc.ok"), target: "dialog:ok" }]);
+          ctx.emit("file.open", { path: it.path, "with": null, program: o.program });
+          return;
+        }
+        if (o.use && !ask) { openIn(it, o.use); return; }
+        opening = { path: it.path, name: it.name, ext: o.ext, apps: o.apps, app: null };
+        selected = [];
+        draw(); ctx.render();
+        ctx.emit("openwith.open", { path: it.path });
+      }
+      function openIn(it, app) {
+        opening = null; selected = [];
+        draw();
+        ctx.open(app, { path: it.path }, "files");
+        ctx.emit("file.open", { path: it.path, "with": app });
+      }
+      function openSheet() {
+        var o = opening;
+        var list = h("div", { role: "radiogroup", "aria-label": t("devices.files.open_with") });
+        o.apps.forEach(function (a) {
+          list.appendChild(h("button", { type: "button", "class": "egd-row" + (o.app === a ? " egd-selected" : ""), role: "radio", "aria-checked": o.app === a ? "true" : "false",
+            "data-target": "open-app:" + a, onclick: function () { o.app = a; draw(); ctx.render(); } },
+            [h("span", { "class": "egd-row-icon", html: ctx.icon(D.apps[a].icon) }), h("span", { "class": "egd-row-text" }, [h("strong", { text: t(D.apps[a].name) })])]));
+        });
+        function go(always) {
+          if (always) D.openers.setDefault(ctx, o.ext, o.app);
+          openIn(o, o.app);
+        }
+        return h("div", { "class": "egd-sheet-wrap" }, [h("div", { "class": "egd-sheet", role: "dialog", "aria-label": t("devices.files.open_with") }, [
+          h("h3", { tabindex: "-1", "data-focus": true, text: t("devices.files.open_name_with", { name: o.name }) }), list,
+          h("div", { "class": "egd-sheet-buttons" }, [
+            h("button", { type: "button", "class": "egd-upd-btn egd-upd-quiet", "data-target": "open-once", disabled: !o.app, text: t("devices.files.just_once"), onclick: function () { go(false); } }),
+            h("button", { type: "button", "class": "egd-upd-btn", "data-target": "open-always", disabled: !o.app, text: t("devices.files.always"), onclick: function () { go(true); } })])])]);
       }
 
       // A tap, and a touch and hold (or a right-click).
@@ -339,7 +381,10 @@
           act("move", "devices.files.move", "arrow_forward", function () { startPick("move"); }),
           act("copy", "devices.files.copy", "file", function () { startPick("copy"); }),
           act("rename", "devices.files.rename", "notes", function () { renaming = selected[0]; selected = []; draw(); ctx.render(); }, selected.length !== 1),
-          act("delete", "devices.files.delete", "bin", askDelete)
+          act("delete", "devices.files.delete", "bin", askDelete),
+          ctx.scenario.openWith ? act("open-with", "devices.files.open_with", "apps", function () {
+            openFile({ path: selected[0], name: S.base(selected[0]) }, true);
+          }, selected.length !== 1 || S.isFolder(selected[0])) : null
         ]);
       }
       function finishRename(it, name) {
@@ -428,6 +473,7 @@
       }
 
       function back() {
+        if (opening) { opening = null; draw(); return true; }
         if (renaming) { renaming = null; draw(); return true; }
         if (view === "pick") { if (pickPath !== null) { pickPath = parts(pickPath).length > 1 ? S.parent(pickPath) : null; draw(); } else endPick(); return true; }
         if (selected.length) { selected = []; draw(); return true; }
@@ -448,6 +494,7 @@
         show: function (a) { if (a && a.path) goTo("folder", a.path, true); else draw(); },
         state: function () {
           return { view: view, path: path, category: category, selected: selected.slice(), picking: picking, pickPath: pickPath,
+                   opening: opening ? { path: opening.path, app: opening.app } : null,
                    renaming: renaming, trash: S.trash().map(function (x) { return x.name; }),
                    items: view === "folder" ? S.list(path).map(function (i) { return i.name; }) : [] };
         }

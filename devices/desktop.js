@@ -29,7 +29,8 @@
     settings: { background: "blue", dark: false, wifi: true, metered: false,
                 // Computer settings: display, sound, power, and accessibility
                 brightness: 80, scale: 100, nightLight: false, volume: 60, mute: false, screenOff: "5m", sleep: "15m",
-                energySaver: false, magnifier: false, reader: false, contrast: false },
+                energySaver: false, magnifier: false, reader: false, contrast: false,
+                showExt: true },                          // Files shows files' extensions
     files: { Documents: {}, Pictures: {}, Downloads: {} },
     bin: []
   };
@@ -351,6 +352,7 @@
         keys: kb ? kb.state() : null, session: session ? session.state() : null, print: print ? print.state() : null,
         dialogName: dialogEl ? dialogEl.getAttribute("data-dialog") : null, toast: toastEl ? toastEl.getAttribute("data-toast") : null,
         programs: st.programs.slice(), icons: desktopIcons(), sites: { signedIn: Object.keys(st.sites).filter(function (k) { return st.sites[k]; }), saved: st.saved.slice() },
+        openWith: D.openers ? D.openers.summary(sc) : null, updates: D.updates ? D.updates.summary(sc) : null,   // apps/software.js
         network: sc.networks ? { wifi: wifiNow() ? st.wifiName : null, internet: connection().internet } : null
       };
     }
@@ -648,7 +650,7 @@
       var ids = Object.keys(APPS).filter(function (id) {
         var a = APPS[id];
         if (a.installable) return st.programs.indexOf(id) >= 0;
-        return a.menu !== false && (!a.needs || sc[a.needs]) && (!sc.only || sc.only.indexOf(id) >= 0);
+        return a.menu !== false && (!a.needs || sc[a.needs]) && (!sc.only || sc.only.indexOf(id) >= 0) && (!D.hasExtra || D.hasExtra(a, sc));
       });
       ids.sort(function (a, b) { return appName(a).localeCompare(appName(b)); });
       var list = h("div", { "class": "egd-pc-menu", role: "menu", "aria-label": t("devices.pc.app_menu") },

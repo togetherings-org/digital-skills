@@ -187,6 +187,8 @@
     return t(r.score >= PASS ? "best_passed" : "best_short", { score: r.score });
   }
   function step() { return lesson.steps[page]; }
+  // An "either" lesson's tasks, or its whole check, can be a list for each device: { phone: [...], desktop: [...] }.
+  function forKind(list) { return Array.isArray(list) ? list : list[kind]; }
 
   function showStep() {
     phase = "learn";
@@ -221,7 +223,7 @@
   }
 
   function startTask() {
-    item = step().tasks[tIndex] || null;
+    item = forKind(step().tasks)[tIndex] || null;
     over = false; hinted = false; retry = false;
     device.highlight(null);
     if (item && item.scenario) resetDevice(item.scenario);
@@ -231,7 +233,7 @@
   }
 
   function labelTask() {
-    var tasks = step().tasks;
+    var tasks = forKind(step().tasks);
     $("try-box").hidden = !tasks.length;
     if (!tasks.length || phase !== "learn") return;
     $("try-progress").textContent = tasks.length > 1 ? t("item_of", { n: Math.min(tIndex + 1, tasks.length), total: tasks.length }) : "";
@@ -250,7 +252,7 @@
   function endLearn(right, wrongWhy, why) {
     over = true;
     device.highlight(null);
-    var fb = $("try-feedback"), more = tIndex < step().tasks.length - 1;
+    var fb = $("try-feedback"), more = tIndex < forKind(step().tasks).length - 1;
     fb.className = "feedback " + (right ? "good" : "bad");
     fb.textContent = right ? t(item.ask ? "right_answer" : "done_well") : t(item.ask ? "wrong_answer" : "not_quite");
     $("try-why").textContent = why ? t(why) : wrongWhy ? t(wrongWhy) : right && !more ? t("try_all_done") : "";
@@ -294,7 +296,7 @@
   function startCheck() {
     phase = "check";
     kind = kindFor(lesson);
-    EduGame.start({ board: lesson.id }).then(function () { begin(lesson.check); });
+    EduGame.start({ board: lesson.id }).then(function () { begin(forKind(lesson.check)); });
   }
   function begin(list) {
     items = list; index = 0; points = 0; marks = [];
