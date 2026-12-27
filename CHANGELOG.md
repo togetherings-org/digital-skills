@@ -11,6 +11,8 @@
   French: docs/translations/fr.csv.
 - Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
 - The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.
+- "Update web pages" only runs when someone starts it. It used to start by itself on some branches, fetch every page
+  again, and add them to a pull request about something else.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 

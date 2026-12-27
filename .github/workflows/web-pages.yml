@@ -1,10 +1,13 @@
 # Fetches the real web pages listed in tools/web-pages/<language>.txt (Wikipedia, Wiktionary, Vikidia ...) and
 # saves them, tidied for the pretend browser, in web/<language>/.
 #
-#   * To add or remove a page: edit tools/web-pages/en.txt (or fr.txt) on GitHub, one address per line. On a
-#     branch, saving the list runs this and adds the pages to the same branch.
-#   * To update every page to its newest version: Actions tab > "Update web pages" > Run workflow. On main, it
-#     opens a pull request with whatever changed, and runs the checks on it.
+# It only runs when someone starts it: Actions tab > "Update web pages" > Run workflow. It isn't a check, and no push
+# or pull request starts it.
+#
+#   * To add or remove a page: edit tools/web-pages/en.txt (or fr.txt) on a branch, one address per line. Then run
+#     this on that branch, and it adds the pages to it. (The browser test fails if a listed page is missing.)
+#   * To update every page to its newest version: run it on main. It opens a pull request with whatever changed, and
+#     runs the checks on it.
 #
 # The pages' words are never changed: see tools/web-pages/make.py for what it does tidy.
 name: Update web pages
@@ -16,9 +19,6 @@ on:
         description: "Only this language (en or fr). Leave empty for all."
         required: false
         default: ""
-  push:
-    branches-ignore: [main]
-    paths: ["tools/web-pages/**"]
 
 concurrency:
   group: web-pages-${{ github.ref }}

@@ -112,9 +112,9 @@ readers, colour, text size, motion, and touch), and what it doesn't do yet.
 (`web/en/simple.wikipedia.org/wiki/Cassava.html`):
 
 - **Real pages** (Simple English Wikipedia and Wiktionary; Vikidia and the French Wiktionary) come from the lists in
-  `tools/web-pages/en.txt` and `fr.txt`. To add or remove one, edit the list on GitHub: on a branch, the "Update web
-  pages" workflow fetches the pages and adds them to the branch. To bring every page up to date, run that workflow
-  from the Actions tab on main: it opens a pull request. Their words are never changed; the tool
+  `tools/web-pages/en.txt` and `fr.txt`. To add or remove one, edit the list on a branch, then run the "Update web
+  pages" workflow on that branch from the Actions tab: it adds the pages to it. To bring every page up to date, run it
+  on main: it opens a pull request. It never starts by itself. Their words are never changed; the tool
   (`tools/web-pages/make.py`) only leaves out what doesn't work offline or isn't reading (edit links, navigation
   boxes, scripts), keeps up to three small pictures, and adds a footer saying where the page is from, when, and
   under what licence. Only pages whose licence lets us share them go on the lists.
