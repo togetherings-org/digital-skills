@@ -37,13 +37,15 @@
         history.push(to);
         filled = {};
         editing = false;
-        if (!quiet) ctx.emit("page.open", { url: to, found: !!pages[to] });
+        if (!quiet) ctx.emit("page.open", { url: to, found: !!pages[to] && !offline(to), offline: offline(to) || undefined });
         draw();
       }
 
+      function offline(u) { return u && ctx.scenario.networks && ctx.reach ? ctx.reach(u) : null; }
+
       function draw() {
         el.innerHTML = "";
-        var u = url(), page = u ? pages[u] : null;
+        var u = url(), why = offline(u), page = u ? pages[u] : null;
         var bar = h("div", { "class": "egd-addr" });
         if (editing) {
           var input = h("input", { type: "text", "class": "egd-addr-input", "data-target": "address", value: u || "",
@@ -66,6 +68,8 @@
         el.appendChild(bar);
         var body = h("div", { "class": "egd-page", tabindex: "-1", "data-focus": true });
         if (!u) drawStart(body);
+        else if (why) body.appendChild(h("div", { "class": "egd-page-missing", "data-target": "offline" }, [
+          h("h2", { text: t(why === "not-here" ? "devices.browser.cant_reach_title" : "devices.browser.no_internet_title") }), h("p", { text: t("devices.browser.why_" + why.replace("-", "_"), { url: u, host: D.net.host(u) }) })]));
         else if (!page) body.appendChild(h("div", { "class": "egd-page-missing" }, [
           h("h2", { text: t("devices.browser.offline_title") }), h("p", { text: t("devices.browser.offline", { url: u }) })]));
         else drawPage(body, u, page);
@@ -122,7 +126,7 @@
       }
 
       show(args);
-      return { el: el, show: show, back: back, redraw: draw, state: function () { return { url: url() }; } };
+      return { el: el, show: show, back: back, redraw: draw, state: function () { return { url: url(), offline: offline(url()) }; } };
     }
   });
 

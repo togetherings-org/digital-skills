@@ -68,6 +68,12 @@
     w_spelling: '<path ' + S + ' d="M4 15 8 5l4 10M5.5 11.5h5M13 13l3 3 5-6"/>',
     w_table: '<rect ' + S + ' x="3" y="4" width="18" height="16" rx="2"/><path ' + S + ' d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/>',
     w_find: '<circle ' + S + ' cx="10.5" cy="10.5" r="6"/><path ' + S + ' d="m15 15 5 5"/>',
+    // The phone's side buttons, quick settings, and gestures
+    off: '<path ' + S + ' d="M12 3v9M7 6.500a8 8 0 1 0 10 0"/>',
+    volume_down: '<path ' + F + ' d="M6 9h4l5-4v14l-5-4H6z"/><path ' + S + ' d="M18.500 9.500a4 4 0 0 1 0 5"/>',
+    pencil: '<path ' + S + ' d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+    touch: '<path ' + S + ' d="M9 12V5.500a1.500 1.500 0 0 1 3 0V11l5.500 1.300a2 2 0 0 1 1.500 2.300L18 20H10l-4-5.500c-.7-1 .6-2.300 1.600-1.600zM5.500 7a5 5 0 0 1 9.500-1.500"/>',
+    shutter: '<circle ' + S + ' cx="12" cy="12" r="9"/><circle ' + F + ' cx="12" cy="12" r="6"/>',
     // Apps to install, Faya Send, and FayaChat
     share: '<circle ' + S + ' cx="6" cy="12" r="2.5"/><circle ' + S + ' cx="17.5" cy="5.5" r="2.5"/><circle ' + S + ' cx="17.5" cy="18.5" r="2.5"/><path ' + S + ' d="M8.2 10.8 15.3 6.8M8.2 13.2l7.1 4"/>',
     book: '<path ' + S + ' d="M5 5.5A2.5 2.5 0 0 1 7.500 3H19v15H7.500A2.500 2.500 0 0 0 5 20.500zM5 20.500A2.500 2.500 0 0 0 7.500 21H19v-3M9 7.500h6M9 11h4"/>',

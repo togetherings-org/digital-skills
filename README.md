@@ -43,6 +43,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Chat apps | Phones | FayaChat: messages over the internet and why they cost less than texts, ticks, voice notes, photos, groups, forwarding, and blocking and reporting strangers |
 | Short codes | Phones | Codes like *555# (made up: each carrier has its own): balances, data bundles, airtime cards, mobile money and its confirm screen and PIN, and codes on a dual-SIM phone |
 | Useful codes | Phones | The IMEI (*#06#), finding your own number, checking and turning off call forwarding (*#21#, ##002#), codes never to dial for a stranger, and short numbers that send texts |
+| Phone shortcuts (optional) | Phones | Split screen, choosing the quick settings, pressing Power twice for the camera or the flashlight, sliding on the space bar to move the cursor, and gesture navigation |
+| Fixing problems on a phone | Phones | The unit's review: no internet, a full phone, a frozen app, restarting, no sound, TalkBack on by mistake, asking for help, and factory resets |
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |

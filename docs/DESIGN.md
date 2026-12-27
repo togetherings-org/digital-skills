@@ -115,12 +115,16 @@ says what needs a SIM card (calls, text messages, short codes).
     number (About phone often says Unknown, then the carrier's code); never dialling a code someone sends you, and
     what to do if you did; short numbers that send texts (subscriptions that cost airtime; STOP often ends them, or
     ask the carrier). To add, maybe: the SIM PIN and PUK (three wrong tries lock the SIM).
-14. **Phone shortcuts** (planned, optional): split screen, editing quick settings, double-press shortcuts (the
-    camera, the flashlight (or torch)), sliding a finger along the space bar to move the cursor while typing, and
-    gesture navigation (many real phones use it; the pretend phone keeps its three buttons).
-15. **Fixing problems on a phone** (planned, the unit's review): no internet (airplane mode, Wi-Fi off, no data),
-    storage full so the camera won't save, a frozen app (close it from Recent apps), no sound, a slow phone (restart
-    it); the habits: read the message, restart, check the connection and the space, update, search the error, ask.
+14. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
+    (the camera, or the flashlight (or torch), in Settings › Gestures), sliding a finger along the space bar to move the
+    cursor while typing, and gesture navigation (explained: the pretend phone keeps its three buttons, since a real back
+    swipe would leave Kolibri).
+15. **Fixing problems on a phone** (done, `fixing-problems-on-a-phone`, the unit's review): no internet (airplane mode,
+    Wi-Fi and data off, a finished bundle), a local page (`box.lan`) that won't open while mobile data is on (reported
+    on many Android phones: when the Wi-Fi has no internet, everything goes by mobile data), a full phone whose camera
+    won't save, a frozen app, no sound, a phone that doesn't ring, TalkBack on by mistake, and a slow phone (restart
+    it); the habits: read the message, one thing at a time, restart, update, search for its exact words, and ask well; a
+    factory reset is last, and erases everything. Any way of fixing a problem counts.
 
 ### 2. Computers
 

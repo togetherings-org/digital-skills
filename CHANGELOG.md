@@ -83,6 +83,11 @@
   makers), and **Chat apps** (FayaChat: why it costs less than text messages, ticks, voice notes, photos, groups,
   forwarding, and blocking and reporting strangers). Storage and SD cards now leads to Installing apps, and Calls and
   messages to Chat apps.
+- The Phones unit is complete, with two more lessons: **Phone shortcuts** (optional: split screen, choosing your quick
+  settings, pressing Power twice, sliding on the space bar to move the cursor, and gesture navigation), and **Fixing
+  problems on a phone** (the unit's review: no internet, a local page behind mobile data, a full phone, a frozen app,
+  restarting, no sound, TalkBack on by mistake, asking for help well, and what a factory reset does). Useful codes now
+  leads to Fixing problems on a phone, and that to Kinds of computers.
 
 ## 0.6.0
 

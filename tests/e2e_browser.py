@@ -1368,7 +1368,7 @@ def calls_lessons(page, server_for, shots):
     app: the keypad (and a real keyboard), Recents, Contacts, a call, two SIMs, a code's menu and its number pad, the
     phone's own codes, the locked phone's Emergency call, emergency contacts, and calling from Messages; they stand
     out in both themes."""
-    for lesson, nxt in (("calls-and-messages", "Chat apps"), ("short-codes", "Useful codes"), ("useful-codes", "Kinds of computers")):
+    for lesson, nxt in (("calls-and-messages", "Chat apps"), ("short-codes", "Useful codes"), ("useful-codes", "Fixing problems on a phone")):
         play_through(page, server_for, lesson, "phone", nxt, pages=5)
         play_through(page, server_for, lesson, "phone", None, lang="fr", pages=5)
 
@@ -1647,6 +1647,75 @@ def chat_lesson(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def phone_review_lessons(page, server_for, shots):
+    """Phone shortcuts and Fixing problems on a phone: done right in English and French scores 100%. Two apps at once,
+    editing the quick settings, the side buttons (Power once, twice, and held), restarting, a frozen app, the camera
+    with no room, and a local page behind mobile data; they stand out in both themes, and the phone still fits."""
+    for lesson, nxt, pages in (("phone-shortcuts", "Fixing problems on a phone", 4), ("fixing-problems-on-a-phone", "Kinds of computers", 5)):
+        play_through(page, server_for, lesson, "phone", nxt, pages=pages)
+        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=pages)
+    bad = []
+    game = open_lesson(page, server_for, "phone-shortcuts")
+    game.tap("nav:recent")
+    bad += themes_contrast(game, "recent apps")
+    game.tap("card-menu:browser")
+    game.tap("card:split")
+    game.tap("nav:back")
+    assert game.js(PHONE + ".view") == "recents" and not game.js(PHONE + ".splitPick"), "Back changes your mind"
+    game.tap("card-menu:browser")
+    game.tap("card:split")
+    game.tap("app:messages")
+    assert game.js(PHONE + ".split") == {"top": "browser", "bottom": "messages"}
+    game.tap("bookmark:news.faya")
+    assert "Faya News" in game.text('#phone [data-target="split:top"]'), "the top app still works"
+    game.tap("thread:aminata")
+    assert game.js("!!document.querySelector('#phone [data-target=\\'split:bottom\\'] .egd-reply')"), "and so does the bottom one"
+    bad += themes_contrast(game, "split screen")
+    shot(page, shots, "phone-split")
+    game.tap("split-close:bottom")
+    assert game.js(PHONE + ".app") == "browser" and not game.js(PHONE + ".split")
+    game.tap("status-bar")
+    bad += themes_contrast(game, "quick settings")
+    game.tap("tiles-edit")
+    bad += themes_contrast(game, "editing quick settings")
+    game.tap("tile-remove:torch")
+    game.tap("tile-add:batterySaver")
+    game.tap("tiles-done")
+    assert game.js(PHONE + ".tiles") == ["wifi", "data", "airplane", "dark", "batterySaver"], game.js(PHONE + ".tiles")
+    game.tap("tile:batterySaver")
+    assert game.js(PHONE + ".settings.batterySaver")
+    game.tap("nav:back")
+    game.tap("volume-down")
+    assert game.js(PHONE + ".settings.media") == 6
+    game.tap("power")
+    assert game.wait_for(PHONE + ".locked", 3), "one press locks it"
+    game.frame.locator('#phone [data-target="power"]').dblclick()
+    assert game.js(PHONE + ".app") == "camera" and not game.js(PHONE + ".locked"), "two presses open the camera"
+    bad += themes_contrast(game, "camera")
+    game.hold('#phone [data-target="power"]')
+    page.wait_for_timeout(600)
+    assert game.js(PHONE + ".dialogKind") == "power" and not game.js(PHONE + ".locked"), "holding it opens its menu, and nothing else"
+    bad += themes_contrast(game, "power menu")
+    game.tap("power:restart")
+    assert game.js(PHONE + ".view") == "boot" and game.js(PHONE + ".recents") == [], "a restart closes everything"
+    assert game.wait_for(PHONE + ".view === 'lock'", 5), "then asks for the PIN"
+    page.set_viewport_size({"width": 390, "height": 800})
+    assert testing.fits(game.frame), "with its side buttons, it fits a phone"
+    page.set_viewport_size({"width": 1100, "height": 900})
+
+    game = open_lesson(page, server_for, "fixing-problems-on-a-phone")
+    assert "No internet" in game.text('#phone [data-target="offline"]')
+    bad += themes_contrast(game, "no internet")
+    fresh_phone(game, {"locked": False, "networks": [], "frozen": ["browser"], "recents": ["browser"], "open": {"app": "browser"}})
+    game.tap("frozen")
+    bad += themes_contrast(game, "not responding")
+    game.tap("dialog:wait")
+    game.tap("frozen")
+    game.tap("dialog:close")
+    assert game.js(PHONE + ".view") == "home" and game.js(PHONE + ".frozen") == [], "closed, and it works again"
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def office_lessons(page, server_for, shots):
     """Writing a document, Formatting text, and Checking a document: done right in English and French scores 100%.
     Faya Writer: typing, Ctrl+B, styles, Undo, saving as .docx and .odt (and a name it refuses), opening a document
@@ -1824,7 +1893,7 @@ def check_menu(page, shots):
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
                      "Files on a phone", "Storage and SD cards", "Installing apps", "Sharing apps", "Calls and messages", "Chat apps",
-                     "Short codes", "Useful codes"):
+                     "Short codes", "Useful codes", "Phone shortcuts", "Fixing problems on a phone"):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
                      "Drives and file paths", "The keyboard", "Installing programs", "Shared computers", "Printing and PDFs",
@@ -1895,6 +1964,7 @@ def main():
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
                 ("apps", lambda: apps_lessons(page, server_for, shots)),
                 ("chat", lambda: chat_lesson(page, server_for, shots)),
+                ("phone-review", lambda: phone_review_lessons(page, server_for, shots)),
                 ("office", lambda: office_lessons(page, server_for, shots)),
                 ("sheets", lambda: sheets_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
@@ -1911,6 +1981,7 @@ def main():
                 ("play-steps-search", lambda: testing.play_steps(page, server_for("searching"), ROOT, shots=shots)),
                 ("play-steps-codes", lambda: testing.play_steps(page, server_for("short-codes"), ROOT, shots=shots)),
                 ("play-steps-apps", lambda: testing.play_steps(page, server_for("installing-apps"), ROOT, shots=shots)),
+                ("play-steps-fixing", lambda: testing.play_steps(page, server_for("fixing-problems-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-office", lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
                 ("play-steps-sheets", lambda: testing.play_steps(page, server_for("formulas"), ROOT, shots=shots)),
             ]

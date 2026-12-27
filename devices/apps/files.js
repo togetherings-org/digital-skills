@@ -67,6 +67,12 @@
 
     // Installed apps take internal storage too: appsSize() gives their MB (devices/apps/installer.js sets it).
     s.appsSize = function () { return 0; };
+    /** Makes sure a folder is there (and the ones above it), and gives its path. */
+    s.folder = function (path) {
+      var ps = parts(path), n = roots[ps[0]].files;
+      ps.slice(1).forEach(function (p) { if (!isFolder(n[p])) n[p] = {}; n = n[p]; });
+      return ps.join("/");
+    };
     /** Saves a file into a folder (a received or downloaded one): { path }, or { bad: a word key } when there's no room. */
     s.add = function (folder, name, item) {
       if (!isFolder(node(folder))) return { bad: "devices.files.not_folder" };
