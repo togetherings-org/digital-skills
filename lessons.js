@@ -958,7 +958,7 @@
   }
 
   var PRINTING = {
-    id: "printing-and-pdfs", group: "computers", device: "desktop", next: "using-a-browser",
+    id: "printing-and-pdfs", group: "computers", device: "desktop", next: "phone-and-computer-together",
     steps: [
       { learn: "pr.learn_1", scenario: printPc("ff.f_price"), tasks: [
         { say: "pr.try_open", done: function (e) { return e.type === "print.open"; }, hint: printHint({}) },
@@ -984,6 +984,241 @@
       options("pr.check_nothing", "pr.a_", ["again", "look"], "look", "pr.why_nothing"),
       { say: "pr.check_queue", scenario: printPc("ff.f_price", waiting("off", 2)), done: function (e) { return e.type === "print.done" && e.count === 1; },
         fail: function (e) { return e.type === "print.done" && e.count > 1 ? "pr.why_twice" : null; }, hint: cancelTo(1) }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Phone and computer together
+  // A phone on the desk beside the computer (scenario.phone; devices/desktop-desk.js), with its cable and Faya Send.
+
+  var CAMERA = "@phone/DCIM/Camera";
+  function withPhone(extra) {
+    return function (t) {
+      var s = computer(t, { phone: { name: t("pct.phone"), send: true, files: { DCIM: { Camera: { "IMG_0412": { type: "image" }, "IMG_0413": { type: "image" } } }, Download: {}, Music: {} } } });
+      s.files.Downloads = {};
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return s;
+    };
+  }
+  function shareFiles(s) { return s.desk.sheet ? "phone:files" : s.desk.plugged ? "phone:notice" : "phone:plug"; }
+  // Files on the phone, a folder at a time (connecting it first).
+  function goPhone(path, then) {
+    return function (s) {
+      if (!s.files["@phone"]) return shareFiles(s);
+      return pcFiles(function (s2, f) {
+        if (f.place === path) return then ? then(s2, f) : null;
+        if (f.place.split("/")[0] !== "@phone" || (path + "/").indexOf(f.place + "/") !== 0) return "place:phone";
+        return { target: "item:" + path.split("/")[f.place.split("/").length], action: "double" };
+      })(s);
+    };
+  }
+  function photoCopied(name) { return { done: function (e, s) { return pathIn(s.files, "Pictures/" + name); }, hint: goPhone(CAMERA, function () { return { target: "item:" + name, action: "drag", to: "place:Pictures" }; }) }; }
+  var usbFiles = { done: function (e) { return e.type === "phone.usb" && e.mode === "files"; }, hint: shareFiles };
+  function openSend(then) {
+    return function (s) {
+      if (s.dialogName === "send") return "dialog:accept";
+      if (s.desk.offer) return "phone:accept";
+      if (!win(s, "send")) return s.menu ? "menu-app:send" : "menu-button";
+      if (!s.desk.send) return "phone:send";
+      return then(s);
+    };
+  }
+
+  var PHONE_AND_COMPUTER = {
+    id: "phone-and-computer-together", group: "computers", device: "desktop", next: "fixing-problems-on-a-computer",
+    steps: [
+      { learn: "pct.learn_1", scenario: withPhone(), tasks: [
+        { say: "pct.try_plug", done: function (e) { return e.type === "phone.plug"; }, hint: function () { return "phone:plug"; } },
+        task("pct.try_files", usbFiles)] },
+      { learn: "pct.learn_2", scenario: withPhone({ open: filesOpen }), tasks: [
+        { say: "pct.try_open", done: function (e, s) { return !!files(s) && files(s).place === CAMERA; }, hint: goPhone(CAMERA) },
+        task("pct.try_copy", photoCopied("IMG_0412"))] },
+      { learn: "pct.learn_3", scenario: withPhone(), tasks: [
+        { say: "pct.try_send", done: function (e) { return e.type === "send.done" && e.to === "computer"; }, hint: openSend(function () { return "phone:share"; }) },
+        options("pct.try_internet", "pct.a_", ["needs_internet", "same_wifi"], "same_wifi", "pct.why_internet")] },
+      { learn: "pct.learn_4", scenario: withPhone(), tasks: [
+        { say: "pct.try_charge", done: function (e) { return e.type === "phone.usb" && e.mode === "charge"; },
+          hint: function (s) { return s.desk.sheet ? "phone:charge" : s.desk.plugged ? "phone:notice" : "phone:plug"; } }] }
+    ],
+    check: [
+      { say: "pct.check_connect", scenario: withPhone(), done: usbFiles.done, hint: usbFiles.hint },
+      { say: "pct.check_copy", done: photoCopied("IMG_0413").done, hint: photoCopied("IMG_0413").hint },
+      options("pct.check_unseen", "pct.a_", ["reset", "file_transfer"], "file_transfer", "pct.why_unseen"),
+      { say: "pct.check_send", scenario: withPhone(), done: function (e) { return e.type === "send.done" && e.to === "phone" && e.name === w("ff.f_price"); },
+        hint: openSend(function () { return "send-file:" + w("ff.f_price"); }) },
+      options("pct.check_strange", "pct.a_", ["transfer", "charge"], "charge", "pct.why_strange")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Keyboard shortcuts (optional)
+  // Two made-up websites (no pages from web/), and three windows to switch between.
+
+  var NEWS = "https://news.faya", RECIPES = "https://recipes.faya";
+  function page(t, title, key) {
+    return "<h1>" + t(title) + "</h1>" + t(key).split("|").map(function (x, i) { return i % 2 ? "<p>" + x + "</p>" : "<h2>" + x + "</h2>"; }).join("");
+  }
+  function shortcutsPc(open) {
+    return function (t) {
+      var sites = {};
+      sites[NEWS] = { title: t("ks.news_title"), out: page(t, "ks.news_title", "ks.news") };
+      sites[RECIPES] = { title: t("ks.recipes_title"), out: page(t, "ks.recipes_title", "ks.recipes") };
+      return computer(t, { keyboard: true, icons: ["files", "notes", "browser", "settings", "bin"], open: open(t),
+        browser: { sites: sites, home: NEWS, start: NEWS, shortcuts: [{ title: t("ks.recipes_title"), url: RECIPES }] } });
+    };
+  }
+  var threeWindows = shortcutsPc(function (t) {
+    return [{ app: "photos", args: { path: "Pictures/" + t("ff.f_beach") } }, { app: "files" }, { app: "notes", args: { path: "Documents/" + t("ff.f_notes") } }];
+  });
+  var newsOpen = shortcutsPc(function () { return [{ app: "browser" }]; });
+  // The recipes in a second tab, just closed: "tabs" says which are open, "closed" which were closed last.
+  var recipesClosed = shortcutsPc(function () { return [{ app: "browser", args: { tabs: [NEWS], closed: [RECIPES] } }]; });
+  function altTab(app) {
+    return { done: function (e) { return e.type === "window.focus" && e.app === app && e.from === "alt-tab"; },
+             hint: function (s) { return !s.keys.shown ? "kb-button" : s.switcher === app || !s.keys.alt ? "key:Alt" : "key:Tab"; } };
+  }
+  function inBrowserWindow(then) {
+    return function (s) { return !win(s, "browser") ? { target: "icon:browser", action: "double" } : s.focus !== "browser" ? "task:browser" : then(s, s.apps.browser); };
+  }
+  function findWord(key) {
+    return { done: function (e) { return e.type === "page.find" && e.count > 0 && e.text.trim().toLowerCase() === w(key); },
+             hint: inBrowserWindow(function (s, b) { return b.finding ? { target: "find-text", action: "type", text: w(key) } : keys("Control", "f")(s); }) };
+  }
+  function browserKeys(done) { var ks = Array.prototype.slice.call(arguments, 1); return { done: done, hint: inBrowserWindow(function (s) { return keys.apply(null, ks)(s); }) }; }
+  function normalSize() { var k = window.EdugameDevices.keyFor("0", w("devices.key.layout")).key; return keys("Control", k); }
+  var bareDesktop = { done: function (e) { return e.type === "desktop.show" && e.on; }, hint: function (s) { return keys("Meta", "d")(s); } };
+  var reopenTab = browserKeys(function (e) { return e.type === "tab.reopen"; }, "Control", "Shift", "t");
+
+  var KEYBOARD_SHORTCUTS = {
+    id: "keyboard-shortcuts", group: "computers", device: "desktop", next: "fixing-problems-on-a-computer",
+    steps: [
+      { learn: "ks.learn_1", scenario: threeWindows, tasks: [task("ks.try_tab", altTab("photos"))] },
+      { learn: "ks.learn_2", scenario: threeWindows, tasks: [
+        task("ks.try_desktop", bareDesktop),
+        { say: "ks.try_back", done: function (e) { return e.type === "desktop.show" && !e.on; }, hint: bareDesktop.hint }] },
+      { learn: "ks.learn_3", scenario: newsOpen, tasks: [task("ks.try_find", findWord("ks.word_1"))] },
+      { learn: "ks.learn_4", scenario: newsOpen, tasks: [
+        task("ks.try_new", browserKeys(function (e) { return e.type === "tab.new" && e.from === "keys"; }, "Control", "t")),
+        task("ks.try_close", browserKeys(function (e) { return e.type === "tab.close"; }, "Control", "w")),
+        { say: "ks.try_reopen", scenario: recipesClosed, done: reopenTab.done, hint: reopenTab.hint }] },
+      { learn: "ks.learn_5", scenario: newsOpen, tasks: [
+        task("ks.try_bigger", browserKeys(function (e) { return e.type === "page.zoom" && e.zoom > 100; }, "Control", "=")),
+        { say: "ks.try_normal", done: function (e) { return e.type === "page.zoom" && e.zoom === 100; }, hint: inBrowserWindow(function (s) { return normalSize()(s); }) }] }
+    ],
+    check: [
+      { say: "ks.check_tab", scenario: threeWindows, done: altTab("files").done, hint: altTab("files").hint },
+      { say: "ks.check_desktop", done: bareDesktop.done, hint: bareDesktop.hint },
+      { say: "ks.check_find", scenario: newsOpen, done: findWord("ks.word_2").done, hint: findWord("ks.word_2").hint },
+      { say: "ks.check_reopen", scenario: recipesClosed, done: reopenTab.done, hint: reopenTab.hint },
+      options("ks.check_huge", "ks.a_", ["ctrl_f", "ctrl_0", "ctrl_w"], "ctrl_0", "ks.why_huge")
+    ]
+  };
+
+  // ------------------------------------------------------------------ More with windows (optional)
+
+  function windowsPc(apps, kb) {
+    return function (t) {
+      return computer(t, { snap: true, desktops: true, keyboard: { shown: !!kb }, open: apps.map(function (a) {
+        return a === "notes" ? { app: a, args: { path: "Documents/" + t("ff.f_notes") } } : a === "photos" ? { app: a, args: { path: "Pictures/" + t("ff.f_beach") } } : { app: a };
+      }) });
+    };
+  }
+  function half(app, side) {
+    return { done: function (e) { return e.type === "window.snap" && e.app === app && e.side === side; },
+             hint: function (s) {
+               var x = win(s, app);
+               return !x ? "menu-button" : x.min ? "task:" + app : s.focus !== app ? "task:" + app : { target: "win:" + app + ":title", action: "drag", to: "edge:" + side };
+             } };
+  }
+  function toDesktop2(app) {
+    return { done: function (e) { return e.type === "window.desktop" && e.app === app && e.n === 2; },
+             hint: function (s) {
+               if (s.desktops.count < 2) return s.desktops.open ? "desktop-new" : "desktops";
+               if (s.desktops.at !== 0) return s.desktops.open ? "desktop:1" : "desktops";
+               return s.contextMenu === "window" ? "ctx:move-to:2" : s.focus !== app ? "task:" + app : { target: "win:" + app + ":title", action: "right" };
+             } };
+  }
+  var newDesktop = { done: function (e) { return e.type === "desktop.new"; }, hint: function (s) { return s.desktops.open ? "desktop-new" : "desktops"; } };
+
+  var MORE_WITH_WINDOWS = {
+    id: "more-with-windows", group: "computers", device: "desktop", next: "fixing-problems-on-a-computer",
+    steps: [
+      { learn: "mw.learn_1", scenario: windowsPc(["photos", "notes"]), tasks: [task("mw.try_left", half("notes", "left")), task("mw.try_right", half("photos", "right"))] },
+      { learn: "mw.learn_2", scenario: windowsPc(["notes", "files"], true), tasks: [
+        { say: "mw.try_key", done: function (e) { return e.type === "window.snap" && e.app === "files" && e.side === "right" && e.from === "keys"; },
+          hint: function (s) { return s.focus !== "files" ? "task:files" : keys("Meta", "ArrowRight")(s); } }] },
+      { learn: "mw.learn_3", scenario: windowsPc(["notes", "photos"]), tasks: [
+        task("mw.try_new", newDesktop),
+        { say: "mw.try_back", done: function (e) { return e.type === "desktop.switch" && e.n === 1; }, hint: function (s) { return s.desktops.open ? "desktop:1" : "desktops"; } },
+        task("mw.try_move", toDesktop2("photos"))] }
+    ],
+    check: [
+      { say: "mw.check_half", scenario: windowsPc(["files", "notes"]), done: half("notes", "right").done, hint: half("notes", "right").hint },
+      { say: "mw.check_other", done: half("files", "left").done, hint: half("files", "left").hint },
+      { say: "mw.check_new", done: newDesktop.done, hint: newDesktop.hint },
+      options("mw.check_gone", "mw.a_", ["closed", "still"], "still", "mw.why_gone"),
+      { say: "mw.check_move", done: toDesktop2("files").done, hint: toDesktop2("files").hint }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Fixing problems on a computer (the unit's review)
+  // Each task starts with something wrong.
+
+  function trouble(extra) {
+    return function (t) {
+      var s = computer(t, { keyboard: { shown: false }, icons: ["files", "notes", "browser", "settings", "bin"], power: true, store: { programs: ["draw", "tables"] } });
+      s.browser = shortcutsPc(function () { return []; })(t).browser;
+      s.files.Documents[t("fx.f_stock")] = { type: "doc", needs: "tables" };
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return s;
+    };
+  }
+  function noteOpen(min) { return function (t) { return [{ app: "files" }, { app: "notes", args: { path: "Documents/" + t("ff.f_notes") }, min: min }]; }; }
+  function forceClose(app) {
+    return { done: function (e) { return e.type === "app.force" && e.app === app; }, hint: function (s) { return s.dialogName === "frozen" ? "dialog:force" : s.focus === app ? "win:" + app + ":close" : "task:" + app; } };
+  }
+  function findWindow(app) { return { done: function (e, s) { return s.focus === app && (e.type === "window.focus" || e.type === "app.open"); }, hint: function () { return "task:" + app; } }; }
+  var lockedOut = { locked: true, caps: true, keyboard: true, users: function (t) { return [{ name: "Aminata", password: t("fx.password") }]; } };
+  var unlockIt = { done: function (e) { return e.type === "pc.unlock"; },
+    hint: function (s) { return s.keys.caps ? s.keys.shown ? "key:CapsLock" : "kb-button" : s.session.typed !== w("fx.password") ? { target: "lock-password", action: "type", text: w("fx.password") } : "lock-unlock"; } };
+  var soundBack = { done: function (e, s) { return e.type === "setting.change" && !s.settings.mute && s.settings.volume > 0; },
+    hint: function (s) { return !s.soundPanel ? "sound-button" : s.settings.mute ? "toggle:mute" : { target: "slider:volume", action: "set", value: 60 }; } };
+  function noWifi() { return { networks: [{ name: "Faya Home", internet: true }], wifiName: "Faya Home", settings: { wifi: false }, open: [{ app: "browser" }] }; }
+  var wifiBack = { done: function (e, s) { return !!s.network && s.network.internet; }, hint: function (s) { return !s.networkPanel ? "net-button" : !s.settings.wifi ? "net-wifi" : "net:Faya Home"; } };
+  function looseUsb(t) { var u = {}; u[t("dp.f_science")] = { type: "doc" }; return { name: USB_NAME, loose: true, files: u }; }
+  var restartIt = { done: function (e) { return e.type === "pc.restart"; }, hint: function (s) { return s.menu ? "power:restart" : "menu-button"; } };
+
+  var FIXING_ON_A_COMPUTER = {
+    id: "fixing-problems-on-a-computer", group: "computers", device: "desktop", next: "using-a-browser",
+    steps: [
+      { learn: "fx.learn_1", scenario: trouble({ open: noteOpen(), frozen: ["notes"] }), tasks: [
+        task("fx.try_frozen", forceClose("notes")),
+        { say: "fx.try_reopen", done: function (e) { return e.type === "app.open" && e.app === "notes"; }, hint: function (s) { return s.menu ? "menu-app:notes" : "menu-button"; } }] },
+      { learn: "fx.learn_2", scenario: trouble({ open: noteOpen(true) }), tasks: [
+        task("fx.try_window", findWindow("notes")),
+        { say: "fx.try_password", scenario: trouble(lockedOut), done: unlockIt.done, hint: unlockIt.hint }] },
+      { learn: "fx.learn_3", scenario: trouble({ settings: { mute: true } }), tasks: [
+        task("fx.try_sound", soundBack),
+        { say: "fx.try_wifi", scenario: trouble(noWifi()), done: wifiBack.done, hint: wifiBack.hint }] },
+      { learn: "fx.learn_4", scenario: trouble({ usb: looseUsb, open: filesOpen }), tasks: [
+        { say: "fx.try_usb", done: function (e) { return e.type === "usb.push"; }, hint: function () { return "usb:push"; } },
+        { say: "fx.try_file", scenario: trouble({ open: function () { return [{ app: "files", args: { place: "Documents" } }]; } }), done: function (e) { return e.type === "app.open" && e.app === "tables" && e.from === "files"; },
+          hint: function (s) {
+            if (s.dialog) return "dialog:ok";
+            if (s.programs.indexOf("tables") < 0) return fromStore("tables").hint(s);
+            return goPc("Documents", function () { return { target: "item:" + w("fx.f_stock"), action: "double" }; })(s);
+          } }] },
+      { learn: "fx.learn_5", scenario: trouble({ open: noteOpen() }), tasks: [
+        task("fx.try_restart", restartIt),
+        options("fx.try_ask", "fx.a_", ["broken", "exact"], "exact", "fx.why_ask")] }
+    ],
+    check: [
+      { say: "fx.check_frozen", scenario: trouble({ open: noteOpen(), frozen: ["files"] }), done: forceClose("files").done, hint: forceClose("files").hint },
+      { say: "fx.check_password", scenario: trouble(lockedOut), done: unlockIt.done, hint: unlockIt.hint },
+      { say: "fx.check_sound", scenario: trouble({ settings: { volume: 0 } }), done: soundBack.done, hint: soundBack.hint },
+      { say: "fx.check_window", scenario: trouble({ open: function (t) { return [{ app: "photos", args: { path: "Pictures/" + t("ff.f_beach") }, min: true }, { app: "files", max: true }]; } }), done: findWindow("photos").done, hint: findWindow("photos").hint },
+      { say: "fx.check_usb", scenario: trouble({ usb: looseUsb, open: filesOpen }), done: openUsb.done, hint: function (s) { return s.files["@usb"] ? openUsb.hint(s) : "usb:push"; } },
+      { say: "fx.check_wifi", scenario: trouble(noWifi()), done: wifiBack.done, hint: wifiBack.hint },
+      options("fx.check_first", "fx.a_", ["close", "read"], "read", "fx.why_first"),
+      { say: "fx.check_slow", scenario: trouble({ open: noteOpen(), frozen: ["notes"] }), done: restartIt.done, hint: restartIt.hint }
     ]
   };
 
@@ -2403,5 +2638,7 @@
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
     CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
-                       FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING, FORMATTING, CHECKING];
+                       FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
+                       KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
+                       FORMATTING, CHECKING];
 })();

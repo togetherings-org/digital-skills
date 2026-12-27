@@ -50,6 +50,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Installing programs | Computers | The store, installers, the admin prompt, unwanted extras, and uninstalling |
 | Shared computers | Computers | Taking your files with you, signing out, not saving passwords, private windows, locking the screen, and guest accounts |
 | Printing and PDFs | Computers | The print window (printer, pages, copies, both sides), saving as PDF, and the print queue |
+| Phone and computer together | Computers | A USB cable and File transfer, copying photos, sending files over the same Wi-Fi, and charging safely from a computer |
+| Keyboard shortcuts (optional) | Computers | Alt+Tab, showing the desktop, finding words on a page, closing and reopening tabs, and page size |
+| More with windows (optional) | Computers | Two windows side by side, and more than one desktop |
+| Fixing problems on a computer | Computers | The unit's review: a program that doesn't respond, a lost window, Caps Lock, no sound, no Wi-Fi, a loose USB drive, a file with no program, and restarting |
 | Using a browser | Internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |

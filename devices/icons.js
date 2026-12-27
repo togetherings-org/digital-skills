@@ -103,6 +103,7 @@
     apps: '<path ' + F + ' d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/>',
     home_folder: '<path ' + S + ' d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
     download: '<path ' + S + ' d="M12 4v11m0 0-5-5m5 5 5-5M5 20h14"/>',
+    desktops: '<rect ' + S + ' x="3" y="4" width="13" height="10" rx="1"/><path ' + S + ' d="M19 8h2v12H8v-2"/>',
     // Keys, accounts, programs, and printing
     keyboard: '<rect ' + S + ' x="2.5" y="6" width="19" height="12" rx="2"/><path ' + S + ' d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M8 14h8"/>',
     power: '<path ' + S + ' d="M12 3v9M7 6.5a8 8 0 1 0 10 0"/>',

@@ -226,6 +226,7 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/icons.js"></script>
 <script src="devices/desktop-keyboard.js"></script>     <!-- the keyboard, before desktop.js -->
 <script src="devices/desktop-session.js"></script>      <!-- locking and accounts, before desktop.js -->
+<script src="devices/desktop-desk.js"></script>         <!-- a phone and a USB drive on the desk, before desktop.js -->
 <script src="devices/desktop.js"></script>
 <script src="devices/apps/desktop-files.js"></script>   <!-- Files and the Bin -->
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
@@ -340,7 +341,10 @@ Each is off until its scenario field is there, and the top of its file lists its
   ask: { name: "free-credit-now", maker: null },                     // the admin prompt, out of nowhere
   printers: [{ id: "desk", name: "Faya Print 200", place: "beside you", problem: "paper" }],
   jobs: [{ name: "Poster", printer: "desk" }],                       // waiting in the print queue
-  browser: { sites: { "https://mail.faya": { title, user, password, in: "<html>", out: "<html>" } }, signedIn: ["mail.faya"] }
+  browser: { sites: { "https://mail.faya": { title, user, password, in: "<html>", out: "<html>" } }, signedIn: ["mail.faya"] },
+  phone: { name: "Aminata's phone", files: { DCIM: { Camera: {} } }, send: true },   // on the desk, with its cable
+  usb: { name: "FAYA USB", files: {}, loose: true },                 // not pushed in yet
+  snap: true, desktops: true, frozen: ["notes"]                      // windows: side by side, desktops, not responding
 }
 ```
 
@@ -356,6 +360,14 @@ Each is off until its scenario field is there, and the top of its file lists its
   `printer.fix`, `print.done`; `state().print`. A file of type `pdf` (`{ pages: [...] }`) opens in the PDF reader.
 - **Websites with accounts and private windows** (apps/desktop-browser.js): `site.signin`, `site.signout`,
   `site.refused`, `password.save` `{host, saved}`.
+
+- **On the desk** (desktop-desk.js): `phone.plug`, `phone.unplug`, `phone.usb` `{mode}`, `usb.push`, `send.offer`,
+  `send.done` `{name, to}`, `drive.add`, `drive.remove`; `state().desk`. The phone's files are at `@phone`.
+- **Windows**: `window.snap` `{app, side, from}`, `window.unsnap`, `desktop.show` `{on}`, `desktop.new`,
+  `desktop.switch` `{n}`, `window.desktop` `{app, n}`, `switch.move` (Alt+Tab, then `window.focus` from `alt-tab`),
+  `app.force`, `app.wait`. Targets `edge:left`, `edge:right`, `edge:top` (to drag a window to), `desktops`,
+  `desktop:<n>`, `desktop-new`, `ctx:move-to:<n>`, `dialog:wait`, `dialog:force`.
+- **The browser's shortcuts**: `page.find`, `page.zoom`, `tab.reopen`.
 
 ### The web browser
 

@@ -72,8 +72,14 @@
   queue on the taskbar, and printers with a problem; a PDF reader (files of type `pdf`).
 - The computer's browser: a menu, private windows, and made-up websites with accounts (`scenario.browser.sites`),
   with an offer to save the password.
+- What's **on the desk** beside the computer (devices/desktop-desk.js): a phone to plug in (`scenario.phone`), which
+  shows its files once File transfer is chosen; Faya Send, both ways; and a USB drive that isn't pushed in
+  (`usb.loose`). Files shows the phone under Drives.
+- The computer's windows: Alt+Tab, the Windows key and D, side by side (`scenario.snap`), more than one desktop
+  (`scenario.desktops`), and apps that don't respond (`scenario.frozen`). A file can need a program (`needs`).
+- The computer's browser: find on the page, page size, reopening a closed tab, and its other shortcuts.
 - Messages at the bottom right of the computer (`ctx.toast`), and dialogs with a name, lines, a warning, or a body.
-- Icons: keyboard, power, sign_out, shield, printer, pdf, setup, brush, calc_sheet, coupon, rocket, private.
+- Icons: desktops, keyboard, power, sign_out, shield, printer, pdf, setup, brush, calc_sheet, coupon, rocket, private.
 
 - **Faya Writer** (devices/apps/desktop-writer.js), a pretend word processor for the computer: a real editable page,
   File (New, Open, Save, Save as, Export as PDF), Undo and Redo, paragraph styles, text size in points, Bold, Italic,

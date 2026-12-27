@@ -149,14 +149,19 @@ says what needs a SIM card (calls, text messages, short codes).
 10. **Printing and PDFs** (done, `printing-and-pdfs`): Ctrl+P in any program, the preview, choosing the printer, pages,
     copies, black and white, and both sides; Save as PDF, and why; when nothing comes out: look at the printer, and
     the print queue instead of clicking Print again; drivers in passing.
-11. **Phone and computer together** (planned): moving files between them by cable or LocalSend; charging a phone
-    from a computer.
-12. **Keyboard shortcuts** (planned, optional, after The keyboard): Alt+Tab, showing the desktop (Windows key+D or
-    Super), Ctrl+F, reopening a closed tab (Ctrl+Shift+T), zooming (Ctrl+plus and minus).
-13. **More with windows** (planned, optional): snapping two windows side by side, more than one desktop.
-14. **Fixing problems on a computer** (planned, the unit's review): a program not responding, a window that
-    disappeared (minimized, or behind another), a password that's "wrong" (Caps Lock), no sound, a USB drive that
-    doesn't show up, a file with no program to open it; the same habits as on a phone.
+11. **Phone and computer together** (done, `phone-and-computer-together`): the cable, and choosing File transfer on the
+    phone; the phone under Drives in Files, and copying photos from DCIM › Camera; sending files over the same Wi-Fi
+    with no internet (LocalSend is named; the pretend app is Faya Send); charging from a computer, and Charging only on
+    one you don't know.
+12. **Keyboard shortcuts** (done, optional, `keyboard-shortcuts`): Alt+Tab, showing the desktop (Windows key+D), Ctrl+F,
+    tabs (Ctrl+T, Ctrl+W, and Ctrl+Shift+T to reopen one), and page size (Ctrl and +, −, 0). On the pretend keyboard,
+    since a real browser keeps some of these for itself.
+13. **More with windows** (done, optional, `more-with-windows`): two windows side by side (dragged to an edge, or the
+    Windows key and an arrow), and more than one desktop.
+14. **Fixing problems on a computer** (done, `fixing-problems-on-a-computer`, the unit's review): a program not
+    responding, a window that disappeared, a password that's "wrong" (Caps Lock), no sound, Wi-Fi off, a USB drive that
+    doesn't show up, a file with no program to open it, and restarting a slow computer; the habits: read the message,
+    one thing at a time, restart, search for its exact words, and ask well.
 
 ### 3. Internet
 

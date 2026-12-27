@@ -371,6 +371,47 @@
 .egd-pc .egd-web-page [data-form].egd-column { flex-direction: column; align-items: flex-start; max-width: 18rem; }
 .egd-pc .egd-pc-menu.egd-pc-queue > .egd-pc-error { margin: 0 0.5rem; }
 
+/* What's on the desk (desktop-desk.js): a phone and its cable, and a USB drive */
+.egd-pc .egd-pc-mid { flex: 1; min-height: 0; display: flex; }
+.egd-pc .egd-pc-mid .egd-pc-screen { min-width: 0; }
+.egd-pc .egd-pc-desk { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; width: 10.5rem; padding: 0.5rem; overflow-y: auto; background: #e9dcc6; color: #1b1c1f; border-left: 0.35rem solid #2a2b2e; }
+.egd-pc .egd-pc-desk[hidden] { display: none; }
+.egd-pc .egd-desk-phone { width: 100%; padding: 0.7rem 0.35rem; border-radius: 1rem; background: #15171a; }
+.egd-pc .egd-desk-screen { display: flex; flex-direction: column; gap: 0.4rem; min-height: 13rem; padding: 0.5rem; border-radius: 0.4rem; background: #1f5b3a; color: #fff; font-size: 0.78rem; }
+.egd-pc .egd-desk-time { text-align: center; font-size: 1.1rem; }
+.egd-pc .egd-desk-app { font-weight: 700; }
+.egd-pc .egd-desk-note, .egd-pc .egd-desk-choice { width: 100%; padding: 0.4rem 0.5rem; border-radius: 0.5rem; background: #fff; color: #1b1c1f; overflow-wrap: anywhere; }
+.egd-pc .egd-desk-choice.egd-on { background: #c3f0d2; font-weight: 700; }
+.egd-pc .egd-desk-icon { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; align-self: center; margin-top: auto; color: #fff; }
+.egd-pc .egd-desk-icon span:first-child { padding: 0.5rem; border-radius: 0.7rem; background: #0f766e; border: 1px solid #fff; }
+.egd-pc .egd-desk-label { font-size: 0.82rem; font-weight: 600; text-align: center; }
+.egd-pc .egd-desk-btn { padding: 0.4rem 0.7rem; border-radius: 0.4rem; background: #1b1c1f; color: #fff; font-size: 0.85rem; text-align: center; }
+.egd-pc .egd-desk-usb { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.7rem; border-radius: 0.4rem; background: #0b3d91; color: #fff; font-size: 0.8rem; font-weight: 600; transform: translateX(0.9rem); }
+.egd-pc .egd-desk-usb.egd-in { transform: translateX(-0.4rem); }
+@media (max-width: 44rem) { .egd-pc .egd-pc-desk { width: 7.5rem; padding: 0.3rem; } .egd-pc .egd-desk-screen { font-size: 0.7rem; padding: 0.35rem; } }
+
+/* A program that doesn't respond, windows side by side, desktops, and Alt+Tab */
+.egd-pc .egd-pc-ice { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; background: #ffffff99; cursor: progress; }
+.egd-pc[data-dark] .egd-pc-ice { background: #00000099; }
+.egd-pc .egd-frozen .egd-pc-title { background: var(--pc-hover); }
+.egd-pc .egd-pc-win.egd-snap-left, .egd-pc .egd-pc-win.egd-snap-right { top: 0 !important; width: 50% !important; height: 100% !important; border-radius: 0; }
+.egd-pc .egd-pc-win.egd-snap-left { left: 0 !important; }
+.egd-pc .egd-pc-win.egd-snap-right { left: 50% !important; }
+.egd-pc .egd-pc-edge { position: absolute; top: 0; bottom: 0; z-index: 4000; background: #a8c7fa66; border: 3px solid #a8c7fa; border-radius: 0.5rem; }
+.egd-pc .egd-pc-edge[hidden] { display: none; }
+.egd-pc .egd-pc-edge.egd-snap-left { left: 0; width: 50%; } .egd-pc .egd-pc-edge.egd-snap-right { right: 0; width: 50%; } .egd-pc .egd-pc-edge.egd-snap-top { left: 0; right: 0; }
+.egd-pc .egd-pc-edge-left, .egd-pc .egd-pc-edge-right { position: absolute; top: 30%; width: 8px; height: 40%; pointer-events: none; }
+.egd-pc .egd-pc-edge-left { left: 0; } .egd-pc .egd-pc-edge-right { right: 0; }
+.egd-pc .egd-pc-edge-top { position: absolute; left: 40%; width: 20%; top: 0; height: 4px; pointer-events: none; }
+.egd-pc .egd-pc-desktops .egd-pc-menu-app.egd-on { background: var(--pc-select); }
+.egd-pc .egd-pc-switch { position: absolute; top: 50%; left: 50%; z-index: 350; display: flex; gap: 0.4rem; max-width: 95%; padding: 0.7rem; transform: translate(-50%, -50%); border-radius: 0.7rem; background: #15171a; color: #fff; box-shadow: 0 6px 22px #0009; }
+.egd-pc .egd-pc-switch > div { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 5rem; padding: 0.6rem; border-radius: 0.5rem; border: 3px solid transparent; font-size: 0.85rem; }
+.egd-pc .egd-pc-switch > div.egd-on { border-color: #a8c7fa; background: #33363c; }
+.egd-pc .egd-web-find .egd-find-count { min-width: 4rem; }
+.egd-pc .egd-web-find .egd-pc-input { flex: 1; min-width: 6rem; max-width: 16rem; }
+.egd-pc mark.egd-found { background: #ffe08a; color: #1b1c1f; }
+.egd-pc mark.egd-found.egd-here { background: #ffb300; outline: 2px solid #1b1c1f; }
+
 /* Faya Writer (devices/apps/desktop-writer.js): a toolbar, a white page, panels, and a word count. */
 .egd-pc .egd-writer { position: relative; display: flex; flex-direction: column; height: 100%; }
 .egd-pc .egd-w-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem; flex: none; padding: 0.25rem 0.3rem; border-bottom: 1px solid var(--pc-line); background: var(--pc-surface); }

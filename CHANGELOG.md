@@ -61,6 +61,11 @@
   not saving passwords, private windows, locking, and guest accounts), and **Printing and PDFs** (choosing the
   printer, pages, and copies, saving as PDF, and the print queue). Desktop and windows now leads to The keyboard,
   and Drives and file paths to Installing programs.
+- The rest of the Computers unit: **Phone and computer together** (a USB cable, File transfer, copying photos, sending
+  files over the same Wi-Fi, and charging from a computer you don't know), **Fixing problems on a computer** (the
+  unit's review: a program that doesn't respond, a lost window, Caps Lock, no sound, no Wi-Fi, a loose USB drive, a file
+  with no program, and restarting), and two optional lessons: **Keyboard shortcuts** (Alt+Tab, the desktop, finding
+  words, tabs, and page size) and **More with windows** (side by side, and more than one desktop).
 - A new unit, **Office programs**, with pretend office apps (decided 2026-12-26). First, three Documents lessons in
   Faya Writer, a pretend word processor: **Writing a document** (typing, paragraphs, selecting and changing text,
   Undo, saving as .odt or .docx, opening a document again), **Formatting text** (bold and italic, Title and Heading

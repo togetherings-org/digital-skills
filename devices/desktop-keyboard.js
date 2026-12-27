@@ -312,7 +312,7 @@
       var combo = (e.ctrlKey || e.metaKey) && k.length === 1;
       said(k, "real", real(e));
       if (pc.shortcut(e, true)) { e.preventDefault(); e.stopPropagation(); return; }
-      if (!at && combo && /^[acfpsvxyz]$/i.test(k)) {
+      if (!at && combo && /^[acfpsvxyz0+=\-]$/i.test(k)) {
         e.preventDefault();
         at = target();
         if (at.focus && at !== pc.screen) at.focus();
