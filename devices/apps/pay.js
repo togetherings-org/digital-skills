@@ -1,5 +1,5 @@
 /*
-  Edugame Devices: Faya Pay, a made-up mobile money app. It shows the balance and the latest payments, so a lesson
+  Edugame Devices: Faya Money, a made-up mobile money app. It shows the balance and the latest payments, so a lesson
   can teach checking money in the app itself instead of trusting a message.
   scenario.pay = { balance: "KL 412", items: [{ text, amount, time }] } (the lesson writes the amounts).
   Events: pay.open.

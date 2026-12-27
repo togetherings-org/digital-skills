@@ -1,5 +1,5 @@
 /*
-  Faya Digital Skills: the Mouse and touchpad lesson (the package whose config says practice: "pointer"), and the
+  Ember Digital Skills: the Mouse and touchpad lesson (the package whose config says practice: "pointer"), and the
   Touch screens lesson (practice: "touch"). The game itself is PointerPractice (practice/pointer-practice.js), which other games
   can use too; this page lists the levels with their best, explains each level, and keeps the scores: each level is
   a scoreboard ("pointer-click", "touch-tap" ...). Finishing the last level, All together, completes it in Kolibri.
@@ -155,7 +155,7 @@
 
   // ------------------------------------------------------------------ start, and a new language
 
-  window.DSPractice = {
+  window.EmberPractice = {
     start: function (info, which) {
       results = info.results || {};
       if (which === "touch") {

@@ -15,7 +15,7 @@
     link.tap {url, newTab}, tab.new {tab, from: "button" | "menu" | "link"}, tab.switch {tab}, tab.close {tab},
     tabs.open, menu.open, link.menu {url}, page.button {url, id, filled}.
 
-  Open it at a page with phone.open("browser", { url: "pay.faya/help" }).
+  Open it at a page with phone.open("browser", { url: "money.faya/help" }).
 */
 (function () {
   "use strict";

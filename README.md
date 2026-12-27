@@ -1,8 +1,8 @@
-# <img src="icon.svg" alt="" width="32" height="32"> Faya Digital Skills
+# <img src="icon.svg" alt="" width="32" height="32"> Ember Digital Skills
 
 Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.
 
-**[Play it](https://faya.games/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest) · [What's next](https://faya.games/plans/#digital-skills)
+**[Play it](https://faya.games/ember/)** · [Download Ember Digital Skills](https://github.com/togetherings-org/ember/releases/latest) · [What's next](https://faya.games/plans/#ember)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
@@ -72,6 +72,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
 | Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
 | Inside a computer | Hardware | Safety, the motherboard, CPU and cooler, RAM and storage, drives, the power supply, and the graphics card; putting one together |
+| Choosing a used phone or computer (optional) | Hardware | RAM and storage, whether it still gets updates, trying a phone and a laptop before paying, a phone that's locked, and prices too good to be true |
+| Looking after devices | Hardware | Batteries and heat, cleaning safely, water and falls, e-waste, and looking after your back and your eyes |
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |
 | Checking a document | Office programs | Spelling (and names it doesn't know), find and replace, and exporting a PDF to share |
@@ -96,7 +98,7 @@ Companies and services on the devices are made up (Faya ones); real websites who
 real names (Wikipedia, Wiktionary, Vikidia, Internet-in-a-Box). Words for things on the devices follow the most
 common names worldwide (Flashlight, Trash, Minimize). A device's words follow its language setting (English (US)
 says Flashlight and Trash; UK English, and phones set to West African English, often say Torch and Bin; Windows
-says Recycle Bin), so the lessons always name both: "the flashlight (or torch)", "the Trash (or Bin)". Everything else on the phone is made up: Faya brands (Faya Mobile, Faya Pay ...), our own games (Plenty Heaps, Bobo na
+says Recycle Bin), so the lessons always name both: "the flashlight (or torch)", "the Trash (or Bin)". Everything else on the phone is made up: Faya brands (Faya Mobile, Faya Money ...), our own games (Plenty Heaps, Bobo na
 Mi), West African first names, phone numbers with 555 in them, and the kola (KL), a made-up currency.
 
 ## Accessibility
@@ -130,11 +132,16 @@ game needs it.
 
 ## Languages
 
-English, Français. Every word is in `lang/<code>.json`; `edugame translate . es` adds a language to translate.
+English and French. **Do you speak French well?** The French hasn't been checked by a fluent speaker yet. Every word is in a
+spreadsheet, [docs/translations/fr.csv](docs/translations/fr.csv), beside the English. Open it in Excel, Google Sheets, or
+LibreOffice, write anything you'd change under **Suggestion**, and send it back in an
+[issue](https://github.com/togetherings-org/ember/issues).
 
-## Download Faya Digital Skills
+Every word is in `lang/<code>.json`; `edugame translate . es` adds a language to translate.
 
-Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/digital-skills/releases/latest).
+## Download Ember Digital Skills
+
+Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/ember/releases/latest).
 
 - **Kolibri**: upload it to a channel in Kolibri Studio as an HTML5 app.
 - **Moodle** and other learning systems: add it as a SCORM package.

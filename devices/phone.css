@@ -221,7 +221,7 @@
 .egd-phone .egd-tab-card-body strong, .egd-phone .egd-tab-card-body span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .egd-phone .egd-tab-card-body span { font-size: 0.8rem; color: var(--egd-muted); }
 
-/* Faya Pay and plain apps */
+/* Faya Money and plain apps */
 .egd-phone .egd-balance { display: flex; flex-direction: column; margin: 0.3rem 0.8rem; padding: 1rem; border-radius: 1rem; background: var(--egd-accent); color: var(--egd-on-accent); }
 .egd-phone .egd-balance strong { font-size: 1.6rem; }
 .egd-phone .egd-amount { font-weight: 700; }

@@ -3,7 +3,7 @@
 Pretend devices for lessons: a phone that works like most Android phones, a computer (a desktop or a laptop)
 that works like most computers, and a workbench for hardware (cables, plugs, a SIM tray, and a computer's parts). Plain JavaScript and CSS, no
 libraries, nothing loaded from other servers, so it works offline, in Kolibri's sandboxed frame, and on old
-phones. It lives in Faya Digital Skills for now, and will move to a repository of its own (`edugame-devices`) when a
+phones. It lives in Ember Digital Skills for now, and will move to a repository of its own (`edugame-devices`) when a
 second game uses it. Nothing here knows about the lessons.
 
 Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
@@ -165,7 +165,7 @@ store: {
   sponsored: [{ app: "bright-light", words: "flashlight torch" }],       // an Ad above the results, for those words
   askAbove: 20                                                          // MB: ask before using mobile data
 },
-packages: [{ id: "pay-bonus", name: "Faya Pay Bonus", icon: "wallet", size: 6 }],      // apps the store doesn't have
+packages: [{ id: "pay-bonus", name: "Faya Money Bonus", icon: "wallet", size: 6 }],      // apps the store doesn't have
 installed: ["scan", { id: "light", data: 300, permissions: { contacts: "allow" }, update: 12 }],
 sources: ["files"],                                                     // apps allowed to install unknown apps
 storage: { internal: { ..., files: { Download: { "scan.apk": { type: "apk", size: 15, app: "scan" },
@@ -248,7 +248,7 @@ Ad) and `search.also`. It understands "quotes", `-word`, and `site:host`, and su
 | `setting.change` `{key, value, from}` | `from` is `tile` (quick settings) or `settings` |
 | `message.open`, `message.send` `{text}`, `message.delete` `{thread}`, `link.tap` `{url}` | Messages |
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
-| `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
+| `settings.page` `{page}`, `pay.open` | Settings, Faya Money |
 | `wifi.connect` `{name, internet}`, and `page.open` `{offline}` (`offline`, `no-internet`, or `not-here`) | networks |
 | `dial.key` `{key}`, `call.start` `{number, name, sim, emergency}`, `call.ring`, `call.answer` `{number, by}`, `call.decline`, `call.end` `{number, talked}`, `sim.choose` `{sim}`, `contact.open` `{id}`, `contact.add` `{name, number}`, `ussd.start` `{code, sim}`, `ussd.node` `{code, id, answers}`, `ussd.reply` `{text}`, `ussd.end` `{id, invalid, cancelled}`, `mmi` `{code, kind, forwarding}`, `emergency.open`, `emergency.info`, `emergency.contact` `{id}`, `thread.call` `{thread}` | Phone, Emergency call, and calling from Messages |
 | `kb.key` `{key}`, `kb.shift` `{shift}`, `kb.page`, `kb.accent`, `kb.suggestion` `{word}`, `kb.autocorrect` `{from, to}`, `kb.undo`, `kb.cursor`, `text.input` `{text}`, `text.select`, `text.copy` `{text}`, `text.cut`, `text.paste` `{text}` | the keyboard and text boxes |
@@ -276,7 +276,7 @@ Phone `tab:<keypad|recents|contacts>`, `dial:<0-9, *, #>`, `dial-delete`, `dial-
 
 ## Apps
 
-`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), `camera` (Camera), and
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Money), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), `camera` (Camera), and
 apps that are there to find, open, switch to and close: `gallery`, `clock`, `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 
@@ -301,7 +301,7 @@ EdugameDevices.registerApp({
 The phone asks for its words through `opts.t(key, vars)`, keys starting `devices.`: `devices.phone.*`,
 `devices.nav.*`, `devices.tile.*`, `devices.app.*`, `devices.messages.*`, `devices.browser.*`, `devices.settings.*`,
 `devices.pay.*`, `devices.kb.*`, `devices.search.*`, `devices.call.*`, `devices.installer.*`, `devices.appstore.*`,
-`devices.share.*`, `devices.chat.*`. Faya Digital Skills keeps them in its `lang/*.json`.
+`devices.share.*`, `devices.chat.*`. Ember Digital Skills keeps them in its `lang/*.json`.
 
 ## Made up, on purpose
 
@@ -585,7 +585,12 @@ hand. Tapping a full place takes its thing back out, unless an adapter still has
 | --- | --- |
 | `bench.pick` `{thing}`, `bench.put` `{thing, place, type}`, `bench.miss` `{thing, place, why}`, `bench.remove` | things moved |
 | `bench.tap` `{place}` | an empty place tapped with nothing in hand ("find the ...") |
+| `bench.press` `{place}` | a button pressed that does its job once (`turn-off`) |
 | `bench.power` `{ok, missing}`, `bench.ground`, `tray.open`, `tray.close` `{sim, sd}` | buttons |
 
-`state()` is `{ selected, placed: { place: thing }, things, tray, power, grounded, message }`. Targets are
+Some places take a tool, which comes back to the bench (`dirty-screen` takes the `cloth`; `dusty-vents` and `dusty-port`
+the `brush`), after `turn-off` when the unit has it. `collection` and `trash-can` take many things.
+
+`state()` is `{ selected, placed: { place: thing }, things, tray, power, grounded, message, done: [places], sorted:
+{ thing: place } }`. Targets are
 `thing:<id>`, `place:<id>`, `screen`, and `bench-say`. `EdugameDevices.art(name)` gives any drawing as SVG markup.

@@ -2,6 +2,15 @@
 
 ## 0.7.0
 
+- **Faya Digital Skills is now Ember Digital Skills** (Compétences numériques Ember in French), with a short name of
+  its own like Lit Typing and Singe Maps. About says that Ember stands for Everyday Mobile Basics and Electronic
+  Resources. The id, the download names, and the names in the code are Ember's too, so progress saved in 0.6.0 and
+  earlier starts again.
+- **The repository is now `ember`,** so the lessons are at faya.games/ember.
+- **Edugame Kit 0.11.2** (was 0.8.1): a tidier About panel, with its credits folded. A spreadsheet for people who check the
+  French: docs/translations/fr.csv.
+- Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
+- The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 
@@ -77,6 +86,10 @@
   columns, rows, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx), **Formulas** (=,
   + - * /, SUM and AutoSum, the fill handle, and errors), and **Sorting and formatting a table** (a bold heading row,
   money and percent formats, and sorting rows together). Checking a document now leads to Spreadsheet basics.
+- Two more lessons in Hardware, on the workbench: **Looking after devices** (batteries and heat, cleaning safely, water
+  and falls, e-waste, and your back and eyes), and **Choosing a used phone or computer** (optional: RAM and storage,
+  updates, what to try before paying, a locked phone, and prices too good to be true). Inside a computer now leads to
+  Looking after devices.
 - Three new lessons in Phones: **Installing apps** (Faya Store: searching, an app's page, installing on Wi-Fi, making
   space, permissions, and uninstalling), **Sharing apps** (install files from phone to phone with Faya Send, "Install
   unknown apps", files that are changed, not whole, or harmful, LocalSend and F-Droid, and Android's new check on apps'
@@ -96,6 +109,12 @@
 - **Choosing apps**, in Software: comparing apps for the same job in Faya Store, ratings and ads, open source apps,
   permissions, and Lite versions. Open source software now leads to it.
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
+- Facts in the new lessons, checked against their sources: `*#21#` doesn't show every kind of call forwarding, so
+  Useful codes says to dial `##002#` when unsure; Calls and messages says not to call back unknown numbers; a wet
+  phone's battery comes out if it can; home computers on Windows 10 can get security updates until October 2027; some
+  phones restart with Volume down; and a newer Android in Choosing a used phone or computer.
+- Two made-up names changed: **Faya Money** (was Faya Pay, close to a real app) and **Faya Database** (was Faya Tables,
+  close to Faya Sheets).
 
 ## 0.6.0
 

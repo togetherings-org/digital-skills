@@ -1,7 +1,7 @@
 /*
-  Faya Digital Skills: pictures of kinds of phones and computers, for the Kinds of phones and Kinds of computers
+  Ember Digital Skills: pictures of kinds of phones and computers, for the Kinds of phones and Kinds of computers
   lessons (and, for any other name, Edugame Devices' drawings of connectors and parts: EdugameDevices.art). Our own drawings (MIT, like the rest), 64 by 64, with a dark outline on a light card, so they stand out
-  in both themes. DS_PICTURES.svg(name) gives the SVG's markup; what each shows is in lang/ under "pic.".
+  in both themes. EMBER_PICTURES.svg(name) gives the SVG's markup; what each shows is in lang/ under "pic.".
 */
 (function () {
   "use strict";
@@ -61,7 +61,7 @@
       '<path ' + O + ' fill="#2b2f36" d="M37 25h17l3 3v11H37z"/>' + rect(40, 27, 2, 4, 0.4, "#e3c56b") + rect(44, 27, 2, 4, 0.4, "#e3c56b") + rect(48, 27, 2, 4, 0.4, "#e3c56b")
   };
 
-  window.DS_PICTURES = {
+  window.EMBER_PICTURES = {
     names: Object.keys(P),
     svg: function (name) {
       if (P[name]) return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + P[name] + "</svg>";

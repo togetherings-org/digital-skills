@@ -97,6 +97,9 @@
   gives each cell's formula, value, and how it shows.
 - Apps say which file types they open (`formats`), and Files opens a document in the app for it.
 - Icons: w_table.
+- The workbench: tools that do a job and come back (a cloth, a brush), a button to press first (turn off and unplug),
+  places that are too hot for a phone, and sorting e-waste from trash; `bench.press`, and `done` and `sorted` in its
+  state. New drawings for them, for phones seen from the side, and for sitting well.
 - **Apps to install** on the phone (devices/apps/installer.js: `scenario.installed`, `scenario.packages`,
   `scenario.sources`): each takes storage, asks for permissions (once, and changed in Settings), and can be uninstalled.
   Touch and hold an icon for App info and Uninstall. Settings has **Apps** (each app's space and permissions, and

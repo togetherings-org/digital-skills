@@ -1,4 +1,4 @@
-# Faya Digital Skills: design
+# Ember Digital Skills: design
 
 What the course teaches, in what order, and the decisions behind it. The plan changes as lessons are made: change
 this file with them. Each lesson is marked **done** (in the game), **planned** (agreed), or **proposed** (an idea not
@@ -40,7 +40,7 @@ yet agreed).
   Bin), so lessons name both: "the flashlight (or torch)", "the Trash (or Bin)".
 - **Apps and programs**: lessons name the commonly used ones and their free and open-source alternatives (WhatsApp
   and Signal, Xender and LocalSend, Microsoft Office and LibreOffice). On computers, say "apps (or programs)".
-- **Made up**: companies and services (Faya Mobile, Faya Pay, Faya Store, FayaChat ...; never a real one, and never
+- **Made up**: companies and services (Faya Mobile, Faya Money, Faya Store, FayaChat ...; never a real one, and never
   a name close to a real brand), the kola (KL), places, phone numbers with 555, and short codes. Real websites whose
   real pages we show keep their real names (Wikipedia, Vikidia, Internet-in-a-Box). Operating systems are named as
   they are (Android, Windows, Linux ...).
@@ -90,15 +90,15 @@ says what needs a SIM card (calls, text messages, short codes).
    from the store), Android's developer verification (a few countries from September 2026, others from 2027:
    unregistered apps need a setting, a restart, and a day's wait), and open alternatives (LocalSend, F-Droid's Nearby, a
    library of apps on an Internet-in-a-Box).
-10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and
-    ending a call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a
-    microSD card, and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose
-    to ask for a call back (explained, without a local name for it); saving a contact from Recents, Message from a
-    contact, calling from Messages, and what a text costs (160 letters a message); **emergency calls**: Emergency
-    call on the locked phone, 112 (built into mobile phones, and passed on by many networks, but not everywhere: learn
-    your own country's numbers), realistic expectations (help can be far, slow, or not come; save the numbers of help
-    nearby; never test or joke), emergency contacts (Settings › Safety and emergency) shown on the locked phone, and
-    information and service numbers in general (no country's numbers).
+10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and ending a
+    call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a microSD card,
+    and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose to ask for a call
+    back (explained, without a local name for it), but never calling back an unknown number; saving a contact from
+    Recents, Message from a contact, calling from Messages, and what a text costs (160 letters a message); **emergency
+    calls**: Emergency call on the locked phone, 112 (built into mobile phones, and passed on by many networks, but not
+    everywhere: learn your own country's numbers), realistic expectations (help can be far, slow, or not come; save the
+    numbers of help nearby; never test or joke), emergency contacts (Settings › Safety and emergency) shown on the
+    locked phone, and information and service numbers in general (no country's numbers).
 11. **Chat apps** (done, `chat-apps`): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less
     than text messages); ticks, and a message that waits for the internet; voice notes and photos, and what uses the
     most data; groups (who sees what, mute, leave one you didn't ask for); forwarding, and "Forwarded many times";
@@ -111,10 +111,11 @@ says what needs a SIM card (calls, text messages, short codes).
     secret; mobile money by code (reading the name on the confirm screen, saying No to a wrong number, never telling
     anyone the PIN); on a dual-SIM phone, a code goes to the chosen SIM's carrier.
 13. **Useful codes** (done, `useful-codes`): codes that are the same on every GSM phone and network (`*#06#` for the
-    IMEI, two on a dual-SIM phone; `*#21#`, `##002#`, and `**21*number#` for call forwarding); finding your own
-    number (About phone often says Unknown, then the carrier's code); never dialling a code someone sends you, and
-    what to do if you did; short numbers that send texts (subscriptions that cost airtime; STOP often ends them, or
-    ask the carrier). To add, maybe: the SIM PIN and PUK (three wrong tries lock the SIM).
+    IMEI, two on a dual-SIM phone; `*#21#`, `##002#`, and `**21*number#` for call forwarding; `*#21#` misses calls
+    forwarded only when busy or unanswered, so `##002#` is the safe one); finding your own number (About phone often
+    says Unknown, then the carrier's code); never dialling a code someone sends you, and what to do if you did; short
+    numbers that send texts (subscriptions that cost airtime; STOP often ends them, or ask the carrier). To add, maybe:
+    the SIM PIN and PUK (three wrong tries lock the SIM).
 14. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
     (the camera, or the flashlight (or torch), in Settings › Gestures), sliding a finger along the space bar to move the
     cursor while typing, and gesture navigation (explained: the pretend phone keeps its three buttons, since a real back
@@ -287,8 +288,16 @@ drawings, no makers' names. Each lesson starts with what keeps you and the devic
    motherboard, the CPU and cooler (in that order), RAM compared with storage, drives (HDD, SATA SSD, NVMe) and their
    speeds, the power supply and its cables, the graphics card (built-in graphics are enough for most), and laptops
    and phones (soldered RAM and storage, one chip). Putting a desktop together is the check.
-5. **Choosing a used phone or computer** (proposed, optional): what its numbers mean.
-6. **Looking after devices** (planned): battery care, heat, cleaning, e-waste; posture and eye strain.
+5. **Choosing a used phone or computer** (done, optional, `choosing-a-used-phone-or-computer`): RAM and storage in an
+   advert (with a guide for 2026: change it as the years go by), and looking in Settings, not at the sticker; whether it
+   still gets updates (Windows 10's normal updates stopped in October 2025, and the security updates people can sign up
+   for stop in October 2027; Linux on older computers; an SSD for a slow one); trying a phone (your own charger and SIM
+   card, a swollen back, `*#06#`, and never one locked to the last owner's account) and a laptop (power, USB ports,
+   sound, keys, the battery) before paying; and prices too good to be true. Prices are made up, in kola.
+6. **Looking after devices** (done, `looking-after-devices`): heat, the battery's worst enemy, and charging habits;
+   cleaning (off and unplugged, a soft cloth and a dry brush, never spray or metal); water (off, battery out if it comes
+   out, no charging, no rice) and falls; e-waste (mend or give first; a repair shop where there's no collection; erase
+   it before it goes); posture, eyes, and ears.
 
 ### 7. Office programs (planned)
 
