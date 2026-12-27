@@ -23,6 +23,10 @@ Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 <script src="devices/apps/browser.js"></script>
 <script src="devices/apps/settings.js"></script>
 <script src="devices/apps/pay.js"></script>
+<script src="devices/apps/installer.js"></script>  <!-- installed apps, permissions, and install files: with store.js or share.js -->
+<script src="devices/apps/store.js"></script>      <!-- Faya Store -->
+<script src="devices/apps/share.js"></script>      <!-- Faya Send -->
+<script src="devices/apps/chat.js"></script>       <!-- FayaChat -->
 ```
 
 ```js
@@ -141,6 +145,69 @@ The lock screen has **Emergency call**: the Phone app's emergency dialer over th
 Safety and emergency, where emergency contacts are added, and About phone shows each SIM's number. In Messages, a
 thread with a `number`, or a contact's name, has a Call button.
 
+### Installed apps, Faya Store, and Faya Send
+
+`devices/apps/installer.js` keeps the apps that can be installed and uninstalled, `devices/apps/store.js` is the store,
+and `devices/apps/share.js` sends and receives apps between phones. A lesson makes up the apps (or one list for several
+lessons), in the learner's language:
+
+```js
+store: {
+  apps: [{ id: "scan", name: "Faya Scan", icon: "scan", color: "#00695c", size: 15,           // MB
+           maker: "Faya Apps", about: "Scan QR codes.", words: "qr code reader",               // words: search finds them too
+           rating: 4.5, ratings: 5100, downloads: 500000, reviews: [{ name: "Awa", stars: 5, text: "Quick." }],
+           ads: "An advert's words", buys: true, openSource: true, price: "KL 20", hidden: true,   // all optional
+           permissions: ["camera"],              // camera, microphone, location, contacts, sms, phone, files, notifications
+           asks: ["camera"],                     // asked as it first opens
+           page: { text: "Point the camera at a code.",                                        // what it opens to
+                   actions: [{ id: "scan", label: "Scan a code", needs: "camera", yes: "Looking ...", no: "No camera." }] } }],
+  sponsored: [{ app: "bright-light", words: "flashlight torch" }],       // an Ad above the results, for those words
+  askAbove: 20                                                          // MB: ask before using mobile data
+},
+packages: [{ id: "pay-bonus", name: "Faya Pay Bonus", icon: "wallet", size: 6 }],      // apps the store doesn't have
+installed: ["scan", { id: "light", data: 300, permissions: { contacts: "allow" }, update: 12 }],
+sources: ["files"],                                                     // apps allowed to install unknown apps
+storage: { internal: { ..., files: { Download: { "scan.apk": { type: "apk", size: 15, app: "scan" },
+             "half.apk": { type: "apk", size: 7, app: "scan", broken: true },          // not whole: it won't install
+             "bonus.apk": { type: "apk", size: 6, app: "pay-bonus", harmful: "It reads your messages." } } } } },
+share: { phones: [{ id: "ama", name: "Ama's phone" }], files: ["internal/Download/Song.mp3"],
+         incoming: { from: "ama", name: "scan.apk", file: { type: "apk", size: 15, app: "scan" } } },
+home: ["store", "share", "files", "settings", "scan"]                  // Faya Send and FayaChat are only where home or dock has them
+```
+
+- An app listed in `store.apps` or `packages` is on the phone **only once it's installed**, even one of the devices' own
+  (`plenty-heaps`). Any other id opens to its `page`. Installing puts its icon on the home screen.
+- **Installing from the store** can be stopped: no internet, not enough space (`size` and `data` count in the
+  storage), or a question before a big download on mobile data. A download takes about a second, and can be canceled.
+- **An install file** (from Files, Faya Send, or a FayaChat message's `file`) first needs its app to be allowed
+  (Settings › Apps › Install unknown apps; the phone comes back to it by itself), then asks. For look-alikes (Fake apps),
+  make a second app with nearly the same `name` and `icon`, and another `maker`, `downloads`, and `reviews`.
+- **Permissions** are `ask`, `allow`, or `deny`; "Only this time" stays `ask`. Settings › Apps shows and changes them.
+- `state().installed` is `{ id: { from, space, permissions, update } }`; `state().dialogKind` names the open question
+  (the list is in installer.js), so a hint can answer it: `dialog:cancel`, `ok`, `anyway`, `free`, `settings`,
+  `install`, `open`, `uninstall`, `allow`, `once`, or `deny`.
+
+| Event | Details |
+| --- | --- |
+| `store.search` `{words, found}`, `store.open` `{id}`, `store.mine` | Faya Store |
+| `install.start` `{app, size, wifi}`, `install.stopped` `{app, why}`, `install.cancel`, `app.install` `{app, from}`, `app.update`, `app.uninstall` `{app, from, size}` | `why`: `no-space` or `offline`; `from`: `store`, `files`, `share`, `chat` (uninstalling: `icon`, `store`, `settings`) |
+| `package.open` `{app, source}`, `package.stopped` `{app, why}`, `package.cancel`, `source.allow` `{source, value}` | install files; `why`: `source`, `broken`, `harmful`, or `no-space` |
+| `permission.ask` `{app, permission}`, `permission.set` `{app, permission, value, from}`, `app.do` `{app, action, ok}`, `icon.menu` `{app}` | an app's questions and buttons |
+| `share.open` `{view}`, `share.accept` `{name, path, from}`, `share.refuse`, `share.send` `{to, id, path}`, `file.add` `{path, size}` | Faya Send |
+
+Targets: `store-search`, `store-go`, `store-app:<id>`, `store-tab:<home|mine>`, `store-state` (always on an app's page),
+`store-install`, `store-cancel`, `store-open`, `store-update`, `store-uninstall`; `icon:info`, `icon:uninstall`; in
+Settings `settings-app:<id>`, `app-open`, `app-uninstall`, `perm:<permission>`, `unknown-apps`, `source:<app>`;
+`do:<action>` in an app; `share-send`, `share-receive`, `share-accept`, `share-refuse`, `share-install:<n>`,
+`share-pick:<app or file>`, `share-phone:<id>`.
+
+### FayaChat
+
+`devices/apps/chat.js` is a chat app like the ones most people use: chats, groups, ticks, voice notes (hold the
+microphone, or tap it and then Send), photos, forwarding (touch and hold a message, or Enter on it), muting, leaving,
+and blocking. A message sent without the internet waits, and goes once the phone is connected. Its scenario
+(`chat: { chats, contacts, photos }`), events, state, and targets are at the top of the file.
+
 ### Faya Search
 
 `EdugameDevices.search` is a made-up search engine at `search.faya`, for both browsers: words typed in the address
@@ -187,8 +254,8 @@ Phone `tab:<keypad|recents|contacts>`, `dial:<0-9, *, #>`, `dial-delete`, `dial-
 
 ## Apps
 
-`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), and apps that are there to find, open, switch to and close:
-`camera`, `gallery`, `clock`, `store` (Faya Store), `plenty-heaps`, `bobo-na-mi`. Another game can add its
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), and
+apps that are there to find, open, switch to and close: `camera`, `gallery`, `clock`, `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 
 ```js
@@ -196,7 +263,8 @@ EdugameDevices.registerApp({
   id: "calculator", name: "devices.app.calculator", icon: "calculator", color: "#3949ab",
   open: function (ctx, args) {
     // ctx: t, h (makes elements), icon, data (scenario.calculator), settings(), set(key, value),
-    //      emit(type, details), render(), open(app, args), dialog(text, buttons), say(text), scenario, storage
+    //      emit(type, details), render(), open(app, args), dialog(text, buttons, more), say(text), scenario, storage,
+    //      installer, online()
     var el = ctx.h("div", { "class": "egd-app" }, [ ... ]);
     return { el: el, back: function () { return false; }, show: function (args) {}, redraw: function () {},
              state: function () { return {}; } };
@@ -210,7 +278,8 @@ EdugameDevices.registerApp({
 
 The phone asks for its words through `opts.t(key, vars)`, keys starting `devices.`: `devices.phone.*`,
 `devices.nav.*`, `devices.tile.*`, `devices.app.*`, `devices.messages.*`, `devices.browser.*`, `devices.settings.*`,
-`devices.pay.*`, `devices.kb.*`, `devices.search.*`, `devices.call.*`. Faya Digital Skills keeps them in its `lang/*.json`.
+`devices.pay.*`, `devices.kb.*`, `devices.search.*`, `devices.call.*`, `devices.installer.*`, `devices.appstore.*`,
+`devices.share.*`, `devices.chat.*`. Faya Digital Skills keeps them in its `lang/*.json`.
 
 ## Made up, on purpose
 

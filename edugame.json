@@ -47,7 +47,10 @@
         "phone-settings": "lesson.phone-settings",
         "files-on-a-phone": "lesson.files-on-a-phone",
         "storage-and-sd-cards": "lesson.storage-and-sd-cards",
+        "installing-apps": "lesson.installing-apps",
+        "sharing-apps": "lesson.sharing-apps",
         "calls-and-messages": "lesson.calls-and-messages",
+        "chat-apps": "lesson.chat-apps",
         "short-codes": "lesson.short-codes",
         "useful-codes": "lesson.useful-codes",
         "kinds-of-computers": "lesson.kinds-of-computers",
@@ -206,11 +209,53 @@
       ]
     },
     {
+      "id": "installing-apps",
+      "title": "lesson.installing-apps",
+      "description": "lesson.installing-apps.about",
+      "config": {
+        "lesson": "installing-apps",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "sharing-apps",
+      "title": "lesson.sharing-apps",
+      "description": "lesson.sharing-apps.about",
+      "config": {
+        "lesson": "sharing-apps",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "calls-and-messages",
       "title": "lesson.calls-and-messages",
       "description": "lesson.calls-and-messages.about",
       "config": {
         "lesson": "calls-and-messages",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "chat-apps",
+      "title": "lesson.chat-apps",
+      "description": "lesson.chat-apps.about",
+      "config": {
+        "lesson": "chat-apps",
         "menu": {
           "group": "phones"
         }

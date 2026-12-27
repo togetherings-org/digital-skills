@@ -77,6 +77,12 @@
   columns, rows, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx), **Formulas** (=,
   + - * /, SUM and AutoSum, the fill handle, and errors), and **Sorting and formatting a table** (a bold heading row,
   money and percent formats, and sorting rows together). Checking a document now leads to Spreadsheet basics.
+- Three new lessons in Phones: **Installing apps** (Faya Store: searching, an app's page, installing on Wi-Fi, making
+  space, permissions, and uninstalling), **Sharing apps** (install files from phone to phone with Faya Send, "Install
+  unknown apps", files that are changed, not whole, or harmful, LocalSend and F-Droid, and Android's new check on apps'
+  makers), and **Chat apps** (FayaChat: why it costs less than text messages, ticks, voice notes, photos, groups,
+  forwarding, and blocking and reporting strangers). Storage and SD cards now leads to Installing apps, and Calls and
+  messages to Chat apps.
 
 ## 0.6.0
 
