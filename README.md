@@ -1,8 +1,8 @@
-# <img src="icon.svg" alt="" width="32" height="32"> Faya Digital Skills
+# <img src="icon.svg" alt="" width="32" height="32"> Ember Digital Skills
 
 Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.
 
-**[Play it](https://faya.games/digital-skills/)** · [Download Faya Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest) · [What's next](https://faya.games/plans/#digital-skills)
+**[Play it](https://faya.games/digital-skills/)** · [Download Ember Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest) · [What's next](https://faya.games/plans/#digital-skills)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
@@ -97,7 +97,7 @@ Companies and services on the devices are made up (Faya ones); real websites who
 real names (Wikipedia, Wiktionary, Vikidia, Internet-in-a-Box). Words for things on the devices follow the most
 common names worldwide (Flashlight, Trash, Minimize). A device's words follow its language setting (English (US)
 says Flashlight and Trash; UK English, and phones set to West African English, often say Torch and Bin; Windows
-says Recycle Bin), so the lessons always name both: "the flashlight (or torch)", "the Trash (or Bin)". Everything else on the phone is made up: Faya brands (Faya Mobile, Faya Pay ...), our own games (Plenty Heaps, Bobo na
+says Recycle Bin), so the lessons always name both: "the flashlight (or torch)", "the Trash (or Bin)". Everything else on the phone is made up: Faya brands (Faya Mobile, Faya Money ...), our own games (Plenty Heaps, Bobo na
 Mi), West African first names, phone numbers with 555 in them, and the kola (KL), a made-up currency.
 
 ## Accessibility
@@ -133,7 +133,7 @@ game needs it.
 
 English, Français. Every word is in `lang/<code>.json`; `edugame translate . es` adds a language to translate.
 
-## Download Faya Digital Skills
+## Download Ember Digital Skills
 
 Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/digital-skills/releases/latest).
 

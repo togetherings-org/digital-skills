@@ -1,4 +1,4 @@
-# Real web pages for Faya Digital Skills, in English: one address per line.
+# Real web pages for Ember Digital Skills, in English: one address per line.
 # The "Update web pages" workflow (Actions tab on GitHub) fetches each one, tidies it for the pretend browser
 # (no edit links, navigation boxes, or scripts), and saves it in web/en/. Lines starting with # are notes.
 # Only add pages whose licence lets us share them (Wikipedia, Wiktionary: CC BY-SA). Don't rewrite their words.

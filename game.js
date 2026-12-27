@@ -1,5 +1,5 @@
 /*
-  Faya Digital Skills: runs one lesson (each lesson is a package: EduGame.config.package.config.lesson names it).
+  Ember Digital Skills: runs one lesson (each lesson is a package: EduGame.config.package.config.lesson names it).
   Learn: short pages, each with its own tasks to try right there, on a phone or a computer beside it, with
   "Show me" (not scored). Then the Check: scored; 80% passes. A task is right when it's done without "Show me",
   without skipping, and without a mistake the task watches for (like tapping a scam link). The phone and the computer

@@ -2,6 +2,11 @@
 
 ## 0.7.0
 
+- **Faya Digital Skills is now Ember Digital Skills** (Compétences numériques Ember in French), with a short name of
+  its own like Lit Typing and Singe Maps. About says that Ember stands for Everyday Mobile Basics and Electronic
+  Resources. Its id, progress, scoreboards, and download names stay the same.
+- Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
+- The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 
@@ -98,6 +103,12 @@
   disguised as photos, Open with, and default apps), and **Updates** (why, over Wi-Fi or a metered connection,
   restarting, devices that no longer get them, drivers, and false warnings).
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
+- Facts in the new lessons, checked against their sources: `*#21#` doesn't show every kind of call forwarding, so
+  Useful codes says to dial `##002#` when unsure; Calls and messages says not to call back unknown numbers; a wet
+  phone's battery comes out if it can; home computers on Windows 10 can get security updates until October 2027; some
+  phones restart with Volume down; and a newer Android in Choosing a used phone or computer.
+- Two made-up names changed: **Faya Money** (was Faya Pay, close to a real app) and **Faya Database** (was Faya Tables,
+  close to Faya Sheets).
 
 ## 0.6.0
 

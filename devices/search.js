@@ -8,7 +8,7 @@
     EdugameDevices.search.handles(url)   true for Faya Search's own pages
     EdugameDevices.search.page(url, { index, extra, t })   Promise of the page's HTML
 
-  index is Promise of [{ url, title, description, text }] (a game makes it: Faya Digital Skills' tools/web-pages/
+  index is Promise of [{ url, title, description, text }] (a game makes it: Ember Digital Skills' tools/web-pages/
   search_index.py). extra is the scenario's: { ads: [{ title, url, description, words: [...] }], also: [the same,
   as ordinary results, for look-alike sites] }: they show when a word of theirs is searched for.
 
