@@ -17,6 +17,7 @@ we'd like to fix it.
 ## What Faya Digital Skills does
 
 - **Keyboard:** buttons and lists work with the keyboard (the arrow keys, Tab, and Enter), the keys are in How to play, and a real keyboard types in the pretend phone and computer.
+- **Keys that a device doesn't have:** computer lessons that need the keyboard draw one under the pretend screen. Its keys can be clicked or tapped, and Ctrl, Shift, and Alt stay down until the next key, so every shortcut can be done with one finger.
 - **Screen readers:** right and wrong answers and what changes are read out (`EduGame.say`), and buttons that show only a symbol have names.
 - **Text size:** text is sized in `rem`.
 - **Motion:** movement stops when the device asks for less motion.
@@ -27,6 +28,7 @@ we'd like to fix it.
 ## Known gaps
 
 - **Mouse and touch lessons:** "Mouse and touchpad" and "Touch screens" teach the mouse and fingers themselves, so they can't be done with a keyboard.
+- **The pretend computer's keyboard on a phone:** its keys are there, but small. Those lessons are best on a computer or a tablet.
 
 ## Not checked yet
 

@@ -59,6 +59,21 @@
 - Messages: a Call button on a thread with a number or a contact's name, and `open("messages", { contact })`.
 - The keyboard has a number pad, for a text box with `numeric: true`. Apps can hide the keyboard (`ctx.hideKeyboard`).
 - Icons: call_end, call_in, call_out, call_missed, dialpad, person, person_add, sim, emergency, mic_off, forward.
+- The computer's **keyboard** (devices/desktop-keyboard.js, `scenario.keyboard`): drawn under the screen (QWERTY, or
+  AZERTY in French), to click, for keys a web page never gets and for touch screens; the learner's own works too. Text
+  boxes get Undo and Redo, a clipboard shared by the whole computer, and a right-click menu; Caps Lock is the pretend
+  computer's own (`scenario.caps`). Print Screen saves a screenshot in Pictures.
+- Locking, signing out, other accounts, guests, restarting, and shutting down (devices/desktop-session.js,
+  `scenario.power`, `users`, `locked`).
+- **Programs** (devices/apps/desktop-programs.js): Faya Store on the computer (`scenario.store`), installer files
+  (type `setup`), an installer with unwanted extras, the admin prompt (`scenario.ask`), icons on the desktop, and
+  Settings' Installed programs, to uninstall (`scenario.installed`).
+- **Printing** (devices/apps/desktop-print.js, `scenario.printers`, `jobs`): the print window, Save as PDF, the print
+  queue on the taskbar, and printers with a problem; a PDF reader (files of type `pdf`).
+- The computer's browser: a menu, private windows, and made-up websites with accounts (`scenario.browser.sites`),
+  with an offer to save the password.
+- Messages at the bottom right of the computer (`ctx.toast`), and dialogs with a name, lines, a warning, or a body.
+- Icons: keyboard, power, sign_out, shield, printer, pdf, setup, brush, calc_sheet, coupon, rocket, private.
 
 ## 0.5.0
 

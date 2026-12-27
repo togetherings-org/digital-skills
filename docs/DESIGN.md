@@ -124,8 +124,11 @@ says what needs a SIM card (calls, text messages, short codes).
 3. **Desktop and windows** (done, `desktop-and-windows`): the desktop, the app menu, the taskbar, windows (minimize,
    maximize, restore, move, resize, close), the mouse's buttons, the desktop's right-click menu. To add: shutting
    down and restarting.
-4. **The keyboard** (planned): special keys, and the shortcuts everyone uses: copy, cut, paste, Undo, select all,
-   screenshots (Print Screen). Touch typing is Lit Typing.
+4. **The keyboard** (done, `the-keyboard`): the pretend computer has a keyboard under its screen (QWERTY, AZERTY in
+   French), to click or to copy on your own: some keys never reach a web page, and many laptops and Chromebooks leave
+   some out. Enter, Backspace, Esc, Shift and Caps Lock, arrows, Home, End, and Delete; the shortcuts everyone uses:
+   select all, copy, cut, paste, Undo, save; screenshots (Print Screen, and other systems' ways). Touch typing is Lit
+   Typing.
 5. **Computer settings** (done, `computer-settings`): Display (brightness, text and app size, night light, dark
    mode), Sound (the taskbar's sound button, volume, mute, what to check when there's no sound), Power (screen off,
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
@@ -136,11 +139,16 @@ says what needs a SIM card (calls, text messages, short codes).
    letters, C:), paths (`/home/aminata/Documents` on Faya OS, `C:\Users\...` on Windows; typing one in Files),
    copying to and from a USB drive (dragging to another drive copies), ejecting it safely, and programs on someone
    else's drive.
-8. **Installing programs** (planned): stores, installer files, the admin prompt, unwanted extras, uninstalling.
-9. **Shared computers** (planned): on one shared account (the usual set-up), sign out of websites and the server's
-   programs when done, don't let the browser save passwords, close what's yours, private windows; locking the
-   screen; separate and guest accounts where a computer has them.
-10. **Printing and PDFs** (planned): printing from any program, choosing the printer and copies, print to PDF.
+8. **Installing programs** (done, `installing-programs`): the store (Faya Store), installer files from the maker's own
+   website, never cracked programs, the admin prompt (did I start this, and who made it?), unwanted extras (Custom,
+   not Quick), and uninstalling (deleting the icon isn't enough). The programs and the extras are made up.
+9. **Shared computers** (done, `shared-computers`): on one shared account (the usual set-up), take your files with you
+   and empty the Trash, sign out of websites and the server's programs (closing the window isn't enough), don't let
+   the browser save passwords, private windows and what they don't hide; where people have their own accounts,
+   locking the screen, signing out, and Guest. The websites are made up (Faya Mail, Faya Class).
+10. **Printing and PDFs** (done, `printing-and-pdfs`): Ctrl+P in any program, the preview, choosing the printer, pages,
+    copies, black and white, and both sides; Save as PDF, and why; when nothing comes out: look at the printer, and
+    the print queue instead of clicking Print again; drivers in passing.
 11. **Phone and computer together** (planned): moving files between them by cable or LocalSend; charging a phone
     from a computer.
 12. **Keyboard shortcuts** (planned, optional, after The keyboard): Alt+Tab, showing the desktop (Windows key+D or

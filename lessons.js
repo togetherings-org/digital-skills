@@ -419,7 +419,7 @@
   }
 
   var COMPUTER_FIRST_STEPS = {
-    id: "desktop-and-windows", group: "computers", device: "desktop", next: "computer-settings",
+    id: "desktop-and-windows", group: "computers", device: "desktop", next: "the-keyboard",
     steps: [
       { learn: "cf.learn_1", scenario: computer, tasks: [
         { say: "cf.try_select", done: function (e) { return e.type === "icon.select" && e.app === "notes"; }, hint: function () { return "icon:notes"; } }] },
@@ -627,7 +627,7 @@
   function shopPath() { return "/home/aminata/" + w("devices.files.documents") + "/" + w("ff.shop"); }
 
   var DRIVES_AND_PATHS = {
-    id: "drives-and-file-paths", group: "computers", device: "desktop", next: "using-a-browser",
+    id: "drives-and-file-paths", group: "computers", device: "desktop", next: "installing-programs",
     steps: [
       { learn: "dp.learn_1", scenario: withUsb, tasks: [
         { say: "dp.try_usb", done: openUsb.done, hint: openUsb.hint },
@@ -656,6 +656,334 @@
         hint: function (s) { return dragTo(w("ff.f_beach"), "Pictures", "place:usb")(s); } },
       { say: "dp.check_eject", done: ejectUsb.done, hint: ejectUsb.hint },
       options("dp.check_program", "dp.a_", ["run_it", "leave_it"], "leave_it", "dp.why_program")
+    ]
+  };
+
+  // ------------------------------------------------------------------ The keyboard
+  // The pretend computer's own keyboard (scenario.keyboard): the learner clicks its keys, or uses theirs.
+
+  var MOD_KEYS = { Control: "ctrl", Shift: "shift", Alt: "alt", Meta: "meta", AltGraph: "altgr" };
+  /** A hint for keys pressed together, on the keyboard under the screen: keys("Control", "c"). */
+  function keys() {
+    var ks = Array.prototype.slice.call(arguments), last = ks.pop();
+    return function (s) {
+      if (!s.keys.shown) return "kb-button";
+      for (var m in MOD_KEYS) if (s.keys[MOD_KEYS[m]] !== (ks.indexOf(m) >= 0)) return "key:" + m;
+      return "key:" + last;
+    };
+  }
+  function character(ch) {
+    var k = window.EdugameDevices.keyFor(ch, w("devices.key.layout"));
+    return k.shift ? keys("Shift", k.key) : keys(k.key);
+  }
+  // Notes open on a note, with the keyboard. before: the words it had until a moment ago (Undo brings them back).
+  function noteOf(text, before, extra) {
+    return function (t) {
+      var s = computer(t, { keyboard: true }), name = t("tk.f_note");
+      s.files.Documents[name] = { type: "text", text: t(text) };
+      if (before === "") s.files.Documents[name].text = "";
+      s.open = [{ app: "notes", args: { path: "Documents/" + name, caret: s.files.Documents[name].text.length } }];
+      if (before !== undefined) s.open[0].args.before = before === "" ? t(text) : t(before);
+      Object.keys(extra || {}).forEach(function (k) { s[k] = extra[k]; });
+      return s;
+    };
+  }
+  function inNotes(then) {
+    return function (s) {
+      var n = win(s, "notes");
+      if (s.dialog) return "dialog:cancel";
+      if (s.menu) return "menu-button";
+      if (!n) return "menu-button";
+      if (n.min || s.focus !== "notes") return "task:notes";
+      return then(s, s.apps.notes);
+    };
+  }
+  function noteSays(key) { return function (e) { return e.type === "text.change" && e.text.trim() === w(key); }; }
+  // The cursor to the end (or the start), then the key that takes the extra letter away.
+  var cutEnd = inNotes(function (s, n) { return n.to < n.length ? keys("Control", "End")(s) : keys("Backspace")(s); });
+  var cutStart = inNotes(function (s, n) { return n.from > 0 || n.to > 0 ? keys("Home")(s) : keys("Delete")(s); });
+  function atEnd(ch) { return inNotes(function (s, n) { return n.to < n.length ? keys("Control", "End")(s) : character(ch)(s); }); }
+  var capsOff = { done: function (e) { return e.type === "key.caps" && !e.on; }, hint: function (s) { return keys("CapsLock")(s); } };
+  var copyAll = inNotes(function (s, n) {
+    if (s.keys.clipboard !== w("tk.t_list")) return n.to - n.from < n.length ? keys("Control", "a")(s) : keys("Control", "c")(s);
+    return n.path ? "notes-new" : keys("Control", "v")(s);
+  });
+  var pasted = function (e, s) { return e.type === "text.paste" && !s.apps.notes.path && s.apps.notes.text.trim() === w("tk.t_list"); };
+  var undone = { done: function (e) { return e.type === "text.undo" && e.text === w("tk.t_list"); }, hint: inNotes(function (s) { return keys("Control", "z")(s); }) };
+  var shotTaken = { done: function (e) { return e.type === "screenshot"; }, hint: function (s) { return keys("PrintScreen")(s); } };
+
+  var THE_KEYBOARD = {
+    id: "the-keyboard", group: "computers", device: "desktop", next: "computer-settings",
+    steps: [
+      { learn: "tk.learn_1", scenario: noteOf("tk.t_extra"), tasks: [
+        { say: "tk.try_backspace", done: noteSays("tk.t_fixed"), hint: cutEnd },
+        { say: "tk.try_enter", done: function (e) { return e.type === "text.change" && e.text.indexOf("\n") > 0; }, hint: inNotes(function (s) { return keys("Enter")(s); }) },
+        { say: "tk.try_esc", done: function (e, s) { return e.type === "key.press" && e.key === "Escape" && s.menu; },
+          hint: function (s) { return s.menu ? keys("Escape")(s) : "menu-button"; } }] },
+      { learn: "tk.learn_2", scenario: noteOf("tk.t_ask"), tasks: [
+        { say: "tk.try_question", done: function (e) { return e.type === "text.change" && /\?\s*$/.test(e.text); }, hint: atEnd("?") },
+        { say: "tk.try_caps", scenario: noteOf("tk.t_ask", undefined, { caps: true }), done: capsOff.done, hint: capsOff.hint }] },
+      { learn: "tk.learn_3", scenario: noteOf("tk.t_start"), tasks: [
+        { say: "tk.try_home", done: function (e) { return e.type === "key.press" && e.key === "Home"; }, hint: inNotes(function (s) { return keys("Home")(s); }) },
+        { say: "tk.try_delete", done: noteSays("tk.t_start_ok"), hint: cutStart }] },
+      { learn: "tk.learn_4", scenario: noteOf("tk.t_list"), tasks: [
+        { say: "tk.try_select", done: function (e) { return e.type === "text.select" && e.all; }, hint: inNotes(function (s) { return keys("Control", "a")(s); }) },
+        { say: "tk.try_copy", done: function (e) { return e.type === "text.copy" && e.text === w("tk.t_list"); }, hint: copyAll },
+        { say: "tk.try_paste", done: pasted, hint: copyAll }] },
+      { learn: "tk.learn_5", scenario: noteOf("tk.t_list", ""), tasks: [
+        task("tk.try_undo", undone),
+        { say: "tk.try_save", done: function (e) { return e.type === "note.save"; }, hint: inNotes(function (s) { return keys("Control", "s")(s); }) }] },
+      { learn: "tk.learn_6", scenario: noteOf("tk.t_list"), tasks: [
+        task("tk.try_shot", shotTaken),
+        { say: "tk.try_see", done: function (e) { return e.type === "app.open" && e.app === "photos"; },
+          hint: function (s) {
+            if (s.toast === "screenshot") return "toast:open";
+            var folder = "Pictures/" + w("devices.pc.screenshots");
+            return goPc(folder, function () { return { target: "item:" + w("devices.pc.screenshot_name", { n: 1 }), action: "double" }; })(s);
+          } }] }
+    ],
+    check: [
+      { say: "tk.check_backspace", scenario: noteOf("tk.t_party"), done: noteSays("tk.t_party_ok"), hint: cutEnd },
+      { say: "tk.check_plus", scenario: noteOf("tk.t_grade"), done: noteSays("tk.t_grade_ok"), hint: atEnd("+") },
+      { say: "tk.check_caps", scenario: noteOf("tk.t_ask", undefined, { caps: true }), done: capsOff.done, hint: capsOff.hint },
+      { say: "tk.check_start", scenario: noteOf("tk.t_start"), done: noteSays("tk.t_start_ok"), hint: cutStart },
+      options("tk.check_move", "tk.a_", ["copy", "cut", "undo"], "cut", "tk.why_cut"),
+      { say: "tk.check_copy", scenario: noteOf("tk.t_list"), done: pasted, hint: copyAll },
+      { say: "tk.check_undo", scenario: noteOf("tk.t_list", ""), done: undone.done, hint: undone.hint },
+      { say: "tk.check_save", scenario: noteOf("tk.t_fixed", "tk.t_extra"), done: function (e) { return e.type === "key.press" && e.ctrl && String(e.key).toLowerCase() === "s"; },
+        fail: function (e) { return e.type === "note.save" ? "tk.why_save" : null; }, hint: inNotes(function (s) { return keys("Control", "s")(s); }) },
+      { say: "tk.check_shot", scenario: noteOf("tk.t_list"), done: shotTaken.done, hint: shotTaken.hint }
+    ]
+  };
+
+  // ------------------------------------------------------------------ Installing programs
+
+  function programsPc(extra, at) {
+    return function (t) {
+      var s = computer(t, { icons: ["files", "notes", "settings", "bin"], store: { programs: ["draw", "tables"] }, installed: [] });
+      s.files.Downloads[t("ip.f_video")] = { type: "setup", program: "video", maker: "Faya Apps", extras: at === "clean" ? [] : ["coupons", "boost"] };
+      s.files.Downloads[t("ip.f_tables")] = { type: "setup", program: "tables", maker: "Faya Apps", extras: ["coupons", "boost"] };
+      if (at) s.open = at === "notes" ? [{ app: "notes", args: { path: "Documents/" + t("ff.f_notes") } }] : [{ app: "files", args: { place: "Downloads" } }];
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return s;
+    };
+  }
+  function fromStore(id) {
+    return { done: function (e) { return e.type === "program.install" && e.id === id && e.from === "store"; },
+             hint: function (s) {
+               if (s.dialog) return "admin:no";
+               if (win(s, "store") && s.focus === "store") return "store-install:" + id;
+               return s.menu ? "menu-app:store" : "menu-button";
+             } };
+  }
+  function setupHint(file, then) {
+    return function (s) {
+      if (s.dialogName === "admin") return "admin:yes";
+      var x = s.apps.installer;
+      if (!x || s.focus !== "installer") return x ? "task:installer" : goPc("Downloads", function () { return { target: "item:" + w(file), action: "double" }; })(s);
+      return then ? then(x) : null;
+    };
+  }
+  function cleanInstall(id, file) {
+    return { done: function (e) { return e.type === "program.install" && e.id === id && !e.extras.length; },
+             fail: function (e) { return e.type === "program.install" && e.extras.length ? "ip.why_extras" : null; },
+             hint: setupHint(file, function (x) {
+               if (x.step === 0) return "setup-next";
+               if (x.step === 2) return "setup-finish";
+               if (!x.custom) return "setup-custom";
+               return x.extras.length ? "setup-extra:" + x.extras[0] : "setup-install";
+             }) };
+  }
+  function sayNo(say, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "admin.no"; },
+             fail: function (e) { return e.type === "admin.yes" ? "ip.why_surprise" : null; }, hint: function () { return "admin:no"; } };
+  }
+  function takeOff(id) {
+    return { done: function (e) { return e.type === "program.uninstall" && e.id === id; },
+             hint: function (s) {
+               if (s.dialogName === "uninstall") return "dialog:uninstall";
+               return pcSettings(function (s2) { return s2.apps.settings.apps ? "uninstall:" + id : "settings:apps"; })(s);
+             } };
+  }
+  var surprise = { ask: function (t) { return { name: t("ip.p_bad") }; } };
+
+  var INSTALLING_PROGRAMS = {
+    id: "installing-programs", group: "computers", device: "desktop", next: "shared-computers",
+    steps: [
+      { learn: "ip.learn_1", scenario: programsPc(), tasks: [
+        task("ip.try_store", fromStore("draw")),
+        { say: "ip.try_open", done: function (e) { return e.type === "app.open" && e.app === "draw"; },
+          hint: function (s) { return win(s, "store") && s.focus === "store" && s.programs.indexOf("draw") >= 0 ? "store-open:draw" : s.menu ? "menu-app:draw" : "menu-button"; } }] },
+      { learn: "ip.learn_2", scenario: programsPc({}, "files"), tasks: [
+        options("ip.try_where", "ip.a_", ["ad", "maker", "popup"], "maker", "ip.why_where")] },
+      { learn: "ip.learn_3", scenario: programsPc({}, "clean"), tasks: [
+        { say: "ip.try_admin", done: function (e) { return e.type === "admin.yes"; }, fail: function (e) { return e.type === "admin.no" ? "ip.why_known" : null; },
+          hint: setupHint("ip.f_video") },
+        sayNo("ip.try_surprise", programsPc(surprise, "notes"))] },
+      { learn: "ip.learn_4", scenario: programsPc({}, "files"), tasks: [
+        (function () { var x = cleanInstall("tables", "ip.f_tables"); return { say: "ip.try_extras", scenario: programsPc({}, "files"), done: x.done, fail: x.fail, hint: x.hint }; })()] },
+      { learn: "ip.learn_5", scenario: programsPc({ installed: ["draw", "coupons"] }), tasks: [
+        task("ip.try_uninstall", takeOff("coupons")),
+        options("ip.try_icon", "ip.a_", ["gone", "still"], "still", "ip.why_icon")] }
+    ],
+    check: [
+      { say: "ip.check_store", scenario: programsPc(), done: fromStore("tables").done, hint: fromStore("tables").hint },
+      options("ip.check_where", "ip.a_", ["popup", "ad", "maker"], "maker", "ip.why_where"),
+      sayNo("ip.check_surprise", programsPc(surprise, "notes")),
+      options("ip.check_cracked", "ip.a_", ["none", "virus"], "virus", "ip.why_cracked"),
+      (function () { var x = cleanInstall("video", "ip.f_video"); return { say: "ip.check_extras", scenario: programsPc({}, "files"), done: x.done, fail: x.fail, hint: x.hint }; })(),
+      { say: "ip.check_uninstall", scenario: programsPc({ installed: ["draw", "tables", "boost"] }), done: takeOff("boost").done, hint: takeOff("boost").hint },
+      options("ip.check_admin", "ip.a_", ["guess", "ask"], "ask", "ip.why_admin")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Shared computers
+  // Two made-up websites with accounts (scenario.browser.sites): Faya Mail, signed in, and Faya Class, to sign in to.
+
+  var MAIL = "https://mail.faya", CLASS = "https://class.faya";
+  function signInForm(t, title) {
+    return "<h1>" + t(title) + "</h1><form><p><label>" + t("sh.site_user") + " <input type='text' name='user' value='aminata'></label></p><p><label>" + t("sh.site_password") +
+      " <input type='password' name='password'></label></p><p><button data-id='sign-in'>" + t("sh.site_in") + "</button></p></form>";
+  }
+  function sharedPc(start, extra) {
+    return function (t) {
+      var out = "<p><button data-id='sign-out'>" + t("sh.site_out") + "</button></p>", sites = {};
+      sites[MAIL] = { title: t("sh.mail_title"), user: "aminata", password: t("sh.password"), out: signInForm(t, "sh.mail_title"),
+        "in": out + "<h1>" + t("sh.mail_hello") + "</h1><ul><li>" + t("sh.mail_1") + "</li><li>" + t("sh.mail_2") + "</li></ul>" };
+      sites[CLASS] = { title: t("sh.class_title"), user: "aminata", password: t("sh.password"), out: signInForm(t, "sh.class_title"),
+        "in": out + "<h1>" + t("sh.class_hello") + "</h1><p>" + t("sh.class_1") + "</p>" };
+      var s = computer(t, { icons: ["files", "notes", "browser", "settings", "bin"], keyboard: { shown: false },
+        browser: { sites: sites, signedIn: ["mail.faya"], home: MAIL, start: start || MAIL, shortcuts: [{ title: t("sh.mail_title"), url: MAIL }, { title: t("sh.class_title"), url: CLASS }] } });
+      if (start) s.open = [{ app: "browser" }];
+      s.files.Downloads[t("sh.f_results")] = { type: "doc" };
+      s.files.Downloads[t("sh.f_letter")] = { type: "doc" };
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return s;
+    };
+  }
+  function filesOpen() { return [{ app: "files" }]; }
+  function accounts(t) { return [{ name: "Aminata", password: t("sh.password") }, { name: t("sh.guest"), guest: true }]; }
+  function thenEmpty(s) {
+    if (s.dialog) return "dialog:empty";
+    return go("@bin", function () { return "files-empty-bin"; })(s);
+  }
+  var signOutMail = { done: function (e) { return e.type === "site.signout"; }, hint: pcBrowser(function (s, b) { return "page:sign-out"; }) };
+  var signInClass = pcBrowser(function (s, b) {
+    if (b.offer) return "save-password:no";
+    if (b.filled.indexOf("user") < 0) return { target: "page:user", action: "type", text: "aminata" };
+    return b.filled.indexOf("password") < 0 ? { target: "page:password", action: "type", text: w("sh.password") } : "page:sign-in";
+  });
+  var notSaved = { done: function (e) { return e.type === "password.save" && !e.saved; }, fail: function (e) { return e.type === "password.save" && e.saved ? "sh.why_saved" : null; }, hint: signInClass };
+  var goPrivate = { done: function (e) { return e.type === "app.open" && e.app === "browser-private"; }, hint: function (s) { return s.contextMenu === "browser" ? "ctx:private" : s.focus === "browser" ? "browser-menu" : { target: "icon:browser", action: "double" }; } };
+  var lockIt = { done: function (e) { return e.type === "pc.lock"; }, hint: function (s) { return s.menu ? "power:lock" : "menu-button"; } };
+  function deleteFrom(name) { return go("Downloads", function (s) { return itemMenu(w(name), "ctx:to-bin")(s); }); }
+
+  var SHARED_COMPUTERS = {
+    id: "shared-computers", group: "computers", device: "desktop", next: "printing-and-pdfs",
+    steps: [
+      { learn: "sh.learn_1", scenario: sharedPc(null, { open: filesOpen }), tasks: [
+        { say: "sh.try_delete", done: function (e) { return e.type === "file.delete" && e.path.split("/").pop() === w("sh.f_results"); }, hint: deleteFrom("sh.f_results") },
+        { say: "sh.try_empty", done: function (e) { return e.type === "bin.empty"; }, hint: thenEmpty }] },
+      { learn: "sh.learn_2", scenario: sharedPc(MAIL), tasks: [
+        task("sh.try_signout", signOutMail),
+        options("sh.try_closing", "sh.a_", ["nothing", "account"], "account", "sh.why_closing")] },
+      { learn: "sh.learn_3", scenario: sharedPc(CLASS), tasks: [
+        { say: "sh.try_signin", done: function (e) { return e.type === "site.signin"; }, hint: signInClass },
+        { say: "sh.try_dont_save", done: notSaved.done, fail: notSaved.fail, hint: notSaved.hint }] },
+      { learn: "sh.learn_4", scenario: sharedPc(MAIL, { browser: function (t) { var b = sharedPc(MAIL)(t).browser; b.signedIn = []; return b; } }), tasks: [
+        task("sh.try_private", goPrivate),
+        { say: "sh.try_private_close", done: function (e) { return e.type === "window.close" && e.app === "browser-private"; },
+          hint: function (s) { return s.focus === "browser-private" ? "win:browser-private:close" : "task:browser-private"; } }] },
+      { learn: "sh.learn_5", scenario: sharedPc(null, { power: true, users: accounts, open: function (t) { return [{ app: "notes", args: { path: "Documents/" + t("ff.f_notes") } }]; } }), tasks: [
+        task("sh.try_lock", lockIt),
+        { say: "sh.try_guest", done: function (e) { return e.type === "pc.signin" && e.guest; },
+          hint: function (s) {
+            if (s.session.locked) return s.session.choosing === w("sh.guest") ? "lock-unlock" : "lock-user:" + w("sh.guest");
+            return s.menu ? "power:signout" : "menu-button";
+          } }] }
+    ],
+    check: [
+      { say: "sh.check_signout", scenario: sharedPc(MAIL), done: signOutMail.done, fail: function (e) { return e.type === "window.close" && e.app === "browser" ? "sh.why_closing" : null; }, hint: signOutMail.hint },
+      options("sh.check_closing", "sh.a_", ["yes", "no"], "no", "sh.why_closing"),
+      { say: "sh.check_signin", scenario: sharedPc(CLASS), done: notSaved.done, fail: notSaved.fail, hint: notSaved.hint },
+      { say: "sh.check_private", scenario: sharedPc(MAIL), done: goPrivate.done, hint: goPrivate.hint },
+      options("sh.check_hides", "sh.a_", ["forget", "hide"], "hide", "sh.why_hides"),
+      { say: "sh.check_files", scenario: sharedPc(null, { open: filesOpen }),
+        done: function (e, s) { return e.type === "bin.empty" && !pathIn(s.files, "Downloads/" + w("sh.f_letter")); },
+        hint: function (s) { return pathIn(s.files, "Downloads/" + w("sh.f_letter")) ? deleteFrom("sh.f_letter")(s) : thenEmpty(s); } },
+      { say: "sh.check_lock", scenario: sharedPc(null, { power: true, users: accounts }), done: lockIt.done, hint: lockIt.hint },
+      options("sh.check_other", "sh.a_", ["look", "signout"], "signout", "sh.why_other")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Printing and PDFs
+
+  function printPc(note, extra) {
+    return function (t) {
+      var s = computer(t, { keyboard: { shown: false }, printers: [{ id: "office", name: "Faya Print 900", place: t("pr.far") }, { id: "desk", name: "Faya Print 200", place: t("pr.near") }] });
+      s.files.Documents[t("pr.f_rules")] = { type: "text", text: t("pr.rules") };
+      s.open = [{ app: "notes", args: { path: "Documents/" + t(note) } }];
+      Object.keys(extra || {}).forEach(function (k) { s[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return s;
+    };
+  }
+  function waiting(problem, n) {
+    return { printers: function (t) { return [{ id: "desk", name: "Faya Print 200", place: t("pr.near"), problem: problem }]; },
+             jobs: function (t) { var j = []; for (var i = 0; i < n; i++) j.push({ name: t("ff.f_poster"), printer: "desk" }); return j; } };
+  }
+  // The print window as it should be: { printer, copies, colour, sides, range }.
+  function printHint(want) {
+    return function (s) {
+      var p = s.print;
+      if (s.dialogName !== "print") return s.dialog ? "dialog:cancel" : s.focus !== "notes" ? "task:notes" : "notes-print";
+      if (want.printer && p.printer !== want.printer) return "print-printer:" + want.printer;
+      if (want.range && (p.all || p.range !== want.range)) return p.all ? "print-pages:some" : { target: "print-range", action: "type", text: want.range };
+      if (want.copies && p.copies !== want.copies) return p.copies < want.copies ? "print-more" : "print-fewer";
+      if (want.colour && p.colour !== want.colour) return "print-colour:" + want.colour;
+      if (want.sides && !p.sides) return "print-sides";
+      return "dialog:print";
+    };
+  }
+  function printed(e, want) {
+    return (!want.printer || e.printer === want.printer) && (!want.copies || e.copies === want.copies) && (!want.colour || e.colour === want.colour) &&
+      (!want.sides || e.sides) && (!want.pages || e.pages.join() === want.pages);
+  }
+  function toPrint(say, note, want, why) {
+    return { say: say, scenario: note ? printPc(note) : undefined, done: function (e) { return e.type === "print.job" && printed(e, want); },
+             fail: function (e) { return e.type === "print.pdf" || (e.type === "print.job" && !printed(e, want)) ? why : null; }, hint: printHint(want) };
+  }
+  var toPdf = { done: function (e) { return e.type === "print.pdf"; }, fail: function (e) { return e.type === "print.job" ? "pr.why_pdf_paper" : null; }, hint: printHint({ printer: "pdf" }) };
+  function cancelTo(n) {
+    return function (s) { return s.print.queue ? s.print.jobs.length > n ? "job-cancel:" + s.print.jobs[s.print.jobs.length - 1].id : "printer-fix:desk" : "queue-button"; };
+  }
+
+  var PRINTING = {
+    id: "printing-and-pdfs", group: "computers", device: "desktop", next: "using-a-browser",
+    steps: [
+      { learn: "pr.learn_1", scenario: printPc("ff.f_price"), tasks: [
+        { say: "pr.try_open", done: function (e) { return e.type === "print.open"; }, hint: printHint({}) },
+        toPrint("pr.try_print", null, { printer: "desk" }, "pr.why_printer")] },
+      { learn: "pr.learn_2", scenario: printPc("ff.f_price"), tasks: [
+        toPrint("pr.try_copies", "ff.f_price", { copies: 3, colour: "bw" }, "pr.why_settings"),
+        toPrint("pr.try_page", "pr.f_rules", { range: "2", pages: "2" }, "pr.why_settings")] },
+      { learn: "pr.learn_3", scenario: printPc("ff.f_price"), tasks: [
+        { say: "pr.try_pdf", done: toPdf.done, fail: toPdf.fail, hint: toPdf.hint },
+        { say: "pr.try_open_pdf", done: function (e) { return e.type === "app.open" && e.app === "pdf"; },
+          hint: goPc("Documents", function () { return { target: "item:" + w("ff.f_price") + ".pdf", action: "double" }; }) }] },
+      { learn: "pr.learn_4", scenario: printPc("ff.f_price", waiting("paper", 3)), tasks: [
+        { say: "pr.try_cancel", scenario: printPc("ff.f_price", waiting("paper", 3)), done: function (e, s) { return e.type === "job.cancel" && s.print.jobs.length === 1; },
+          fail: function (e) { return e.type === "printer.fix" ? "pr.why_early" : null; }, hint: cancelTo(1) },
+        { say: "pr.try_paper", done: function (e) { return e.type === "printer.fix"; }, fail: function (e) { return e.type === "job.cancel" ? "pr.why_all" : null; }, hint: cancelTo(1) }] }
+    ],
+    check: [
+      toPrint("pr.check_print", "ff.f_price", { printer: "desk" }, "pr.why_printer"),
+      toPrint("pr.check_sides", "pr.f_rules", { colour: "bw", sides: true }, "pr.why_settings"),
+      toPrint("pr.check_range", "pr.f_rules", { range: "1-2", pages: "1,2" }, "pr.why_settings"),
+      { say: "pr.check_pdf", scenario: printPc("ff.f_price"), done: toPdf.done, fail: toPdf.fail, hint: toPdf.hint },
+      options("pr.check_why_pdf", "pr.a_", ["secret", "same", "fast"], "same", "pr.why_same"),
+      options("pr.check_nothing", "pr.a_", ["again", "look"], "look", "pr.why_nothing"),
+      { say: "pr.check_queue", scenario: printPc("ff.f_price", waiting("off", 2)), done: function (e) { return e.type === "print.done" && e.count === 1; },
+        fail: function (e) { return e.type === "print.done" && e.count > 1 ? "pr.why_twice" : null; }, hint: cancelTo(1) }
     ]
   };
 
@@ -1850,5 +2178,5 @@
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
     CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
-                       FILES, DRIVES_AND_PATHS, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
+                       FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
 })();

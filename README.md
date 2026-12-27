@@ -46,6 +46,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, and high contrast |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
 | Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
+| The keyboard | Computers | Special keys (Enter, Backspace, Esc, Shift, Caps Lock, Home, Delete), copy, cut, paste, Undo, and save with the keyboard, and screenshots, on a keyboard under the pretend screen |
+| Installing programs | Computers | The store, installers, the admin prompt, unwanted extras, and uninstalling |
+| Shared computers | Computers | Taking your files with you, signing out, not saving passwords, private windows, locking the screen, and guest accounts |
+| Printing and PDFs | Computers | The print window (printer, pages, copies, both sides), saving as PDF, and the print queue |
 | Using a browser | Internet | On a phone or a computer: web addresses, links, Back and Forward, the address bar, secure and not secure pages, and tabs (touch and hold, middle click, or Ctrl+click for a new tab), on real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box home page |
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |

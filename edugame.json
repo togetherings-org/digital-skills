@@ -52,9 +52,13 @@
         "useful-codes": "lesson.useful-codes",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
+        "the-keyboard": "lesson.the-keyboard",
         "computer-settings": "lesson.computer-settings",
         "files-on-a-computer": "lesson.files-on-a-computer",
         "drives-and-file-paths": "lesson.drives-and-file-paths",
+        "installing-programs": "lesson.installing-programs",
+        "shared-computers": "lesson.shared-computers",
+        "printing-and-pdfs": "lesson.printing-and-pdfs",
         "using-a-browser": "lesson.using-a-browser",
         "networks": "lesson.networks",
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
@@ -276,6 +280,20 @@
       ]
     },
     {
+      "id": "the-keyboard",
+      "title": "lesson.the-keyboard",
+      "description": "lesson.the-keyboard.about",
+      "config": {
+        "lesson": "the-keyboard",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "computer-settings",
       "title": "lesson.computer-settings",
       "description": "lesson.computer-settings.about",
@@ -309,6 +327,48 @@
       "description": "lesson.drives-and-file-paths.about",
       "config": {
         "lesson": "drives-and-file-paths",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "installing-programs",
+      "title": "lesson.installing-programs",
+      "description": "lesson.installing-programs.about",
+      "config": {
+        "lesson": "installing-programs",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "shared-computers",
+      "title": "lesson.shared-computers",
+      "description": "lesson.shared-computers.about",
+      "config": {
+        "lesson": "shared-computers",
+        "menu": {
+          "group": "computers"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "printing-and-pdfs",
+      "title": "lesson.printing-and-pdfs",
+      "description": "lesson.printing-and-pdfs.about",
+      "config": {
+        "lesson": "printing-and-pdfs",
         "menu": {
           "group": "computers"
         }

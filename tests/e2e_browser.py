@@ -483,7 +483,7 @@ def computer_lesson(page, server_for, shots):
             shot(page, shots, "pc-check-background")
         game.click("#go-on")
     assert "100%" in game.text("#result"), game.text("#result")
-    assert game.text("#next-name") == "Next lesson: Computer settings", game.text("#next-name")
+    assert game.text("#next-name") == "Next lesson: The keyboard", game.text("#next-name")
 
 
 def files_lesson(page, server_for, shots):
@@ -1136,6 +1136,122 @@ def settings_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def computers_lessons(page, server_for, shots):
+    """The keyboard, Installing programs, Shared computers, and Printing and PDFs: done right in English and French
+    scores 100%."""
+    for lesson, nxt, pages in (("the-keyboard", "Computer settings", 6), ("installing-programs", "Shared computers", 5),
+                               ("shared-computers", "Printing and PDFs", 5), ("printing-and-pdfs", "Using a browser", 4)):
+        play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
+        play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
+
+
+def computer_keyboard(page, server_for, shots):
+    """The pretend computer's keyboard, with the learner's own: Shift, Caps Lock (the pretend one's), select, copy,
+    paste, Undo and Redo; Ctrl+P and the arrow keys; and its own keys, clicked. Every new window stands out."""
+    game = open_lesson(page, server_for, "the-keyboard")
+    state = "dsGame.device().state()"
+    note = '#pc [data-target="note-text"]'
+    text = state + ".apps.notes.text"
+    keys = page.keyboard
+
+    def key(*names):
+        for k in names:
+            game.click('#pc [data-target="key:%s"]' % k)
+    game.click("#learn-skip")                        # not a task's page: nothing ends while the keys are tried
+    game.wait_for(WORK)
+    game.click("#skip")
+    game.click(note)
+    keys.press("Control+a")
+    keys.press("Shift+T")
+    keys.type("wo bags")
+    assert game.js(text) == "Two bags", game.js(text)
+    keys.press("CapsLock")
+    assert game.js(state + ".keys.caps"), "Caps Lock is on"
+    keys.type(" of rice")
+    assert game.js(text) == "Two bags OF RICE", game.js(text)
+    keys.press("CapsLock")
+    keys.press("Control+z")
+    assert game.js(text).startswith("Two bags OF") and "RICE" not in game.js(text), game.js(text)
+    keys.press("Control+y")
+    assert game.js(text) == "Two bags OF RICE", game.js(text)
+    keys.press("Control+a")
+    keys.press("Control+c")
+    keys.press("End")
+    keys.press("Control+v")
+    assert game.js(text) == "Two bags OF RICETwo bags OF RICE", game.js(text)
+    # The same with the keys on the screen: Shift stays down for one key, and the cursor moves.
+    key("Control", "a", "Delete", "Shift", "a", "b", " ", "c", "ArrowLeft", "Backspace", "Enter", "ArrowUp", "End", "Shift", "/")
+    assert game.js(text) == "Ab?\nc", game.js(text)
+    game.frame.locator(note).click(button="right")
+    assert game.js(state + ".contextMenu") == "text", "a right-click in the note has its own menu"
+    key("Escape")
+    assert game.js(state + ".contextMenu") is None, "Esc closes it"
+    key("PrintScreen")
+    assert game.js(state + ".toast") == "screenshot"
+    page.mouse.move(0, 0)
+    bad = themes_contrast(game, "keyboard and message")
+    shot(page, shots, "computer-keyboard")
+    game.click('#pc [data-target="toast:open"]')
+    assert game.js(state + ".focus") == "photos"
+
+    # Every key fits its place on a small screen, and the note stays usable.
+    page.set_viewport_size({"width": 400, "height": 800})
+    page.wait_for_timeout(200)
+    wide = game.js("Array.prototype.filter.call(document.querySelectorAll('#pc .egd-key'), function (k) { return k.scrollWidth > k.clientWidth + 1; }).map(function (k) { return k.textContent; })")
+    shot(page, shots, "computer-keyboard-phone")
+    page.set_viewport_size({"width": 1100, "height": 900})
+    assert not wide, "keys too narrow for their words: %s" % wide
+
+    game = open_lesson(page, server_for, "installing-programs")
+    game.click("#learn-skip")
+    game.wait_for(WORK)
+    game.click('#pc [data-target="menu-button"]')
+    game.click('#pc [data-target="menu-app:store"]')
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "store")
+    game.js("dsGame.device().open('installer', { program: 'video', extras: ['coupons'] })")
+    game.click('#pc [data-target="setup-next"]')
+    bad += themes_contrast(game, "installer")
+    game.click("#skip")
+    game.click("#go-on")
+    game.click("#answers button")
+    game.click("#go-on")
+    game.wait_for(state + ".dialogName === 'admin'")
+    bad += themes_contrast(game, "admin prompt")
+    shot(page, shots, "computer-admin")
+
+    game = open_lesson(page, server_for, "printing-and-pdfs")
+    game.click(note)
+    keys.press("Control+p")
+    assert game.js(state + ".print.open"), "Ctrl+P opens the pretend print window"
+    bad += themes_contrast(game, "print window")
+    shot(page, shots, "computer-print")
+    game.click('#pc [data-target="print-pages:some"]')
+    game.frame.locator('#pc [data-target="print-range"]').fill("7")
+    game.click('#pc [data-target="dialog:print"]')
+    assert game.js(state + ".print.open"), "pages that aren't there: it says so, and stays open"
+    assert "from 1 to 1" in game.text("#pc .egd-pc-error"), game.text("#pc .egd-pc-error")
+
+    # A private window signs in on its own, and a wrong password is refused.
+    game = open_lesson(page, server_for, "shared-computers")
+    game.click("#learn-skip")
+    game.wait_for(WORK)
+    game.click('#pc [data-target="browser-menu"]')
+    game.click('#pc [data-target="ctx:private"]')
+    private = '#pc [data-win="browser-private"] '
+    game.click(private + '[data-target="shortcut:https://mail.faya"]')
+    game.frame.locator(private + '[data-target="page:password"]').fill("wrong")
+    game.click(private + '[data-target="page:sign-in"]')
+    assert "isn't right" in game.text(private + ".egd-pc-error"), game.text(private + ".egd-pc-error")
+    game.frame.locator(private + '[data-target="page:password"]').fill("mango-river-42")
+    keys.press("Enter")
+    game.frame.locator(private + '[data-target="page:sign-out"]').wait_for()
+    assert game.js(state + ".apps['browser-private'].offer") is None, "a private window doesn't offer to save the password"
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "private window")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def search_lesson(page, server_for, shots):
     """Searching, on a computer and on a phone, in English and French: done right scores 100%. Faya Search finds
     pages by their words, suggests a spelling, marks ads, and understands quotes, minus, and site:; its results stand
@@ -1298,7 +1414,7 @@ def check_menu(page, shots):
                      "Files on a phone", "Storage and SD cards", "Calls and messages", "Short codes", "Useful codes"):
             assert name in lessons[0], lessons[0]
         for name in ("Kinds of computers", "Mouse and touchpad", "Desktop and windows", "Computer settings", "Files on a computer",
-                     "Drives and file paths"):
+                     "Drives and file paths", "The keyboard", "Installing programs", "Shared computers", "Printing and PDFs"):
             assert name in lessons[1], lessons[1]
         for name in ("Using a browser", "Networks", "Data: sizes and speeds", "Searching"):
             assert name in lessons[2], lessons[2]
@@ -1355,6 +1471,8 @@ def main():
                 ("browser-pages", lambda: browser_pages(page, server_for, shots)),
                 ("typing", lambda: typing_lesson(page, server_for, shots)),
                 ("settings", lambda: settings_lessons(page, server_for, shots)),
+                ("computers", lambda: computers_lessons(page, server_for, shots)),
+                ("computer-keyboard", lambda: computer_keyboard(page, server_for, shots)),
                 ("search", lambda: search_lesson(page, server_for, shots)),
                 ("calls", lambda: calls_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
