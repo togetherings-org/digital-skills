@@ -154,6 +154,14 @@
       emit("file.save", { path: join(folder, n), created: !existing });
       return join(folder, n);
     };
+    /** Saves any file (a document: { type: "doc", format, html, text }), replacing one of the same name. */
+    fs.put = function (folder, name, item) {
+      var f = node(folder), existing = fs.find(folder, name);
+      var n = existing ? base(existing) : String(name).trim();
+      f[n] = item;
+      emit("file.save", { path: join(folder, n), created: !existing });
+      return join(folder, n);
+    };
     fs.rename = function (path, name) {
       name = String(name).trim();
       var folder = parent(path), old = base(path);
