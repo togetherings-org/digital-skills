@@ -652,7 +652,7 @@ def storage_lessons(page, server_for, shots):
     done the right way score 100%, and each lesson leads to the next. The phone's Files app, its Trash, and Settings >
     Storage stand out in both themes; sizes and paths are written as each language writes them."""
     for lesson, pages, nxt in (("files-on-a-phone", 4, "Storage and SD cards"), ("storage-and-sd-cards", 4, "Calls and messages"),
-                               ("drives-and-file-paths", 4, "Using a browser")):
+                               ("drives-and-file-paths", 4, "Installing programs")):
         game = open_lesson(page, server_for, lesson)
 
         def each(game, n):
