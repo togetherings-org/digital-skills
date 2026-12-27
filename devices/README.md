@@ -3,7 +3,7 @@
 Pretend devices for lessons: a phone that works like most Android phones, a computer (a desktop or a laptop)
 that works like most computers, and a workbench for hardware (cables, plugs, a SIM tray, and a computer's parts). Plain JavaScript and CSS, no
 libraries, nothing loaded from other servers, so it works offline, in Kolibri's sandboxed frame, and on old
-phones. It lives in Faya Digital Skills for now, and will move to a repository of its own (`edugame-devices`) when a
+phones. It lives in Ember Digital Skills for now, and will move to a repository of its own (`edugame-devices`) when a
 second game uses it. Nothing here knows about the lessons.
 
 Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
@@ -301,7 +301,7 @@ EdugameDevices.registerApp({
 The phone asks for its words through `opts.t(key, vars)`, keys starting `devices.`: `devices.phone.*`,
 `devices.nav.*`, `devices.tile.*`, `devices.app.*`, `devices.messages.*`, `devices.browser.*`, `devices.settings.*`,
 `devices.pay.*`, `devices.kb.*`, `devices.search.*`, `devices.call.*`, `devices.installer.*`, `devices.appstore.*`,
-`devices.share.*`, `devices.chat.*`. Faya Digital Skills keeps them in its `lang/*.json`.
+`devices.share.*`, `devices.chat.*`. Ember Digital Skills keeps them in its `lang/*.json`.
 
 ## Made up, on purpose
 

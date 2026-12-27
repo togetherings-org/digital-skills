@@ -1,6 +1,6 @@
 # Notes for working on this repository
 
-- Faya Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
+- Ember Digital Skills is a **Scored Game** made with Edugame Kit (github.com/togetherings-org/edugame-kit). Read the kit's
   docs/MAKING_GAMES.md, docs/HELPER.md (saving) and docs/SCORING.md (scores) before changing saving or scoring.
 - The game's files are at the top of the repository; `exclude` in `edugame.json` keeps the README, tests and other
   repository files out of the zip.
@@ -31,7 +31,7 @@
   `version` in `edugame.json` and start a CHANGELOG section (a plain `## X.Y.Z` heading); later pull requests add to
   that section. The same goes for Edugame Devices' own version (`EdugameDevices.version`, devices/CHANGELOG.md).
 
-## Faya Digital Skills
+## Ember Digital Skills
 
 - **docs/DESIGN.md is the course plan**: the units, every lesson in order (done, planned, proposed), and the
   decisions behind them. Read it before adding or changing a lesson, and change it with the lessons. Package ids

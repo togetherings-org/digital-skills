@@ -6,7 +6,8 @@
   "_style": "Words players see: sentence case for everything, titles and buttons too (\"Do the check again\", not \"Do The Check Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals and have one agreed name in each language: list them in _names. Everything on the pretend phone is made up: Faya brands, our own games, West African first names, phone numbers with 555 in them, and the kola (KL), a made-up currency. Never a real company or a real country's money.",
   "_names": {
     "Game": [
-      "Faya Digital Skills"
+      "Ember Digital Skills",
+      "Ember"
     ],
     "Made-up brands and apps": [
       "Faya Mobile",
@@ -179,7 +180,7 @@
   },
   "_notes": {
     "fs.learn_1": "Learn pages: paragraphs are separated by a blank line (\\n\\n), **bold** marks the words a page teaches, and [back] [home] [recent] are drawn as the phone's three buttons: keep them as they are.",
-    "about": "The About panel (ⓘ in the header): what Faya Digital Skills is, in a few short paragraphs.",
+    "about": "The About panel (ⓘ in the header): what Ember Digital Skills is, in a few short paragraphs.",
     "credits": "The About panel: other people's work this uses.",
     "devices.phone.swipe_unlock": "On the lock screen, under the lock. A tap works too.",
     "fs.date": "The date on the pretend phone's lock screen: a day of the week and a date, written as this language does.",
@@ -238,12 +239,13 @@
     "px.learn_3": "[recent] is drawn as the phone's button: keep it as it is.",
     "ss.a_sum_right": "The sum of B2 to B5 in that step's table (12 + 9 + 3 + 4)."
   },
-  "title": "Faya Digital Skills",
+  "title": "Ember Digital Skills",
   "description": "Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.",
   "subtitle": "Phone and computer lessons",
   "about": [
-    "Faya Digital Skills teaches you to use phones and computers, step by step, on a pretend phone and computer that work like real ones.",
-    "Each lesson explains one thing at a time, and you try it right there, with help if you need it. Then the check counts: get 80% to pass. Nothing you do on the pretend phone or computer changes your real one."
+    "Ember Digital Skills teaches you to use phones and computers, step by step, on a pretend phone and computer that work like real ones.",
+    "Each lesson explains one thing at a time, and you try it right there, with help if you need it. Then the check counts: get 80% to pass. Nothing you do on the pretend phone or computer changes your real one.",
+    "Ember stands for Everyday Mobile Basics and Electronic Resources."
   ],
   "credits": [
     "Made by Togetherings, the makers of Faya Games. The pretend phone and its icons are our own."

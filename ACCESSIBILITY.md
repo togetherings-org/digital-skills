@@ -1,6 +1,6 @@
 # Accessibility
 
-What Faya Digital Skills does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
+What Ember Digital Skills does so that everyone can play it, and what it doesn't do yet. If something stops you from playing,
 please [open an issue](../../issues/new/choose) and say what you use (a keyboard, a screen reader, a phone ...):
 we'd like to fix it.
 
@@ -14,7 +14,7 @@ we'd like to fix it.
   inside while they're open (Escape closes them).
 - **The player's language**, chosen in Options.
 
-## What Faya Digital Skills does
+## What Ember Digital Skills does
 
 - **Keyboard:** buttons and lists work with the keyboard (the arrow keys, Tab, and Enter), the keys are in How to play, and a real keyboard types in the pretend phone and computer.
 - **Keys that a device doesn't have:** computer lessons that need the keyboard draw one under the pretend screen. Its keys can be clicked or tapped, and Ctrl, Shift, and Alt stay down until the next key, so every shortcut can be done with one finger.

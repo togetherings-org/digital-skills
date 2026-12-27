@@ -1,5 +1,5 @@
 /*
-  Faya Digital Skills: pictures of kinds of phones and computers, for the Kinds of phones and Kinds of computers
+  Ember Digital Skills: pictures of kinds of phones and computers, for the Kinds of phones and Kinds of computers
   lessons (and, for any other name, Edugame Devices' drawings of connectors and parts: EdugameDevices.art). Our own drawings (MIT, like the rest), 64 by 64, with a dark outline on a light card, so they stand out
   in both themes. DS_PICTURES.svg(name) gives the SVG's markup; what each shows is in lang/ under "pic.".
 */

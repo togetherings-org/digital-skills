@@ -35,8 +35,8 @@ from bs4 import BeautifulSoup, Comment
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 WEB = os.path.join(ROOT, "web")
-GENERATOR = "Faya Digital Skills web pages tool"
-USER_AGENT = "FayaDigitalSkills-WebPages/1.0 (https://github.com/togetherings-org/digital-skills)"
+GENERATOR = "Ember Digital Skills web pages tool"
+USER_AGENT = "EmberDigitalSkills-WebPages/1.0 (https://github.com/togetherings-org/digital-skills)"
 MAX_PICTURES = 3
 PICTURE_WIDTH = 330            # one of Wikimedia's standard widths (https://w.wiki/GHai)
 

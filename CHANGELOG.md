@@ -2,6 +2,9 @@
 
 ## 0.7.0
 
+- **Faya Digital Skills is now Ember Digital Skills** (Compétences numériques Ember in French), with a short name of
+  its own like Lit Typing and Singe Maps. About says that Ember stands for Everyday Mobile Basics and Electronic
+  Resources. Its id, progress, scoreboards, and download names stay the same.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has
   the icon beside the name and How to play (?) in place of the list of keys.
 

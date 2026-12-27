@@ -1,4 +1,4 @@
-# Faya Digital Skills: design
+# Ember Digital Skills: design
 
 What the course teaches, in what order, and the decisions behind it. The plan changes as lessons are made: change
 this file with them. Each lesson is marked **done** (in the game), **planned** (agreed), or **proposed** (an idea not
