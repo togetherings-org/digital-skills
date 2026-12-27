@@ -116,6 +116,7 @@
         storage: storage ? storage.summary() : null, tiles: st.tiles.slice(), editingTiles: !!st.editTiles,
         split: st.split ? { top: st.split.top, bottom: st.split.bottom } : null, splitPick: st.splitPick || null, frozen: st.frozen.slice(),
         installed: pm ? pm.summary() : null, installing: pm ? pm.installing() : null, sources: pm ? pm.sources() : null,
+        openWith: D.openers ? D.openers.summary(sc) : null, updates: D.updates ? D.updates.summary(sc) : null,   // apps/software.js
         appState: inst && inst.state ? inst.state() : null
       };
     }
@@ -431,7 +432,7 @@
 
     function drawerView() {
       var ids = Object.keys(APPS).concat(pm ? pm.ids().filter(function (id) { return !APPS[id]; }) : [])
-        .filter(function (id) { return appOf(id) && (!sc.only || sc.only.indexOf(id) >= 0 || (pm && pm.installed(id))) && !(appOf(id).hidden && sc.home.concat(sc.dock).indexOf(id) < 0); });
+        .filter(function (id) { return appOf(id) && (!D.hasExtra || D.hasExtra(appOf(id), sc)) && (!sc.only || sc.only.indexOf(id) >= 0 || (pm && pm.installed(id))) && !(appOf(id).hidden && sc.home.concat(sc.dock).indexOf(id) < 0); });
       ids.sort(function (a, b) { return appName(a).localeCompare(appName(b)); });
       var grid = h("div", { "class": "egd-grid" });
       ids.forEach(function (id) { grid.appendChild(appIcon(id, null, null, function () { openApp(id); })); });

@@ -119,6 +119,13 @@
 - With `networks`, Browser's made-up pages say "No internet" too, and `scenario.dataFirst` sends everything by mobile
   data when the Wi-Fi has no internet, so a local server can't be reached (as many phones do).
 - Icons: off, volume_down, pencil, touch, shutter.
+- **Opening files by their extension** (`scenario.openWith`, devices/apps/software.js), on both devices: each kind's
+  apps and its default app, Open with (just once, or always), the phone's Settings > Default apps, and, on the
+  computer, showing or hiding extensions (`showExt`). Programs for another system (.exe, .apk ...) don't open. Three
+  small apps to open files with: Faya Reader (on the phone), Faya Music, and Faya Player.
+- **Updates** (`scenario.updates`) in both Settings: checking, downloading (saying when it would use mobile data or a
+  metered connection), restarting to install, drivers on the computer, and a device that no longer gets any.
+- **Notice** (`scenario.notice`): a pop-up window on the computer, like the ones that try to frighten people.
 
 ## 0.5.0
 

@@ -4,7 +4,8 @@
 
   A lesson: { id, group, next, device: "phone", "desktop" (the computer), or "either" (the learner chooses),
               steps: [steps], check: [tasks] }
-  A step:   { learn: word key, or { phone: key, desktop: key } for an "either" lesson,
+  A step:   { learn: word key, or { phone: key, desktop: key } for an "either" lesson (whose tasks, and check, can also
+              be a list for each: { phone: [...], desktop: [...] }),
               scenario(t, kind): the device as the page opens, tasks: [tasks] to try on it, right there }
   A task:   { say: word key (or { phone, desktop }), scenario(t, kind): a fresh device (leave out to carry on),
               done(event, state): true when it's done, fail(event, state): a word key when it went wrong,
@@ -3014,6 +3015,318 @@
     ]
   };
 
+  // ------------------------------------------------------------------ Software (devices/apps/software.js)
+  // What software is, Open source software, File types and default apps, and Updates: on a phone or a computer, with
+  // tasks (and checks) for each where they differ ({ phone: [...], desktop: [...] }).
+
+  // The device's version: About phone, or About this computer.
+  function aboutPage(say) {
+    return { say: say, done: function (e) { return e.type === "settings.page" && e.page === "about"; },
+             hint: both(pcSettings(function () { return "settings:about"; }), phoneSettings("about", function () { return null; })) };
+  }
+  // Something that got stuck, to close: Browser on the phone (from Recent apps), Notes on the computer.
+  function stuck(t, kind) {
+    return kind === "phone" ? unlocked({ notifications: [], recents: ["browser", "messages"] })(t) : computer(t, { open: [{ app: "notes" }] });
+  }
+  function closeStuck(say) {
+    return { say: { phone: say + "_phone", desktop: say }, scenario: stuck,
+             done: function (e) { return (e.type === "app.close" && e.app === "browser") || (e.type === "window.close" && e.app === "notes"); },
+             hint: both(function (s) { return win(s, "notes") && win(s, "notes").min ? "task:notes" : "win:notes:close"; },
+                        function (s) { return s.view === "recents" ? "close:browser" : "nav:recent"; }) };
+  }
+  function plainDevice(t, kind) { return kind === "phone" ? unlocked({ notifications: [] })(t) : computer(t); }
+
+  var WHAT_SOFTWARE_IS = {
+    id: "what-software-is", group: "software", device: "either", next: "open-source-software",
+    steps: [
+      { learn: "sw.learn_1", scenario: plainDevice, tasks: [
+        options("sw.try_which", "sw.a_", ["battery", "browser", "screen"], "browser", "sw.why_which"),
+        options("sw.try_crack", "sw.a_", ["hardware", "software"], "hardware", "sw.why_crack")] },
+      { learn: "sw.learn_2", scenario: plainDevice, tasks: [
+        { say: { phone: "sw.try_apps_phone", desktop: "sw.try_apps" }, done: function (e) { return e.type === "drawer.open" || e.type === "menu.open"; },
+          hint: both(function () { return "menu-button"; }, function (s) { return s.view === "home" ? "all-apps" : "nav:home"; }) },
+        options("sw.try_system", "sw.a_", ["messages", "android", "game"], "android", "sw.why_system")] },
+      { learn: "sw.learn_3", scenario: plainDevice, tasks: [
+        aboutPage({ phone: "sw.try_about_phone", desktop: "sw.try_about" }),
+        options("sw.try_newer", "sw.a_", ["v49", "v412"], "v412", "sw.why_newer")] },
+      { learn: "sw.learn_4", scenario: stuck, tasks: [
+        closeStuck("sw.try_stuck"),
+        options("sw.try_one", "sw.a_", ["broken", "app_fault", "battery_low"], "app_fault", "sw.why_one")] }
+    ],
+    check: [
+      options("sw.check_which", "sw.a_", ["charger", "camera_app", "keyboard"], "camera_app", "sw.why_camera_app"),
+      options("sw.check_job", "sw.a_", ["internet", "runs", "viruses"], "runs", "sw.why_job"),
+      withScene(aboutPage({ phone: "sw.check_about_phone", desktop: "sw.check_about" }), plainDevice),
+      options("sw.check_other", "sw.a_", ["same_app", "own_system"], "own_system", "sw.why_other"),
+      options("sw.check_newer", "sw.a_", ["v310", "v32"], "v310", "sw.why_newer_2"),
+      options("sw.check_needs", "sw.a_", ["android9", "android11", "android13"], "android13", "sw.why_needs"),
+      closeStuck("sw.check_stuck"),
+      options("sw.check_first", "sw.a_", ["erase", "buy", "reopen"], "reopen", "sw.why_first")
+    ]
+  };
+
+  // Opening a file in Downloads: a tap on the phone, a double-click on the computer.
+  function openFile(name, folder) {
+    var sub = folder ? "/" + folder : "";
+    return both(function (s) { return goPc("Downloads" + sub, function () { return { target: "item:" + (typeof name === "function" ? name(s) : name), action: "double" }; })(s); },
+                function (s) { return phoneGo("internal/Download" + sub, function () { return "item:" + (typeof name === "function" ? name(s) : name); })(s); });
+  }
+  function fileOpened(name) {
+    return function (e) { return e.type === "file.open" && !!e["with"] && e.path.split("/").pop() === (typeof name === "function" ? name() : name); };
+  }
+  // A device with these files in Downloads, and the apps that open each kind.
+  function withDownloads(phoneFiles, pcFiles, openWith, extra) {
+    return function (t, kind) {
+      var s;
+      if (kind === "phone") {
+        s = phoneWith(function (t2) {
+          return { internal: { total: 32768, system: 12800, files: { DCIM: { Camera: {} }, Download: phoneFiles(t2), Documents: {}, Music: {}, Movies: {}, Pictures: {} } } };
+        }, { open: { app: "files", args: { path: "internal/Download" } } })(t);
+      } else {
+        s = computer(t, { open: [{ app: "files", args: { place: "Downloads" } }] });
+        s.files.Downloads = pcFiles(t);
+      }
+      s.openWith = openWith(kind);
+      Object.keys(extra || {}).forEach(function (k) { s[k] = extra[k]; });
+      return s;
+    };
+  }
+
+  // Faya Sums (made up), an open source app: its folder has a README, a licence, and its code.
+  function sumsFolder(type) {
+    return function (t) {
+      var f = {};
+      f["README.txt"] = { type: type, size: 0.01, text: t("oss.file_readme") };
+      f["LICENSE.txt"] = { type: type, size: 0.03, text: t("oss.file_license") };
+      f["sums.js"] = { type: type, size: 0.01, text: "// " + t("oss.file_comment") + "\nfunction total(price, number) {\n  return price * number;\n}" };
+      return { "faya-sums": f };
+    };
+  }
+  var SUMS = withDownloads(sumsFolder("doc"), sumsFolder("text"), function (kind) {
+    var app = kind === "phone" ? "reader" : "notes";
+    return { txt: { apps: [app], use: app }, js: { apps: [app], use: app } };
+  });
+  function openSums(say, name) { return { say: say, done: fileOpened(name), hint: openFile(name, "faya-sums") }; }
+
+  var OPEN_SOURCE = {
+    id: "open-source-software", group: "software", device: "either", next: "file-types-and-default-apps",
+    steps: [
+      { learn: "oss.learn_1", scenario: SUMS, tasks: [
+        openSums("oss.try_code", "sums.js"),
+        options("oss.try_read", "oss.a_", ["adds", "multiplies", "takes_away"], "multiplies", "oss.why_read")] },
+      { learn: "oss.learn_2", scenario: SUMS, tasks: [
+        options("oss.try_stops", "oss.a_", ["must_end", "carry_on"], "carry_on", "oss.why_stops"),
+        options("oss.try_language", "oss.a_", ["translate", "not_allowed"], "translate", "oss.why_language")] },
+      { learn: "oss.learn_3", scenario: SUMS, tasks: [
+        options("oss.try_ads", "oss.a_", ["earns_nothing", "ads_pay", "code_pays"], "ads_pay", "oss.why_ads"),
+        options("oss.try_pirated", "oss.a_", ["pirated", "is_open"], "pirated", "oss.why_pirated")] },
+      { learn: "oss.learn_4", scenario: SUMS, tasks: [
+        openSums("oss.try_license", "LICENSE.txt"),
+        options("oss.try_which", "oss.a_", ["mit", "gpl", "no_license"], "gpl", "oss.why_which")] }
+    ],
+    check: [
+      options("oss.check_meaning", "oss.a_", ["means_free", "means_open", "means_online"], "means_open", "oss.why_meaning"),
+      withScene(openSums("oss.check_license", "LICENSE.txt"), SUMS),
+      options("oss.check_friend", "oss.a_", ["may_copy", "may_not_copy"], "may_copy", "oss.why_friend"),
+      options("oss.check_data", "oss.a_", ["cant_know", "read_code"], "read_code", "oss.why_data"),
+      options("oss.check_ads", "oss.a_", ["yes_free", "no_secret"], "no_secret", "oss.why_secret"),
+      options("oss.check_letter", "oss.a_", ["cracked_office", "libreoffice"], "libreoffice", "oss.why_letter"),
+      options("oss.check_share", "oss.a_", ["share_code", "pay_makers", "nothing_to_do"], "share_code", "oss.why_share"),
+      options("oss.check_better", "oss.a_", ["always_better", "look_first"], "look_first", "oss.why_better")
+    ]
+  };
+
+  // ---- File types and default apps
+
+  function song() { return w("fty.f_song") + ".mp3"; }
+  function song2() { return w("fty.f_song_2") + ".mp3"; }
+  function form() { return w("fty.f_form") + ".pdf"; }
+  function filesFor(kind) {
+    return function (t) {
+      var f = {}, phone = kind === "phone";
+      f[t("fty.f_song") + ".mp3"] = { type: "audio", size: 4.2 };
+      f[t("fty.f_song_2") + ".mp3"] = { type: "audio", size: 3.8 };
+      f[t("fty.f_form") + ".pdf"] = phone ? { type: "doc", size: 0.4 } : { type: "pdf", pages: [t("fty.form_text")] };
+      f[t("fty.f_photo") + ".jpg." + (phone ? "apk" : "exe")] = { type: phone ? "apk" : "program", size: 6.1 };
+      return f;
+    };
+  }
+  function openers(kind) {
+    var pdf = kind === "phone" ? "reader" : "pdf";
+    return { mp3: { apps: ["music", "player"], use: "music" }, pdf: { apps: [pdf], use: pdf } };
+  }
+  var TYPES = withDownloads(filesFor("phone"), filesFor("desktop"), openers);
+  var HIDDEN = withDownloads(filesFor("phone"), filesFor("desktop"), openers, { settings: { showExt: false } });
+  var showEndings = {
+    say: "fty.try_show", done: function (e) { return e.type === "setting.change" && e.key === "showExt" && e.value; },
+    hint: goPc("Downloads", function (s) { return s.contextMenu === "folder" ? "ctx:extensions" : { target: "files-main", action: "right", at: "corner" }; })
+  };
+  var isFake = /\.jpg\.(apk|exe)$/;
+  function fakeName(kind) { return w("fty.f_photo") + ".jpg." + (kind === "phone" ? "apk" : "exe"); }
+  function deleteFake(say, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "file.delete" && isFake.test(e.path); },
+             fail: function (e) { return (e.type === "file.open" && isFake.test(e.path)) ? "fty.why_opened" : e.type === "file.delete" && !isFake.test(e.path) ? "fty.why_wrong_delete" : null; },
+             hint: function (s, kind) {
+               if (kind === "phone") return phoneDelete(fakeName(kind), "internal/Download")(s);
+               return goPc("Downloads", function (s2) { return itemMenu(fakeName(kind), "ctx:to-bin")(s2); })(s);
+             } };
+  }
+  // Open with Faya Player: once, or always.
+  function openWithPlayer(say, name, always, scenario) {
+    return { say: say, scenario: scenario,
+             done: function (e, s) { return fileOpened(name)(e) && e["with"] === "player" && (!always || s.openWith.mp3 === "player"); },
+             hint: function (s, kind) {
+               if (kind === "phone") {
+                 return phoneFilesHint(function (s2, a) {
+                   if (a.opening) return a.opening.app !== "player" ? "open-app:player" : always ? "open-always" : "open-once";
+                   return selectThen(name(), "internal/Download", "act:open-with")(s2);
+                 })(s);
+               }
+               var f = files(s), o = f && f.opening;
+               if (s.dialog && o) return o.app !== "player" ? "open-app:player" : o.always !== !!always ? "open-always" : "dialog:open";
+               return goPc("Downloads", function (s2) { return itemMenu(name(), "ctx:open-with")(s2); })(s);
+             } };
+  }
+
+  var FILE_TYPES = {
+    id: "file-types-and-default-apps", group: "software", device: "either", next: "updates",
+    steps: [
+      { learn: "fty.learn_1", scenario: TYPES, tasks: [
+        { say: "fty.try_song", done: fileOpened(song), hint: openFile(song) },
+        options("fty.try_same", "fty.a_", ["docx", "txt", "pdf"], "pdf", "fty.why_same")] },
+      { learn: { phone: "fty.learn_2_phone", desktop: "fty.learn_2" }, scenario: HIDDEN, tasks: {
+        phone: [deleteFake("fty.try_fake_phone"), options("fty.try_exe", "fty.a_", ["installs", "wont_run"], "wont_run", "fty.why_exe")],
+        desktop: [showEndings, deleteFake("fty.try_fake")] } },
+      { learn: { phone: "fty.learn_3_phone", desktop: "fty.learn_3" }, scenario: TYPES, tasks: [
+        openWithPlayer("fty.try_with", song, false)] },
+      { learn: { phone: "fty.learn_4_phone", desktop: "fty.learn_4" }, scenario: TYPES, tasks: [
+        openWithPlayer({ phone: "fty.try_always_phone", desktop: "fty.try_always" }, song, true),
+        { say: "fty.try_second", done: fileOpened(song2), hint: openFile(song2) },
+        options("fty.try_rename", "fty.a_", ["becomes_pdf", "still_docx"], "still_docx", "fty.why_rename")] }
+    ],
+    check: [
+      { say: "fty.check_form", scenario: TYPES, done: fileOpened(form), hint: openFile(form) },
+      options("fty.check_picture", "fty.a_", ["mp3", "png", "xlsx"], "png", "fty.why_picture"),
+      deleteFake("fty.check_fake"),
+      options("fty.check_windows", "fty.a_", ["apk", "exe", "pdf"], "exe", "fty.why_windows"),
+      openWithPlayer("fty.check_with", song, false),
+      openWithPlayer("fty.check_always", song2, true, TYPES),
+      options("fty.check_none", "fty.a_", ["rename_it", "get_app", "file_broken"], "get_app", "fty.why_none"),
+      options("fty.check_rename", "fty.a_", ["plays", "still_picture"], "still_picture", "fty.why_rename_2")
+    ]
+  };
+
+  // ---- Updates, and drivers
+
+  // up: the system's update; extra: more of the scenario, for each device.
+  function updateDevice(up, extra) {
+    return function (t, kind) {
+      var phone = kind === "phone", s = phone ? firstSteps(t, { locked: false, notifications: [] }) : computer(t);
+      s.networks = [{ name: t("nw.net_home"), internet: true }];
+      s.wifiName = t("nw.net_home");
+      s.settings = { wifi: true, data: true };
+      s.updates = { system: { version: phone ? "Android 15" : "Faya OS 1.1", size: phone ? 1240 : 860 } };
+      Object.keys(up || {}).forEach(function (k) { if (k === "ready") s.updates.system.ready = up[k]; else s.updates[k] = up[k]; });
+      var x = extra && extra[kind] ? extra[kind](t) : {};
+      Object.keys(x).forEach(function (k) { s[k] = x[k]; });
+      return s;
+    };
+  }
+  function pcUpdates(then) {
+    return pcSettings(function (s) { return s.apps.settings.updates ? then(s) : "settings:updates"; });
+  }
+  function onUpdates(then) { return both(pcUpdates(then), phoneSettings("update", then)); }
+  var checkUpdates = { done: function (e) { return e.type === "update.check"; }, hint: onUpdates(function () { return "update-check"; }) };
+  var restartUpdate = {
+    done: function (e) { return e.type === "update.restart"; },
+    hint: onUpdates(function (s) { return !s.updates.checked ? "update-check" : s.updates.system === "ready" ? "update-restart" : "update-download"; })
+  };
+  function dataOnly() { return { settings: { wifi: false, data: true } }; }
+  function hotspotData(t) { return { wifiName: t("nw.net_hotspot"), networks: [{ name: t("nw.net_hotspot"), internet: true }], dataUsage: { used: 2100, apps: [["Faya Video", 1300]] } }; }
+  var MOBILE = updateDevice({ checked: true }, { phone: dataOnly, desktop: hotspotData });
+  // The phone: join Wi-Fi first, then download. The computer: tell it that its connection is metered.
+  function overWifi(say, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "update.download" && e.network === "wifi"; },
+             fail: function (e) { return e.type === "update.download" && e.network !== "wifi" ? "ud.why_used_data" : null; },
+             hint: function (s) {
+               return onWifi(s, "nw.net_home") ? phoneSettings("update", function () { return "update-download"; })(s) : joinWifi("nw.net_home")(s, "phone");
+             } };
+  }
+  function meteredOn(say, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "setting.change" && e.key === "metered" && e.value; },
+             fail: function (e) { return e.type === "update.download" ? "ud.why_used_data" : null; },
+             hint: pcSettings(function () { return "toggle:metered"; }) };
+  }
+  // A frightening pop-up: a page in the phone's Browser, or a window on the computer. Leave it, or close it.
+  function scared(t, kind) {
+    if (kind === "phone") {
+      return firstSteps(t, { locked: false, notifications: [], open: { app: "browser", args: { url: "phone-cleaner.win" } }, browser: { pages: {
+        "phone-cleaner.win": { title: t("ud.page_title"), secure: false, blocks: [{ h: t("ud.page_title") }, { warn: t("ud.page_warn") }, { button: t("ud.page_button"), id: "clean" }] } } } });
+    }
+    var s = soundless(t, kind);
+    s.notice = { title: t("ud.popup_title"), text: t("ud.popup_text"), button: t("ud.popup_button") };
+    s.open = [{ app: "notice" }];
+    return s;
+  }
+  // The computer after its system was installed again: no sound driver (and a printer's, in the check).
+  function soundless(t, kind) {
+    return updateDevice({ system: null, checked: true, drivers: [
+      { id: "sound", name: t("ud.driver_sound"), about: t("ud.driver_sound_about"), size: 42, sound: true },
+      { id: "printer", name: t("ud.driver_printer"), about: t("ud.driver_printer_about"), size: 65 }] })(t, kind);
+  }
+  function leaveScare(say, scenario) {
+    return { say: say, scenario: scenario,
+             done: function (e, s) { return (e.type === "window.close" && e.app === "notice") || ((e.type === "nav.home" || e.type === "nav.back") && s.app !== "browser"); },
+             fail: function (e) { return e.type === "page.button" || e.type === "notice.press" ? "ud.why_pressed" : null; },
+             hint: both(function (s) { return win(s, "notice") && win(s, "notice").min ? "task:notice" : "win:notice:close"; }, function () { return "nav:home"; }) };
+  }
+  function installDriver(say, id, scenario) {
+    return { say: say, scenario: scenario, done: function (e) { return e.type === "update.install" && e.id === id; }, hint: pcUpdates(function () { return "update-install:" + id; }) };
+  }
+  var UPDATE_WORDS = { desktop: "", phone: "_phone" };
+  function byKind(key) { return { phone: key + UPDATE_WORDS.phone, desktop: key }; }
+  function firstWithLittleData(say) { return options(say, "ud.a_", ["game", "money_app", "wallpaper"], "money_app", "ud.why_little"); }
+
+  var UPDATES = {
+    id: "updates", group: "software", device: "either", next: "setting-up-a-computer",
+    steps: [
+      { learn: byKind("ud.learn_1"), scenario: updateDevice(), tasks: [
+        task(byKind("ud.try_check"), checkUpdates),
+        options("ud.try_why", "ud.a_", ["skip_it", "holes"], "holes", "ud.why_why")] },
+      { learn: byKind("ud.learn_2"), scenario: MOBILE, tasks: {
+        phone: [overWifi("ud.try_wifi"), firstWithLittleData("ud.try_little")],
+        desktop: [meteredOn("ud.try_metered"), firstWithLittleData("ud.try_little")] } },
+      { learn: "ud.learn_3", scenario: updateDevice({ checked: true, ready: true }), tasks: [
+        task(byKind("ud.try_restart"), restartUpdate),
+        options("ud.try_wait", "ud.a_", ["turn_off", "wait"], "wait", "ud.why_wait")] },
+      { learn: byKind("ud.learn_4"), scenario: scared, tasks: {
+        phone: [leaveScare("ud.try_page"), options("ud.try_driver", "ud.a_", ["drives_car", "lets_use", "makes_faster"], "lets_use", "ud.why_driver")],
+        desktop: [leaveScare("ud.try_popup"), installDriver("ud.try_sound", "sound")] } }
+    ],
+    check: {
+      phone: [
+        withScene(task("ud.check_check_phone", checkUpdates), updateDevice()),
+        options("ud.check_why", "ud.a_", ["new_games", "close_holes", "more_storage"], "close_holes", "ud.why_holes"),
+        overWifi("ud.check_wifi", MOBILE),
+        task("ud.check_restart_phone", restartUpdate),
+        options("ud.check_wait", "ud.a_", ["wait", "turn_off"], "wait", "ud.why_wait"),
+        leaveScare("ud.check_page", scared),
+        options("ud.check_driver", "ud.a_", ["makes_faster", "lets_use", "drives_car"], "lets_use", "ud.why_driver"),
+        options("ud.check_old", "ud.a_", ["throw_away", "careful", "same_as_new"], "careful", "ud.why_old")
+      ],
+      desktop: [
+        withScene(task("ud.check_check", checkUpdates), updateDevice()),
+        options("ud.check_why", "ud.a_", ["new_games", "close_holes", "more_storage"], "close_holes", "ud.why_holes"),
+        meteredOn("ud.check_metered", MOBILE),
+        withScene(task("ud.check_restart", restartUpdate), updateDevice({ checked: true })),
+        options("ud.check_wait", "ud.a_", ["wait", "turn_off"], "wait", "ud.why_wait"),
+        leaveScare("ud.check_popup", scared),
+        installDriver("ud.check_printer", "printer"),
+        options("ud.check_old", "ud.a_", ["throw_away", "careful", "same_as_new"], "careful", "ud.why_old")
+      ]
+    }
+  };
+
   // ------------------------------------------------------------------ Hardware: the workbench (devices/bench.js)
   // Cables to plug in, a phone's port and SIM tray, mains plugs, and a computer's parts. A thing goes in a place by
   // dragging it there, or tapping it and then the place; only what's done counts.
@@ -3368,4 +3681,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
+  window.DS_LESSONS = window.DS_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, FILE_TYPES, UPDATES]);
 })();

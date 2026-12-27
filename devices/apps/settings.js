@@ -29,6 +29,8 @@
       ["choice", "doublePower", "devices.settings.doublePower", ["camera", "torch", "off"]]] },
     apps: { word: "devices.settings.apps", icon: "apps", when: function (ctx) { return !!ctx.installer; } },
     emergency: { word: "devices.settings.emergency", icon: "emergency" },
+    defaults: { word: "devices.settings.defaults", icon: "apps", when: function (ctx) { return !!ctx.scenario.openWith; } },
+    update: { word: "devices.settings.update", icon: "download", when: function (ctx) { return !!ctx.scenario.updates; } },
     about: { word: "devices.settings.about", icon: "phone" }
   };
 
@@ -91,15 +93,43 @@
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
         if (page === "apps" && ctx.installer) { if (appId) onePage(rows); else if (unknown) unknownPage(rows); else appsPage(rows); }
         if (page === "emergency") emergencyPage(rows);
+        if (page === "defaults") defaultsPage(rows);
+        if (page === "update") D.updates.page(ctx, { redraw: draw, network: updateNetwork }).forEach(function (x) { rows.appendChild(x); });
         if (page === "about") {
           // Like most phones: Android underneath, with the phone maker's own look on top (Faya UI here).
-          [["devices.settings.device_name", ctx.scenario.deviceName || "Faya A1"], ["devices.settings.android", ctx.scenario.android || "14"],
+          [["devices.settings.device_name", ctx.scenario.deviceName || "Faya A1"], ["devices.settings.android", updated() || ctx.scenario.android || "14"],
            ["devices.settings.maker_look", ctx.scenario.makerLook || "Faya UI 2"],
            ["devices.settings.network_name", ctx.scenario.network]].concat(simRows()).forEach(function (r) {
             rows.appendChild(h("div", { "class": "egd-row egd-info" }, [h("span", { "class": "egd-row-text" }, [h("strong", { text: t(r[0]) }), h("span", { text: r[1] })])]));
           });
         }
         el.appendChild(rows);
+      }
+
+      // System update (scenario.updates, apps/software.js): the version once it's installed, and what a download would use.
+      function updated() { var u = ctx.scenario.updates; return u && u.system && u.system.state === "installed" ? u.system.version.replace(/^Android /, "") : null; }
+      function updateNetwork() {
+        var s = ctx.settings(), c = ctx.network().connection;
+        if (c ? c.wifi && c.wifi.internet : s.wifi) return "wifi";
+        return (c ? c.internet : s.data) ? "data" : null;
+      }
+      // Default apps (scenario.openWith): for each kind of file, the app that opens it, or ask every time.
+      function defaultsPage(rows) {
+        var map = ctx.scenario.openWith;
+        rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.settings.defaults_note") }));
+        Object.keys(map).forEach(function (ext) {
+          if (!(map[ext].apps || []).length) return;
+          var group = h("div", { "class": "egd-row egd-choice-row", role: "radiogroup", "aria-label": "." + ext }, [h("strong", { text: "." + ext })]);
+          var opts = h("div", { "class": "egd-choices" });
+          map[ext].apps.concat([null]).forEach(function (a) {
+            var on = (map[ext].use || null) === a;
+            opts.appendChild(h("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": "egd-choice" + (on ? " egd-on" : ""),
+              "data-target": "default:" + ext + ":" + (a || "ask"), text: a ? t(D.apps[a].name) : t("devices.settings.ask_every_time"),
+              onclick: function () { map[ext].use = a; draw(); ctx.render(); ctx.emit("default.set", { ext: ext, "with": a }); } }));
+          });
+          group.appendChild(opts);
+          rows.appendChild(group);
+        });
       }
 
       // About phone: each SIM's phone number, as the SIM knows it (often "Unknown": then the carrier's code tells you).

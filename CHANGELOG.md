@@ -88,6 +88,12 @@
   problems on a phone** (the unit's review: no internet, a local page behind mobile data, a full phone, a frozen app,
   restarting, no sound, TalkBack on by mistake, asking for help well, and what a factory reset does). Useful codes now
   leads to Fixing problems on a phone, and that to Kinds of computers.
+- A new unit, **Software**, on a phone or a computer: **What software is** (hardware and software, the system and its
+  apps, versions, and closing an app that's stuck), **Open source software** (reading an app's code and its licence,
+  why it matters, what "free" can mean, and pirated copies), **File types and default apps** (extensions, programs
+  disguised as photos, Open with, and default apps), and **Updates** (why, over Wi-Fi or a metered connection,
+  restarting, devices that no longer get them, drivers, and false warnings).
+- An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
 
 ## 0.6.0
 

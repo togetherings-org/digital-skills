@@ -1869,6 +1869,121 @@ def sheets_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def software_lessons(page, server_for, shots):
+    """The Software lessons, done right on a phone and a computer, in English and French. Then opening files with
+    another app, once or always, and the phone's Default apps; hidden extensions; updates over mobile data; the
+    mistakes the lessons watch for (opening a disguised program, pressing a false warning's button); every new page
+    stands out in both themes."""
+    chain = [("what-software-is", "Open source software"), ("open-source-software", "File types and default apps"),
+             ("file-types-and-default-apps", "Updates"), ("updates", "Setting up a computer")]
+    for lesson, nxt in chain:
+        for kind in ("phone", "desktop"):
+            play_through(page, server_for, lesson, kind, nxt)
+            play_through(page, server_for, lesson, kind, None, lang="fr")
+    state = "dsGame.device().state()"
+    bad = []
+
+    def at(lesson, kind, n):
+        """A lesson's page n, on a device."""
+        game = open_lesson(page, server_for, lesson)
+        if game.js("dsGame.kind()") != kind:
+            game.click("#use-" + kind)
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        page.mouse.move(0, 0)
+        return game
+
+    # The phone: a disguised app, Open with, and Default apps.
+    game = at("file-types-and-default-apps", "phone", 2)
+    shot(page, shots, "software-types-phone")
+    game.tap("item:holiday-photo.jpg.apk")
+    assert "pretending" not in game.text("#try-why") and "last extension" in game.text("#try-why"), game.text("#try-why")
+    game = at("file-types-and-default-apps", "phone", 3)
+    game.hold('#phone [data-target="item:Market song.mp3"]')
+    shot(page, shots, "software-select-phone")
+    game.tap("act:open-with")
+    assert game.js("document.querySelector('#phone [data-target=\"open-once\"]').disabled"), "an app is chosen first"
+    game.tap("open-app:player")
+    bad += themes_contrast(game, "Open with, phone")
+    shot(page, shots, "software-openwith-phone")
+    game.tap("nav:back")
+    assert game.js(state + ".appState.opening") is None, "Back closes the sheet"
+    game.tap("nav:home")
+    game.tap("app:settings")
+    game.tap("settings:defaults")
+    game.tap("default:mp3:ask")
+    bad += themes_contrast(game, "Default apps")
+    shot(page, shots, "software-defaults-phone")
+    game.tap("nav:home")
+    game.tap("app:files")
+    game.tap("item:Market song.mp3")
+    assert game.js(state + ".appState.opening.path").endswith("Market song.mp3"), "with no default app, the phone asks"
+    game.tap("open-app:music")
+    game.tap("open-always")
+    assert game.js(state + ".openWith.mp3") == "music" and game.js(state + ".app") == "music"
+    bad += themes_contrast(game, "Faya Music, phone")
+    shot(page, shots, "software-music-phone")
+
+    # The computer: hidden extensions, and Open with.
+    game = at("file-types-and-default-apps", "desktop", 2)
+    names = "Array.from(document.querySelectorAll('#pc .egd-files-main .egd-files-name')).map(n => n.textContent)"
+    assert "holiday-photo.jpg" in game.js(names), game.js(names)
+    kolibri_play.do_task(game)
+    assert "holiday-photo.jpg.exe" in game.js(names), game.js(names)
+    shot(page, shots, "software-types-pc")
+    game = at("file-types-and-default-apps", "desktop", 3)
+    game.frame.locator('#pc [data-target="item:Market song.mp3"]').click(button="right")
+    shot(page, shots, "software-menu-pc")
+    game.click('#pc [data-target="ctx:open-with"]')
+    game.click('#pc [data-target="open-app:player"]')
+    game.click('#pc [data-target="open-always"]')
+    bad += themes_contrast(game, "Open with, computer")
+    shot(page, shots, "software-openwith-pc")
+    game.click('#pc [data-target="dialog:open"]')
+    assert game.js(state + ".openWith.mp3") == "player"
+    bad += themes_contrast(game, "Faya Player, computer")
+    game = at("open-source-software", "desktop", 1)
+    kolibri_play.do_task(game)
+    shot(page, shots, "software-code-pc")
+    game = at("open-source-software", "phone", 4)
+    kolibri_play.do_task(game)
+    bad += themes_contrast(game, "Faya Reader, phone")
+    shot(page, shots, "software-licence-phone")
+
+    # Updates: over mobile data, and a false warning.
+    game = at("updates", "phone", 2)
+    game.tap("nav:home")
+    game.tap("app:settings")
+    game.tap("settings:update")
+    bad += themes_contrast(game, "System update")
+    shot(page, shots, "software-update-phone")
+    game.tap("update-download")
+    assert "bundle" in game.text("#try-why"), game.text("#try-why")
+    game = at("updates", "phone", 4)
+    shot(page, shots, "software-warning-phone")
+    game.tap("page-button:clean")
+    assert "button" in game.text("#try-why"), game.text("#try-why")
+    game = at("updates", "desktop", 4)
+    bad += themes_contrast(game, "Notice")
+    shot(page, shots, "software-warning-pc")
+    game.click('#pc [data-target="notice-button"]')
+    assert "button" in game.text("#try-why"), game.text("#try-why")
+    game = at("updates", "desktop", 4)
+    game.click('#pc [data-target="win:notice:close"]')
+    game.click("#try-next")
+    game.frame.locator('#pc [data-target="icon:settings"]').dblclick()
+    game.click('#pc [data-target="settings:updates"]')
+    page.mouse.move(0, 0)
+    bad += themes_contrast(game, "Updates, computer")
+    shot(page, shots, "software-updates-pc")
+    page.set_viewport_size({"width": 390, "height": 800})
+    game = at("file-types-and-default-apps", "phone", 1)
+    assert testing.fits(game.frame), "wider than a phone"
+    shot(page, shots, "software-small")
+    page.set_viewport_size({"width": 1100, "height": 900})
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -1889,7 +2004,7 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards[:6] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware", "Office programs"], cards
+        assert cards[:7] == ["Phones", "Computers", "Internet", "Safety and security", "Software", "Hardware", "Office programs"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Kinds of phones", "Touch screens", "Home screen and buttons", "Typing on a phone", "Phone settings",
                      "Files on a phone", "Storage and SD cards", "Installing apps", "Sharing apps", "Calls and messages", "Chat apps",
@@ -1902,10 +2017,12 @@ def check_menu(page, shots):
         for name in ("Using a browser", "Networks", "Data: sizes and speeds", "Searching"):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
+            assert name in lessons[5], lessons[5]
+        for name in ("What software is", "Open source software", "File types and default apps", "Updates"):
             assert name in lessons[4], lessons[4]
         for name in ("Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
                      "Sorting and formatting a table"):
-            assert name in lessons[5], lessons[5]
+            assert name in lessons[6], lessons[6]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
     finally:
@@ -1967,6 +2084,7 @@ def main():
                 ("phone-review", lambda: phone_review_lessons(page, server_for, shots)),
                 ("office", lambda: office_lessons(page, server_for, shots)),
                 ("sheets", lambda: sheets_lessons(page, server_for, shots)),
+                ("software", lambda: software_lessons(page, server_for, shots)),
                 ("practice", lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", lambda: practice_touch(browser, server_for, shots)),

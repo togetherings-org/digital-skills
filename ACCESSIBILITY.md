@@ -27,6 +27,7 @@ we'd like to fix it.
 - **No time limits:** nothing in a lesson is timed. Real code menus (like `*555#`) close after a short while, and the lessons say so, but the pretend phone's menus wait as long as the learner needs.
 - **Touch and hold:** where the pretend phone needs it (an app's icon, a file, a message), a right-click works too, and restarting is also in the notification panel, without holding the Power button. In FayaChat, Enter picks a message, and a tap or Enter on the microphone records without holding it.
 - **Not by colour alone:** FayaChat's last message says Waiting, Sent, Delivered, or Read beside its ticks. Missed calls are red in Recents and also say "Missed"; the call buttons have names (Answer, Decline, End call) as well as their green and red.
+- **Warnings in words:** Updates says in words when a download would use mobile data or a metered connection, as well as in red, and choosing an app in Open with works with the keyboard.
 
 ## Known gaps
 

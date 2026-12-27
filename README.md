@@ -63,6 +63,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
+| What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
+| Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
+| File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
+| Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
 | Setting up a computer | Hardware | On a workbench: USB-A, USB-B, and USB-C, HDMI, DisplayPort, and VGA, Ethernet, the sound sockets, power, and older ports |
 | Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
 | Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
