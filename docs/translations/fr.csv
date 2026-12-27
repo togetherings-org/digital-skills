@@ -2290,6 +2290,8 @@ lang/fr.json,lesson.what-software-is,What software is,Qu'est-ce qu'un logiciel ?
 lang/fr.json,lesson.what-software-is.about,"Hardware and software, the system and its apps, versions, and what to do when an app gets stuck.","Le matériel et les logiciels, le système et ses applis, les versions, et que faire quand une appli se bloque.",,
 lang/fr.json,lesson.open-source-software,Open source software,Les logiciels libres,,
 lang/fr.json,lesson.open-source-software.about,"What open source means and why it matters, what ""free"" can mean, pirated copies, and licences.","Ce que « libre » veut dire et pourquoi ça compte, les sens de « gratuit », les copies pirates et les licences.",,
+lang/fr.json,lesson.choosing-apps,Choosing apps,Choisir ses applis,,
+lang/fr.json,lesson.choosing-apps.about,"Comparing apps for the same job, open source ones, permissions and ads, and Lite versions.","Comparer les applis pour un même travail, les applis libres, les autorisations et les publicités, et les versions Lite.",,
 lang/fr.json,lesson.file-types-and-default-apps,File types and default apps,Types de fichiers et applis par défaut,,
 lang/fr.json,lesson.file-types-and-default-apps.about,"What a file's extension says, files that are really programs, Open with, and default apps.","Ce que dit l'extension d'un fichier, les fichiers qui sont en fait des programmes, Ouvrir avec, et les applis par défaut.",,
 lang/fr.json,lesson.updates,Updates,Les mises à jour,,
@@ -3016,6 +3018,83 @@ lang/fr.json,oss.check_better,Is an open source app always the best and safest c
 lang/fr.json,oss.a_always_better,"Yes, always","Oui, toujours",,
 lang/fr.json,oss.a_look_first,"No: see if many people use it, and if it still gets updates","Non : regarde si beaucoup de gens l'utilisent, et si elle reçoit encore des mises à jour",,
 lang/fr.json,oss.why_better,"Open code can be checked, but someone has to do it. An app that nobody looks after can have faults for years.","Un code ouvert peut être vérifié, mais il faut que quelqu'un le fasse. Une appli dont personne ne s'occupe peut garder des défauts pendant des années.",,
+lang/fr.json,chs.learn_1,"There are often dozens of apps for the same job. Start from what **you need** it to do, then compare two or three.
+
+**Who made it?** Look for a maker you know, or one with other good apps. **The rating**, together with **how many people gave it**: 4.4 from 200,000 people says more than 5.0 from six. **The reviews**: read the bad ones too. **Its size**, and whether it's still being updated.
+
+The first result isn't always the best. One marked **Ad** or **Sponsored** paid to be there.","Il y a souvent des dizaines d'applis pour le même travail. Pars de ce dont **tu as besoin**, puis compares-en deux ou trois.
+
+**Qui l'a faite ?** Cherche un créateur que tu connais, ou qui a d'autres bonnes applis. **La note**, avec **le nombre de personnes qui l'ont donnée** : 4,4 par 200 000 personnes en dit plus que 5,0 par six. **Les avis** : lis aussi les mauvais. **Sa taille**, et si elle reçoit encore des mises à jour.
+
+Le premier résultat n'est pas toujours le meilleur. Celui marqué **Annonce** ou **Sponsorisé** a payé pour être là.",,
+lang/fr.json,chs.q_notes,notes,notes,,
+lang/fr.json,chs.q_calc,calculator,calculatrice,,
+lang/fr.json,chs.q_video,video,video,,
+lang/fr.json,chs.q_maps,maps,cartes,,
+lang/fr.json,chs.try_search,"You want to write notes on your phone. Open Faya Store, and search for: notes","Tu veux écrire des notes sur ton téléphone. Ouvre Faya Store, et cherche : notes",,
+lang/fr.json,chs.try_look,"Super Notes Free comes first. Open its page, and read all of it.","Super Notes Gratuit est en premier. Ouvre sa page, et lis-la en entier.",,
+lang/fr.json,chs.try_rating,Which rating can you trust more?,À quelle note peux-tu le plus te fier ?,,
+lang/fr.json,chs.a_few_high,"4.9, from 41 people","4,9, par 41 personnes",,
+lang/fr.json,chs.a_many_good,"4.5, from 21,000 people","4,5, par 21 000 personnes",,
+lang/fr.json,chs.why_rating,"A few people can be the maker's friends, or paid. Thousands are much harder to fake.","Quelques personnes peuvent être des amis du créateur, ou être payées. Des milliers, c'est bien plus dur à truquer.",,
+lang/fr.json,chs.learn_2,"Some apps are popular because everyone you know is there: a chat app is no use without your friends. For other jobs, you're free to choose, and there's often an **open source** app: usually free, with no ads, and with code that anyone can check. In each group here, the last one is open source.
+
+**Web**: Chrome, or Firefox. **Chat**: WhatsApp, or Signal. **Documents**: Microsoft Word and WPS Office, or Collabora Office. **Videos and music**: VLC. **Maps with no internet** (download your area first): Google Maps, or Organic Maps.
+
+**F-Droid** is a store with only open source apps. In Faya Store, an app's page says so when it's open source.","Certaines applis sont populaires parce que tous ceux que tu connais y sont : une appli de discussion ne sert à rien sans tes amis. Pour d'autres travaux, tu es libre de choisir, et il y a souvent une appli **libre** : en général gratuite, sans publicité, avec un code que tout le monde peut vérifier. Dans chaque groupe ici, la dernière est libre.
+
+**Web** : Chrome, ou Firefox. **Discussion** : WhatsApp, ou Signal. **Documents** : Microsoft Word et WPS Office, ou Collabora Office. **Vidéos et musique** : VLC. **Cartes sans internet** (télécharge d'abord ta zone) : Google Maps, ou Organic Maps.
+
+**F-Droid** est une boutique avec seulement des applis libres. Dans Faya Store, la page d'une appli le dit quand elle est libre (« Logiciel libre »).",,
+lang/fr.json,chs.try_open,"Install a notes app that's open source, with no ads.","Installe une appli de notes libre, sans publicité.",,
+lang/fr.json,chs.why_not_open,"That one has ads, and its page doesn't say it's open source. Look at the other notes app.","Celle-là a des publicités, et sa page ne dit pas qu'elle est libre. Regarde l'autre appli de notes.",,
+lang/fr.json,chs.try_common,What's a good reason to choose the chat app that most people use?,Quelle est une bonne raison de choisir l'appli de discussion que la plupart des gens utilisent ?,,
+lang/fr.json,chs.a_friends_there,The people I want to talk to are there,Les personnes à qui je veux parler y sont,,
+lang/fr.json,chs.a_most_ads,It has the most adverts on posters,C'est elle qui a le plus d'affiches,,
+lang/fr.json,chs.why_common,"A chat app only reaches people who have it too. For notes or a calculator, that doesn't matter: choose the one that suits you.","Une appli de discussion ne joint que ceux qui l'ont aussi. Pour des notes ou une calculatrice, ça ne compte pas : choisis celle qui te convient.",,
+lang/fr.json,chs.learn_3,"Look at what an app **can ask to use** before you install it: it's on its page. Does the job need it? A map needs your location. A calculator needs nothing at all.
+
+An app that asks for more than its job needs may be collecting facts about you, to sell or to choose ads. You can say no later, but it's easier to choose another app.
+
+**Ads** pay for many free apps. They also use your data and battery, and some lead to scams. If two apps do the same job, take the one without them.","Regarde ce qu'une appli **peut demander d'utiliser** avant de l'installer : c'est sur sa page. Son travail en a-t-il besoin ? Une carte a besoin de ta position. Une calculatrice n'a besoin de rien.
+
+Une appli qui demande plus que son travail récolte peut-être des informations sur toi, pour les vendre ou pour choisir des publicités. Tu peux dire non plus tard, mais il est plus simple de choisir une autre appli.
+
+**Les publicités** paient beaucoup d'applis gratuites. Elles prennent aussi tes données et ta batterie, et certaines mènent à des arnaques. Si deux applis font le même travail, prends celle qui n'en a pas.",,
+lang/fr.json,chs.try_calc,"You need a calculator. Look at what each one can ask to use, and install the better one.","Il te faut une calculatrice. Regarde ce que chacune peut demander d'utiliser, et installe la meilleure.",,
+lang/fr.json,chs.why_perms,"A calculator doesn't need your contacts, your microphone, or your location. The other one asks for nothing.","Une calculatrice n'a pas besoin de tes contacts, de ton micro ni de ta position. L'autre ne demande rien.",,
+lang/fr.json,chs.try_need,Which one makes sense for an app that scans documents?,Laquelle a du sens pour une appli qui numérise des documents ?,,
+lang/fr.json,chs.a_need_camera,The camera,L'appareil photo,,
+lang/fr.json,chs.a_need_contacts,Your contacts,Tes contacts,,
+lang/fr.json,chs.why_need,"It takes a picture of the page, so it needs the camera. It has nothing to do with your contacts.","Elle prend la page en photo, alors elle a besoin de l'appareil photo. Tes contacts n'ont rien à voir là-dedans.",,
+lang/fr.json,chs.learn_4,"Is your phone older, or nearly full, or does data cost a lot? Some well-known apps have a **Lite** version (or ""Go""): smaller, faster on an older phone, and lighter on data. It leaves some things out, so check that what you need is there. Be sure it's from the **same maker** as the full app.
+
+Sometimes you need **no app at all**. For something you'll do once, or now and then, open the website in your browser: it takes almost no space, and asks for less. On many phones, the browser's menu can put a site on the home screen, like an app.","Ton téléphone est plus ancien, ou presque plein, ou les données coûtent cher ? Certaines applis connues ont une version **Lite** (ou « Go ») : plus petite, plus rapide sur un vieux téléphone, et plus légère en données. Il lui manque certaines choses, alors vérifie que ce dont tu as besoin y est. Assure-toi qu'elle vient du **même créateur** que l'appli complète.
+
+Parfois, tu n'as besoin d'**aucune appli**. Pour une chose que tu feras une fois, ou de temps en temps, ouvre le site dans ton navigateur : il ne prend presque pas de place, et demande moins. Sur beaucoup de téléphones, le menu du navigateur peut mettre un site sur l'écran d'accueil, comme une appli.",,
+lang/fr.json,chs.try_lite,"This phone has about 200 MB free. Find a version of Faya Video that fits, and install it.","Ce téléphone a environ 200 Mo libres. Trouve une version de Faya Vidéo qui rentre, et installe-la.",,
+lang/fr.json,chs.why_too_big,That one is too big for this phone. Look for its Lite version.,Celle-là est trop grosse pour ce téléphone. Cherche sa version Lite.,,
+lang/fr.json,chs.try_once,"You need to look at a bus company's timetable, once. What's simplest?","Tu dois regarder les horaires d'une compagnie de bus, une seule fois. Qu'est-ce qui est le plus simple ?",,
+lang/fr.json,chs.a_install_it,Install its app,Installer son appli,,
+lang/fr.json,chs.a_use_website,Open its website in the browser,Ouvrir son site dans le navigateur,,
+lang/fr.json,chs.why_once,"A website needs no space and no permissions, and there's nothing to uninstall afterwards.","Un site ne prend pas de place, ne demande pas d'autorisations, et il n'y a rien à désinstaller après.",,
+lang/fr.json,chs.check_notes,"Find a notes app with no ads, whose code anyone can check. Install it.","Trouve une appli de notes sans publicité, dont tout le monde peut vérifier le code. Installe-la.",,
+lang/fr.json,chs.check_ad,The first app in the results is marked Ad. What does that mean?,La première appli des résultats est marquée Annonce. Qu'est-ce que ça veut dire ?,,
+lang/fr.json,chs.a_best_app,The store says it's the best one,La boutique dit que c'est la meilleure,,
+lang/fr.json,chs.a_paid_place,Its maker paid for that place,Son créateur a payé pour cette place,,
+lang/fr.json,chs.why_ad,"Look at the results below it too, and compare.","Regarde aussi les résultats en dessous, et compare.",,
+lang/fr.json,chs.check_rating,Two apps do the same job. Which rating tells you more?,Deux applis font le même travail. Quelle note t'en dit le plus ?,,
+lang/fr.json,chs.check_calc,"Install a calculator that leaves your contacts, your microphone, and your location alone.","Installe une calculatrice qui laisse tranquilles tes contacts, ton micro et ta position.",,
+lang/fr.json,chs.check_office,"You want to open Word documents on your phone, and can't pay. What's a good choice?","Tu veux ouvrir des documents Word sur ton téléphone, et tu ne peux pas payer. Quel est un bon choix ?",,
+lang/fr.json,chs.a_collabora,"Collabora Office, which is open source","Collabora Office, qui est libre",,
+lang/fr.json,chs.a_cracked,A cracked copy of a paid app,Une copie crackée d'une appli payante,,
+lang/fr.json,chs.why_office,"It opens Word documents, costs nothing, and gets updates. A cracked copy can carry a virus.","Elle ouvre les documents Word, ne coûte rien, et reçoit des mises à jour. Une copie crackée peut contenir un virus.",,
+lang/fr.json,chs.check_maps,"This phone is nearly full, and you need a map app. Install one that fits.","Ce téléphone est presque plein, et il te faut une appli de cartes. Installes-en une qui rentre.",,
+lang/fr.json,chs.check_chat,Why might you choose the same chat app as everyone else?,Pourquoi choisir la même appli de discussion que tout le monde ?,,
+lang/fr.json,chs.check_lite,What's different about a Lite version?,Qu'est-ce qui change dans une version Lite ?,,
+lang/fr.json,chs.a_loses_some,"It's smaller, and leaves some things out","Elle est plus petite, et il lui manque des choses",,
+lang/fr.json,chs.a_loses_nothing,Only its name,Seulement son nom,,
+lang/fr.json,chs.why_lite,"Smaller, faster on an older phone, and lighter on data, but check that it does what you need.","Plus petite, plus rapide sur un vieux téléphone, et plus légère en données, mais vérifie qu'elle fait ce qu'il te faut.",,
 lang/fr.json,fty.f_song,Market song,Chanson du marché,,
 lang/fr.json,fty.f_song_2,Morning song,Chanson du matin,,
 lang/fr.json,fty.f_form,Registration form,Formulaire d'inscription,,
@@ -4380,6 +4459,35 @@ lang/fr.json,app.heaps_r1,I play it with my sister.,J'y joue avec ma sœur.,,
 lang/fr.json,app.bobo_about,"Push the words, change the rules, and solve the puzzle.","Pousse les mots, change les règles, et résous le casse-tête.",,
 lang/fr.json,app.bobo_words,game puzzle,jeu casse-tête,,
 lang/fr.json,app.bobo_r1,Hard in a good way.,"Difficile, mais c'est bien.",,
+lang/fr.json,app.notebook,Faya Notebook,Faya Carnet,,
+lang/fr.json,app.notebook_about,Write notes and lists. They stay on your phone.,Écris des notes et des listes. Elles restent sur ton téléphone.,,
+lang/fr.json,app.notebook_words,notes list write,notes liste écrire,,
+lang/fr.json,app.notebook_r1,"Simple, and no ads at all.","Simple, et aucune publicité.",,
+lang/fr.json,app.supernotes,Super Notes Free,Super Notes Gratuit,,
+lang/fr.json,app.supernotes_about,The number 1 notes app!!! Everything is free!!!,L'appli de notes numéro 1 !!! Tout est gratuit !!!,,
+lang/fr.json,app.supernotes_words,notes list,notes liste,,
+lang/fr.json,app.supernotes_r1,An ad every time I open a note.,Une publicité chaque fois que j'ouvre une note.,,
+lang/fr.json,app.supernotes_r2,You have to pay to keep more than five notes.,Il faut payer pour garder plus de cinq notes.,,
+lang/fr.json,app.calc,Faya Calculator,Faya Calculatrice,,
+lang/fr.json,app.calc_about,"Add, take away, multiply, and divide.","Additionne, soustrais, multiplie et divise.",,
+lang/fr.json,app.calc_words,calculator sums maths,calculatrice calculs maths,,
+lang/fr.json,app.calc_r1,Does its job.,Fait son travail.,,
+lang/fr.json,app.smartcalc,Smart Calculator Plus,Calculatrice Maligne Plus,,
+lang/fr.json,app.smartcalc_about,A calculator with 30 colours and new themes every day.,Une calculatrice avec 30 couleurs et de nouveaux thèmes chaque jour.,,
+lang/fr.json,app.smartcalc_words,calculator sums,calculatrice calculs,,
+lang/fr.json,app.smartcalc_r1,Why does a calculator want to know where I am?,Pourquoi une calculatrice veut-elle savoir où je suis ?,,
+lang/fr.json,app.video-lite,Faya Video Lite,Faya Vidéo Lite,,
+lang/fr.json,app.video-lite_about,"Watch videos on older phones, with less data.","Regarde des vidéos sur les téléphones plus anciens, avec moins de données.",,
+lang/fr.json,app.video-lite_words,video films watch,video films regarder,,
+lang/fr.json,app.video-lite_r1,Much faster on my old phone. You can't edit videos in it.,Bien plus rapide sur mon vieux téléphone. On ne peut pas y modifier de vidéos.,,
+lang/fr.json,app.maps,Faya Maps,Faya Cartes,,
+lang/fr.json,app.maps_about,Maps with photos of every street.,Des cartes avec des photos de chaque rue.,,
+lang/fr.json,app.maps_words,maps roads directions,cartes routes chemin,,
+lang/fr.json,app.maps_r1,"Good, but it fills my phone.","Bien, mais ça remplit mon téléphone.",,
+lang/fr.json,app.maps-lite,Faya Maps Lite,Faya Cartes Lite,,
+lang/fr.json,app.maps-lite_about,"Maps and directions, for phones with little space.","Des cartes et des itinéraires, pour les téléphones avec peu de place.",,
+lang/fr.json,app.maps-lite_words,maps roads directions,cartes routes chemin,,
+lang/fr.json,app.maps-lite_r1,"Small, and it finds the way.","Petite, et elle trouve le chemin.",,
 lang/fr.json,app.ads,Faya Mobile: more data this weekend,Faya Mobile : plus de données ce week-end,,
 lang/fr.json,ia.learn_1,"An **app** is a program for a phone. Most people get apps from a **store**: an app that finds and installs others. Most Android phones have the Google Play Store, and iPhones have the App Store. This pretend phone has **Faya Store** (made up). A real store asks you to sign in to an account first.
 
@@ -4986,6 +5094,13 @@ lang/fr.json,_names [Faya Reader],Faya Reader,,,"Agreed name (Made-up brands and
 lang/fr.json,_names [Faya Music],Faya Music,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Player],Faya Player,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Sums],Faya Sums,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Notebook],Faya Notebook,Faya Carnet,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Super Notes Free],Super Notes Free,Super Notes Gratuit,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Calculator],Faya Calculator,Faya Calculatrice,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Smart Calculator Plus],Smart Calculator Plus,Calculatrice Maligne Plus,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Video Lite],Faya Video Lite,Faya Vidéo Lite,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Maps],Faya Maps,Faya Cartes,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Maps Lite],Faya Maps Lite,Faya Cartes Lite,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Plenty Heaps],Plenty Heaps,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Bobo na Mi],Bobo na Mi,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Aminata],Aminata,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

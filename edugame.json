@@ -91,6 +91,7 @@
         "pointer-mixed": "pp.level_mixed",
         "what-software-is": "lesson.what-software-is",
         "open-source-software": "lesson.open-source-software",
+        "choosing-apps": "lesson.choosing-apps",
         "file-types-and-default-apps": "lesson.file-types-and-default-apps",
         "updates": "lesson.updates",
         "setting-up-a-computer": "lesson.setting-up-a-computer",
@@ -608,6 +609,20 @@
       "description": "lesson.open-source-software.about",
       "config": {
         "lesson": "open-source-software",
+        "menu": {
+          "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "choosing-apps",
+      "title": "lesson.choosing-apps",
+      "description": "lesson.choosing-apps.about",
+      "config": {
+        "lesson": "choosing-apps",
         "menu": {
           "group": "software"
         }

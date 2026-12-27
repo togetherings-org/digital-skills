@@ -106,6 +106,8 @@
   why it matters, what "free" can mean, and pirated copies), **File types and default apps** (extensions, programs
   disguised as photos, Open with, and default apps), and **Updates** (why, over Wi-Fi or a metered connection,
   restarting, devices that no longer get them, drivers, and false warnings).
+- **Choosing apps**, in Software: comparing apps for the same job in Faya Store, ratings and ads, open source apps,
+  permissions, and Lite versions. Open source software now leads to it.
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
 - Facts in the new lessons, checked against their sources: `*#21#` doesn't show every kind of call forwarding, so
   Useful codes says to dial `##002#` when unsure; Calls and messages says not to call back unknown numbers; a wet

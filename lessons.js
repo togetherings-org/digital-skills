@@ -3109,7 +3109,7 @@
   function openSums(say, name) { return { say: say, done: fileOpened(name), hint: openFile(name, "faya-sums") }; }
 
   var OPEN_SOURCE = {
-    id: "open-source-software", group: "software", device: "either", next: "file-types-and-default-apps",
+    id: "open-source-software", group: "software", device: "either", next: "choosing-apps",
     steps: [
       { learn: "oss.learn_1", scenario: SUMS, tasks: [
         openSums("oss.try_code", "sums.js"),
@@ -3133,6 +3133,70 @@
       options("oss.check_letter", "oss.a_", ["cracked_office", "libreoffice"], "libreoffice", "oss.why_letter"),
       options("oss.check_share", "oss.a_", ["share_code", "pay_makers", "nothing_to_do"], "share_code", "oss.why_share"),
       options("oss.check_better", "oss.a_", ["always_better", "look_first"], "look_first", "oss.why_better")
+    ]
+  };
+
+  // ---- Choosing apps: two apps for each job, in Faya Store (all made up)
+
+  function choiceApps(t) {
+    function app(id, icon, color, size, o) {
+      var a = { id: id, name: t("app." + id), icon: icon, color: color, size: size, maker: "Faya Apps", about: t("app." + id + "_about"), words: t("app." + id + "_words"), permissions: [] };
+      Object.keys(o).forEach(function (k) { a[k] = o[k]; });
+      return a;
+    }
+    function said(name, stars, key) { return { name: name, stars: stars, text: t(key) }; }
+    return [
+      app("notebook", "notes", "#2e7d32", 9, { rating: 4.5, ratings: 21000, downloads: 1000000, openSource: true, reviews: [said("Binta", 5, "app.notebook_r1")] }),
+      app("supernotes", "notes", "#ad1457", 96, { maker: t("app.light_maker"), rating: 4.9, ratings: 41, downloads: 5000, ads: t("app.ads"), buys: true, permissions: ["contacts", "location"],
+        reviews: [said("Samuel", 1, "app.supernotes_r1"), said("Awa", 2, "app.supernotes_r2")] }),
+      app("calc", "calculator", "#37474f", 4, { rating: 4.6, ratings: 58000, downloads: 5000000, openSource: true, reviews: [said("Issa", 5, "app.calc_r1")] }),
+      app("smartcalc", "calculator", "#e65100", 71, { maker: t("app.light_maker"), rating: 3.2, ratings: 1900, downloads: 100000, ads: t("app.ads"), permissions: ["contacts", "microphone", "location"], reviews: [said("Hawa", 1, "app.smartcalc_r1")] }),
+      app("video-lite", "video", "#c62828", 21, { rating: 4.2, ratings: 90000, downloads: 5000000, ads: t("app.ads"), reviews: [said("Kofi", 4, "app.video-lite_r1")] }),
+      app("maps", "browser", "#1565c0", 340, { rating: 4.3, ratings: 77000, downloads: 5000000, permissions: ["location"], reviews: [said("Fanta", 4, "app.maps_r1")] }),
+      app("maps-lite", "browser", "#1565c0", 16, { rating: 4.2, ratings: 18000, downloads: 1000000, permissions: ["location"], reviews: [said("Lamin", 5, "app.maps-lite_r1")] })
+    ];
+  }
+  function choicePhone(o) {
+    return function (t) {
+      var s = appPhone(o)(t);
+      s.store.apps = choiceApps(t).concat(storeApps(t));
+      s.store.sponsored = [{ app: "supernotes", words: t("app.supernotes_words") }, { app: "smartcalc", words: t("app.smartcalc_words") }];
+      return s;
+    };
+  }
+  // Install the right one of two: the other one ends the task, and says why.
+  function chooseApp(say, id, query, why, scenario) {
+    var x = storeInstall(id, query);
+    return { say: say, scenario: scenario, done: x.done, hint: x.hint,
+             fail: function (e) { return (e.type === "app.install" || e.type === "install.stopped") && e.app !== id ? why : null; } };
+  }
+  var CHOOSING_APPS = {
+    id: "choosing-apps", group: "software", next: "file-types-and-default-apps",
+    steps: [
+      { learn: "chs.learn_1", scenario: choicePhone(), tasks: [
+        { say: "chs.try_search", done: function (e) { return e.type === "store.search" && e.found.indexOf("notebook") >= 0; },
+          hint: inStore(function (s, a) { return a.view === "app" ? "app-back" : a.view === "mine" ? "store-tab:home" : typeInto(s, "store-search", w("chs.q_notes"), function () { return "store-go"; }); }) },
+        { say: "chs.try_look", done: function (e) { return e.type === "store.open" && e.id === "supernotes"; }, hint: storePage("supernotes", "chs.q_notes") },
+        options("chs.try_rating", "chs.a_", ["few_high", "many_good"], "many_good", "chs.why_rating")] },
+      { learn: "chs.learn_2", scenario: choicePhone(), tasks: [
+        chooseApp("chs.try_open", "notebook", "chs.q_notes", "chs.why_not_open"),
+        options("chs.try_common", "chs.a_", ["friends_there", "most_ads"], "friends_there", "chs.why_common")] },
+      { learn: "chs.learn_3", scenario: choicePhone(), tasks: [
+        chooseApp("chs.try_calc", "calc", "chs.q_calc", "chs.why_perms"),
+        options("chs.try_need", "chs.a_", ["need_camera", "need_contacts"], "need_camera", "chs.why_need")] },
+      { learn: "chs.learn_4", scenario: choicePhone({ storage: fullOfApps }), tasks: [
+        chooseApp("chs.try_lite", "video-lite", "chs.q_video", "chs.why_too_big"),
+        options("chs.try_once", "chs.a_", ["install_it", "use_website"], "use_website", "chs.why_once")] }
+    ],
+    check: [
+      chooseApp("chs.check_notes", "notebook", "chs.q_notes", "chs.why_not_open", choicePhone()),
+      options("chs.check_ad", "chs.a_", ["best_app", "paid_place"], "paid_place", "chs.why_ad"),
+      options("chs.check_rating", "chs.a_", ["many_good", "few_high"], "many_good", "chs.why_rating"),
+      chooseApp("chs.check_calc", "calc", "chs.q_calc", "chs.why_perms", choicePhone()),
+      options("chs.check_office", "chs.a_", ["collabora", "cracked"], "collabora", "chs.why_office"),
+      chooseApp("chs.check_maps", "maps-lite", "chs.q_maps", "chs.why_too_big", choicePhone({ storage: fullOfApps })),
+      options("chs.check_chat", "chs.a_", ["friends_there", "most_ads"], "friends_there", "chs.why_common"),
+      options("chs.check_lite", "chs.a_", ["loses_some", "loses_nothing"], "loses_some", "chs.why_lite")
     ]
   };
 
@@ -3797,5 +3861,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, FILE_TYPES, UPDATES]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES]);
 })();

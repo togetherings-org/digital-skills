@@ -246,8 +246,10 @@ On a phone or a computer (the learner chooses), with tasks for each where they d
 2. **Open source software** (done, `open-source-software`): source code, read in a small made-up app (Faya Sums); why
    it matters, and why it isn't always better; free, "free with ads", free to start, and pirated; licences (MIT and
    GPL), read in the app's LICENSE file. LibreOffice, GIMP, and VLC are named beside the paid programs they replace.
-3. **Choosing apps** (planned, once the Faya Store is there): common ones and open alternatives, permissions, ads, Lite
-   versions. Installing, uninstalling, and sharing apps are in Phones and Computers.
+3. **Choosing apps** (done, `choosing-apps`, phone): two or more apps for each job in Faya Store, compared by maker,
+   rating (and how many people gave it), reviews, and size; ads at the top of the results; well-known apps with their
+   open alternatives, and F-Droid; permissions that the job doesn't need; Lite versions; and when a website is enough.
+   The apps in the store are made up. Installing, uninstalling, and sharing apps are in Phones and Computers.
 4. **File types and default apps** (done, `file-types-and-default-apps`): extensions (.jpg, .mp3, .pdf, .docx ...);
    programs (.apk, .exe, .deb, .dmg), one disguised as a photo (`photo.jpg.apk`), and hidden extensions on a computer;
    Open with, once or always; default apps; a new name doesn't change what's inside.
