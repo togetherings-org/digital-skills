@@ -98,6 +98,12 @@
   disguised as photos, Open with, and default apps), and **Updates** (why, over Wi-Fi or a metered connection,
   restarting, devices that no longer get them, drivers, and false warnings).
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
+- Facts in the new lessons, checked against their sources: `*#21#` doesn't show every kind of call forwarding, so
+  Useful codes says to dial `##002#` when unsure; Calls and messages says not to call back unknown numbers; a wet
+  phone's battery comes out if it can; home computers on Windows 10 can get security updates until October 2027; some
+  phones restart with Volume down; and a newer Android in Choosing a used phone or computer.
+- Two made-up names changed: **Faya Money** (was Faya Pay, close to a real app) and **Faya Database** (was Faya Tables,
+  close to Faya Sheets).
 
 ## 0.6.0
 

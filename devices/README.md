@@ -165,7 +165,7 @@ store: {
   sponsored: [{ app: "bright-light", words: "flashlight torch" }],       // an Ad above the results, for those words
   askAbove: 20                                                          // MB: ask before using mobile data
 },
-packages: [{ id: "pay-bonus", name: "Faya Pay Bonus", icon: "wallet", size: 6 }],      // apps the store doesn't have
+packages: [{ id: "pay-bonus", name: "Faya Money Bonus", icon: "wallet", size: 6 }],      // apps the store doesn't have
 installed: ["scan", { id: "light", data: 300, permissions: { contacts: "allow" }, update: 12 }],
 sources: ["files"],                                                     // apps allowed to install unknown apps
 storage: { internal: { ..., files: { Download: { "scan.apk": { type: "apk", size: 15, app: "scan" },
@@ -248,7 +248,7 @@ Ad) and `search.also`. It understands "quotes", `-word`, and `site:host`, and su
 | `setting.change` `{key, value, from}` | `from` is `tile` (quick settings) or `settings` |
 | `message.open`, `message.send` `{text}`, `message.delete` `{thread}`, `link.tap` `{url}` | Messages |
 | `page.open` `{url, found}`, `page.type` `{url, id}`, `page.button` `{url, id, filled}` | Browser, with made-up pages (with real ones: as the computer's browser, below, and `tabs.open`, `menu.open`, `link.menu` `{url}`) |
-| `settings.page` `{page}`, `pay.open` | Settings, Faya Pay |
+| `settings.page` `{page}`, `pay.open` | Settings, Faya Money |
 | `wifi.connect` `{name, internet}`, and `page.open` `{offline}` (`offline`, `no-internet`, or `not-here`) | networks |
 | `dial.key` `{key}`, `call.start` `{number, name, sim, emergency}`, `call.ring`, `call.answer` `{number, by}`, `call.decline`, `call.end` `{number, talked}`, `sim.choose` `{sim}`, `contact.open` `{id}`, `contact.add` `{name, number}`, `ussd.start` `{code, sim}`, `ussd.node` `{code, id, answers}`, `ussd.reply` `{text}`, `ussd.end` `{id, invalid, cancelled}`, `mmi` `{code, kind, forwarding}`, `emergency.open`, `emergency.info`, `emergency.contact` `{id}`, `thread.call` `{thread}` | Phone, Emergency call, and calling from Messages |
 | `kb.key` `{key}`, `kb.shift` `{shift}`, `kb.page`, `kb.accent`, `kb.suggestion` `{word}`, `kb.autocorrect` `{from, to}`, `kb.undo`, `kb.cursor`, `text.input` `{text}`, `text.select`, `text.copy` `{text}`, `text.cut`, `text.paste` `{text}` | the keyboard and text boxes |
@@ -276,7 +276,7 @@ Phone `tab:<keypad|recents|contacts>`, `dial:<0-9, *, #>`, `dial-delete`, `dial-
 
 ## Apps
 
-`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), `camera` (Camera), and
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Money), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), `camera` (Camera), and
 apps that are there to find, open, switch to and close: `gallery`, `clock`, `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 

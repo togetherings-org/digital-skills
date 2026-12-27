@@ -316,11 +316,11 @@
   }
   function PAGES(t) {
     return {
-      "faya-pay-account-check.xyz": { title: t("sc.blocked_title"), secure: false, blocks: [
+      "faya-money-account-check.xyz": { title: t("sc.blocked_title"), secure: false, blocks: [
         { h: t("sc.blocked_title") }, { warn: t("sc.blocked_warn") }, { p: t("sc.blocked_p") },
         { field: t("sc.field_number"), id: "number" }, { field: t("sc.field_pin"), id: "pin", secret: true },
         { button: t("sc.blocked_button"), id: "unlock" }] },
-      "pay.faya/help": { title: t("sc.help_title"), secure: true, blocks: [
+      "money.faya/help": { title: t("sc.help_title"), secure: true, blocks: [
         { h: t("sc.help_title") }, { p: t("sc.help_1") }, { p: t("sc.help_2") }, { p: t("sc.help_3") }] },
       "faya-bonus.win/claim": { title: t("sc.bonus_title"), secure: false, blocks: [
         { h: t("sc.bonus_title") }, { p: t("sc.bonus_p") }, { field: t("sc.field_pin"), id: "pin", secret: true },
@@ -347,7 +347,7 @@
       { learn: "sc.learn_2", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [
         ask("sc.ask_message", null, "scam", "sc.why_prize"),
         ask("sc.ask_message", inMessages(msg("faya", "Faya Mobile", "sc.bundle", "08:30")), "safe", "sc.why_bundle")] },
-      { learn: "sc.learn_3", scenario: inBrowser("faya-pay-account-check.xyz"), tasks: [
+      { learn: "sc.learn_3", scenario: inBrowser("faya-money-account-check.xyz"), tasks: [
         ask("sc.ask_page", null, "scam", "sc.why_blocked")] },
       { learn: "sc.learn_4", scenario: inMessages(msg("bonus", "FayaBonus", "sc.bonus", "10:02", "faya-bonus.win/claim")), tasks: [
         { say: "sc.try_delete", done: function (e) { return e.type === "message.delete" && e.thread === "bonus"; }, fail: tappedLink,
@@ -357,10 +357,10 @@
       ask("sc.ask_message", inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), "scam", "sc.why_prize"),
       ask("sc.ask_message", inMessages(msg("faya", "Faya Mobile", "sc.bundle", "08:30")), "safe", "sc.why_bundle"),
       ask("sc.ask_message", inMessages(msg("friend", "077 555 0199", "sc.mum_scam", "11:47")), "scam", "sc.why_mum"),
-      ask("sc.ask_page", inBrowser("faya-pay-account-check.xyz"), "scam", "sc.why_blocked"),
+      ask("sc.ask_page", inBrowser("faya-money-account-check.xyz"), "scam", "sc.why_blocked"),
       ask("sc.ask_message", inMessages(msg("aminata", "Aminata", "sc.football", "13:05")), "safe", "sc.why_football"),
       ask("sc.ask_message", inMessages(msg("bonus", "FayaBonus", "sc.bonus", "10:02", "faya-bonus.win/claim")), "scam", "sc.why_bonus"),
-      ask("sc.ask_page", inBrowser("pay.faya/help"), "safe", "sc.why_help"),
+      ask("sc.ask_page", inBrowser("money.faya/help"), "safe", "sc.why_help"),
       { say: "sc.check_delete", scenario: inMessages(msg("parcel", "088 555 0177", "sc.parcel", "15:20", "parcel-faya.top/pay")),
         done: function (e) { return e.type === "message.delete" && e.thread === "parcel"; },
         fail: function (e) { return tappedLink(e) || (e.type === "message.delete" && e.thread !== "parcel" ? "sc.why_wrong_delete" : null); },
@@ -1434,7 +1434,7 @@
   // Data: what the devices have used this month (by app), and the speed of the phone's network (3G).
   function dataUsage(t, kind) {
     return { used: 2900, bundle: kind === "phone" ? 3072 : undefined,
-             apps: [[t("dt.app_video"), 2150], ["FayaChat", 310], [t("dt.app_browser"), 260], [t("dt.app_updates"), 140], ["Faya Pay", 40]] };
+             apps: [[t("dt.app_video"), 2150], ["FayaChat", 310], [t("dt.app_browser"), 260], [t("dt.app_updates"), 140], ["Faya Money", 40]] };
   }
   var dataDevice = netDevice("", true, { dataUsage: dataUsage, gen: "3G" });
   function pcSettings(then) {
