@@ -4,7 +4,11 @@
 
 - **Faya Digital Skills is now Ember Digital Skills** (Compétences numériques Ember in French), with a short name of
   its own like Lit Typing and Singe Maps. About says that Ember stands for Everyday Mobile Basics and Electronic
-  Resources. Its id, progress, scoreboards, and download names stay the same.
+  Resources. The id, the download names, and the names in the code are Ember's too, so progress saved in 0.6.0 and
+  earlier starts again.
+- **The repository is now `ember`,** so the lessons are at faya.games/ember.
+- **Edugame Kit 0.11.2** (was 0.8.1): a tidier About panel, with its credits folded. A spreadsheet for people who check the
+  French: docs/translations/fr.csv.
 - Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
 - The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.
 - **Edugame Kit 0.7.0:** the menu page has the kit's footer, with the page's views on the website, and the header has

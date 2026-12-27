@@ -2,7 +2,7 @@
 
 Learn to use phones and computers, step by step, on a pretend phone and computer: first steps, files, the web, and spotting scams.
 
-**[Play it](https://faya.games/digital-skills/)** · [Download Ember Digital Skills](https://github.com/togetherings-org/digital-skills/releases/latest) · [What's next](https://faya.games/plans/#digital-skills)
+**[Play it](https://faya.games/ember/)** · [Download Ember Digital Skills](https://github.com/togetherings-org/ember/releases/latest) · [What's next](https://faya.games/plans/#ember)
 
 Lessons for using phones and computers, on a pretend phone that works like a real Android phone and a pretend
 computer: first steps on each, files and folders, using a web browser, and spotting scams, with practice games for
@@ -131,11 +131,16 @@ game needs it.
 
 ## Languages
 
-English, Français. Every word is in `lang/<code>.json`; `edugame translate . es` adds a language to translate.
+English and French. **Do you speak French well?** The French hasn't been checked by a fluent speaker yet. Every word is in a
+spreadsheet, [docs/translations/fr.csv](docs/translations/fr.csv), beside the English. Open it in Excel, Google Sheets, or
+LibreOffice, write anything you'd change under **Suggestion**, and send it back in an
+[issue](https://github.com/togetherings-org/ember/issues).
+
+Every word is in `lang/<code>.json`; `edugame translate . es` adds a language to translate.
 
 ## Download Ember Digital Skills
 
-Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/digital-skills/releases/latest).
+Anyone can use it: download the latest zip from the [releases](https://github.com/togetherings-org/ember/releases/latest).
 
 - **Kolibri**: upload it to a channel in Kolibri Studio as an HTML5 app.
 - **Moodle** and other learning systems: add it as a SCORM package.

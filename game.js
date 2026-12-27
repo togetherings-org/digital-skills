@@ -9,7 +9,7 @@
 */
 (function () {
   "use strict";
-  var t = EduGame.t, PASS = 80, LESSONS = window.DS_LESSONS;
+  var t = EduGame.t, PASS = 80, LESSONS = window.EMBER_LESSONS;
   function $(id) { return document.getElementById(id); }
 
   var lesson = null, page = 0, phase = "learn", kind = "phone", chosen = null;
@@ -143,7 +143,7 @@
       b.id = prefix + c.id;
       if (c.pic) {
         b.className = "pic-choice";
-        b.innerHTML = window.DS_PICTURES.svg(c.pic);
+        b.innerHTML = window.EMBER_PICTURES.svg(c.pic);
         // Without a word on it, a screen reader says what the picture looks like, not what it's called.
         if (!c.label) b.setAttribute("aria-label", t("pic." + c.pic + ".looks"));
       }
@@ -164,7 +164,7 @@
     (names || []).forEach(function (n) {
       var f = document.createElement("figure");
       f.className = "pic-card";
-      f.innerHTML = window.DS_PICTURES.svg(n);
+      f.innerHTML = window.EMBER_PICTURES.svg(n);
       var cap = document.createElement("figcaption");
       cap.textContent = t("pic." + n);
       f.appendChild(cap);
@@ -426,7 +426,7 @@
     if (practice) {                    // Mouse and touchpad, and Touch screens: practice.js runs them
       $("lessons").hidden = true;
       $("practice").hidden = false;
-      window.DSPractice.start(info, practice);
+      window.EmberPractice.start(info, practice);
       return;
     }
     var saved = info.save && info.save.device;
@@ -435,7 +435,7 @@
     open(find(id) || LESSONS[0]);
   });
   EduGame.on("languagechange", function () {
-    if (practice) { window.DSPractice.relabel(); return; }
+    if (practice) { window.EmberPractice.relabel(); return; }
     if (!lesson) return;
     if (!$("learn").hidden) { labelStep(); device.refresh(); }
     else if (!$("work").hidden) {
@@ -446,8 +446,8 @@
     } else showDone();
   });
 
-  window.dsWeb = web;
-  window.dsGame = {
+  window.emberWeb = web;
+  window.emberGame = {
     device: function () { return device; }, kind: function () { return kind; }, lesson: function () { return lesson; },
     item: function () { return item; }, over: function () { return over; }, phase: function () { return phase; },
     page: function () { return page; }

@@ -155,7 +155,7 @@
 
   // ------------------------------------------------------------------ start, and a new language
 
-  window.DSPractice = {
+  window.EmberPractice = {
     start: function (info, which) {
       results = info.results || {};
       if (which === "touch") {
