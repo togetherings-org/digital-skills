@@ -57,6 +57,16 @@
     torch: '<path ' + S + ' d="M7 3h10v4l-3 4v10h-4V11L7 7z"/><path ' + S + ' d="M12 14v2"/>',
     moon: '<path ' + S + ' d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     battery: '<rect ' + S + ' x="3" y="7" width="16" height="10" rx="2"/><path ' + F + ' d="M20 10h2v4h-2z"/>',
+    // Faya Writer
+    w_undo: '<path ' + S + ' d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12h-3" transform="translate(0 -3)"/>',
+    w_redo: '<path ' + S + ' d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12h3" transform="translate(0 -3)"/>',
+    w_align_left: '<path ' + S + ' d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+    w_align_center: '<path ' + S + ' d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',
+    w_align_right: '<path ' + S + ' d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+    w_bullets: '<circle ' + F + ' cx="5" cy="7" r="1.6"/><circle ' + F + ' cx="5" cy="12" r="1.6"/><circle ' + F + ' cx="5" cy="17" r="1.6"/><path ' + S + ' d="M10 7h10M10 12h10M10 17h10"/>',
+    w_numbers: '<path ' + S + ' d="M10 7h10M10 12h10M10 17h10"/><path ' + F + ' d="M4 5h2v4H5V6.2H4zM3.6 14.5c0-.9.7-1.5 1.6-1.5s1.5.5 1.5 1.3c0 .6-.4 1-1 1.4l-.8.6h1.9V17H3.7v-.8l1.6-1.3c.3-.3.4-.4.4-.6s-.2-.4-.5-.4-.5.2-.5.6z"/>',
+    w_spelling: '<path ' + S + ' d="M4 15 8 5l4 10M5.5 11.5h5M13 13l3 3 5-6"/>',
+    w_find: '<circle ' + S + ' cx="10.5" cy="10.5" r="6"/><path ' + S + ' d="m15 15 5 5"/>',
     // Calls (the Phone app)
     call_end: '<path ' + F + ' d="M12 9c-2.4 0-4.6.5-6.7 1.4a1 1 0 0 0-.6.9v2.6a1 1 0 0 1-.7 1L2 15.4a1 1 0 0 1-1.1-.4 1 1 0 0 1-.1-.6C.9 11 5.9 8 12 8s11.1 3 11.2 6.4a1 1 0 0 1-1.2 1L20 14.9a1 1 0 0 1-.7-1v-2.6a1 1 0 0 0-.6-.9A17 17 0 0 0 12 9z"/>',
     call_in: '<path ' + S + ' d="M19 5 9 15m0-7v7h7"/>',

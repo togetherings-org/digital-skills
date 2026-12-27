@@ -1827,6 +1827,231 @@
     ]
   };
 
+  // ------------------------------------------------------------------ Office programs: Documents (Faya Writer)
+  // Faya Writer is a pretend word processor (devices/apps/desktop-writer.js): a real editable page, checked as it changes.
+
+  function writerOf(s) { return s.apps ? s.apps.writer : null; }
+  function officePc(o) {
+    o = o || {};
+    return function (t) {
+      var c = computer(t, { icons: ["files", "writer", "notes", "browser", "settings", "bin"], writer: { fixes: o.fixes ? o.fixes(t) : {} } });
+      if (o.docs) o.docs(t).forEach(function (d) { c.files.Documents[d.name] = { type: "doc", format: d.format, html: d.html, text: "" }; });
+      if (o.html) c.open = [{ app: "writer", args: { html: o.html(t) } }];
+      if (o.max && c.open) c.open[0].max = true;
+      return c;
+    };
+  }
+  function para(s, key) {
+    var wr = writerOf(s), text = typeof key === "function" ? key() : w(key);
+    return wr ? wr.paragraphs.filter(function (p) { return p.text === text; })[0] || null : null;
+  }
+  // Faya Writer open and in front, nothing in the way, then then(state, writer).
+  function inWriter(then) {
+    return function (s) {
+      var wr = writerOf(s);
+      if (s.dialog) return "dialog:cancel";
+      if (!wr) return s.menu ? "menu-app:writer" : { target: "icon:writer", action: "double" };
+      if (win(s, "writer").min || s.focus !== "writer") return "task:writer";
+      return then(s, wr);
+    };
+  }
+  function noPanel(wr, keep) {
+    if (wr.menu && wr.menu !== keep) return "w-" + wr.menu;
+    if (wr.panel && wr.panel !== keep) return wr.panel === "save" ? "w-save-cancel" : wr.panel === "open" ? "w-open-close" : wr.panel === "find" ? "w-find-close" : "w-spell-close";
+    return null;
+  }
+  function allText(wr) { return wr.paragraphs.map(function (p) { return p.text; }).join("\n").replace(/\n+$/, ""); }
+  // Type until the page says lines (one per paragraph).
+  function typeLines(lines) {
+    return inWriter(function (s, wr) {
+      var n = noPanel(wr);
+      if (n) return n;
+      var goal = (typeof lines === "function" ? lines() : lines).join("\n"), cur = allText(wr);
+      if (cur === goal) return null;
+      if (goal.indexOf(cur) === 0) return { target: "w-page", action: "keys", at: "end", text: goal.slice(cur.length) };
+      return { target: "w-page", action: "keys", clear: true, text: goal };
+    });
+  }
+  function linesAre(lines) {
+    return function (e, s) { var wr = writerOf(s); return !!wr && /^writer\./.test(e.type) && allText(wr) === (typeof lines === "function" ? lines() : lines).join("\n"); };
+  }
+  // Select a piece of text, then then(state, writer) (a toolbar button, or typing over it).
+  function selected(text, then, to) {
+    return inWriter(function (s, wr) {
+      var n = noPanel(wr, wr.menu);
+      if (n) return n;
+      if (wr.menu) return then(s, wr);
+      var want = typeof text === "function" ? text() : text;
+      if (to ? wr.selection.indexOf(want) === 0 && wr.selection.length > want.length : wr.selection === want) return then(s, wr);
+      return { target: "w-page", action: "select", text: want, until: to ? (typeof to === "function" ? to() : to) : undefined };
+    });
+  }
+  function fromMenu(menu, item) {
+    return function (s, wr) { return wr.menu === menu ? item : "w-" + menu; };
+  }
+  // Save (or export) with a name and a type, from the File menu.
+  function saveHint(name, format, item) {
+    return inWriter(function (s, wr) {
+      if (wr.panel === "save") {
+        var want = typeof name === "function" ? name() : name;
+        if (wr.saving.name !== want) return { target: "w-save-name", action: "type", text: want };
+        if (format !== "pdf" && wr.saving.format !== format) return "w-type:" + format;
+        return "w-save-ok";
+      }
+      var n = noPanel(wr, "file");
+      if (n) return n;
+      return wr.menu === "file" ? item || "w-save-as" : "w-file";
+    });
+  }
+  function savedAs(name, format) {
+    return function (e) { return e.type === "writer.save" && e.name === (typeof name === "function" ? name() : name) + "." + format; };
+  }
+  function esc(x) { return String(x).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function htmlOf(t, list) { return list.map(function (x) { return "<" + x[0] + ">" + esc(t(x[1])) + "</" + x[0] + ">"; }).join(""); }
+
+  var wdOpen = { done: function (e) { return e.type === "app.open" && e.app === "writer"; }, hint: inWriter(function () { return null; }) };
+  var wdEdit = officePc({ html: function (t) { return htmlOf(t, [["h1", "wd.title"], ["p", "wd.edit_line"]]); } });
+  var wdPrices = officePc({ docs: function (t) { return [{ name: t("wd.prices") + ".docx", format: "docx", html: htmlOf(t, [["h1", "wd.prices"], ["p", "wd.price_1"], ["p", "wd.price_2"]]) }]; } });
+  function editedLine(key) { return function () { return [w("wd.title"), w(key)]; }; }
+  var openPrices = {
+    done: function (e) { return e.type === "writer.open" && /\.docx$/.test(e.path); },
+    hint: function (s) {
+      var wr = writerOf(s);
+      if (wr && wr.path && /\.docx$/.test(wr.path)) return null;
+      return goPc("Documents", function () { return { target: "item:" + w("wd.prices") + ".docx", action: "double" }; })(s);
+    }
+  };
+  var WRITING = {
+    id: "writing-a-document", group: "office", device: "desktop", next: "formatting-text",
+    steps: [
+      { learn: "wd.learn_1", scenario: officePc(), tasks: [
+        { say: "wd.try_open", done: wdOpen.done, hint: wdOpen.hint },
+        { say: "wd.try_title", done: linesAre(function () { return [w("wd.title")]; }), hint: typeLines(function () { return [w("wd.title")]; }) },
+        { say: "wd.try_line", done: linesAre(function () { return [w("wd.title"), w("wd.line")]; }), hint: typeLines(function () { return [w("wd.title"), w("wd.line")]; }) }] },
+      { learn: "wd.learn_2", scenario: wdEdit, tasks: [
+        { say: "wd.try_change", done: linesAre(editedLine("wd.edit_changed")),
+          hint: selected(function () { return w("wd.edit_from"); }, function () { return { target: "w-page", action: "keys", text: w("wd.edit_to") }; }) },
+        { say: "wd.try_delete", done: linesAre(editedLine("wd.edit_deleted")),
+          hint: selected(function () { return w("wd.edit_word"); }, function () { return { target: "w-page", action: "keys", key: "Backspace" }; }) },
+        { say: "wd.try_undo", done: function (e, s) { return e.type === "writer.undo" && linesAre(editedLine("wd.edit_changed"))(e, s); },
+          hint: inWriter(function (s, wr) { return noPanel(wr) || "w-undo"; }) }] },
+      { learn: "wd.learn_3", scenario: wdEdit, tasks: [
+        { say: "wd.try_save", done: savedAs(function () { return w("wd.save_name"); }, "docx"), hint: saveHint(function () { return w("wd.save_name"); }, "docx", "w-save") },
+        options("wd.try_type", "wd.a_", ["docx", "pdf"], "docx", "wd.why_type")] },
+      { learn: "wd.learn_4", scenario: wdPrices, tasks: [
+        { say: "wd.try_open_file", done: openPrices.done, hint: openPrices.hint },
+        { say: "wd.try_add", done: linesAre(function () { return [w("wd.prices"), w("wd.price_1"), w("wd.price_2"), w("wd.price_3")]; }),
+          hint: typeLines(function () { return [w("wd.prices"), w("wd.price_1"), w("wd.price_2"), w("wd.price_3")]; }) },
+        { say: "wd.try_save_again", done: function (e) { return e.type === "writer.save" && !e.as; },
+          hint: inWriter(function (s, wr) { return noPanel(wr, "file") || (wr.menu === "file" ? "w-save" : "w-file"); }) }] }
+    ],
+    check: [
+      { say: "wd.check_type", scenario: officePc({ html: function () { return ""; } }), done: linesAre(function () { return [w("wd.check_title"), w("wd.check_line")]; }),
+        hint: typeLines(function () { return [w("wd.check_title"), w("wd.check_line")]; }) },
+      { say: "wd.check_save", done: savedAs(function () { return w("wd.check_name"); }, "odt"), hint: saveHint(function () { return w("wd.check_name"); }, "odt", "w-save") },
+      { say: "wd.check_open", scenario: wdPrices, done: openPrices.done, hint: openPrices.hint },
+      { say: "wd.check_add", done: linesAre(function () { return [w("wd.prices"), w("wd.price_1"), w("wd.price_2"), w("wd.price_3")]; }),
+        hint: typeLines(function () { return [w("wd.prices"), w("wd.price_1"), w("wd.price_2"), w("wd.price_3")]; }) },
+      { say: "wd.check_save_again", done: function (e) { return e.type === "writer.save" && !e.as; },
+        hint: inWriter(function (s, wr) { return noPanel(wr, "file") || (wr.menu === "file" ? "w-save" : "w-file"); }) },
+      options("wd.check_type_q", "wd.a_", ["pdf", "docx"], "docx", "wd.why_type"),
+      options("wd.check_undo", "wd.a_", ["undo", "retype"], "undo", "wd.why_undo")
+    ]
+  };
+
+  // Formatting: a notice for a shop's opening, to make look right.
+  function noticeHtml(t) {
+    return htmlOf(t, [["p", "ft.l_title"], ["p", "ft.l_intro"], ["p", "ft.l_head"], ["p", "ft.i1"], ["p", "ft.i2"], ["p", "ft.i3"], ["p", "ft.l_tea"]]);
+  }
+  var notice = officePc({ html: noticeHtml, max: true });
+  function fmt(paraKey, test) { return function (e, s) { var p = para(s, paraKey); return /^writer\./.test(e.type) && !!p && test(p); }; }
+  function wordIn(wordKey, then) { return selected(function () { return w(wordKey); }, then); }
+  function paraSel(paraKey, then) { return selected(function () { return w(paraKey); }, then); }
+  function button(b) { return function () { return b; }; }
+  var FORMATTING = {
+    id: "formatting-text", group: "office", device: "desktop", next: "checking-a-document",
+    steps: [
+      { learn: "ft.learn_1", scenario: notice, tasks: [
+        { say: "ft.try_bold", done: fmt("ft.l_intro", function (p) { return p.marks.bold === w("ft.w_bold"); }), hint: wordIn("ft.w_bold", button("w-bold")) },
+        { say: "ft.try_italic", done: fmt("ft.l_intro", function (p) { return p.marks.italic === w("ft.w_italic"); }), hint: wordIn("ft.w_italic", button("w-italic")) },
+        options("ft.try_first", "ft.a_", ["select_first", "button_first"], "select_first", "ft.why_first")] },
+      { learn: "ft.learn_2", scenario: notice, tasks: [
+        { say: "ft.try_title", done: fmt("ft.l_title", function (p) { return p.style === "title"; }), hint: paraSel("ft.l_title", fromMenu("style", "w-style:title")) },
+        { say: "ft.try_heading", done: fmt("ft.l_head", function (p) { return p.style === "heading"; }), hint: paraSel("ft.l_head", fromMenu("style", "w-style:heading")) },
+        options("ft.try_why_heading", "ft.a_", ["heading", "big_bold"], "heading", "ft.why_heading")] },
+      { learn: "ft.learn_3", scenario: notice, tasks: [
+        { say: "ft.try_center", done: fmt("ft.l_title", function (p) { return p.align === "center"; }), hint: paraSel("ft.l_title", button("w-align:center")) },
+        { say: "ft.try_size", done: fmt("ft.l_tea", function (p) { return p.size === 18; }), hint: paraSel("ft.l_tea", fromMenu("size", "w-size:18")) },
+        { say: "ft.try_color", done: fmt("ft.l_tea", function (p) { return p.color === "red"; }), hint: paraSel("ft.l_tea", fromMenu("color", "w-color:red")) }] },
+      { learn: "ft.learn_4", scenario: notice, tasks: [
+        { say: "ft.try_bullets", done: function (e, s) { return ["ft.i1", "ft.i2", "ft.i3"].every(function (k) { var p = para(s, k); return p && p.list === "bullets"; }); },
+          hint: selected(function () { return w("ft.i1"); }, button("w-bullets"), function () { return w("ft.i3"); }) },
+        options("ft.try_numbers", "ft.a_", ["numbers", "bullets"], "numbers", "ft.why_numbers")] }
+    ],
+    check: [
+      { say: "ft.check_title", scenario: notice, done: fmt("ft.l_title", function (p) { return p.style === "title"; }), hint: paraSel("ft.l_title", fromMenu("style", "w-style:title")) },
+      { say: "ft.check_center", done: fmt("ft.l_title", function (p) { return p.align === "center"; }), hint: paraSel("ft.l_title", button("w-align:center")) },
+      { say: "ft.check_bold", done: fmt("ft.l_tea", function (p) { return p.marks.bold === w("ft.w_bold2"); }), hint: wordIn("ft.w_bold2", button("w-bold")) },
+      { say: "ft.check_heading", done: fmt("ft.l_head", function (p) { return p.style === "heading"; }), hint: paraSel("ft.l_head", fromMenu("style", "w-style:heading")) },
+      { say: "ft.check_bullets", done: function (e, s) { return ["ft.i1", "ft.i2", "ft.i3"].every(function (k) { var p = para(s, k); return p && p.list === "bullets"; }); },
+        hint: selected(function () { return w("ft.i1"); }, button("w-bullets"), function () { return w("ft.i3"); }) },
+      { say: "ft.check_color", done: fmt("ft.l_intro", function (p) { return p.color === "blue"; }), hint: paraSel("ft.l_intro", fromMenu("color", "w-color:blue")) },
+      options("ft.check_why", "ft.a_", ["big_bold", "heading"], "heading", "ft.why_heading")
+    ]
+  };
+
+  // Checking: spelling, find and replace, and a PDF to share.
+  var checkDoc = officePc({ max: true,
+    html: function (t) { return htmlOf(t, [["h1", "cd.title"], ["p", "cd.line_1"], ["p", "cd.line_2"], ["p", "cd.line_3"]]); },
+    fixes: function (t) { var f = {}; [1, 2, 3].forEach(function (n) { f[t("cd.miss_" + n).toLowerCase()] = t("cd.fix_" + n); }); return f; } });
+  function spellHint(want) {
+    return inWriter(function (s, wr) {
+      var n = noPanel(wr, "spelling");
+      if (n) return n;
+      if (wr.panel !== "spelling") return "w-spelling";
+      return wr.spelling ? want(wr.spelling) : "w-spell-close";
+    });
+  }
+  function spellFix(n) {
+    return { done: function (e) { return e.type === "writer.spell" && e.from && e.from.toLowerCase() === w("cd.miss_" + n).toLowerCase(); },
+             hint: spellHint(function (m) { return m.word.toLowerCase() === w("cd.miss_" + n).toLowerCase() ? "w-spell-change" : "w-spell-ignore"; }) };
+  }
+  var ignoreName = { done: function (e) { return e.type === "writer.spell" && e.ignore && e.ignore.toLowerCase() === w("cd.miss_3").toLowerCase(); },
+                     hint: spellHint(function (m) { return m.word.toLowerCase() === w("cd.miss_3").toLowerCase() ? "w-spell-ignore" : "w-spell-change"; }) };
+  var replaceDays = {
+    done: function (e) { return e.type === "writer.replace" && e.find.toLowerCase() === w("cd.find").toLowerCase() && e["with"].toLowerCase() === w("cd.replace").toLowerCase() && e.count > 1; },
+    hint: inWriter(function (s, wr) {
+      var n = noPanel(wr, "find");
+      if (n) return n;
+      if (wr.panel !== "find") return "w-find";
+      if (wr.find.find !== w("cd.find")) return { target: "w-find-text", action: "type", text: w("cd.find") };
+      if (wr.find.replace !== w("cd.replace")) return { target: "w-replace-text", action: "type", text: w("cd.replace") };
+      return "w-replace-all";
+    })
+  };
+  var CHECKING = {
+    id: "checking-a-document", group: "office", device: "desktop", next: null,
+    steps: [
+      { learn: "cd.learn_1", scenario: checkDoc, tasks: [
+        { say: "cd.try_fix_1", done: spellFix(1).done, hint: spellFix(1).hint },
+        { say: "cd.try_fix_2", done: spellFix(2).done, hint: spellFix(2).hint },
+        { say: "cd.try_ignore", done: ignoreName.done, hint: ignoreName.hint }] },
+      { learn: "cd.learn_2", scenario: checkDoc, tasks: [
+        { say: "cd.try_replace", done: replaceDays.done, hint: replaceDays.hint },
+        options("cd.try_check_after", "cd.a_", ["read_again", "trust"], "read_again", "cd.why_check_after")] },
+      { learn: "cd.learn_3", scenario: checkDoc, tasks: [
+        { say: "cd.try_pdf", done: function (e) { return e.type === "writer.save" && e.format === "pdf"; }, hint: saveHint(function () { return w("cd.title"); }, "pdf", "w-export") },
+        options("cd.try_which", "cd.a_", ["keep_docx", "only_pdf"], "keep_docx", "cd.why_which")] }
+    ],
+    check: [
+      { say: "cd.check_fix", scenario: checkDoc, done: spellFix(1).done, hint: spellFix(1).hint },
+      { say: "cd.check_replace", done: replaceDays.done, hint: replaceDays.hint },
+      { say: "cd.check_pdf", done: function (e) { return e.type === "writer.save" && e.format === "pdf"; }, hint: saveHint(function () { return w("cd.title"); }, "pdf", "w-export") },
+      options("cd.check_name", "cd.a_", ["ignore", "change"], "ignore", "cd.why_name"),
+      options("cd.check_pdf_q", "cd.a_", ["only_pdf", "keep_docx"], "keep_docx", "cd.why_which")
+    ]
+  };
+
   // ------------------------------------------------------------------ Hardware: the workbench (devices/bench.js)
   // Cables to plug in, a phone's port and SIM tray, mains plugs, and a computer's parts. A thing goes in a place by
   // dragging it there, or tapping it and then the place; only what's done counts.
@@ -2057,7 +2282,7 @@
   };
 
   var INSIDE = {
-    id: "inside-a-computer", group: "hardware", device: "bench", next: null,
+    id: "inside-a-computer", group: "hardware", device: "bench", next: "writing-a-document",
     steps: [
       { learn: "ic.learn_1", pictures: ["motherboard"], scenario: build([]), tasks: [
         { say: "ic.try_ground", done: ground.done, hint: ground.hint },
@@ -2178,5 +2403,5 @@
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
     CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
-                       FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE];
+                       FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING, FORMATTING, CHECKING];
 })();

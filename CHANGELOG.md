@@ -61,6 +61,13 @@
   not saving passwords, private windows, locking, and guest accounts), and **Printing and PDFs** (choosing the
   printer, pages, and copies, saving as PDF, and the print queue). Desktop and windows now leads to The keyboard,
   and Drives and file paths to Installing programs.
+- A new unit, **Office programs**, with pretend office apps (decided 2026-12-26). First, three Documents lessons in
+  Faya Writer, a pretend word processor: **Writing a document** (typing, paragraphs, selecting and changing text,
+  Undo, saving as .odt or .docx, opening a document again), **Formatting text** (bold and italic, Title and Heading
+  styles, centring, size, colour, and lists), and **Checking a document** (Spelling, find and replace, and a PDF to
+  share). Inside a computer now leads to Writing a document.
+- The course plan: Office programs uses pretend apps (real LibreOffice may come later), and installing and sharing
+  apps stay in Phones.
 
 ## 0.6.0
 
