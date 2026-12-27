@@ -247,8 +247,9 @@
           ctx.admin({ name: it.name, maker: x.maker || null, yes: function () { ctx.open("installer", { program: x.program, name: it.name, extras: x.extras }, "files"); } });
           return;
         }
-        var n = fs.get(it.path);           // a document with a format opens in Faya Writer, when it's there
-        if (it.type === "doc" && n && n.format && D.desktopApps && D.desktopApps.writer) { ctx.open("writer", { path: it.path }, "files"); return; }
+        var n = fs.get(it.path);           // a document with a format opens in the app for it (Faya Writer, Faya Sheets)
+        var app = it.type === "doc" && n && n.format ? Object.keys(D.desktopApps || {}).filter(function (id) { return (D.desktopApps[id].formats || []).indexOf(n.format) >= 0; })[0] : null;
+        if (app) { ctx.open(app, { path: it.path }, "files"); return; }
         problem("devices.files.no_program", it.name);
       }
       function newFolder() {

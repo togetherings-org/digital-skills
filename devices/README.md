@@ -231,6 +231,7 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/apps/desktop-files.js"></script>   <!-- Files and the Bin -->
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
 <script src="devices/apps/desktop-writer.js"></script>  <!-- Faya Writer, a word processor -->
+<script src="devices/apps/desktop-sheets.js"></script>  <!-- Faya Sheets, a spreadsheet -->
 <script src="devices/web.js"></script>                  <!-- before the browser -->
 <script src="devices/search.js"></script>               <!-- Faya Search -->
 <script src="devices/apps/desktop-browser.js"></script> <!-- the web browser -->
@@ -290,14 +291,29 @@ Accessibility (a screen reader, which shows what it would say in a bar at the bo
 Ctrl+B, Ctrl+Z and the rest work as everywhere), with File (New, Open, Save, Save as, Export as PDF), Undo, Redo,
 paragraph styles (Title, Heading, Normal text), text size in points, Bold, Italic, Underline, text colour, alignment,
 bulleted and numbered lists, Spelling, Find and replace, and a word count. A document is
-`{ type: "doc", format: "odt" | "docx" | "pdf", html, text }`, saved in Documents with its type at the end of its
-name; Files opens a document that has a format in Faya Writer, a PDF to read only. `pc.open("writer", { path })`, or
+`{ type: "doc", format: "odt" | "docx", html, text }`, saved in Documents with its type at the end of its name; Files
+opens it in Faya Writer. Export as PDF saves `{ type: "pdf", pages }` for the PDF reader, and File › Print (or Ctrl+P)
+prints, through the print window (both from apps/desktop-print.js), using the app's `printable()`. `pc.open("writer", { path })`, or
 `{ html }` for a new document with something in it. `scenario.writer.fixes` (`{ "recieve": "receive" }`) is what
 Spelling finds and suggests. `state().apps.writer.paragraphs` gives each paragraph's style, list, alignment, text,
 and format (bold, italic, underline when all its letters are; `marks` for the letters that are), for lessons to
 check. Events: `writer.change`, `writer.format` `{what, value}`, `writer.save` `{path, format, name, as}`,
 `writer.open`, `writer.spell`, `writer.replace` `{find, with, count}`. The header of desktop-writer.js lists its
 targets. `fs.put(folder, name, item)` saves any file.
+
+### Faya Sheets (a spreadsheet)
+
+`devices/apps/desktop-sheets.js` is a pretend spreadsheet: columns A to H, rows 1 to 15, a formula bar, and a grid
+that works with the mouse and the keys (its header lists them all). Formulas start with =: numbers, cells, `+ - * /`,
+brackets, SUM, AVERAGE, MIN, MAX, and COUNT, with $ for cells that stay when a formula is copied or filled; errors
+are #NAME?, #DIV/0!, #REF!, and #ERROR!. The toolbar has File, Undo, Redo, Bold, alignment, number formats (number,
+money, percent), Sort A to Z and Z to A, and AutoSum. A spreadsheet is `{ type: "doc", format: "ods" | "xlsx",
+cells: { A1: { raw, bold, align, fmt } } }`; `pc.open("sheets", { path })`, or `{ cells }`. It exports PDFs and prints
+as Faya Writer does. `state().apps.sheets`
+has `selected`, `range`, `stats` (sum, average, count of the selection), and `cells` with each one's `raw`, `value`,
+and `text`. Events: `sheet.select`, `sheet.change`, `sheet.format`, `sheet.sort`, `sheet.fill`, `sheet.paste`,
+`sheet.save`, `sheet.open`. Desktop apps can say which file types they open (`formats: ["ods", "xlsx"]`), and
+Files opens a document in that app.
 
 ### State and events
 

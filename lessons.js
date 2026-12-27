@@ -2265,7 +2265,7 @@
     })
   };
   var CHECKING = {
-    id: "checking-a-document", group: "office", device: "desktop", next: null,
+    id: "checking-a-document", group: "office", device: "desktop", next: "spreadsheet-basics",
     steps: [
       { learn: "cd.learn_1", scenario: checkDoc, tasks: [
         { say: "cd.try_fix_1", done: spellFix(1).done, hint: spellFix(1).hint },
@@ -2284,6 +2284,198 @@
       { say: "cd.check_pdf", done: function (e) { return e.type === "writer.save" && e.format === "pdf"; }, hint: saveHint(function () { return w("cd.title"); }, "pdf", "w-export") },
       options("cd.check_name", "cd.a_", ["ignore", "change"], "ignore", "cd.why_name"),
       options("cd.check_pdf_q", "cd.a_", ["only_pdf", "keep_docx"], "keep_docx", "cd.why_which")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Office programs: Spreadsheets (Faya Sheets)
+
+  function sheetsOf(s) { return s.apps ? s.apps.sheets : null; }
+  // A shop's table: Item, Price, Sold (and more from the step): rows from 2. extra(t, cells) adds to it.
+  function shopCells(t, o) {
+    o = o || {};
+    var c = {}, items = o.items || [["rice", 12, 5], ["oil", 9, 2], ["bread", 3, 8], ["sugar", 4, 6]];
+    function set(r, v) { c[r] = { raw: String(v) }; }
+    set("A1", t("ss.h_item")); set("B1", t("ss.h_price")); set("C1", t("ss.h_sold"));
+    items.forEach(function (it, i) { set("A" + (i + 2), t("ss." + it[0])); set("B" + (i + 2), it[1]); set("C" + (i + 2), it[2]); });
+    if (o.total) { set("D1", t("ss.h_total")); set("A" + (items.length + 2), t("ss.total_row")); }
+    if (o.more) o.more(set, items.length);
+    return c;
+  }
+  function sheetPc(o) {
+    o = o || {};
+    return function (t) {
+      var c = computer(t, { icons: ["files", "sheets", "writer", "notes", "browser", "settings", "bin"] });
+      if (o.cells) c.open = [{ app: "sheets", args: { cells: o.cells(t) }, max: true }];
+      return c;
+    };
+  }
+  function inSheets(then) {
+    return function (s) {
+      var sh = sheetsOf(s);
+      if (s.dialog) return "dialog:cancel";
+      if (!sh) return s.menu ? "menu-app:sheets" : { target: "icon:sheets", action: "double" };
+      if (win(s, "sheets").min || s.focus !== "sheets") return "task:sheets";
+      if (sh.panel && !(then.keep && then.keep === sh.panel)) return sh.panel === "save" ? "s-save-cancel" : "s-open-close";
+      return then(s, sh);
+    };
+  }
+  function onCell(id, then) {
+    return inSheets(function (s, sh) {
+      if (sh.menu) return "s-" + sh.menu;
+      return sh.selected === id && sh.range === id ? then(s, sh) : "cell:" + id;
+    });
+  }
+  function typeCell(id, text) {
+    return onCell(id, function () { return { target: "s-bar", action: "type", text: typeof text === "function" ? text() : text, enter: true }; });
+  }
+  function onRange(a, b, then) {
+    return inSheets(function (s, sh) {
+      if (sh.range === a + ":" + b) return then(s, sh);
+      if (sh.menu) return "s-" + sh.menu;
+      return { target: "cell:" + a, action: "drag", to: "cell:" + b };
+    });
+  }
+  function cellOf(s, id) { var sh = sheetsOf(s); return sh && sh.cells[id] ? sh.cells[id] : null; }
+  function cellIs(id, test) {
+    return function (e, s) { var c = cellOf(s, id); return /^sheet\./.test(e.type) && !!c && test(c); };
+  }
+  function inRange(a, b, test) {
+    return function (e, s) {
+      if (!/^sheet\./.test(e.type)) return false;
+      var pa = /([A-H])(\d+)/.exec(a), pb = /([A-H])(\d+)/.exec(b), ok = true;
+      for (var r = +pa[2]; r <= +pb[2]; r++) for (var c = pa[1].charCodeAt(0); c <= pb[1].charCodeAt(0); c++) {
+        var cell = cellOf(s, String.fromCharCode(c) + r);
+        if (!cell || !test(cell)) ok = false;
+      }
+      return ok;
+    };
+  }
+  function fromSheetMenu(menu, item) { return function (s, sh) { return sh.menu === menu ? item : "s-" + menu; }; }
+  function sheetSave(name, format) {
+    var h = function (s, sh) {
+      if (sh.panel === "save") {
+        if (sh.saving.name !== name()) return { target: "s-save-name", action: "type", text: name() };
+        return sh.saving.format !== format ? "s-type:" + format : "s-save-ok";
+      }
+      return sh.menu === "file" ? "s-save" : sh.menu ? "s-" + sh.menu : "s-file";
+    };
+    h.keep = "save";
+    return inSheets(h);
+  }
+  var sheetOpen = { done: function (e) { return e.type === "app.open" && e.app === "sheets"; }, hint: inSheets(function () { return null; }) };
+  var shopSheet = sheetPc({ cells: function (t) { return shopCells(t); } });
+  var shopThree = sheetPc({ cells: function (t) { return shopCells(t, { items: [["rice", 12, 5], ["oil", 7, 2], ["bread", 3, 8]] }); } });
+
+  var SHEET_BASICS = {
+    id: "spreadsheet-basics", group: "office", device: "desktop", next: "formulas",
+    steps: [
+      { learn: "ss.learn_1", scenario: sheetPc(), tasks: [
+        { say: "ss.try_open", done: sheetOpen.done, hint: sheetOpen.hint },
+        { say: "ss.try_cell", done: function (e) { return e.type === "sheet.select" && e.range === "C2"; }, hint: onCell("C2", function () { return null; }) },
+        options("ss.try_name", "ss.a_", ["b4", "4b"], "b4", "ss.why_name")] },
+      { learn: "ss.learn_2", scenario: shopThree, tasks: [
+        { say: "ss.try_type_word", done: cellIs("A5", function (c) { return c.raw.toLowerCase() === w("ss.sugar").toLowerCase(); }), hint: typeCell("A5", function () { return w("ss.sugar"); }) },
+        { say: "ss.try_type_number", done: cellIs("B5", function (c) { return c.value === 4; }), hint: typeCell("B5", "4") },
+        { say: "ss.try_change", done: cellIs("B3", function (c) { return c.value === 9; }), hint: typeCell("B3", "9") }] },
+      { learn: "ss.learn_3", scenario: shopSheet, tasks: [
+        { say: "ss.try_range", done: function (e) { return e.type === "sheet.select" && e.range === "B2:B5"; }, hint: onRange("B2", "B5", function () { return null; }) },
+        options("ss.try_sum", "ss.a_", ["sum_right", "sum_wrong"], "sum_right", "ss.why_sum")] },
+      { learn: "ss.learn_4", scenario: shopSheet, tasks: [
+        { say: "ss.try_save", done: function (e) { return e.type === "sheet.save" && e.name === w("ss.save_name") + ".xlsx"; }, hint: sheetSave(function () { return w("ss.save_name"); }, "xlsx") },
+        options("ss.try_type", "ss.a_", ["xlsx", "csv"], "xlsx", "ss.why_type")] }
+    ],
+    check: [
+      { say: "ss.check_cell", scenario: shopSheet, done: function (e) { return e.type === "sheet.select" && e.range === "D4"; }, hint: onCell("D4", function () { return null; }) },
+      { say: "ss.check_word", done: cellIs("A6", function (c) { return c.raw.toLowerCase() === w("ss.soap").toLowerCase(); }), hint: typeCell("A6", function () { return w("ss.soap"); }) },
+      { say: "ss.check_change", done: cellIs("B2", function (c) { return c.value === 15; }), hint: typeCell("B2", "15") },
+      { say: "ss.check_range", done: function (e) { return e.type === "sheet.select" && e.range === "C2:C5"; }, hint: onRange("C2", "C5", function () { return null; }) },
+      { say: "ss.check_save", done: function (e) { return e.type === "sheet.save" && e.name === w("ss.save_name") + ".ods"; }, hint: sheetSave(function () { return w("ss.save_name"); }, "ods") },
+      options("ss.check_name", "ss.a_", ["a1_c3", "a1c3"], "a1c3", "ss.why_range_name")
+    ]
+  };
+
+  function totals(set, n, how) {
+    for (var r = 2; r < n + 2; r++) if (how === "all" || (how === "first" && r === 2)) set("D" + r, "=B" + r + "*C" + r);
+  }
+  var foFirst = sheetPc({ cells: function (t) { return shopCells(t, { total: true }); } });
+  var foAll = sheetPc({ cells: function (t) { return shopCells(t, { total: true, more: function (set, n) { totals(set, n, "all"); } }); } });
+  var foOne = sheetPc({ cells: function (t) { return shopCells(t, { total: true, more: function (set, n) { totals(set, n, "first"); set("D6", "=SUM(D2:D5)"); } }); } });
+  var foBroken = sheetPc({ cells: function (t) { return shopCells(t, { total: true, more: function (set, n) { totals(set, n, "all"); set("D6", "=SUMM(D2:D5)"); } }); } });
+  var fillDown = { done: inRange("D2", "D5", function (c) { return /^=B\d\*C\d$/i.test(c.raw); }),
+                   hint: onCell("D2", function () { return { target: "s-fill", action: "drag", to: "cell:D5" }; }) };
+  var FORMULAS = {
+    id: "formulas", group: "office", device: "desktop", next: "sorting-and-formatting",
+    steps: [
+      { learn: "fo.learn_1", scenario: foFirst, tasks: [
+        { say: "fo.try_multiply", done: cellIs("D2", function (c) { return c.raw.charAt(0) === "=" && c.value === 60; }), hint: typeCell("D2", "=B2*C2") },
+        options("fo.try_which", "fo.a_", ["formula", "text"], "formula", "fo.why_formula")] },
+      { learn: "fo.learn_2", scenario: foAll, tasks: [
+        { say: "fo.try_sum", done: cellIs("D6", function (c) { return /SUM/i.test(c.raw) && c.value === 126; }), hint: typeCell("D6", "=SUM(D2:D5)") },
+        { say: "fo.try_autosum", done: cellIs("C6", function (c) { return c.raw.toUpperCase() === "=SUM(C2:C5)"; }), hint: onCell("C6", function () { return "s-autosum"; }) },
+        options("fo.try_colon", "fo.a_", ["to", "and"], "to", "fo.why_colon")] },
+      { learn: "fo.learn_3", scenario: foOne, tasks: [
+        { say: "fo.try_fill", done: fillDown.done, hint: fillDown.hint },
+        { say: "fo.try_update", done: cellIs("C2", function (c) { return c.value === 10; }), hint: typeCell("C2", "10") },
+        options("fo.try_what_changes", "fo.a_", ["change", "stay"], "change", "fo.why_change")] },
+      { learn: "fo.learn_4", scenario: foBroken, tasks: [
+        { say: "fo.try_fix", done: cellIs("D6", function (c) { return c.value === 126; }), hint: typeCell("D6", "=SUM(D2:D5)") },
+        options("fo.try_div", "fo.a_", ["div", "broken"], "div", "fo.why_div")] }
+    ],
+    check: [
+      { say: "fo.check_multiply", scenario: foFirst, done: cellIs("D2", function (c) { return c.raw.charAt(0) === "=" && c.value === 60; }), hint: typeCell("D2", "=B2*C2") },
+      { say: "fo.check_fill", done: fillDown.done, hint: fillDown.hint },
+      { say: "fo.check_sum", done: cellIs("D6", function (c) { return /SUM/i.test(c.raw) && c.value === 126; }), hint: typeCell("D6", "=SUM(D2:D5)") },
+      { say: "fo.check_update", done: cellIs("C4", function (c) { return c.value === 20; }), hint: typeCell("C4", "20") },
+      options("fo.check_which", "fo.a_", ["sum_text", "sum_range"], "sum_range", "fo.why_sum"),
+      options("fo.check_name_error", "fo.a_", ["number", "name"], "name", "fo.why_name")
+    ]
+  };
+
+  // A table to tidy: five items out of order, totals, and each item's share of the sales.
+  var sfTable = sheetPc({ cells: function (t) {
+    return shopCells(t, { total: true, items: [["soap", 5, 4], ["rice", 12, 5], ["oil", 9, 2], ["bread", 3, 8], ["sugar", 4, 6]], more: function (set, n) {
+      set("E1", w("sf.h_share"));
+      for (var r = 2; r < n + 2; r++) { set("D" + r, "=B" + r + "*C" + r); set("E" + r, "=D" + r + "/$D$7"); }
+      set("D7", "=SUM(D2:D6)");
+    } });
+  } });
+  var boldRow = { done: inRange("A1", "E1", function (c) { return c.bold; }),
+                  hint: inSheets(function (s, sh) { return sh.range === "A1:H1" || sh.range === "A1:E1" ? "s-bold" : sh.menu ? "s-" + sh.menu : "row:1"; }) };
+  function fmtRange(a, b, f) {
+    return { done: inRange(a, b, function (c) { return c.fmt === f; }), hint: onRange(a, b, fromSheetMenu("format", "s-format:" + f)) };
+  }
+  var sortRows = {
+    done: function (e, s) {
+      if (e.type !== "sheet.sort") return false;
+      var names = ["A2", "A3", "A4", "A5", "A6"].map(function (r) { var c = cellOf(s, r); return c ? String(c.value) : ""; });
+      var tidy = names.slice().sort(function (x, y) { return x.localeCompare(y); });
+      // In order, and each row still together (its total is still its price times what it sold).
+      return names.join("|") === tidy.join("|") && !!cellOf(s, "D2") && cellOf(s, "D2").value === cellOf(s, "B2").value * cellOf(s, "C2").value;
+    },
+    hint: onRange("A2", "E6", function () { return "s-sort-up"; })
+  };
+  var SORTING = {
+    id: "sorting-and-formatting", group: "office", device: "desktop", next: null,
+    steps: [
+      { learn: "sf.learn_1", scenario: sfTable, tasks: [
+        { say: "sf.try_bold", done: boldRow.done, hint: boldRow.hint },
+        { say: "sf.try_center", done: inRange("A1", "E1", function (c) { return c.align === "center"; }),
+          hint: inSheets(function (s, sh) { return sh.range === "A1:H1" || sh.range === "A1:E1" ? "s-align:center" : sh.menu ? "s-" + sh.menu : "row:1"; }) }] },
+      { learn: "sf.learn_2", scenario: sfTable, tasks: [
+        { say: "sf.try_money", done: fmtRange("B2", "B6", "money").done, hint: fmtRange("B2", "B6", "money").hint },
+        { say: "sf.try_percent", done: fmtRange("E2", "E6", "percent").done, hint: fmtRange("E2", "E6", "percent").hint },
+        options("sf.try_what_changes", "sf.a_", ["same", "text"], "same", "sf.why_same")] },
+      { learn: "sf.learn_3", scenario: sfTable, tasks: [
+        { say: "sf.try_sort", done: sortRows.done, hint: sortRows.hint },
+        options("sf.try_one_column", "sf.a_", ["mixed", "fine"], "mixed", "sf.why_mixed")] }
+    ],
+    check: [
+      { say: "sf.check_bold", scenario: sfTable, done: boldRow.done, hint: boldRow.hint },
+      { say: "sf.check_money", done: fmtRange("D2", "D6", "money").done, hint: fmtRange("D2", "D6", "money").hint },
+      { say: "sf.check_sort", done: sortRows.done, hint: sortRows.hint },
+      { say: "sf.check_percent", done: fmtRange("E2", "E6", "percent").done, hint: fmtRange("E2", "E6", "percent").hint },
+      options("sf.check_same", "sf.a_", ["text", "same"], "same", "sf.why_same"),
+      options("sf.check_sort_q", "sf.a_", ["one_column", "all_columns"], "all_columns", "sf.why_mixed")
     ]
   };
 
@@ -2640,5 +2832,5 @@
     CALLS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
-                       FORMATTING, CHECKING];
+                       FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
 })();

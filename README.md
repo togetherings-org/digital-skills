@@ -65,6 +65,9 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |
 | Checking a document | Office programs | Spelling (and names it doesn't know), find and replace, and exporting a PDF to share |
+| Spreadsheet basics | Office programs | Faya Sheets (a pretend spreadsheet): cells, columns, rows, and cell names, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx |
+| Formulas | Office programs | Formulas with =, + - * /, SUM and AutoSum, the fill handle, answers that update, and fixing errors |
+| Sorting and formatting a table | Office programs | A bold heading row, money and percent formats, and sorting rows without mixing them up |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains

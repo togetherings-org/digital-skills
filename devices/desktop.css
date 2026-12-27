@@ -449,3 +449,27 @@
 .egd-pc .egd-w-pbtn { padding: 0.35rem 0.7rem; border: 1px solid var(--pc-line); border-radius: 0.3rem; text-align: left; }
 .egd-pc .egd-w-pbtn.egd-main { background: var(--pc-accent); border-color: var(--pc-accent); color: var(--pc-on-accent) !important; }
 .egd-pc .egd-w-status { flex: none; padding: 0.2rem 0.6rem; border-top: 1px solid var(--pc-line); font-size: 0.8rem; color: var(--pc-muted); background: var(--pc-surface); }
+
+/* Faya Sheets (devices/apps/desktop-sheets.js): the formula bar, the grid, and the fill handle. */
+.egd-pc .egd-s-barrow { display: flex; align-items: center; gap: 0.35rem; flex: none; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--pc-line); background: var(--pc-surface); }
+.egd-pc .egd-s-name { min-width: 4.2rem; padding: 0.3rem 0.4rem; border: 1px solid var(--pc-line); border-radius: 0.3rem; font-size: 0.85rem; text-align: center; }
+.egd-pc .egd-s-fx { font-style: italic; font-weight: 700; color: var(--pc-muted); }
+.egd-pc .egd-s-bar { flex: 1; min-width: 0; font-family: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; }
+.egd-pc .egd-s-gridbox { flex: 1; min-height: 0; overflow: auto; background: #ffffff; outline: none; touch-action: none; }
+.egd-pc .egd-s-gridbox:focus-visible { outline: 3px solid #ffb300; outline-offset: -3px; }
+.egd-pc .egd-s-grid { border-collapse: collapse; color: #1b1c1f; font-size: 0.85rem; table-layout: fixed; }
+.egd-pc .egd-s-grid th { position: sticky; top: 0; z-index: 1; min-width: 2rem; padding: 0.15rem 0.3rem; border: 1px solid #b9bdc6; background: #e9ecf1; color: #2b2f36; font-weight: 600; text-align: center; }
+.egd-pc .egd-s-grid th.egd-s-row { position: sticky; left: 0; top: auto; width: 2rem; }
+.egd-pc .egd-s-grid .egd-s-corner { left: 0; z-index: 2; }
+.egd-pc .egd-s-cell { position: relative; width: 4.9rem; max-width: 4.9rem; height: 1.6rem; padding: 0.1rem 0.3rem; border: 1px solid #c9ccd3; overflow: hidden; white-space: nowrap; text-overflow: clip; cursor: cell; }
+.egd-pc .egd-s-num { text-align: right; }
+.egd-pc .egd-s-al-left { text-align: left; }
+.egd-pc .egd-s-al-center { text-align: center; }
+.egd-pc .egd-s-al-right { text-align: right; }
+.egd-pc .egd-s-bold { font-weight: 700; }
+.egd-pc .egd-s-err { color: #b3261e; }
+.egd-pc .egd-s-in { background: #d3e3fd; }
+.egd-pc .egd-s-sel { outline: 2px solid #0b57d0; outline-offset: -2px; }
+.egd-pc .egd-s-handle { position: absolute; right: 0; bottom: 0; width: 0.6rem; height: 0.6rem; background: #0b57d0; border: 1px solid #ffffff; cursor: crosshair; touch-action: none; }
+.egd-pc .egd-w-page .egd-w-table { border-collapse: collapse; }
+.egd-pc .egd-w-page .egd-w-table td { padding: 0.15em 0.5em; border: 1px solid #8e929b; }

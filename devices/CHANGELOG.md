@@ -84,10 +84,19 @@
 - **Faya Writer** (devices/apps/desktop-writer.js), a pretend word processor for the computer: a real editable page,
   File (New, Open, Save, Save as, Export as PDF), Undo and Redo, paragraph styles, text size in points, Bold, Italic,
   Underline, text colour, alignment, lists, Spelling (`scenario.writer.fixes`), Find and replace, and a word count.
-  Documents are `{ type: "doc", format: "odt" | "docx" | "pdf", html, text }`; Files opens them in Faya Writer (a
-  PDF to read only). `state().apps.writer.paragraphs` describes each paragraph for lessons to check.
+  Documents are `{ type: "doc", format: "odt" | "docx" | "pdf", html, text }`; Files opens them in Faya Writer. Export as PDF
+  makes a `{ type: "pdf", pages }` file for the PDF reader, and File › Print uses the print window (`printable()`). `state().apps.writer.paragraphs` describes each paragraph for lessons to check.
 - The computer's files: `fs.put(folder, name, item)` saves any file.
 - Icons: w_undo, w_redo, w_align_left, w_align_center, w_align_right, w_bullets, w_numbers, w_spelling, w_find.
+- **Faya Sheets** (devices/apps/desktop-sheets.js), a pretend spreadsheet for the computer: columns A to H and rows 1
+  to 15, the formula bar, typing straight into a cell, Enter and Tab, arrow keys, selecting ranges (drag,
+  Shift+click, a column or a row), Sum, Average, and Count of the selection, formulas (+ - * /, brackets, SUM,
+  AVERAGE, MIN, MAX, COUNT, $ for cells that stay, and errors), copy and paste and the fill handle (moving a formula's
+  cells), Undo and Redo, Bold, alignment, number formats (number, money, percent, as each language writes them),
+  sorting rows, AutoSum, and saving as .ods or .xlsx (a PDF for the PDF reader, and printing). `state().apps.sheets.cells`
+  gives each cell's formula, value, and how it shows.
+- Apps say which file types they open (`formats`), and Files opens a document in the app for it.
+- Icons: w_table.
 
 ## 0.5.0
 
