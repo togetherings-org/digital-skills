@@ -25,6 +25,8 @@
       ["toggle", "dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
     data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },
+    gestures: { word: "devices.settings.gestures", icon: "touch", when: function (ctx) { return !!ctx.scenario.buttons; }, rows: [
+      ["choice", "doublePower", "devices.settings.doublePower", ["camera", "torch", "off"]]] },
     apps: { word: "devices.settings.apps", icon: "apps", when: function (ctx) { return !!ctx.installer; } },
     emergency: { word: "devices.settings.emergency", icon: "emergency" },
     about: { word: "devices.settings.about", icon: "phone" }
@@ -324,7 +326,6 @@
       }
     });
   }
-  simple("camera", "camera", "#3c4043");
   simple("gallery", "gallery", "#a1421f");
   simple("clock", "clock", "#3949ab");
   simple("plenty-heaps", "sprout", "#2e7d32");

@@ -111,6 +111,14 @@
   once an app is on the screen), `hidden: true` (on the phone only when it's in `home` or `dock`), `EdugameDevices.hold`,
   and the storage's `add(folder, name, file)`. `state()` has `installed`, `installing`, `sources`, and `dialogKind`.
 - Icons: share, book, scan, weather, car, chat, mic, play, attach, checks, group, leave.
+- The phone has **split screen** (from an app's icon in Recent apps), quick settings to **edit** (`scenario.tiles`), a
+  **power menu** and restarting, buttons on its side (`scenario.buttons`: Volume up, Volume down, and Power, which
+  locks, opens the camera or the flashlight with two presses, and opens the power menu when held), Settings › Gestures,
+  and apps that freeze (`scenario.frozen`).
+- **Camera** (devices/apps/camera.js, was only there to open) takes photos into DCIM › Camera, until the phone is full.
+- With `networks`, Browser's made-up pages say "No internet" too, and `scenario.dataFirst` sends everything by mobile
+  data when the Wi-Fi has no internet, so a local server can't be reached (as many phones do).
+- Icons: off, volume_down, pencil, touch, shutter.
 
 ## 0.5.0
 

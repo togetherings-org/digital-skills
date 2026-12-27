@@ -27,6 +27,7 @@ Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 <script src="devices/apps/store.js"></script>      <!-- Faya Store -->
 <script src="devices/apps/share.js"></script>      <!-- Faya Send -->
 <script src="devices/apps/chat.js"></script>       <!-- FayaChat -->
+<script src="devices/apps/camera.js"></script>     <!-- Camera -->
 ```
 
 ```js
@@ -201,6 +202,27 @@ Settings `settings-app:<id>`, `app-open`, `app-uninstall`, `perm:<permission>`, 
 `do:<action>` in an app; `share-send`, `share-receive`, `share-accept`, `share-refuse`, `share-install:<n>`,
 `share-pick:<app or file>`, `share-phone:<id>`.
 
+### Split screen, side buttons, and things that go wrong
+
+- **Split screen**: in Recent apps, an app's icon (`card-menu:<app>`) has App info and Split screen (`card:split`); the
+  second app is chosen from all apps. `state().split` is `{ top, bottom }`, and `split-close:<top|bottom>` closes one.
+- **Quick settings** are `scenario.tiles` (default: `wifi`, `data`, `airplane`, `torch`, `dark`); `tiles-edit` adds
+  (`tile-add:<key>`) and takes out (`tile-remove:<key>`) these and `hotspot`, `batterySaver`, and `dnd`, until
+  `tiles-done`. Beside it, `power-menu`.
+- **`buttons: true`** puts `volume-up`, `volume-down`, and `power` on the phone's side. Power locks the phone; two quick
+  presses open what `settings.doublePower` says (`camera`, `torch`, or `off`; Settings › Gestures); holding it opens the
+  power menu (`power:restart`, `power:off`). A restart closes every app, and ends locked.
+- **`frozen: ["browser"]`**: an app that doesn't answer. A tap on it (`frozen`) offers Wait or Close app (`dialog:wait`,
+  `dialog:close`); closing it, from there or from Recent apps, or restarting makes it work again.
+- **`dataFirst: true`** (with `networks`): on a Wi-Fi with no internet and mobile data on, local addresses can't be
+  reached, as on many phones.
+- **Camera** (`devices/apps/camera.js`): `camera-shutter` saves a photo in DCIM › Camera, or says the phone is full
+  (`state().dialogKind` `camera-full`: `dialog:ok`, or `dialog:files`).
+
+Events: `card.menu` `{app}`, `split.start` `{app}`, `split.open` `{top, bottom}`, `split.close` `{app, kept}`,
+`tiles.edit`, `tiles.change` `{key, added}`, `tiles.done`, `volume.press` `{up}`, `power.double` `{opens}`, `lock`,
+`power.menu`, `phone.restart`, `phone.started`, `phone.off`, `app.frozen` `{app}`, `camera.photo` `{path}`, `camera.full`.
+
 ### FayaChat
 
 `devices/apps/chat.js` is a chat app like the ones most people use: chats, groups, ticks, voice notes (hold the
@@ -254,8 +276,8 @@ Phone `tab:<keypad|recents|contacts>`, `dial:<0-9, *, #>`, `dial-delete`, `dial-
 
 ## Apps
 
-`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), and
-apps that are there to find, open, switch to and close: `camera`, `gallery`, `clock`, `plenty-heaps`, `bobo-na-mi`. Another game can add its
+`messages`, `browser`, `settings`, `files`, `pay` (Faya Pay), `phone` (Phone), `store` (Faya Store), `share` (Faya Send), `chat` (FayaChat), `camera` (Camera), and
+apps that are there to find, open, switch to and close: `gallery`, `clock`, `plenty-heaps`, `bobo-na-mi`. Another game can add its
 own:
 
 ```js

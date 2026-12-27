@@ -53,6 +53,8 @@
         "chat-apps": "lesson.chat-apps",
         "short-codes": "lesson.short-codes",
         "useful-codes": "lesson.useful-codes",
+        "phone-shortcuts": "lesson.phone-shortcuts",
+        "fixing-problems-on-a-phone": "lesson.fixing-problems-on-a-phone",
         "kinds-of-computers": "lesson.kinds-of-computers",
         "desktop-and-windows": "lesson.desktop-and-windows",
         "the-keyboard": "lesson.the-keyboard",
@@ -284,6 +286,35 @@
       "description": "lesson.useful-codes.about",
       "config": {
         "lesson": "useful-codes",
+        "menu": {
+          "group": "phones"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "phone-shortcuts",
+      "title": "lesson.phone-shortcuts",
+      "description": "lesson.phone-shortcuts.about",
+      "config": {
+        "lesson": "phone-shortcuts",
+        "menu": {
+          "group": "phones",
+          "optional": true
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "fixing-problems-on-a-phone",
+      "title": "lesson.fixing-problems-on-a-phone",
+      "description": "lesson.fixing-problems-on-a-phone.about",
+      "config": {
+        "lesson": "fixing-problems-on-a-phone",
         "menu": {
           "group": "phones"
         }

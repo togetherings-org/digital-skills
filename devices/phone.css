@@ -471,3 +471,37 @@
 .egd-phone .egd-chat-recording { flex: 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; color: var(--egd-warn); font-weight: 600; }
 .egd-phone .egd-icon-btn.egd-recording { background: var(--egd-warn) !important; color: var(--egd-surface) !important; transform: scale(1.2); }
 .egd-phone .egd-chat-danger { color: var(--egd-warn) !important; }
+
+/* Two apps at once, a frozen app, starting up, the side buttons, editing quick settings, and Camera */
+.egd-phone.egd-with-edge { padding-right: 2.6rem; }
+.egd-phone .egd-edge { position: absolute; top: 18%; right: 0; display: flex; flex-direction: column; gap: 0.5rem; width: 2.6rem; padding: 0 0.15rem 0 0.35rem; }
+.egd-phone .egd-edge[hidden] { display: none; }
+.egd-phone .egd-card-menu { flex: none; min-width: 0; }
+.egd-phone .egd-edge button { min-width: 0; display: flex; align-items: center; justify-content: center; width: 100%; height: 3.4rem; border-radius: 0.5rem; background: #5a5d63; color: #ffffff; touch-action: manipulation; }
+.egd-phone .egd-edge button:active { background: #7b7f86; }
+.egd-phone .egd-edge .egd-power { margin-top: 0.9rem; background: #8a4b14; }
+.egd-phone .egd-edge svg { width: 1.2rem; height: 1.2rem; }
+.egd-phone .egd-volume { position: absolute; top: 25%; right: 0.6rem; z-index: 6; display: flex; align-items: center; gap: 0.5rem; width: 9rem; padding: 0.6rem 0.8rem; border-radius: 1.2rem; background: var(--egd-surface); color: var(--egd-text); box-shadow: 0 2px 10px #0008; }
+.egd-phone .egd-volume .egd-store-bar { flex: 1; margin: 0; }
+.egd-phone .egd-split { display: flex; flex-direction: column; background: #000; }
+.egd-phone .egd-half { flex: 1; min-height: 0; overflow: hidden; border-radius: 0.8rem; }
+.egd-phone .egd-half > * { height: 100%; }
+.egd-phone .egd-split-bar { flex: none; display: flex; justify-content: space-around; gap: 0.3rem; padding: 0.25rem; }
+.egd-phone .egd-split-bar button { flex: 1; padding: 0.35rem 0.4rem; border-radius: 0.9rem; background: #3a3d42; color: #ffffff; font-size: 0.75rem; text-align: center; }
+.egd-phone .egd-frozen { position: relative; }
+.egd-phone .egd-frozen > .egd-app { height: 100%; }
+.egd-phone .egd-frozen-over { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
+.egd-phone .egd-boot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; background: #000000; color: #ffffff; }
+.egd-phone .egd-boot strong { font-size: 2rem; }
+.egd-phone .egd-shade-tools { display: flex; justify-content: flex-end; gap: 0.3rem; margin-top: 0.2rem; }
+.egd-phone .egd-shade-tools .egd-icon-btn { width: 2.3rem; height: 2.3rem; }
+.egd-phone .egd-tile { min-width: 0; }
+.egd-phone .egd-tile-editor { overflow-y: auto; touch-action: pan-y; }
+.egd-phone .egd-tile-sign { margin-left: auto; font-size: 1.1rem; }
+.egd-phone .egd-camera { background: #000000; }
+.egd-phone .egd-camera-view { flex: 1; min-height: 0; }
+.egd-phone .egd-camera-view svg { width: 100%; height: 100%; }
+.egd-phone .egd-camera-said { flex: none; min-height: 1.6rem; padding: 0.2rem; color: #ffffff; font-size: 0.85rem; text-align: center; }
+.egd-phone .egd-camera-bar { flex: none; display: flex; justify-content: center; padding: 0.3rem 0 0.8rem; }
+.egd-phone .egd-camera-bar button { width: 3.8rem; height: 3.8rem; color: #ffffff; }
+.egd-phone .egd-camera-bar svg { width: 100%; height: 100%; }

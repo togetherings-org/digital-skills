@@ -2029,7 +2029,7 @@
     };
   }
   var USEFUL_CODES = {
-    id: "useful-codes", group: "phones", next: "kinds-of-computers",
+    id: "useful-codes", group: "phones", next: "fixing-problems-on-a-phone",
     steps: [
       { learn: "uc.learn_1", scenario: callScene({ dual: true }), tasks: [
         { say: "uc.try_imei", done: mmiDone("imei"), hint: codeHint("*#06#") },
@@ -2853,6 +2853,167 @@
     ]
   };
 
+  // ------------------------------------------------------------------ Phone shortcuts (optional)
+
+  function shortcutPhone(extra) {
+    return function (t) {
+      var x = { locked: false, notifications: [], buttons: true, keyboard: true };
+      Object.keys(extra || {}).forEach(function (k) { x[k] = typeof extra[k] === "function" ? extra[k](t) : extra[k]; });
+      return firstSteps(t, x);
+    };
+  }
+  var splitTwo = {
+    done: function (e) { return e.type === "split.open" && e.top === "browser" && e.bottom === "messages"; },
+    hint: function (s) {
+      if (s.dialogKind === "card-menu") return "card:split";
+      if (s.dialog) return "dialog:cancel";
+      if (s.shade) return "nav:back";
+      if (s.splitPick) return s.splitPick === "browser" ? "app:messages" : "nav:home";
+      if (s.recents.indexOf("browser") < 0) return s.view === "home" || s.view === "drawer" ? "app:browser" : "nav:home";
+      return s.view === "recents" ? "card-menu:browser" : "nav:recent";
+    }
+  };
+  function addTile(key) {
+    return { done: function (e) { return e.type === "tiles.change" && e.key === key && e.added; },
+             hint: function (s) { return !s.shade ? "status-bar" : s.editingTiles ? "tile-add:" + key : "tiles-edit"; } };
+  }
+  function twicePower(opens) {
+    return { done: function (e) { return e.type === "power.double" && e.opens === opens; },
+             hint: function (s) { return s.dialog ? "dialog:cancel" : { target: "power", action: "double" }; } };
+  }
+  var DRAFT_PHONE = shortcutPhone({ open: { app: "messages", args: { thread: "mum" } }, messages: function (t) {
+    return { threads: [{ id: "mum", name: t("ty.mum"), messages: [{ text: t("ty.mum_1"), time: "08:02" }] }], draft: { mum: t("pt.draft") } }; } });
+  // Where the letter is missing: as far as the draft and the right message are the same.
+  function missingAt() { var a = w("pt.draft"), b = w("pt.fixed"), i = 0; while (a.charAt(i) === b.charAt(i)) i++; return i; }
+  function draftHint(then) {
+    return function (s) {
+      if (s.view !== "app" || s.app !== "messages") return s.view === "home" || s.view === "drawer" ? "app:messages" : "nav:home";
+      if (s.appState.thread !== "mum") return s.appState.thread ? "app-back" : "thread:mum";
+      var k = kbOf(s);
+      if (!k) return "reply:end";
+      if (k.box.text !== w("pt.draft")) return typeHint(w("pt.fixed"))(s);
+      var by = missingAt() - k.box.caret;
+      return by === 0 ? then : { target: "key:space", action: "drag", by: [by * 14 + (by < 0 ? -4 : 4), 0] };
+    };
+  }
+  var slideThere = { done: function (e) { return e.type === "kb.cursor" && e.at === missingAt(); }, hint: draftHint("key:space") };
+  var addLetter = { done: function (e) { return e.type === "text.input" && e.text === w("pt.fixed"); },
+                    hint: function (s) { return draftHint("key:" + w("pt.fixed").charAt(missingAt()))(s); } };
+
+  var PHONE_SHORTCUTS = {
+    id: "phone-shortcuts", group: "phones", next: "fixing-problems-on-a-phone",
+    steps: [
+      { learn: "pt.learn_1", scenario: shortcutPhone({ recents: ["browser", "messages"] }), tasks: [
+        task("pt.try_split", splitTwo),
+        { say: "pt.try_unsplit", done: function (e) { return e.type === "split.close" && e.kept === "messages"; }, hint: function (s) { return s.split ? "split-close:top" : splitTwo.hint(s); } }] },
+      { learn: "pt.learn_2", scenario: shortcutPhone(), tasks: [
+        task("pt.try_tile", addTile("dnd")),
+        { say: "pt.try_use_tile", done: function (e) { return e.type === "setting.change" && e.key === "dnd" && e.value && e.from === "tile"; },
+          hint: function (s) { return !s.shade ? "status-bar" : s.tiles.indexOf("dnd") < 0 ? (s.editingTiles ? "tile-add:dnd" : "tiles-edit") : s.editingTiles ? "tiles-done" : "tile:dnd"; } }] },
+      { learn: "pt.learn_3", scenario: shortcutPhone(), tasks: [
+        task("pt.try_double", twicePower("camera")),
+        task("pt.try_gesture", setTo("gestures", "doublePower", "torch")),
+        task("pt.try_torch", twicePower("torch"))] },
+      { learn: "pt.learn_4", scenario: DRAFT_PHONE, tasks: [
+        task("pt.try_slide", slideThere),
+        task("pt.try_letter", addLetter),
+        options("pt.try_home", "pt.a_", ["side", "up", "shake"], "up", "pt.why_home")] }
+    ],
+    check: [
+      taskOf("pt.check_split", splitTwo, shortcutPhone({ recents: ["messages", "browser"] })),
+      taskOf("pt.check_tile", addTile("hotspot"), shortcutPhone()),
+      task("pt.check_double", twicePower("camera")),
+      taskOf("pt.check_letter", addLetter, DRAFT_PHONE),
+      options("pt.check_back", "pt.a_", ["recent", "off", "back"], "back", "pt.why_back")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Fixing problems on a phone (the unit's review)
+  // Each task's phone has something wrong. Any way of fixing it counts.
+
+  function brokenPhone(extra) {
+    var o = { networks: function (t) { return [{ name: "Faya Home", internet: true }, { name: t("nw.net_library"), internet: false, local: ["box.lan"] }]; },
+      browser: function (t) {
+        var b = firstSteps(t).browser;
+        b.pages["box.lan"] = { title: t("px.box_title"), secure: false, blocks: [{ h: t("px.box_title") }, { p: t("px.box_text") }] };
+        return b;
+      } };
+    Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; });
+    return shortcutPhone(o);
+  }
+  // A page that opens once the connection is right: seen in the browser, however it was fixed.
+  function pageBack(url, fix) {
+    return { done: function (e, s) { return s.view === "app" && s.app === "browser" && s.appState && s.appState.url === url && !s.appState.offline; },
+             hint: function (s) {
+               if (s.dialog) return "dialog:cancel";
+               var f = fix(s);
+               if (f) return s.shade ? "tile:" + f : "status-bar";
+               if (s.shade) return "nav:back";
+               if (s.view !== "app" || s.app !== "browser") return s.view === "home" || s.view === "drawer" ? "app:browser" : "nav:home";
+               return s.appState.url === null ? "bookmark:news.faya" : null;
+             } };
+  }
+  var pageFixed = pageBack("news.faya", function (s) { return s.settings.airplane ? "airplane" : !s.network.internet ? "wifi" : null; });
+  var boxFixed = pageBack("box.lan", function (s) { return s.settings.data ? "data" : null; });
+  // No room for even one photo (4 MB).
+  function packedPhone(t) { var p = fullPhone(t); p.internal.system = 12086; return p; }
+  function freed(name) {
+    var remove = phoneDelete(name, "internal/DCIM/Camera");
+    return { done: function (e) { return e.type === "trash.empty" && e.size > 1000; },
+             hint: function (s) { return onPhone(s, "internal/DCIM/Camera/" + name) ? remove(s) : emptyTrash(s); } };
+  }
+  var takePhoto = function (s) { return s.dialog ? "dialog:ok" : s.view === "app" && s.app === "camera" ? "camera-shutter" : iconHint("camera")(s); };
+  var closeFrozen = {
+    done: function (e) { return (e.type === "app.close" && e.app === "browser") || e.type === "phone.restart" || e.type === "recents.clear"; },
+    hint: function (s) {
+      if (s.dialogKind === "frozen") return "dialog:close";
+      if (s.dialog) return "dialog:cancel";
+      if (s.shade) return "nav:back";
+      if (s.view === "app" && s.app === "browser") return "frozen";
+      return s.view === "recents" ? "close:browser" : "nav:recent";
+    }
+  };
+  var restartPhone = {
+    done: function (e) { return e.type === "phone.restart"; },
+    hint: function (s) { return s.dialogKind === "power" ? "power:restart" : s.dialog ? "dialog:cancel" : { target: "power", action: "hold" }; }
+  };
+  var mediaUp = { done: function (e) { return e.type === "setting.change" && e.key === "media" && e.value > 0; }, hint: function () { return "volume-up"; } };
+  var FROZEN = { frozen: ["browser"], recents: ["browser", "messages"], open: { app: "browser", args: { url: "news.faya" } } };
+
+  var FIXING_A_PHONE = {
+    id: "fixing-problems-on-a-phone", group: "phones", next: "kinds-of-computers",
+    steps: [
+      { learn: "px.learn_1", scenario: brokenPhone({ settings: { airplane: true }, open: { app: "browser", args: { url: "news.faya" } } }), tasks: [
+        task("px.try_airplane", pageFixed),
+        taskOf("px.try_off", pageFixed, brokenPhone({ settings: { wifi: false, data: false }, open: { app: "browser", args: { url: "news.faya" } } })),
+        taskOf("px.try_local", boxFixed, brokenPhone({ settings: { wifi: true, data: true }, dataFirst: true, wifiName: function (t) { return t("nw.net_library"); }, open: { app: "browser", args: { url: "box.lan" } } }))] },
+      { learn: "px.learn_2", scenario: brokenPhone({ storage: packedPhone, home: ["clock", "gallery", "files", "settings", "store", "pay"] }), tasks: [
+        { say: "px.try_photo", done: function (e) { return e.type === "camera.full"; }, hint: takePhoto },
+        task("px.try_space", freed("VID_0510.mp4")),
+        { say: "px.try_photo_again", done: function (e) { return e.type === "camera.photo"; }, hint: takePhoto }] },
+      { learn: "px.learn_3", scenario: brokenPhone(FROZEN), tasks: [
+        task("px.try_frozen", closeFrozen),
+        { say: "px.try_reopen", done: function (e) { return e.type === "app.open" && e.app === "browser"; }, hint: function (s) { return s.locked ? pinHint(s) : s.dialog ? "dialog:cancel" : iconHint("browser")(s); } },
+        task("px.try_restart", restartPhone)] },
+      { learn: "px.learn_4", scenario: brokenPhone({ settings: { media: 0, mode: "silent" } }), tasks: [
+        task("px.try_media", mediaUp),
+        task("px.try_ring", setTo("sound", "mode", "sound")),
+        taskOf("px.try_talkback", talkbackOff, brokenPhone({ settings: { talkback: true } }))] },
+      { learn: "px.learn_5", scenario: brokenPhone(), tasks: [
+        options("px.try_ask", "px.a_", ["broken", "exact"], "exact", "px.why_ask"),
+        options("px.try_reset", "px.a_", ["restarts", "erases"], "erases", "px.why_reset")] }
+    ],
+    check: [
+      taskOf("px.check_internet", pageFixed, brokenPhone({ settings: { airplane: true }, open: { app: "browser", args: { url: "news.faya" } } })),
+      options("px.check_bundle", "px.a_", ["photos", "bundle", "screen"], "bundle", "px.why_bundle"),
+      taskOf("px.check_camera", freed("VID_0511.mp4"), brokenPhone({ storage: packedPhone, home: ["clock", "gallery", "files", "settings", "store", "pay"] })),
+      taskOf("px.check_frozen", closeFrozen, brokenPhone(FROZEN)),
+      taskOf("px.check_ring", setTo("sound", "mode", "sound"), brokenPhone({ settings: { mode: "vibrate" } })),
+      options("px.check_first", "px.a_", ["ignore", "reset", "read"], "read", "px.why_first"),
+      taskOf("px.check_slow", restartPhone, brokenPhone())
+    ]
+  };
+
   // ------------------------------------------------------------------ Hardware: the workbench (devices/bench.js)
   // Cables to plug in, a phone's port and SIM tray, mains plugs, and a computer's parts. A thing goes in a place by
   // dragging it there, or tapping it and then the place; only what's done counts.
@@ -3203,7 +3364,7 @@
   };
 
   window.DS_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
-    INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
+    INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, PHONE_SHORTCUTS, FIXING_A_PHONE, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
