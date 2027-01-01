@@ -3710,7 +3710,7 @@
   function classAt(page) { return siteDevice(classPages, CLASS_AT + page); }
 
   var ACCOUNTS = {
-    id: "accounts-and-signing-in", group: "internet", device: "either", next: "is-this-true",
+    id: "accounts-and-signing-in", group: "internet", device: "either", next: "online-forms",
     steps: [
       { learn: "ac.learn_1", scenario: classAt(""), tasks: [
         { say: "ac.try_join", done: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "join"; }, fail: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "signin" ? "ac.why_join" : null; },
@@ -3798,7 +3798,7 @@
     hint: fillSite(JOBS_AT + "alerts", [["name", "Musa"], ["phone", "555 0142"], ["adverts", false, "tick"]], "alerts") });
 
   var ONLINE_FORMS = {
-    id: "online-forms", group: "internet", device: "either", next: "scam-or-not",
+    id: "online-forms", group: "internet", device: "either", next: "is-this-true",
     steps: [
       { learn: "frm.learn_1", scenario: formAt(LIB_AT + "card"), tasks: [
         options("frm.try_star", "frm.a_", ["must", "best"], "must", "frm.why_star"),
@@ -4219,7 +4219,7 @@
   var lookItUp = { done: pageAt("sr.page_malaria"), hint: resultHint("sr.q_malaria", "sr.page_malaria") };
 
   var IS_IT_TRUE = {
-    id: "is-this-true", group: "internet", device: "either", next: "online-forms",
+    id: "is-this-true", group: "internet", device: "either", next: "scam-or-not",
     steps: [
       { learn: "tru.learn_1", scenario: claimAt(FRIENDS_AT + "dark"), tasks: [
         taskOf("tru.try_stop", dontShare),

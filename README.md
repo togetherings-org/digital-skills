@@ -64,8 +64,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
 | Accounts and signing in | Internet | On a phone or a computer: creating an account, long passwords, signing in, a forgotten password, the number codes go to, and signing out |
-| Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | Online forms | Internet | On a phone or a computer: boxes, lists, and stars, fixing what a form says is wrong, checking before sending, attaching a file, and sharing only what's needed |
+| Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
 | Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
 | Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |

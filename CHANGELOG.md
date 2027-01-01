@@ -16,8 +16,10 @@
   websites and apps, and a made-up Security app that scans a device and removes what's harmful. Scam or not? now leads
   to Is this site real?.
 - **Privacy** and **Digital wellbeing**, which complete Safety and security, and **Is this true?** in Internet, where
-  learners check a rumour on real Wikipedia or Vikidia pages. Accounts and signing in now leads to Is this true?,
-  Password managers to Privacy, and Viruses and malware to Digital wellbeing.
+  learners check a rumour on real Wikipedia or Vikidia pages. Online forms now leads to Is this true?, Password managers
+  to Privacy, and Viruses and malware to Digital wellbeing.
+- **The menu's longest units have headings:** Phones, Computers, Internet, and Office programs, so that a lesson is
+  easier to find.
 - Numbered steps on Learn pages each start on their own line.
 - On Learn pages, tasks that ask learners to judge for themselves (which link is real?) show the ring only after Show
   me, so that it doesn't give the answer away.

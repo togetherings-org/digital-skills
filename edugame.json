@@ -73,8 +73,8 @@
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
         "searching": "lesson.searching",
         "accounts-and-signing-in": "lesson.accounts-and-signing-in",
-        "is-this-true": "lesson.is-this-true",
         "online-forms": "lesson.online-forms",
+        "is-this-true": "lesson.is-this-true",
         "scam-or-not": "lesson.scam-or-not",
         "is-this-site-real": "lesson.is-this-site-real",
         "fake-apps": "lesson.fake-apps",
@@ -139,7 +139,8 @@
       "config": {
         "lesson": "kinds-of-phones",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -153,7 +154,8 @@
       "config": {
         "practice": "touch",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -167,7 +169,8 @@
       "config": {
         "lesson": "home-screen-and-buttons",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -181,7 +184,8 @@
       "config": {
         "lesson": "typing-on-a-phone",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -195,7 +199,8 @@
       "config": {
         "lesson": "phone-settings",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -209,7 +214,8 @@
       "config": {
         "lesson": "files-on-a-phone",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.files_and_apps"
         }
       },
       "exclude": [
@@ -223,7 +229,8 @@
       "config": {
         "lesson": "storage-and-sd-cards",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.files_and_apps"
         }
       },
       "exclude": [
@@ -237,7 +244,8 @@
       "config": {
         "lesson": "installing-apps",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.files_and_apps"
         }
       },
       "exclude": [
@@ -251,7 +259,8 @@
       "config": {
         "lesson": "sharing-apps",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.files_and_apps"
         }
       },
       "exclude": [
@@ -265,7 +274,8 @@
       "config": {
         "lesson": "calls-and-messages",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.calls_and_codes"
         }
       },
       "exclude": [
@@ -279,7 +289,8 @@
       "config": {
         "lesson": "chat-apps",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.calls_and_codes"
         }
       },
       "exclude": [
@@ -293,7 +304,8 @@
       "config": {
         "lesson": "short-codes",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.calls_and_codes"
         }
       },
       "exclude": [
@@ -307,7 +319,8 @@
       "config": {
         "lesson": "useful-codes",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.calls_and_codes"
         }
       },
       "exclude": [
@@ -322,6 +335,7 @@
         "lesson": "phone-shortcuts",
         "menu": {
           "group": "phones",
+          "heading": "menu.troubleshooting",
           "optional": true
         }
       },
@@ -336,7 +350,8 @@
       "config": {
         "lesson": "fixing-problems-on-a-phone",
         "menu": {
-          "group": "phones"
+          "group": "phones",
+          "heading": "menu.troubleshooting"
         }
       },
       "exclude": [
@@ -350,7 +365,8 @@
       "config": {
         "lesson": "kinds-of-computers",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -364,7 +380,8 @@
       "config": {
         "practice": "pointer",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -378,7 +395,8 @@
       "config": {
         "lesson": "desktop-and-windows",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -392,7 +410,8 @@
       "config": {
         "lesson": "the-keyboard",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -406,7 +425,8 @@
       "config": {
         "lesson": "computer-settings",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -420,7 +440,8 @@
       "config": {
         "lesson": "files-on-a-computer",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.files_and_programs"
         }
       },
       "exclude": [
@@ -434,7 +455,8 @@
       "config": {
         "lesson": "drives-and-file-paths",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.files_and_programs"
         }
       },
       "exclude": [
@@ -448,7 +470,8 @@
       "config": {
         "lesson": "installing-programs",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.files_and_programs"
         }
       },
       "exclude": [
@@ -462,7 +485,8 @@
       "config": {
         "lesson": "shared-computers",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.sharing_and_printing"
         }
       },
       "exclude": [
@@ -476,7 +500,8 @@
       "config": {
         "lesson": "printing-and-pdfs",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.sharing_and_printing"
         }
       },
       "exclude": [
@@ -490,7 +515,8 @@
       "config": {
         "lesson": "phone-and-computer-together",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.sharing_and_printing"
         }
       },
       "exclude": [
@@ -505,6 +531,7 @@
         "lesson": "keyboard-shortcuts",
         "menu": {
           "group": "computers",
+          "heading": "menu.troubleshooting",
           "optional": true
         }
       },
@@ -520,6 +547,7 @@
         "lesson": "more-with-windows",
         "menu": {
           "group": "computers",
+          "heading": "menu.troubleshooting",
           "optional": true
         }
       },
@@ -534,7 +562,8 @@
       "config": {
         "lesson": "fixing-problems-on-a-computer",
         "menu": {
-          "group": "computers"
+          "group": "computers",
+          "heading": "menu.troubleshooting"
         }
       },
       "exclude": [
@@ -548,7 +577,8 @@
       "config": {
         "lesson": "using-a-browser",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.basics"
         }
       }
     },
@@ -559,7 +589,8 @@
       "config": {
         "lesson": "networks",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.basics"
         }
       }
     },
@@ -570,7 +601,8 @@
       "config": {
         "lesson": "data-sizes-and-speeds",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.basics"
         }
       },
       "exclude": [
@@ -584,7 +616,8 @@
       "config": {
         "lesson": "searching",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.basics"
         }
       }
     },
@@ -595,7 +628,23 @@
       "config": {
         "lesson": "accounts-and-signing-in",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.accounts_and_tasks"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "online-forms",
+      "title": "lesson.online-forms",
+      "description": "lesson.online-forms.about",
+      "config": {
+        "lesson": "online-forms",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.accounts_and_tasks"
         }
       },
       "exclude": [
@@ -609,23 +658,10 @@
       "config": {
         "lesson": "is-this-true",
         "menu": {
-          "group": "internet"
+          "group": "internet",
+          "heading": "menu.using_information"
         }
       }
-    },
-    {
-      "id": "online-forms",
-      "title": "lesson.online-forms",
-      "description": "lesson.online-forms.about",
-      "config": {
-        "lesson": "online-forms",
-        "menu": {
-          "group": "internet"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
     },
     {
       "id": "scam-or-not",
@@ -901,7 +937,8 @@
       "config": {
         "lesson": "writing-a-document",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.documents"
         }
       },
       "exclude": [
@@ -915,7 +952,8 @@
       "config": {
         "lesson": "formatting-text",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.documents"
         }
       },
       "exclude": [
@@ -929,7 +967,8 @@
       "config": {
         "lesson": "checking-a-document",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.documents"
         }
       },
       "exclude": [
@@ -943,7 +982,8 @@
       "config": {
         "lesson": "spreadsheet-basics",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.spreadsheets"
         }
       },
       "exclude": [
@@ -957,7 +997,8 @@
       "config": {
         "lesson": "formulas",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.spreadsheets"
         }
       },
       "exclude": [
@@ -971,7 +1012,8 @@
       "config": {
         "lesson": "sorting-and-formatting",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.spreadsheets"
         }
       },
       "exclude": [
@@ -985,7 +1027,8 @@
       "config": {
         "lesson": "making-slides",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.presentations"
         }
       },
       "exclude": [
@@ -999,7 +1042,8 @@
       "config": {
         "lesson": "designing-slides",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.presentations"
         }
       },
       "exclude": [
@@ -1013,7 +1057,8 @@
       "config": {
         "lesson": "giving-a-presentation",
         "menu": {
-          "group": "office"
+          "group": "office",
+          "heading": "menu.presentations"
         }
       },
       "exclude": [
