@@ -198,13 +198,18 @@ says what needs a SIM card (calls, text messages, short codes).
    promising a cure; quotes, minus, and `site:`. It searches the real pages the course already has
    (`web/<language>/_search.json`, made by `tools/web-pages/search_index.py`), and the scenario adds the ads and
    look-alikes.
-5. **Accounts and signing in** (planned, either): making an account, usernames and passwords, signing out,
-   recovering an account, two-step verification. Many lessons need it; Codes and account theft (Safety and
-   security) covers the attacks.
+5. **Accounts and signing in** (done, `accounts-and-signing-in`, either): creating an account or signing in; usernames
+   (taken ones), and long passwords of three or four words, a different one for each account; showing what you typed,
+   and capitals; a forgotten password, with a code by text message; the phone number that codes go to, changed before
+   the old SIM goes; signing out (Shared computers has more). Two-step verification and the attacks are in Codes and
+   account theft. Passwords follow NIST SP 800-63B-4 (2025): length, not mixed characters, and no changing them every
+   few months. The websites (Faya Class, Faya Library, Faya Jobs) are made up (`devices/site.js`).
 6. **Is this true?** (planned, either): who wrote it, when, and do others say the same; how Wikipedia works;
    misinformation and edited photos.
-7. **Online forms** (planned, either): filling in a form, required fields, uploading a document or a photo, keeping
-   the confirmation (job applications, exam registration).
+7. **Online forms** (done, `online-forms`, either): boxes, lists, round buttons, tick boxes, and stars; what a form says
+   when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
+   and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
+   already, never a PIN or another account's password).
 8. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
    Jitsi (open source).
 9. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
@@ -226,10 +231,15 @@ the skill and point here.
    tapping its link, checking in the real app.
 2. **Is this site real?** (planned, either): look-alike addresses and fake pages.
 3. **Fake apps** (planned).
-4. **Codes and account theft** (planned): "send me the code", stolen chat accounts.
-5. **Password managers** (planned): strong passwords are hard to remember. Remember a few (the phone's PIN, the
-   password manager's own, your main email, your mobile money PIN), and let the manager make and keep the rest, with
-   a written backup kept safe. KeePassDX and KeePassXC (offline), Bitwarden, the phone's own.
+4. **Codes and account theft** (done, `codes-and-account-theft`, phone, where the codes come): a code after the password,
+   and one nobody asked for; "send me the code" from a friend's stolen account, and from "support"; two-step
+   verification with a PIN; linked devices and QR codes; getting an account back (the new code throws the thief out;
+   WhatsApp's wait of up to 7 days for an unknown PIN), warning friends, and a number moved to another SIM.
+5. **Password managers** (done, `password-managers`, either): strong passwords are hard to remember. Remember a few (the
+   phone's PIN, the password manager's own, your main email, your mobile money PIN), and let the manager make and keep
+   the rest, with the master password on paper, kept safe. It fills in only on the right address, so nothing offered is
+   a warning; passwords used twice, and which to change first; passkeys in a few words. KeePassDX and KeePassXC
+   (offline), Bitwarden, and the phone's or browser's own are named; the one in the lesson, Passwords, is made up.
 6. **Privacy** (planned): what to share and what not to.
 7. **Viruses and malware** (planned): what they do, how they spread (fake apps, USB drives, pirated software), and
    what helps.

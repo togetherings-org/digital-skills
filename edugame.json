@@ -72,7 +72,11 @@
         "networks": "lesson.networks",
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
         "searching": "lesson.searching",
+        "accounts-and-signing-in": "lesson.accounts-and-signing-in",
+        "online-forms": "lesson.online-forms",
         "scam-or-not": "lesson.scam-or-not",
+        "codes-and-account-theft": "lesson.codes-and-account-theft",
+        "password-managers": "lesson.password-managers",
         "touch-tap": "tp.level_tap",
         "touch-double-tap": "tp.level_double_tap",
         "touch-hold": "tp.level_hold",
@@ -576,11 +580,67 @@
       }
     },
     {
+      "id": "accounts-and-signing-in",
+      "title": "lesson.accounts-and-signing-in",
+      "description": "lesson.accounts-and-signing-in.about",
+      "config": {
+        "lesson": "accounts-and-signing-in",
+        "menu": {
+          "group": "internet"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "online-forms",
+      "title": "lesson.online-forms",
+      "description": "lesson.online-forms.about",
+      "config": {
+        "lesson": "online-forms",
+        "menu": {
+          "group": "internet"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "scam-or-not",
       "title": "lesson.scam-or-not",
       "description": "lesson.scam-or-not.about",
       "config": {
         "lesson": "scam-or-not",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "codes-and-account-theft",
+      "title": "lesson.codes-and-account-theft",
+      "description": "lesson.codes-and-account-theft.about",
+      "config": {
+        "lesson": "codes-and-account-theft",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "password-managers",
+      "title": "lesson.password-managers",
+      "description": "lesson.password-managers.about",
+      "config": {
+        "lesson": "password-managers",
         "menu": {
           "group": "safety"
         }

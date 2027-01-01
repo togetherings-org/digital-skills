@@ -68,7 +68,7 @@ body[data-screen=done] .buttons { justify-content: center; }
 .bar { display: flex; justify-content: space-between; align-items: center; min-height: 2rem; gap: .5rem; }
 .task { font-size: 1.15rem; font-weight: 600; margin: .5rem 0; }
 .answers { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
-.answers button { flex: 1; max-width: 10rem; }
+.answers button { flex: 1 1 7rem; max-width: 12rem; overflow-wrap: anywhere; }
 .feedback { min-height: 1.5rem; font-weight: 600; margin: .4rem 0 0; }
 .feedback.good { color: var(--good-text); }
 .feedback.bad { color: var(--bad-text); }

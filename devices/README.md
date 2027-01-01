@@ -535,6 +535,14 @@ headings, paragraphs, lists, tables, links, pictures, and form fields (no script
 a lesson sees every link and button. `EdugameDevices.web.fileFor(url)` is where a page is kept: its host and path
 (`simple.wikipedia.org/wiki/Cassava`), with `: * ? " < > | \` as `~`. A page the game doesn't have says so.
 
+**Made-up websites with forms** (`devices/site.js` and `devices/site.css`; load them after both browsers) work in both
+browsers, with or without `opts.web`: `scenario.browser.made = { address: { title, html, values, files, forms } }`. The
+top of site.js says what a form's rules are, and its events and targets: `form.sent` `{url, id, values, kept}`,
+`form.refused` `{fields}`, `site.show`, `file.choose`, and `sms.arrive`. The browser's state has `made`. With
+`scenario.vault = { master, locked, items }` there's also **Passwords**, a password manager app (`vault`), which offers
+strong passwords and fills them in on the right site: `vault.unlock`, `vault.open`, `vault.suggest`, `vault.fill`, and
+`vault.save`. FayaChat's account page (`scenario.chat.account`) is described at the top of `apps/chat.js`.
+
 `scenario.browser = { home, insecure: [hosts that are http], start, shortcuts: [{ title, url }] }` (shortcuts are
 on a new tab). `state().apps.browser` is `{ tabs: [{ url, title }], active, url, canBack, canForward, links }`,
 `links` being the page's links to other pages the game has.

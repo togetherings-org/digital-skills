@@ -250,7 +250,7 @@ def scam_lesson(page, server_for, shots):
     kolibri_play.do_check(game)
     game.wait_for(DONE)
     assert "100%" in game.text("#result"), game.text("#result")
-    assert game.text("#next-name") == "", "the last lesson names no next one"
+    assert "Codes and account theft" in game.text("#next-name"), game.text("#next-name")
     # On the Learn pages: a wrong answer is explained, and the link tapped can be tried again.
     game = open_lesson(page, server_for, "scam-or-not")
     game.click("#learn-next")
@@ -1402,7 +1402,7 @@ def search_lesson(page, server_for, shots):
     pages by their words, suggests a spelling, marks ads, and understands quotes, minus, and site:; its results stand
     out in both themes."""
     for kind in ("desktop", "phone"):
-        play_through(page, server_for, "searching", kind, "Scam or not?")
+        play_through(page, server_for, "searching", kind, "Accounts and signing in")
     play_through(page, server_for, "searching", "desktop", None, lang="fr")
 
     game = open_lesson(page, server_for, "searching")
@@ -1940,6 +1940,167 @@ def sheets_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def accounts_lessons(page, server_for, shots):
+    """Accounts and signing in, Online forms, Codes and account theft, and Password managers, done right on each
+    device they're for, in English and French."""
+    both = ("phone", "desktop")
+    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Online forms"), ("online-forms", both, "Scam or not?"),
+                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "What software is")):
+        for kind in kinds:
+            play_through(page, server_for, lesson, kind, nxt, pages=5)
+            play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
+
+
+def made_websites(page, server_for, shots):
+    """The made-up websites by hand: what forms refuse and say, what they keep, the mistakes the lessons watch for,
+    the password manager's offers (and none on a fake page), a wrong master password, and FayaChat's account pages;
+    everything stands out in both themes."""
+    state, bad = "emberGame.device().state()", []
+
+    def at(lesson, kind, n):
+        """A lesson's page n, on a device."""
+        game = open_lesson(page, server_for, lesson)
+        if game.js("emberGame.kind()") != kind:
+            game.click("#use-" + kind)
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(200)
+        return game
+
+    for kind, box, browser in (("phone", "#phone ", state + ".appState"), ("desktop", "#pc ", state + ".apps.browser")):
+        def field(name):
+            return game.frame.locator(box + '[data-target="page:%s"]' % name)
+
+        def press(target):
+            game.frame.locator(box + '[data-target="%s"]' % target).first.click()
+            page.wait_for_timeout(80)
+
+        def errors():
+            return game.frame.locator(box + ".egd-made-error").all_inner_texts()
+
+        # Creating an account: a taken name, then a weak password, and what was typed stays.
+        game = at("accounts-and-signing-in", kind, 2)
+        press("page:join")
+        assert len(errors()) == 3, errors()
+        bad += themes_contrast(game, "Errors in a form, " + kind)
+        shot(page, shots, "accounts-errors-" + kind)
+        field("name").fill("Aminata")
+        field("user").fill("Aminata ")
+        field("new-password").fill("aminata-1234-aminata")
+        field("new-password").press("Enter")
+        assert len(errors()) == 2 and "already" in errors()[0] and "guess" in errors()[1], errors()
+        assert field("name").input_value() == "Aminata" and field("user").get_attribute("aria-invalid") == "true"
+        game.js("emberGame.device().set('dark', true)")
+        page.wait_for_timeout(200)
+        assert field("name").input_value() == "Aminata", "what's typed stays when the page is drawn again"
+        # A forgotten password: the code comes, a wrong one is refused, and closing the message works.
+        game = at("accounts-and-signing-in", kind, 4)
+        press("link:https://class.faya/forgot")
+        field("user").fill("aminata-7")
+        press("page:send-code")
+        assert "482913" in game.js(browser + ".made.sms"), game.js(browser)
+        bad += themes_contrast(game, "A text message, " + kind)
+        shot(page, shots, "accounts-code-" + kind)
+        field("code").fill("111111")
+        field("new-password").fill("seven-lamps-dancing")
+        press("page:reset")
+        assert len(errors()) == 1 and "code" in errors()[0].lower(), errors()
+        press("sms-close")
+        assert game.js(browser + ".made.sms") is None
+
+        # Forms: a tick left on is the mistake to watch for; a file that's too big is refused.
+        game = at("online-forms", kind, 4)
+        press("page:file:cv")
+        press("file-pick:0")
+        press("page:apply")
+        assert len(errors()) == 1 and "too big" in errors()[0], errors()
+        press("page:file:cv")
+        shot(page, shots, "forms-file-" + kind)
+        press("file-pick:2")
+        press("page:apply")
+        assert "CV" in game.text("#try-why"), game.text("#try-why")
+        game = at("online-forms", kind, 1)
+        bad += themes_contrast(game, "A form, " + kind)
+        shot(page, shots, "forms-card-" + kind)
+        game = at("online-forms", kind, 3)
+        press("page:confirm")
+        assert "wrong phone number" in game.text("#try-why"), game.text("#try-why")
+        game = at("online-forms", kind, 5)
+        field("name").fill("Musa")
+        field("phone").fill("5550142")
+        press("page:alerts")
+        assert "ticked" in game.text("#try-why"), game.text("#try-why")
+
+        # The password manager: a wrong master password, the list, and what it offers on real and fake pages.
+        game = at("password-managers", kind, 1)
+        if kind == "phone":
+            press("app:vault")
+        else:
+            game.frame.locator(box + '[data-target="icon:vault"]').dblclick()
+        vault = state + (".appState" if kind == "phone" else ".apps.vault")
+        game.frame.locator(box + '[data-target="vault-master"]').fill("yellow goats")
+        press("vault-unlock")
+        assert game.js(vault + ".locked") and len(errors()) == 1
+        game.frame.locator(box + '[data-target="vault-master"]').fill("yellow goats climb slowly")
+        press("vault-unlock")
+        assert not game.js(vault + ".locked")
+        assert game.frame.locator(box + ".egd-vault-list .egd-vault-warn").count() == 2, "two websites with one password"
+        bad += themes_contrast(game, "Passwords, " + kind)
+        shot(page, shots, "passwords-list-" + kind)
+        press("vault-item:library.faya")
+        press("vault-show")
+        assert "mango-river-42" in game.frame.locator(box + ".egd-vault-secret").inner_text()
+        press("vault-copy")
+        bad += themes_contrast(game, "One password, " + kind)
+        game = at("password-managers", kind, 2)
+        bad += themes_contrast(game, "A strong password, " + kind)
+        shot(page, shots, "passwords-suggest-" + kind)
+        field("user").fill("aminata-7")
+        field("new-password").fill("my-own-long-password")
+        press("page:join")
+        assert "remember" in game.text("#try-why") or game.js(browser + ".made.offer") == "jobs.faya", game.js(browser)
+        assert game.js(browser + ".made.offer") == "jobs.faya", "the browser offers to save it"
+        bad += themes_contrast(game, "Save your password?, " + kind)
+        press("save-password:yes")
+        assert game.js(browser + ".made.offer") is None
+        game = at("password-managers", kind, 3)
+        press("vault:fill")
+        assert field("password").input_value() == "goat-river-window"
+        kolibri_play.do_task(game)
+        game.click("#try-next")
+        page.wait_for_timeout(200)
+        assert game.frame.locator(box + '[data-target="vault:fill"]').count() == 0, "nothing for a fake page"
+        assert "class-faya.help" in game.frame.locator(box + ".egd-made-none").inner_text()
+        bad += themes_contrast(game, "A fake page, " + kind)
+        shot(page, shots, "passwords-fake-" + kind)
+
+    # FayaChat: answering the thief is the mistake; a PIN needs 6 digits; a wrong code is refused.
+    game = at("codes-and-account-theft", "phone", 3)
+    game.tap("chat-menu")
+    bad += themes_contrast(game, "FayaChat's account")
+    shot(page, shots, "codes-account")
+    game.tap("account-twostep")
+    game.tap("pin-box")
+    game.tap("key:7")
+    game.tap("pin-save")
+    assert "6 digits" in game.text("#phone .egd-made-error"), "a short PIN"
+    bad += themes_contrast(game, "A PIN for FayaChat")
+    shot(page, shots, "codes-pin")
+    game = at("codes-and-account-theft", "phone", 5)
+    game.tap("nav:back")
+    game = at("codes-and-account-theft", "phone", 5)
+    bad += themes_contrast(game, "A stolen account")
+    game.tap("account-send")
+    game.tap("code-box")
+    game.tap("key:1")
+    game.tap("code-go")
+    assert "isn't right" in game.text("#phone .egd-made-error")
+    bad += themes_contrast(game, "A stolen account's code")
+    shot(page, shots, "codes-stolen")
+    assert not bad, "hard to read: %s" % bad
+
+
 def software_lessons(page, server_for, shots):
     """The Software lessons, done right on a phone and a computer, in English and French. Then opening files with
     another app, once or always, and the phone's Default apps; hidden extensions; updates over mobile data; the
@@ -2184,6 +2345,8 @@ def main():
                 ("sheets", 32, lambda: sheets_lessons(page, server_for, shots)),
                 ("software", 48, lambda: software_lessons(page, server_for, shots)),
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
+                ("accounts", 75, lambda: accounts_lessons(page, server_for, shots)),
+                ("made-websites", 40, lambda: made_websites(page, server_for, shots)),
                 ("practice", 10, lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", 13, lambda: practice_mistakes(page, server_for, shots)),
                 ("practice-touch", 12, lambda: practice_touch(browser, server_for, shots)),

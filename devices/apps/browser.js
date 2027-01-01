@@ -24,7 +24,7 @@
   D.registerApp({
     id: "browser", name: "devices.app.browser", icon: "browser", color: "#1e7a46",
     open: function (ctx, args) {
-      if (ctx.web && !ctx.data.pages) return webBrowser(ctx, args);
+      if ((ctx.web || ctx.data.made) && !ctx.data.pages) return webBrowser(ctx, args);
       var h = ctx.h, t = ctx.t;
       var pages = ctx.data.pages || {}, history = [], editing = false, filled = {};
       var el = h("div", { "class": "egd-app egd-browser" });
@@ -133,9 +133,11 @@
   var HOLD = 550;          // touch and hold (ms), as the computer's touch screen uses
 
   function webBrowser(ctx, args) {
-    var h = ctx.h, t = ctx.t, W = D.web, web = D.search ? D.search.wrap(ctx.web, ctx) : ctx.web;
+    var h = ctx.h, t = ctx.t, W = D.web, web = D.search && ctx.web ? D.search.wrap(ctx.web, ctx) : ctx.web || {};
     var data = ctx.data || {}, insecure = data.insecure || [];
     var tabs = [], active = 0, view = "page", menu = false, linkMenu = null, toast = null, toastTimer = null;
+    var made = D.site ? D.site(ctx, function (url) { go(url, "link"); }, true) : null;      // websites with forms (devices/site.js)
+    if (made) web = made.wrap(web);
     var el = h("div", { "class": "egd-app egd-browser egd-webapp" });
     var page = h("div", { "class": "egd-page egd-web", tabindex: "-1", "data-focus": true });
 
@@ -193,6 +195,7 @@
       el.innerHTML = "";
       if (view === "tabs") { drawTabs(); return; }
       el.appendChild(bar());
+      if (made) el.appendChild(made.bar);
       var tb = tab();
       page.innerHTML = "";
       if (!tb.url) drawNewTab();
@@ -333,6 +336,7 @@
         a.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); follow(to, true); } });
       });
       if (D.search) D.search.bind(body, function (to) { go(to, "search"); });
+      if (made) made.bind(body, url);
       Array.prototype.forEach.call(body.querySelectorAll("button"), function (b) {
         b.addEventListener("click", function () {
           var form = b.closest("[data-form]") || body;
@@ -405,7 +409,7 @@
       state: function () {
         var tb = tab();
         return { tabs: tabs.map(function (x) { return { url: x.url, title: x.title }; }), active: active, url: tb.url, view: view,
-                 menu: menu, linkMenu: linkMenu, canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1,
+                 made: made ? made.state() : null, menu: menu, linkMenu: linkMenu, canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1,
                  links: (tb.links || []).slice(0, 60) };
       }
     };

@@ -63,6 +63,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
+| Accounts and signing in | Internet | On a phone or a computer: creating an account, long passwords, signing in, a forgotten password, the number codes go to, and signing out |
+| Online forms | Internet | On a phone or a computer: boxes, lists, and stars, fixing what a form says is wrong, checking before sending, attaching a file, and sharing only what's needed |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
 | Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
 | Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
@@ -81,6 +83,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Formulas | Office programs | Formulas with =, + - * /, SUM and AutoSum, the fill handle, answers that update, and fixing errors |
 | Sorting and formatting a table | Office programs | A bold heading row, money and percent formats, and sorting rows without mixing them up |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
+| Codes and account theft | Safety and security | Sign-in codes, never giving one away, two-step verification, linked devices, and getting a stolen chat account back |
+| Password managers | Safety and security | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains
 each level for that. It counts what was done, never how: a tap on a touchpad is a click, a double-click is as quick
