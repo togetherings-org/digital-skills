@@ -131,7 +131,7 @@
         el.innerHTML = "";
         if (!path || !ctx.fs.exists(path)) { el.appendChild(h("p", { "class": "egd-files-empty", text: t("devices.photos.none") })); return; }
         var n = ctx.fs.get(path);
-        el.appendChild(h("div", { "class": "egd-photo", html: n.shot ? shotOf(n.shot) : scene(ctx.fs.base(path)) }));
+        el.appendChild(h("div", { "class": "egd-photo", html: n.shot ? shotOf(n.shot) : (D.pictures && D.pictures[n.art]) || scene(ctx.fs.base(path)) }));
       }
       function show(a) { path = a && a.path ? a.path : path; draw(); }
       show(args);

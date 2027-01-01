@@ -82,6 +82,9 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Spreadsheet basics | Office programs | Faya Sheets (a pretend spreadsheet): cells, columns, rows, and cell names, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx |
 | Formulas | Office programs | Formulas with =, + - * /, SUM and AutoSum, the fill handle, answers that update, and fixing errors |
 | Sorting and formatting a table | Office programs | A bold heading row, money and percent formats, and sorting rows without mixing them up |
+| Making slides | Office programs | Faya Slides (a pretend presentation program): titles and points, new slides and layouts, putting slides in order, and saving as .odp or .pptx |
+| Designing slides | Office programs | Few words, text that can be read from the back of the room, one theme, and pictures that keep their shape |
+| Giving a presentation | Office programs | The slideshow and its keys, notes and presenter view, a projector, talking to the room, and a PDF as a backup |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 | Codes and account theft | Safety and security | Sign-in codes, never giving one away, two-step verification, linked devices, and getting a stolen chat account back |
 | Password managers | Safety and security | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |

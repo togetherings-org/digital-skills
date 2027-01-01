@@ -105,6 +105,8 @@ def act(game, h):
         if h.get("to"):                      # both ends in view: the place, then the thing below it
             game.frame.locator(h["to"]).first.evaluate("el => el.scrollIntoView({ block: 'center' })")
             target.scroll_into_view_if_needed()
+        else:
+            target.evaluate("el => el.scrollIntoView({ block: 'center' })")
         a = target.bounding_box()
         if h.get("to"):
             b = game.frame.locator(h["to"]).first.bounding_box()

@@ -5547,6 +5547,278 @@ lang/fr.json,sf.check_sort_q,"Before sorting, what do you select?","Avant de tri
 lang/fr.json,sf.a_all_columns,"Every column of the rows, without the headings","Toutes les colonnes des lignes, sans les en-têtes",,
 lang/fr.json,sf.a_one_column,Only the column to sort by,Seulement la colonne de tri,,
 lang/fr.json,sf.h_share,Share,Part,,
+lang/fr.json,devices.app.slides,Faya Slides,Faya Slides,,
+lang/fr.json,devices.slides.tools,Tools,Outils,,
+lang/fr.json,devices.slides.list,Slides,Diapositives,,
+lang/fr.json,devices.slides.notes,Notes for the speaker,Notes pour la personne qui parle,,
+lang/fr.json,devices.slides.notes_hint,Notes: what you'll say (only you see them),Notes : ce que tu vas dire (toi seul les vois),,
+lang/fr.json,devices.slides.slide_n,Slide {n},Diapositive {n},,
+lang/fr.json,devices.slides.slide_of,Slide {n} of {total},Diapositive {n} sur {total},,
+lang/fr.json,devices.slides.box_title,Title,Titre,,
+lang/fr.json,devices.slides.box_sub,Line under the title,Ligne sous le titre,,
+lang/fr.json,devices.slides.box_body,Points,Points,,
+lang/fr.json,devices.slides.hint_title,Click to add a title,Clique pour ajouter un titre,,
+lang/fr.json,devices.slides.hint_sub,Click to add a line under it,Clique pour ajouter une ligne,,
+lang/fr.json,devices.slides.hint_body,Click to add points,Clique pour ajouter des points,,
+lang/fr.json,devices.slides.file,File,Fichier,,
+lang/fr.json,devices.slides.undo,Undo,Annuler,,
+lang/fr.json,devices.slides.redo,Redo,Rétablir,,
+lang/fr.json,devices.slides.add,New slide,Nouvelle diapo,,
+lang/fr.json,devices.slides.layout,Layout,Mise en page,,
+lang/fr.json,devices.slides.layout_title,Title slide,Diapositive de titre,,
+lang/fr.json,devices.slides.layout_content,Title and points,Titre et points,,
+lang/fr.json,devices.slides.layout_only,Title only,Titre seul,,
+lang/fr.json,devices.slides.delete,Delete slide,Supprimer la diapositive,,
+lang/fr.json,devices.slides.up,Move slide up,Monter la diapositive,,
+lang/fr.json,devices.slides.down,Move slide down,Descendre la diapositive,,
+lang/fr.json,devices.slides.theme,Theme,Thème,,
+lang/fr.json,devices.slides.theme_white,White,Blanc,,
+lang/fr.json,devices.slides.theme_night,Night,Nuit,,
+lang/fr.json,devices.slides.theme_leaf,Leaf,Feuille,,
+lang/fr.json,devices.slides.theme_sand,Sand,Sable,,
+lang/fr.json,devices.slides.picture,Picture,Image,,
+lang/fr.json,devices.slides.picture_from,Pictures folder,Dossier Images,,
+lang/fr.json,devices.slides.no_pictures,No pictures in Pictures.,Aucune image dans Images.,,
+lang/fr.json,devices.slides.corner,"Corner: resize, keeping the shape",Coin : redimensionner sans déformer,,
+lang/fr.json,devices.slides.side,Side: stretch,Côté : étirer,,
+lang/fr.json,devices.slides.size,Text size,Taille du texte,,
+lang/fr.json,devices.slides.bold,Bold,Gras,,
+lang/fr.json,devices.slides.color,Text colour,Couleur du texte,,
+lang/fr.json,devices.slides.color_auto,Automatic (the theme's),Automatique (celle du thème),,
+lang/fr.json,devices.slides.color_black,Black,Noir,,
+lang/fr.json,devices.slides.color_white,White,Blanc,,
+lang/fr.json,devices.slides.color_yellow,Yellow,Jaune,,
+lang/fr.json,devices.slides.color_red,Red,Rouge,,
+lang/fr.json,devices.slides.color_blue,Blue,Bleu,,
+lang/fr.json,devices.slides.color_green,Green,Vert,,
+lang/fr.json,devices.slides.align_left,Align left,Aligner à gauche,,
+lang/fr.json,devices.slides.align_center,Centre,Centrer,,
+lang/fr.json,devices.slides.show,Slideshow,Diaporama,,
+lang/fr.json,devices.slides.new,New,Nouveau,,
+lang/fr.json,devices.slides.open,Open…,Ouvrir…,,
+lang/fr.json,devices.slides.save,Save,Enregistrer,,
+lang/fr.json,devices.slides.save_as,Save as…,Enregistrer sous…,,
+lang/fr.json,devices.slides.export_pdf,Export as PDF…,Exporter en PDF…,,
+lang/fr.json,devices.slides.open_title,Open a presentation,Ouvrir une présentation,,
+lang/fr.json,devices.slides.none,No presentations in Documents yet.,Aucune présentation dans Documents.,,
+lang/fr.json,devices.slides.file_name,File name,Nom du fichier,,
+lang/fr.json,devices.slides.file_type,File type,Type de fichier,,
+lang/fr.json,devices.slides.type_odp,.odp (OpenDocument),.odp (OpenDocument),,
+lang/fr.json,devices.slides.type_pptx,.pptx (PowerPoint),.pptx (PowerPoint),,
+lang/fr.json,devices.slides.untitled,Untitled,Sans titre,,
+lang/fr.json,devices.slides.next,Next slide,Diapositive suivante,,
+lang/fr.json,devices.slides.back,Slide before,Diapositive précédente,,
+lang/fr.json,devices.slides.black,Black screen (B),Écran noir (B),,
+lang/fr.json,devices.slides.end,End the slideshow (Esc),Arrêter le diaporama (Échap),,
+lang/fr.json,devices.slides.show_over,End of the slideshow,Fin du diaporama,,
+lang/fr.json,devices.slides.on_projector,On the projector,Sur le projecteur,,
+lang/fr.json,devices.slides.next_slide,Next,Ensuite,,
+lang/fr.json,devices.slides.last_slide,That was the last slide.,C'était la dernière diapositive.,,
+lang/fr.json,devices.slides.your_notes,Your notes,Tes notes,,
+lang/fr.json,devices.slides.no_notes,No notes for this slide.,Pas de notes pour cette diapositive.,,
+lang/fr.json,ms.d_garden,Our garden,Notre jardin,,"The learner types this and the other ms.d_ words: keep them short. Where a task quotes one (ms.try_title and others), use exactly the same words."
+lang/fr.json,ms.d_by,By Awa and Kofi,Par Awa et Kofi,,
+lang/fr.json,ms.d_why,Why a garden?,Pourquoi un jardin ?,,
+lang/fr.json,ms.d_why_1,Fresh food,Des aliments frais,,
+lang/fr.json,ms.d_why_2,Money for books,De l'argent pour des livres,,
+lang/fr.json,ms.d_grow,What we grow,Ce qu'on cultive,,
+lang/fr.json,ms.d_grow_1,Tomatoes,Tomates,,
+lang/fr.json,ms.d_grow_2,Beans,Haricots,,
+lang/fr.json,ms.d_grow_3,Peppers,Piments,,
+lang/fr.json,ms.d_thanks,Thank you,Merci,,
+lang/fr.json,ms.d_questions,Any questions?,Des questions ?,,
+lang/fr.json,ms.d_plan,Our plan,Notre plan,,
+lang/fr.json,ms.d_plan_1,Clear the ground,Nettoyer le terrain,,
+lang/fr.json,ms.d_plan_2,Plant the seeds,Planter les graines,,
+lang/fr.json,ms.d_plan_3,Water every day,Arroser chaque jour,,
+lang/fr.json,ms.d_file,School garden,Jardin scolaire,,
+lang/fr.json,ms.d_pic_tomatoes,tomatoes.jpg,tomates.jpg,,
+lang/fr.json,ms.d_pic_can,watering can.jpg,arrosoir.jpg,,
+lang/fr.json,ms.d_pic_garden,garden.jpg,jardin.jpg,,
+lang/fr.json,ms.d_long,"A garden is a good idea for our school because it gives us fresh food to eat, and when we sell some of what we grow, it also gives us money that we can spend on books.","Un jardin est une bonne idée pour notre école parce qu'il nous donne des aliments frais à manger, et quand on vend une partie de ce qu'on cultive, il nous donne aussi de l'argent qu'on peut dépenser en livres.",,
+lang/fr.json,lesson.making-slides,Making slides,Créer des diapositives,,
+lang/fr.json,lesson.making-slides.about,"What a presentation is, titles and points, new slides and layouts, putting slides in order, and saving as .odp or .pptx.","Ce qu'est une présentation, les titres et les points, les nouvelles diapositives et leurs mises en page, mettre les diapositives dans l'ordre, et enregistrer en .odp ou .pptx.",,
+lang/fr.json,ms.learn_1,"A **presentation** is a set of pages, called **slides**, shown one at a time on a big screen while someone talks: a class project, a lesson, a plan for a business. **Faya Slides** is a pretend program; real ones work the same way, like LibreOffice Impress (free and open source), Microsoft PowerPoint, Google Slides, and WPS Presentation.
+
+All the slides are on the left, small. The one you're working on is in the middle. Each slide has **boxes**: click one, and type.","Une **présentation** est une suite de pages, les **diapositives** (ou diapos), montrées une par une sur un grand écran pendant que quelqu'un parle : un projet de classe, une leçon, un plan pour un commerce. **Faya Slides** est inventé ; les vrais programmes marchent de la même façon, comme LibreOffice Impress (gratuit et libre), Microsoft PowerPoint, Google Slides et WPS Presentation.
+
+Toutes les diapositives sont à gauche, en petit. Celle sur laquelle tu travailles est au milieu. Chaque diapositive a des **cadres** : clique dans un cadre, et écris.",,
+lang/fr.json,ms.try_open,Open Faya Slides: double-click it on the desktop.,Ouvre Faya Slides : double-clique dessus sur le bureau.,,
+lang/fr.json,ms.try_title,"The first slide says what the presentation is about. In the title box, type: Our garden","La première diapositive dit de quoi parle la présentation. Dans le cadre du titre, écris : Notre jardin",,
+lang/fr.json,ms.try_sub,"Under the title, say who made it. Type: By Awa and Kofi","Sous le titre, dis qui l'a faite. Écris : Par Awa et Kofi",,
+lang/fr.json,ms.learn_2,"Click **New slide** to add one after the slide you're on. Give each slide **one idea**: a title that says it, and a few short points. Press **Enter** to start a new point.
+
+A slide's **layout** is the boxes it has: a title slide, a title and points, or only a title (with room for a picture). You can change it at any time.","Clique sur **Nouvelle diapo** pour en ajouter une après celle où tu es. Donne **une seule idée** à chaque diapositive : un titre qui la dit, et quelques points courts. Appuie sur **Entrée** pour commencer un nouveau point.
+
+La **mise en page** d'une diapositive, ce sont les cadres qu'elle a : une diapositive de titre, un titre et des points, ou seulement un titre (avec de la place pour une image). Tu peux la changer quand tu veux.",,
+lang/fr.json,ms.try_new,Add a new slide.,Ajoute une nouvelle diapositive.,,
+lang/fr.json,ms.try_why,Give the new slide this title: Why a garden?,Donne ce titre à la nouvelle diapositive : Pourquoi un jardin ?,,
+lang/fr.json,ms.try_points,"Type these two points, with Enter between them: Fresh food, and Money for books","Écris ces deux points, avec Entrée entre les deux : Des aliments frais, puis De l'argent pour des livres",,
+lang/fr.json,ms.try_layout,"Add another slide, and change its layout to Title only.","Ajoute encore une diapositive, et change sa mise en page en Titre seul.",,
+lang/fr.json,ms.learn_3,"Slides are shown from top to bottom, so put them in the order you'll talk about them: the title, your points, then the end. **Drag** a slide up or down the list, or select it and use the **Move slide up** and **Move slide down** buttons.
+
+To take one away, select it and click **Delete slide**. If you delete the wrong one, **Undo** (Ctrl+Z) brings it back.","Les diapositives sont montrées de haut en bas : mets-les dans l'ordre où tu vas en parler, le titre, tes points, puis la fin. **Fais glisser** une diapositive vers le haut ou le bas de la liste, ou sélectionne-la et utilise les boutons **Monter la diapositive** et **Descendre la diapositive**.
+
+Pour en enlever une, sélectionne-la et clique sur **Supprimer la diapositive**. Si tu supprimes la mauvaise, **Annuler** (Ctrl+Z) la fait revenir.",,
+lang/fr.json,ms.try_move,Thank you should come last. Move it to the end.,Merci doit venir en dernier. Mets cette diapositive à la fin.,,
+lang/fr.json,ms.try_delete,What we grow is there twice. Delete one of them.,Ce qu'on cultive y est deux fois. Supprime une des deux.,,
+lang/fr.json,ms.try_wrong,You deleted the wrong slide. What's the quickest way to get it back?,Tu as supprimé la mauvaise diapositive. Quel est le moyen le plus rapide de la récupérer ?,,
+lang/fr.json,ms.a_undo,Undo,Annuler,,
+lang/fr.json,ms.a_retype,Make it again,La refaire,,
+lang/fr.json,ms.a_bin,Look in the Trash (or Bin),Chercher dans la Corbeille,,
+lang/fr.json,ms.why_undo,"Undo takes back the last change. Only whole files go to the Trash (or Bin), not slides.","Annuler défait le dernier changement. Seuls les fichiers entiers vont dans la Corbeille, pas les diapositives.",,
+lang/fr.json,ms.learn_4,"Save a presentation as you'd save a document: **File › Save**, a name, and a type. **.odp** (OpenDocument) is LibreOffice Impress's own, an open standard; **.pptx** is Microsoft PowerPoint's. Most presentation programs open both.
+
+If you'll show it on someone else's computer, ask which program it has. A slide can look a little different in another program, so open it there and check **before** the day.","Enregistre une présentation comme un document : **Fichier › Enregistrer**, un nom, et un type. **.odp** (OpenDocument) est celui de LibreOffice Impress, un format ouvert ; **.pptx** est celui de Microsoft PowerPoint. La plupart des programmes de présentation ouvrent les deux.
+
+Si tu vas la montrer sur l'ordinateur de quelqu'un d'autre, demande quel programme il a. Une diapositive peut changer un peu d'aspect dans un autre programme : ouvre-la là-bas et vérifie **avant** le jour même.",,
+lang/fr.json,ms.try_save,"Save it in Documents, named School garden, as a .pptx file.","Enregistre-la dans Documents, sous le nom Jardin scolaire, en fichier .pptx.",,
+lang/fr.json,ms.try_type,Which of these is a presentation?,Lequel de ces fichiers est une présentation ?,,
+lang/fr.json,ms.a_odp,garden.odp,jardin.odp,,
+lang/fr.json,ms.a_ods,garden.ods,jardin.ods,,
+lang/fr.json,ms.a_docx,garden.docx,jardin.docx,,
+lang/fr.json,ms.why_type,".odp and .pptx are presentations. An .ods is a spreadsheet, and a .docx is a document.",".odp et .pptx sont des présentations. Un .ods est un tableur, et un .docx est un document.",,
+lang/fr.json,ms.check_title,Change the first slide's title to: Our garden,Change le titre de la première diapositive en : Notre jardin,,
+lang/fr.json,ms.d_old,My slides,Mes diapos,,
+lang/fr.json,ms.check_new,"Add a slide after the last one, with this title: Our plan","Ajoute une diapositive après la dernière, avec ce titre : Notre plan",,
+lang/fr.json,ms.check_points,"On that slide, type these two points: Clear the ground, then Plant the seeds","Sur cette diapositive, écris ces deux points : Nettoyer le terrain, puis Planter les graines",,
+lang/fr.json,ms.check_order,Put What we grow right after the first slide.,Mets Ce qu'on cultive juste après la première diapositive.,,
+lang/fr.json,ms.check_save,"Save it in Documents, named School garden, as an .odp file.","Enregistre-la dans Documents, sous le nom Jardin scolaire, en fichier .odp.",,
+lang/fr.json,ms.check_idea,How much should go on one slide?,Que faut-il mettre sur une diapositive ?,,
+lang/fr.json,ms.a_one_idea,"One idea, with a few short points","Une seule idée, avec quelques points courts",,
+lang/fr.json,ms.a_everything,"Everything you'll say about it, in full","Tout ce que tu vas dire, en entier",,
+lang/fr.json,ms.a_three_ideas,"Two or three ideas, to use fewer slides","Deux ou trois idées, pour avoir moins de diapos",,
+lang/fr.json,ms.why_idea,One idea a slide is easy to follow. Slides don't run out: start a new one for the next idea.,"Une idée par diapositive, c'est facile à suivre. Les diapositives ne manquent pas : commences-en une nouvelle pour l'idée suivante.",,
+lang/fr.json,lesson.designing-slides,Designing slides,Soigner ses diapositives,,
+lang/fr.json,lesson.designing-slides.about,"Few words, text that can be read from the back of the room, one theme, and pictures that keep their shape.","Peu de mots, un texte qu'on peut lire du fond de la salle, un seul thème, et des images qui gardent leur forme.",,
+lang/fr.json,pd.learn_1,"People can't read and listen at the same time. If a slide is full of sentences, they read it and stop hearing you.
+
+Put only the **main words** on the slide, as short points, and **say** the rest. A good guide: no more than about five points, each on one line.","On ne peut pas lire et écouter en même temps. Si une diapositive est pleine de phrases, les gens la lisent et ne t'entendent plus.
+
+Mets seulement les **mots importants** sur la diapositive, en points courts, et **dis** le reste. Un bon repère : pas plus de cinq points environ, chacun sur une ligne.",,
+lang/fr.json,pd.try_short,"This slide has too many words. Replace the long sentence with two points: Fresh food, and Money for books","Cette diapositive a trop de mots. Remplace la longue phrase par deux points : Des aliments frais, puis De l'argent pour des livres",,
+lang/fr.json,pd.try_rest,Where does the rest of the sentence go?,Où va le reste de la phrase ?,,
+lang/fr.json,pd.a_say,You say it while the slide is showing,Tu le dis pendant que la diapositive est affichée,,
+lang/fr.json,pd.a_small,"On the slide, in small letters","Sur la diapositive, en petites lettres",,
+lang/fr.json,pd.a_extra,On an extra slide just for the long text,"Sur une diapositive en plus, rien que pour le texte",,
+lang/fr.json,pd.why_say,The slide shows the main words; you explain them.,La diapositive montre les mots importants ; c'est toi qui les expliques.,,
+lang/fr.json,pd.learn_2,"Your slides must be easy to read from the **back of the room**:
+
+- **Big text**: 24 or more for points, and bigger for titles.
+- **Contrast**: dark letters on a light background, or light letters on a dark one. Yellow on white is very hard to read, and a projector makes colours paler still.
+
+Click a box, then choose its **text size** and **colour** in the toolbar. The Automatic colour always goes with the theme.","Tes diapositives doivent être faciles à lire du **fond de la salle** :
+
+- **Un grand texte** : 24 ou plus pour les points, et plus grand pour les titres.
+- **Du contraste** : des lettres foncées sur un fond clair, ou des lettres claires sur un fond foncé. Du jaune sur du blanc est très difficile à lire, et un projecteur rend les couleurs encore plus pâles.
+
+Clique dans un cadre, puis choisis la **taille** et la **couleur** du texte dans la barre d'outils. La couleur automatique va toujours avec le thème.",,
+lang/fr.json,pd.try_size,"The points are too small. Click their box, and make them 28 or bigger.","Les points sont trop petits. Clique dans leur cadre, et mets-les en 28 ou plus.",,
+lang/fr.json,pd.try_color,Yellow on white is hard to read. Give the points a colour that's easy to read.,"Du jaune sur du blanc, c'est difficile à lire. Donne aux points une couleur facile à lire.",,
+lang/fr.json,pd.why_color,"That's still hard to read on this background. Choose a dark colour, or Automatic.","C'est encore difficile à lire sur ce fond. Choisis une couleur foncée, ou Automatique.",,
+lang/fr.json,pd.learn_3,"A **theme** is a background and colours that go well together. It changes **every slide at once**, so the whole presentation matches.
+
+Keep one theme, and use the same place, size, and colour for the same kind of thing on every slide. A different look on each slide makes people look at the design, not at what you're saying.","Un **thème**, c'est un fond et des couleurs qui vont bien ensemble. Il change **toutes les diapositives d'un coup** : toute la présentation est assortie.
+
+Garde un seul thème, et utilise la même place, la même taille et la même couleur pour les mêmes choses sur chaque diapositive. Un style différent à chaque fois attire l'œil sur la décoration, pas sur ce que tu dis.",,
+lang/fr.json,pd.try_theme,"Choose another theme, and see every slide change.","Choisis un autre thème, et regarde toutes les diapositives changer.",,
+lang/fr.json,pd.try_same,Which presentation is easier to follow?,Quelle présentation est la plus facile à suivre ?,,
+lang/fr.json,pd.a_same,The same look on every slide,Le même style sur chaque diapositive,,
+lang/fr.json,pd.a_mixed,A new colour and lettering on each slide,Une nouvelle couleur et une nouvelle écriture à chaque diapositive,,
+lang/fr.json,pd.why_same,"When the look stays the same, people notice what changes: your ideas.","Quand le style reste le même, on remarque ce qui change : tes idées.",,
+lang/fr.json,pd.learn_4,"A good picture explains faster than words. Click **Picture** and choose one. Then **drag** it where it doesn't cover the words, and resize it by its **corner**, which keeps its shape. The handle on its side stretches it, and things look too wide or too thin.
+
+With the keyboard, the arrow keys move the selected picture, and + and − resize it. Use your own pictures, or ones whose licence lets you share them, and say whose they are.","Une bonne image explique plus vite que des mots. Clique sur **Image** et choisis-en une. Puis **fais-la glisser** là où elle ne cache pas les mots, et redimensionne-la par son **coin**, pour qu'elle garde sa forme. La poignée sur le côté l'étire, et les choses ont l'air trop larges ou trop fines.
+
+Au clavier, les flèches déplacent l'image sélectionnée, et + et − la redimensionnent. Utilise tes propres images, ou des images dont la licence permet le partage, et dis de qui elles sont.",,
+lang/fr.json,pd.try_picture,Add the picture of tomatoes.,Ajoute l'image des tomates.,,
+lang/fr.json,pd.try_place,"It covers the words. Drag it to the right, where there's room.","Elle cache les mots. Fais-la glisser à droite, là où il y a de la place.",,
+lang/fr.json,pd.try_smaller,"Make it a little smaller, by its corner.","Rends-la un peu plus petite, par son coin.",,
+lang/fr.json,pd.why_side,"The side stretches it. Undo, then use the round handle at the corner.","Le côté l'étire. Annule, puis utilise la poignée ronde du coin.",,
+lang/fr.json,pd.check_short,"Too many words again. Replace them with two points: Fresh food, and Money for books","Encore trop de mots. Remplace-les par deux points : Des aliments frais, puis De l'argent pour des livres",,
+lang/fr.json,pd.check_size,"On the next slide, make the points 28 or bigger.","Sur la diapositive suivante, mets les points en 28 ou plus.",,
+lang/fr.json,pd.check_color,Now give those points a colour that's easy to read.,"Maintenant, donne à ces points une couleur facile à lire.",,
+lang/fr.json,pd.check_picture,"On the same slide, add the picture of tomatoes, and put it where it doesn't cover the words.","Sur la même diapositive, ajoute l'image des tomates, et mets-la là où elle ne cache pas les mots.",,
+lang/fr.json,pd.check_stretch,A photo of a person looks too wide on your slide. What happened?,"Sur ta diapositive, la photo d'une personne est trop large. Que s'est-il passé ?",,
+lang/fr.json,pd.a_side,It was resized by its side,Elle a été redimensionnée par le côté,,
+lang/fr.json,pd.a_corner,It was resized by its corner,Elle a été redimensionnée par le coin,,
+lang/fr.json,pd.a_far,The projector is too far away,Le projecteur est trop loin,,
+lang/fr.json,pd.why_stretch,Pulling the side changes only the width. The corner changes the width and height together.,Tirer le côté ne change que la largeur. Le coin change la largeur et la hauteur ensemble.,,
+lang/fr.json,pd.check_contrast,Which is easiest to read from the back of a bright room?,Qu'est-ce qui est le plus facile à lire du fond d'une salle éclairée ?,,
+lang/fr.json,pd.a_dark_white,"Black on white, size 32","Du noir sur du blanc, taille 32",,
+lang/fr.json,pd.a_yellow_white,"Yellow on white, size 32","Du jaune sur du blanc, taille 32",,
+lang/fr.json,pd.a_dark_small,"Black on white, size 12","Du noir sur du blanc, taille 12",,
+lang/fr.json,pd.why_contrast,"It needs both: big letters, and a strong difference between the letters and the background.","Il faut les deux : de grandes lettres, et une forte différence entre les lettres et le fond.",,
+lang/fr.json,lesson.giving-a-presentation,Giving a presentation,Faire une présentation,,
+lang/fr.json,lesson.giving-a-presentation.about,"The slideshow and its keys, notes only you can see, a projector, talking to the room, and a backup copy.","Le diaporama et ses touches, des notes que toi seul vois, un projecteur, parler à la salle, et une copie de secours.",,
+lang/fr.json,pg.learn_1,"Click **Slideshow** to show your slides one at a time, filling the screen. To go on, click, or press the **right arrow** or **Space**. The **left arrow** goes back, and **Esc** ends the slideshow. There are buttons under the slide too.
+
+In most real programs, **F5** starts the slideshow from the first slide.","Clique sur **Diaporama** pour montrer tes diapositives une par une, en plein écran. Pour avancer, clique, ou appuie sur la **flèche droite** ou sur **Espace**. La **flèche gauche** revient en arrière, et **Échap** arrête le diaporama. Il y a aussi des boutons sous la diapositive.
+
+Dans la plupart des vrais programmes, **F5** lance le diaporama depuis la première diapositive.",,
+lang/fr.json,pg.try_start,Start the slideshow.,Lance le diaporama.,,
+lang/fr.json,pg.try_next,"Go on to the third slide, What we grow.","Avance jusqu'à la troisième diapositive, Ce qu'on cultive.",,
+lang/fr.json,pg.try_back,Someone has a question about the slide before. Go back one.,Quelqu'un a une question sur la diapositive d'avant. Reviens en arrière d'une diapositive.,,
+lang/fr.json,pg.try_end,End the slideshow.,Arrête le diaporama.,,
+lang/fr.json,pg.learn_2,"Under each slide is a place for **notes**: what you want to say, in a few words. People watching don't see them.
+
+With a projector or a second screen, most programs have a **presenter view**: the room sees only the slide, and your computer shows you the slide, your notes, and what comes next. This computer is joined to a projector, so you'll see it here.","Sous chaque diapositive, il y a une place pour des **notes** : ce que tu veux dire, en quelques mots. Les gens qui regardent ne les voient pas.
+
+Avec un projecteur ou un deuxième écran, la plupart des programmes ont un **mode présentateur** : la salle ne voit que la diapositive, et ton ordinateur te montre la diapositive, tes notes et ce qui vient ensuite. Cet ordinateur est branché à un projecteur : tu vas le voir ici.",,
+lang/fr.json,pg.note,Welcome everyone,Dire bonjour,,Typed by the learner: pg.try_note and pg.check_note quote it.
+lang/fr.json,pg.note_2,Tell them how we sold 40 bags of tomatoes.,Raconter comment on a vendu 40 sacs de tomates.,,
+lang/fr.json,pg.try_note,"In the notes under the first slide, type: Welcome everyone","Dans les notes sous la première diapositive, écris : Dire bonjour",,
+lang/fr.json,pg.try_presenter,"Start the slideshow, and go on to the second slide. Look at the notes and the next slide.","Lance le diaporama, et passe à la deuxième diapositive. Regarde les notes et la diapositive suivante.",,
+lang/fr.json,pg.try_who,Who sees the notes?,Qui voit les notes ?,,
+lang/fr.json,pg.a_you,"Only you, on your computer","Toi seul, sur ton ordinateur",,
+lang/fr.json,pg.a_all,"Everyone, on the projector","Tout le monde, sur le projecteur",,
+lang/fr.json,pg.a_front,Only people in the front row,Seulement les gens du premier rang,,
+lang/fr.json,pg.why_who,"The projector shows only the slide. If you see your notes on the big screen, the screens are swapped or set to show the same thing: fix it before you start.","Le projecteur ne montre que la diapositive. Si tu vois tes notes sur le grand écran, les écrans sont inversés ou réglés pour montrer la même chose : corrige ça avant de commencer.",,
+lang/fr.json,pg.learn_3,"A projector usually joins the computer with an **HDMI** cable (older ones with VGA). Turn the projector on, plug it in, and choose the right input on the projector. If nothing shows, press **Windows key + P** on a Windows computer, or look in the display settings on others.
+
+- **Face the people**, not the screen, and don't read the slides out word for word.
+- Speak slowly and loud enough for the back of the room.
+- To have everyone look at you, press **B**: the screen goes black. Press it again to go on.","Un projecteur se branche le plus souvent à l'ordinateur avec un câble **HDMI** (VGA pour les plus anciens). Allume le projecteur, branche-le, et choisis la bonne entrée sur le projecteur. Si rien ne s'affiche, appuie sur **touche Windows + P** sur un ordinateur Windows, ou regarde dans les paramètres d'affichage sur les autres.
+
+- **Regarde les gens**, pas l'écran, et ne lis pas les diapositives mot à mot.
+- Parle lentement, et assez fort pour le fond de la salle.
+- Pour que tout le monde te regarde, appuie sur **B** : l'écran devient noir. Appuie encore pour continuer.",,
+lang/fr.json,pg.try_black,"Start the slideshow, then make the screen black.","Lance le diaporama, puis rends l'écran noir.",,
+lang/fr.json,pg.try_unblack,Bring the slide back.,Fais revenir la diapositive.,,
+lang/fr.json,pg.try_read,What's the best thing to do while a slide is showing?,Que vaut-il mieux faire pendant qu'une diapositive est affichée ?,,
+lang/fr.json,pg.a_face,"Face the people, and explain its points","Regarder les gens, et expliquer les points",,
+lang/fr.json,pg.a_read,"Face the screen, and read it all out","Regarder l'écran, et tout lire à voix haute",,
+lang/fr.json,pg.a_silent,Stay quiet while they read,Se taire pendant qu'ils lisent,,
+lang/fr.json,pg.why_read,People can read the slide themselves. They came for what you can add to it.,Les gens peuvent lire la diapositive eux-mêmes. Ils sont venus pour ce que tu peux y ajouter.,,
+lang/fr.json,pg.learn_4,"**Practise out loud**, with a clock, and don't go over your time. Two or three minutes a slide is common.
+
+Things go wrong, so have a backup:
+
+- Keep a copy on a **USB drive** or your phone.
+- Export a **PDF** too: it opens on almost any computer or phone, and the slides look exactly the same. You can also print it to hand out.
+- If the power goes out, you can still talk from your notes: write them on paper too.","**Entraîne-toi à voix haute**, avec une montre, et ne dépasse pas ton temps. Deux ou trois minutes par diapositive, c'est courant.
+
+Il y a parfois des problèmes : prévois une solution de secours.
+
+- Garde une copie sur une **clé USB** ou sur ton téléphone.
+- Exporte aussi un **PDF** : il s'ouvre sur presque tous les ordinateurs et téléphones, et les diapositives y sont exactement pareilles. Tu peux aussi l'imprimer pour le distribuer.
+- S'il y a une coupure de courant, tu peux encore parler avec tes notes : écris-les aussi sur papier.",,
+lang/fr.json,pg.try_pdf,"Export it as a PDF, named School garden.","Exporte-la en PDF, sous le nom Jardin scolaire.",,
+lang/fr.json,pg.try_backup,The computer at the event has no presentation program. Which copy will still open?,L'ordinateur de la salle n'a pas de programme de présentation. Quelle copie s'ouvrira quand même ?,,
+lang/fr.json,pg.a_pdf,The PDF,Le PDF,,
+lang/fr.json,pg.a_pptx,The .pptx,Le .pptx,,
+lang/fr.json,pg.a_odp,The .odp,Le .odp,,
+lang/fr.json,pg.why_backup,"Almost every computer and phone can open a PDF, even in the browser.","Presque tous les ordinateurs et téléphones peuvent ouvrir un PDF, même dans le navigateur.",,
+lang/fr.json,pg.check_note,"In the first slide's notes, type: Welcome everyone","Dans les notes de la première diapositive, écris : Dire bonjour",,
+lang/fr.json,pg.check_show,"Start the slideshow, and go to the last slide.","Lance le diaporama, et va jusqu'à la dernière diapositive.",,
+lang/fr.json,pg.check_black,"Make the screen black, so people look at you.","Rends l'écran noir, pour que les gens te regardent.",,
+lang/fr.json,pg.check_end,End the slideshow.,Arrête le diaporama.,,
+lang/fr.json,pg.check_pdf,"Export a PDF copy, named School garden.","Exporte une copie en PDF, sous le nom Jardin scolaire.",,
+lang/fr.json,pg.check_keys,"In a slideshow, which key goes back to the slide before?","Dans un diaporama, quelle touche revient à la diapositive d'avant ?",,
+lang/fr.json,pg.a_left,The left arrow,La flèche gauche,,
+lang/fr.json,pg.a_space,Space,Espace,,
+lang/fr.json,pg.a_esc,Esc,Échap,,
+lang/fr.json,pg.why_keys,"The left arrow goes back, Space goes on, and Esc ends the slideshow.","La flèche gauche revient en arrière, Espace avance, et Échap arrête le diaporama.",,
 lang/fr.json,_names [Ember Digital Skills],Ember Digital Skills,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Ember],Ember,,,"Agreed name (Game): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Mobile],Faya Mobile,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -5590,10 +5862,13 @@ lang/fr.json,_names [Faya Market],Faya Market,Faya Marché,,"Agreed name (Made-u
 lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [FayaChat Support],FayaChat Support,Assistance FayaChat,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Passwords],Passwords,Mots de passe,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Slides],Faya Slides,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Plenty Heaps],Plenty Heaps,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Bobo na Mi],Bobo na Mi,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Aminata],Aminata,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Mum],Mum,Maman,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Awa],Awa,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Kofi],Kofi,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Back],Back,Retour,,"Agreed name (The phone's buttons and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Home],Home,Accueil,,"Agreed name (The phone's buttons and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Recent apps],Recent apps,Applis récentes,,"Agreed name (The phone's buttons and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -5705,3 +5980,7 @@ lang/fr.json,_names [KeePassDX],KeePassDX,,,"Agreed name (Software): write the n
 lang/fr.json,_names [KeePassXC],KeePassXC,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Linked devices],Linked devices,Appareils liés,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Two-step verification],Two-step verification,Validation en deux étapes,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [LibreOffice Impress],LibreOffice Impress,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Microsoft PowerPoint],Microsoft PowerPoint,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Google Slides],Google Slides,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [WPS Presentation],WPS Presentation,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

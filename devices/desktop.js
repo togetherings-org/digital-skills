@@ -279,6 +279,7 @@
 
     var root = h("div", { "class": "egd-pc", role: "group" });
     var screen = h("div", { "class": "egd-pc-screen" });       // all but the keyboard
+    var coverEl = null;
     var area = h("div", { "class": "egd-pc-area", "data-target": "desktop" });
     // The screen reader's words, shown at the bottom (a real one says them out loud), and the magnifier's centre.
     var readerBar = h("div", { "class": "egd-pc-reader", "aria-hidden": "true", hidden: true });
@@ -692,8 +693,17 @@
         toast: toast, admin: askAdmin, print: print, keyboard: kb, desk: desk,
         programs: { list: function () { return st.programs.slice(); }, has: function (p) { return st.programs.indexOf(p) >= 0; }, install: install, uninstall: uninstall },
         reach: function (url) { return D.net.reach(url, connection()); },   // null, or why a page can't open
+        cover: cover,
         closeMe: function () { closeApp(id); }
       };
+    }
+
+    /** Something of an app's over the whole screen, taskbar and all (a slideshow); null takes it away. */
+    function cover(inside) {
+      if (coverEl) screen.removeChild(coverEl);
+      coverEl = inside ? h("div", { "class": "egd-pc-cover" }, [inside]) : null;
+      Array.prototype.forEach.call(screen.children, function (x) { if (inside) x.setAttribute("inert", ""); else x.removeAttribute("inert"); });
+      if (coverEl) screen.appendChild(coverEl);
     }
 
     function openApp(id, args, from) {
@@ -950,6 +960,7 @@
     }
     // Leaving an account closes its windows; a guest's files go. Entering one starts a fresh desktop with its files.
     function shutWindows() {
+      cover(null);
       wins.forEach(function (w) { if (w.el && w.el.parentNode) w.el.parentNode.removeChild(w.el); });
       wins = []; st.focus = null; st.selected = null; st.frozen = []; st.bare = null; pickSwitch(true);
       closeMenus(true); closeDialog(); closeToast();
@@ -1123,6 +1134,7 @@
     // ---------------------------------------------------------------- the API
 
     function reset(scenario) {
+      cover(null);
       if (wins) wins.forEach(function (w) { if (w.el && w.el.parentNode) w.el.parentNode.removeChild(w.el); });
       closeMenus(true);
       closeDialog();

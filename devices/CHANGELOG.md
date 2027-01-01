@@ -104,6 +104,15 @@
   gives each cell's formula, value, and how it shows.
 - Apps say which file types they open (`formats`), and Files opens a document in the app for it.
 - Icons: w_table.
+- **Faya Slides** (devices/apps/desktop-slides.js), a pretend presentation program for the computer: a list of slides
+  (dragged into order, or moved with buttons or Ctrl+Up and Ctrl+Down), three layouts with boxes to type in, four
+  themes, text size, Bold, colour, and alignment for a box, pictures from the Pictures folder (moved, and resized by the
+  corner or stretched by the side, also with the keyboard), notes, Undo and Redo, saving as .odp or .pptx, a PDF, and
+  printing. A slideshow over the whole screen, with its keys and buttons, a black screen, and presenter view
+  (`scenario.projector`). `state().apps.slides` gives each slide's words, sizes, colours, and pictures.
+- `ctx.cover(element)`: a computer app can fill the whole screen, taskbar and all (`null` takes it away).
+- `EdugameDevices.pictures`: drawings for picture files (`{ type: "image", art: "tomatoes" }`), also shown in Photos.
+- Icons: w_slides.
 - The workbench: tools that do a job and come back (a cloth, a brush), a button to press first (turn off and unplug),
   places that are too hot for a phone, and sorting e-waste from trash; `bench.press`, and `done` and `sorted` in its
   state. New drawings for them, for phones seen from the side, and for sitting well.

@@ -323,6 +323,7 @@ navigation: a real phone's edge swipes would leave Kolibri.
 <script src="devices/apps/desktop-notes.js"></script>   <!-- Notes, Photos, Settings, and games to open -->
 <script src="devices/apps/desktop-writer.js"></script>  <!-- Faya Writer, a word processor -->
 <script src="devices/apps/desktop-sheets.js"></script>  <!-- Faya Sheets, a spreadsheet -->
+<script src="devices/apps/desktop-slides.js"></script>  <!-- Faya Slides, presentations -->
 <script src="devices/web.js"></script>                  <!-- before the browser -->
 <script src="devices/search.js"></script>               <!-- Faya Search -->
 <script src="devices/apps/desktop-browser.js"></script> <!-- the web browser -->
@@ -433,6 +434,26 @@ has `selected`, `range`, `stats` (sum, average, count of the selection), and `ce
 and `text`. Events: `sheet.select`, `sheet.change`, `sheet.format`, `sheet.sort`, `sheet.fill`, `sheet.paste`,
 `sheet.save`, `sheet.open`. Desktop apps can say which file types they open (`formats: ["ods", "xlsx"]`), and
 Files opens a document in that app.
+
+### Faya Slides (presentations)
+
+`devices/apps/desktop-slides.js` is a pretend presentation program: the slides in a list, the one being changed with
+its boxes to type in, and the speaker's notes. A presentation is `{ type: "doc", format: "odp" | "pptx", deck }`, with
+`deck = { theme, slides: [{ layout, title, sub, body: [points], notes, style, pictures }] }` (the file's header has it
+all, with its targets and events); `pc.open("slides", { path })`, or `{ deck, at }` for a new one with something in it.
+Layouts: `title`, `content`, `only`. Themes: `white`, `night`, `leaf`, `sand`. It exports PDFs and prints as Faya
+Writer does, a page for each slide.
+
+Pictures come from the Pictures folder: files like `{ type: "image", art: "tomatoes" }`, whose drawing is in
+`EdugameDevices.pictures` (tomatoes, watering-can, and garden; a game can add its own SVGs, 4 wide and 3 tall). Photos
+shows them too.
+
+The slideshow covers the computer's screen, with `ctx.cover(element)`, which any computer app can use (`null` takes it
+away). With `projector: true` in the scenario, the computer shows presenter view: what's on the projector, the next
+slide, and the notes. `state().apps.slides` has `at` and `count` (slides count from 1), `box` (what's selected),
+`theme`, `slides`, and `show` (`{ at, black, presenter, over }`, or null). Events: `slides.change`, `slides.add`,
+`slides.move`, `slides.delete`, `slides.format`, `slides.place`, `slides.save`, `show.start`, `show.go`, `show.black`,
+`show.end`, and more.
 
 ### State and events
 

@@ -68,6 +68,7 @@
     w_numbers: '<path ' + S + ' d="M10 7h10M10 12h10M10 17h10"/><path ' + F + ' d="M4 5h2v4H5V6.2H4zM3.6 14.5c0-.9.7-1.5 1.6-1.5s1.5.5 1.5 1.3c0 .6-.4 1-1 1.4l-.8.6h1.9V17H3.7v-.8l1.6-1.3c.3-.3.4-.4.4-.6s-.2-.4-.5-.4-.5.2-.5.6z"/>',
     w_spelling: '<path ' + S + ' d="M4 15 8 5l4 10M5.5 11.5h5M13 13l3 3 5-6"/>',
     w_table: '<rect ' + S + ' x="3" y="4" width="18" height="16" rx="2"/><path ' + S + ' d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/>',
+    w_slides: '<rect ' + S + ' x="3" y="4" width="18" height="12" rx="1.500"/><path ' + S + ' d="M12 16v4M8 20h8M7 8h6M7 11.500h10"/>',
     w_find: '<circle ' + S + ' cx="10.5" cy="10.5" r="6"/><path ' + S + ' d="m15 15 5 5"/>',
     // The phone's side buttons, quick settings, and gestures
     off: '<path ' + S + ' d="M12 3v9M7 6.500a8 8 0 1 0 10 0"/>',
