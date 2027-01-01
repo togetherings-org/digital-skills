@@ -1868,7 +1868,7 @@ def sheets_lessons(page, server_for, shots):
     100%. Faya Sheets: typing in the formula bar and in a cell, Enter and Tab, the arrow keys, Delete and Undo, a
     range's sum, formulas and their errors, copy and paste moving a formula's cells, the fill handle, AutoSum, sorting
     rows together, number formats in each language, and saving; it stands out in both themes."""
-    for lesson, nxt, pages in (("spreadsheet-basics", "Formulas", 4), ("formulas", "Sorting and formatting a table", 4), ("sorting-and-formatting", None, 3)):
+    for lesson, nxt, pages in (("spreadsheet-basics", "Formulas", 4), ("formulas", "Sorting and formatting a table", 4), ("sorting-and-formatting", "Making slides", 3)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -2099,6 +2099,171 @@ def made_websites(page, server_for, shots):
     bad += themes_contrast(game, "A stolen account's code")
     shot(page, shots, "codes-stolen")
     assert not bad, "hard to read: %s" % bad
+def slides_lessons(page, server_for, shots):
+    """Making slides, Designing slides, and Giving a presentation: done right in English and French scores 100%. Faya
+    Slides: typing in a slide's boxes, Bold without losing the cursor, adding, moving (by mouse, buttons, and keys), and
+    deleting slides, Undo, layouts keeping the words, a picture by mouse and by keys, saving and opening again from
+    Files, a PDF with a page for each slide, the slideshow's keys and buttons, and presenter view; the mistakes the
+    lessons watch for; it stands out in both themes, and fits a phone."""
+    for lesson, nxt, pages in (("making-slides", "Designing slides", 4), ("designing-slides", "Giving a presentation", 4), ("giving-a-presentation", None, 4)):
+        play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
+        play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
+
+    sl = "emberGame.device().state().apps.slides"
+    bad = []
+
+    def click(target, **more):
+        game.frame.locator('#pc [data-target="%s"]' % target).click(**more)
+
+    def titles():
+        return game.js(sl + ".slides.map(s => s.title).join('|')")
+
+    # Typing, Bold in the middle of it, and new points.
+    game = open_lesson(page, server_for, "making-slides")
+    game.frame.locator('#pc [data-target="icon:slides"]').dblclick()
+    game.wait_for("!!" + sl)
+    click("p-box:title")
+    page.keyboard.type("Our ")
+    click("p-bold")
+    page.keyboard.type("garden")
+    assert titles() == "Our garden" and game.js(sl + ".slides[0].bolds.title") is False, "the cursor stays after Bold"
+    page.keyboard.press("Control+b")
+    assert game.js(sl + ".slides[0].bolds.title") is True
+    click("p-add")
+    click("p-box:body")
+    page.keyboard.type("One")
+    page.keyboard.press("Enter")
+    page.keyboard.type("Two")
+    assert game.js(sl + ".slides[1].body") == ["One", "Two"], game.js(sl + ".slides[1].body")
+    click("p-layout")
+    click("p-layout:title")
+    assert game.js(sl + ".slides[1].sub") == "One\nTwo", "another layout keeps the words"
+    click("p-undo")
+    assert game.js(sl + ".slides[1].layout") == "content" and game.js(sl + ".slides[1].body") == ["One", "Two"]
+    click("p-redo")
+    assert game.js(sl + ".slides[1].layout") == "title"
+
+    # Slides in order: the buttons, the keys, and dragging; deleting, and Undo.
+    game = open_lesson(page, server_for, "making-slides")
+    for _ in range(2):
+        game.click("#learn-next")
+    was = "Our garden|Thank you|Why a garden?|What we grow|What we grow"
+    assert titles() == was, titles()
+    click("thumb:2")
+    click("p-down")
+    assert titles().startswith("Our garden|Why a garden?|Thank you|") and game.js(sl + ".at") == 3
+    game.frame.locator('#pc [data-target="thumb:3"]').focus()
+    page.keyboard.press("Control+ArrowUp")
+    assert titles() == was and game.js(sl + ".at") == 2
+    page.keyboard.press("Delete")
+    assert game.js(sl + ".count") == 4
+    page.keyboard.press("Control+z")
+    assert titles() == was, "Undo brings a slide back"
+    bad += themes_contrast(game, "slides")
+    shot(page, shots, "slides")
+    for m in ("file", "layout", "theme"):
+        click("p-" + m)
+        bad += themes_contrast(game, "slides %s menu" % m)
+        click("p-" + m)
+    for theme in ("night", "leaf", "sand"):
+        click("p-theme")
+        click("p-theme:" + theme)
+        bad += [b for b in game.js(CONTRAST) if b]
+
+    # Saving, and opening it again from Files.
+    click("p-file")
+    click("p-save")
+    game.frame.locator('#pc [data-target="p-save-name"]').fill("Talk")
+    bad += themes_contrast(game, "slides save")
+    click("p-save-ok")
+    assert game.js(sl + ".path") == "Documents/Talk.odp", "an .odp to start with"
+    click("win:slides:close")
+    game.frame.locator('#pc [data-target="icon:files"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
+    game.frame.locator('#pc [data-target="item:Talk.odp"]').dblclick()
+    game.wait_for("!!" + sl)
+    assert game.js(sl + ".count") == 5 and game.js(sl + ".theme") == "sand", "Files opens it in Faya Slides"
+
+    # A pale colour is explained, and a picture works with the keyboard; its side stretches it.
+    game = open_lesson(page, server_for, "designing-slides")
+    game.click("#learn-next")
+    click("p-box:body")
+    click("p-size")
+    click("p-size:28")
+    game.click("#try-next")
+    click("p-color")
+    click("p-color:white")
+    assert "hard to read" in game.text("#try-why"), "white on white is explained"
+    for _ in range(2):
+        game.click("#learn-next")
+    click("p-picture")
+    bad += themes_contrast(game, "slides picture")
+    click("p-picture:tomatoes.jpg")
+    pic = sl + ".slides[1].pictures[0]"
+    game.frame.locator('#pc [data-target="p-pic:0"]').focus()
+    x, w = game.js(pic + ".x"), game.js(pic + ".w")
+    for _ in range(3):
+        page.keyboard.press("ArrowRight")
+    page.keyboard.press("-")
+    assert game.js(pic + ".x") > x and game.js(pic + ".w") < w, "the arrow keys move it, and - makes it smaller"
+    assert abs(game.js(pic + ".h") / game.js(pic + ".w") - 4 / 3) < 0.01, "it keeps its shape"
+    side = game.frame.locator('#pc [data-target="p-side"]')
+    side.scroll_into_view_if_needed()
+    box = side.bounding_box()
+    page.mouse.move(box["x"] + 9, box["y"] + 9)
+    page.mouse.down()
+    page.mouse.move(box["x"] - 60, box["y"] + 9, steps=5)
+    page.mouse.up()
+    assert game.js(pic + ".h") / game.js(pic + ".w") > 1.5, "the side stretches it"
+    game.frame.locator('#pc [data-target="p-pic:0"]').focus()
+    page.keyboard.press("Delete")
+    assert game.js(sl + ".slides[1].pictures.length") == 0
+
+    # The slideshow: its keys, its end, and the black screen; the taskbar is out of reach under it.
+    game = open_lesson(page, server_for, "giving-a-presentation")
+    click("p-show")
+    for key, at in (("ArrowRight", 2), ("Space", 3), ("ArrowLeft", 2), ("Enter", 3), ("PageDown", 4)):
+        page.keyboard.press(key)
+        assert game.js(sl + ".show.at") == at, (key, at)
+    page.keyboard.press("ArrowRight")
+    assert game.js(sl + ".show.over"), "the end of the slideshow"
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("b")
+    assert game.js(sl + ".show.black") and game.js(sl + ".show.at") == 4
+    page.keyboard.press("b")
+    assert not game.js(sl + ".show.black")
+    bad += themes_contrast(game, "slideshow")
+    shot(page, shots, "slideshow")
+    click("show-screen")
+    click("show-screen")
+    assert game.js(sl + ".show") is None, "a click after the end ends it"
+    click("p-show")
+    page.keyboard.press("Escape")
+    assert game.js(sl + ".show") is None and game.js("!document.querySelector('#pc .egd-pc-cover, #pc [inert]')"), "Esc ends it"
+
+    # Presenter view, a PDF's pages, and a new page of the lesson takes the slideshow away.
+    game.click("#learn-next")
+    click("p-show")
+    click("show-next")
+    assert "40 bags" in game.text('#pc [data-target="show-notes"]'), "the notes, for the speaker"
+    bad += themes_contrast(game, "presenter view")
+    shot(page, shots, "presenter-view")
+    for _ in range(2):
+        game.click("#learn-next")
+    assert game.js("!document.querySelector('#pc .egd-pc-cover')"), "a fresh computer has no slideshow"
+    click("p-file")
+    click("p-export")
+    game.frame.locator('#pc [data-target="p-save-name"]').fill("Talk")
+    click("p-save-ok")
+    assert game.js("emberGame.device().state().files.Documents['Talk.pdf'].pages.length") == 4, "a page for each slide"
+
+    # On a phone's screen, the slide still has room.
+    page.set_viewport_size({"width": 390, "height": 800})
+    game = open_lesson(page, server_for, "giving-a-presentation", lang="fr")
+    assert game.js(sl + ".unit") > 1.6, "the slide is %s px wide" % (game.js(sl + ".unit") * 100)
+    shot(page, shots, "slides-phone")
+    page.set_viewport_size({"width": 1100, "height": 900})
+    assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
 def software_lessons(page, server_for, shots):
@@ -2276,7 +2441,7 @@ def check_menu(page, shots):
         for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates"):
             assert name in lessons[4], lessons[4]
         for name in ("Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
-                     "Sorting and formatting a table"):
+                     "Sorting and formatting a table", "Making slides", "Designing slides", "Giving a presentation"):
             assert name in lessons[6], lessons[6]
         if shots:
             page.screenshot(path=os.path.join(shots, "menu.png"), full_page=True)
@@ -2343,6 +2508,7 @@ def main():
                 ("phone-review", 29, lambda: phone_review_lessons(page, server_for, shots)),
                 ("office", 31, lambda: office_lessons(page, server_for, shots)),
                 ("sheets", 32, lambda: sheets_lessons(page, server_for, shots)),
+                ("slides", 36, lambda: slides_lessons(page, server_for, shots)),
                 ("software", 48, lambda: software_lessons(page, server_for, shots)),
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
                 ("accounts", 75, lambda: accounts_lessons(page, server_for, shots)),
@@ -2364,6 +2530,7 @@ def main():
                 ("play-steps-fixing", 5, lambda: testing.play_steps(page, server_for("fixing-problems-on-a-phone"), ROOT, shots=shots)),
                 ("play-steps-office", 3, lambda: testing.play_steps(page, server_for("formatting-text"), ROOT, shots=shots)),
                 ("play-steps-sheets", 16, lambda: testing.play_steps(page, server_for("formulas"), ROOT, shots=shots)),
+                ("play-steps-slides", 4, lambda: testing.play_steps(page, server_for("designing-slides"), ROOT, shots=shots)),
             ]
             mine = testing.part([(name, seconds) for name, seconds, _ in parts])
             for name, _, run in parts:

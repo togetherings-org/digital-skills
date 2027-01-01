@@ -348,7 +348,19 @@ types, PDF) is part of the first lessons of each program; printing is Computers'
    5. **$ and bigger tables** (planned): absolute cells ($D$7, already used in Sorting's share column), freezing the
       heading row, filters.
    6. **A budget** (planned): a spreadsheet of money in and out, from start to end.
-4. **Presentations** (several lessons).
+4. **Presentations** (Faya Slides, a pretend presentation program). The lessons share one made-up talk, about a school
+   garden:
+   1. **Making slides** (done, `making-slides`): what a presentation is (real programs named: LibreOffice Impress,
+      Microsoft PowerPoint, Google Slides, WPS Presentation); typing in a slide's boxes; new slides and layouts, one
+      idea each; putting slides in order, deleting, Undo; saving as .odp or .pptx, and checking on the other computer.
+   2. **Designing slides** (done, `designing-slides`): the main words only (about five points at most); text of 24 or
+      more, and contrast; one theme for every slide; a picture clear of the words, resized by its corner.
+   3. **Giving a presentation** (done, `giving-a-presentation`): the slideshow and its keys (right, left, Esc, B),
+      notes, presenter view (`scenario.projector`), joining a projector, facing the people, practising with a clock,
+      and backups (a PDF, a USB drive, notes on paper).
+   4. **Charts and tables in slides** (planned): one clear chart instead of a table of numbers.
+   5. **Transitions and animations** (planned): what they're for, and why to use few.
+   6. **A talk from start to end** (planned): from an outline to the slideshow, putting it all together.
 
 ### Command line and coding: a separate project (planned)
 

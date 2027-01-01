@@ -2456,7 +2456,7 @@
     hint: onRange("A2", "E6", function () { return "s-sort-up"; })
   };
   var SORTING = {
-    id: "sorting-and-formatting", group: "office", device: "desktop", next: null,
+    id: "sorting-and-formatting", group: "office", device: "desktop", next: "making-slides",
     steps: [
       { learn: "sf.learn_1", scenario: sfTable, tasks: [
         { say: "sf.try_bold", done: boldRow.done, hint: boldRow.hint },
@@ -2477,6 +2477,229 @@
       { say: "sf.check_percent", done: fmtRange("E2", "E6", "percent").done, hint: fmtRange("E2", "E6", "percent").hint },
       options("sf.check_same", "sf.a_", ["text", "same"], "same", "sf.why_same"),
       options("sf.check_sort_q", "sf.a_", ["one_column", "all_columns"], "all_columns", "sf.why_mixed")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Office programs: Presentations (Faya Slides)
+
+  function slidesOf(s) { return s.apps ? s.apps.slides : null; }
+  // A slide with the lessons' words (ms.d_...). o: anything else it has (body: word keys).
+  function slide(t, layout, title, o) {
+    var s = { layout: layout, title: title ? t("ms.d_" + title) : "" };
+    Object.keys(o || {}).forEach(function (k) { s[k] = k === "body" ? o.body.map(function (x) { return t("ms.d_" + x); }) : k === "sub" ? t("ms.d_" + o.sub) : o[k]; });
+    return s;
+  }
+  var SLIDE = {
+    first: function (t, o) { return slide(t, "title", "garden", Object.assign({ sub: "by" }, o)); },
+    why: function (t, o) { return slide(t, "content", "why", Object.assign({ body: ["why_1", "why_2"] }, o)); },
+    grow: function (t, o) { return slide(t, "content", "grow", Object.assign({ body: ["grow_1", "grow_2", "grow_3"] }, o)); },
+    thanks: function (t) { return slide(t, "title", "thanks", { sub: "questions" }); }
+  };
+  // A computer with Faya Slides, open on slides(t) if given. o: { at, projector }.
+  function slidesPc(slides, o) {
+    o = o || {};
+    return function (t) {
+      var c = computer(t, { icons: ["files", "slides", "writer", "sheets", "browser", "settings", "bin"] });
+      c.files.Pictures = {};
+      c.files.Pictures[t("ms.d_pic_garden")] = { type: "image", art: "garden" };
+      c.files.Pictures[t("ms.d_pic_tomatoes")] = { type: "image", art: "tomatoes" };
+      c.files.Pictures[t("ms.d_pic_can")] = { type: "image", art: "watering-can" };
+      if (o.projector) c.projector = true;
+      if (slides) c.open = [{ app: "slides", args: { deck: { slides: slides(t) }, at: o.at || 1 }, max: true }];
+      return c;
+    };
+  }
+  // Faya Slides open and in front, nothing in the way. then.keep: a menu or panel it uses, or "show" for the slideshow.
+  function inSlides(then, keep) {
+    return function (s) {
+      var sl = slidesOf(s);
+      if (s.dialog) return "dialog:cancel";
+      if (!sl) return s.menu ? "menu-app:slides" : { target: "icon:slides", action: "double" };
+      if (sl.show && keep !== "show") return "show-end";
+      if (!sl.show && (win(s, "slides").min || s.focus !== "slides")) return "task:slides";
+      if (sl.panel && sl.panel !== keep) return sl.panel === "save" ? "p-save-cancel" : sl.panel === "open" ? "p-open-close" : "p-picture-close";
+      if (sl.menu && sl.menu !== keep) return "p-" + sl.menu;
+      return then(s, sl);
+    };
+  }
+  function onSlide(n, then, keep) {
+    return inSlides(function (s, sl) { var want = typeof n === "function" ? n(sl) : n; return sl.at === want ? then(s, sl) : "thumb:" + want; }, keep);
+  }
+  function same(a, b) { function plain(x) { return String(x).toLowerCase().replace(/[’‘]/g, "'").replace(/[\s\u00a0\u202f]+/g, " ").replace(/ (?=[?!])/g, "").replace(/\.$/, "").trim(); } return plain(a) === plain(b); }
+  function d_(key) { return w("ms.d_" + key); }
+  function samePoints(list, keys) { return list.length === keys.length && keys.every(function (k, i) { return same(list[i], d_(k)); }); }
+  function slideChange(e) { return /^slides\./.test(e.type); }
+  // A box of slide n (a number, or a function of the program's state) says the words of `key` (points: a list of keys).
+  function boxSays(n, box, key) {
+    function at(sl) { return typeof n === "function" ? n(sl) : n; }
+    return {
+      done: function (e, s) {
+        var sl = slidesOf(s), one = sl && sl.slides[at(sl) - 1];
+        return slideChange(e) && !!one && (box === "body" ? samePoints(one.body, key) : same(one[box], d_(key)));
+      },
+      hint: onSlide(n, function () { return { target: "p-box:" + box, action: "keys", clear: true, text: box === "body" ? key.map(d_).join("\n") : d_(key) }; })
+    };
+  }
+  function lastSlide(sl) { return sl.count; }
+  function titled(sl, key) { for (var i = 0; i < sl.slides.length; i++) if (same(sl.slides[i].title, d_(key))) return i + 1; return 0; }
+  function slidesMenu(menu, item) { return function (s, sl) { return sl.menu === menu ? item : "p-" + menu; }; }
+  function slidesSave(format) {
+    var fill = inSlides(function (s, sl) {
+      if (!same(sl.saving.name, d_("file"))) return { target: "p-save-name", action: "type", text: d_("file") };
+      return format !== "pdf" && sl.saving.format !== format ? "p-type:" + format : "p-save-ok";
+    }, "save");
+    var open = inSlides(slidesMenu("file", format === "pdf" ? "p-export" : "p-save"), "file");
+    return {
+      done: function (e) { return e.type === "slides.save" && e.format === format && same(e.name, d_("file") + "." + format); },
+      hint: function (s) { var sl = slidesOf(s); return sl && sl.panel === "save" && !sl.menu && (sl.saving.format === "pdf") === (format === "pdf") ? fill(s) : open(s); }
+    };
+  }
+
+  var pmOrder = slidesPc(function (t) { return [SLIDE.first(t), SLIDE.thanks(t), SLIDE.why(t), SLIDE.grow(t), SLIDE.grow(t)]; });
+  var MAKING_SLIDES = {
+    id: "making-slides", group: "office", device: "desktop", next: "designing-slides",
+    steps: [
+      { learn: "ms.learn_1", scenario: slidesPc(), tasks: [
+        { say: "ms.try_open", done: function (e) { return e.type === "app.open" && e.app === "slides"; }, hint: inSlides(function () { return null; }) },
+        taskOf("ms.try_title", boxSays(1, "title", "garden")),
+        taskOf("ms.try_sub", boxSays(1, "sub", "by"))] },
+      { learn: "ms.learn_2", scenario: slidesPc(function (t) { return [SLIDE.first(t)]; }), tasks: [
+        { say: "ms.try_new", done: function (e) { return e.type === "slides.add"; }, hint: inSlides(function () { return "p-add"; }) },
+        taskOf("ms.try_why", boxSays(lastSlide, "title", "why")),
+        taskOf("ms.try_points", boxSays(lastSlide, "body", ["why_1", "why_2"])),
+        { say: "ms.try_layout", done: function (e, s) { var sl = slidesOf(s); return slideChange(e) && !!sl && sl.count >= 3 && sl.slides[sl.at - 1].layout === "only"; },
+          hint: inSlides(function (s, sl) { return sl.count < 3 ? "p-add" : sl.slides[sl.at - 1].title && sl.at !== sl.count ? "thumb:" + sl.count : slidesMenu("layout", "p-layout:only")(s, sl); }, "layout") }] },
+      { learn: "ms.learn_3", scenario: pmOrder, tasks: [
+        { say: "ms.try_move", done: function (e, s) { var sl = slidesOf(s); return slideChange(e) && !!sl && titled(sl, "thanks") === sl.count; },
+          hint: inSlides(function (s, sl) { return { target: "thumb:" + (titled(sl, "thanks") || 1), action: "drag", to: "thumb:" + sl.count }; }) },
+        { say: "ms.try_delete", done: function (e, s) {
+            var sl = slidesOf(s);
+            return e.type === "slides.delete" && !!sl && sl.slides.filter(function (x) { return same(x.title, d_("grow")); }).length === 1;
+          }, hint: inSlides(function (s, sl) { var n = titled(sl, "grow"); return sl.at === n ? "p-delete" : "thumb:" + n; }) },
+        options("ms.try_wrong", "ms.a_", ["retype", "undo", "bin"], "undo", "ms.why_undo")] },
+      { learn: "ms.learn_4", scenario: slidesPc(function (t) { return [SLIDE.first(t), SLIDE.why(t), SLIDE.grow(t), SLIDE.thanks(t)]; }), tasks: [
+        taskOf("ms.try_save", slidesSave("pptx")),
+        options("ms.try_type", "ms.a_", ["ods", "docx", "odp"], "odp", "ms.why_type")] }
+    ],
+    check: [
+      taskOf("ms.check_title", boxSays(1, "title", "garden"), slidesPc(function (t) { return [SLIDE.first(t, { title: t("ms.d_old") }), SLIDE.why(t), SLIDE.grow(t)]; })),
+      { say: "ms.check_order", done: function (e, s) { var sl = slidesOf(s); return slideChange(e) && !!sl && titled(sl, "grow") === 2; },
+        hint: inSlides(function (s, sl) { return { target: "thumb:" + (titled(sl, "grow") || 1), action: "drag", to: "thumb:2" }; }) },
+      { say: "ms.check_new", done: function (e, s) { var sl = slidesOf(s); return slideChange(e) && !!sl && sl.count === 4 && titled(sl, "plan") === 4; },
+        hint: inSlides(function (s, sl) { return sl.at !== sl.count ? "thumb:" + sl.count : sl.count < 4 ? "p-add" : boxSays(lastSlide, "title", "plan").hint(s); }) },
+      taskOf("ms.check_points", boxSays(lastSlide, "body", ["plan_1", "plan_2"])),
+      taskOf("ms.check_save", slidesSave("odp")),
+      options("ms.check_idea", "ms.a_", ["everything", "one_idea", "three_ideas"], "one_idea", "ms.why_idea")
+    ]
+  };
+
+  function longSlide(t) { return SLIDE.why(t, { body: ["long"], style: { body: { size: 24 } } }); }
+  function paleSlide(t) { return SLIDE.grow(t, { style: { body: { size: 14, color: "yellow" } } }); }
+  // The points of slide n are big enough, or in a colour that stands out on the (white) slide.
+  function bigPoints(n) {
+    return { done: function (e, s) { var sl = slidesOf(s); return slideChange(e) && !!sl && sl.slides[n - 1].sizes.body >= 28; },
+             hint: onSlide(n, function (s, sl) { return sl.menu === "size" ? "p-size:28" : sl.box !== "body" ? "p-box:body" : "p-size"; }, "size") };
+  }
+  function clearPoints(n) {
+    function pale(s) { var sl = slidesOf(s), c = sl && sl.slides[n - 1].colors.body; return c === "yellow" ? sl.theme !== "night" : c === "white" ? sl.theme !== "night" : !!c && sl && sl.theme === "night"; }
+    return { done: function (e, s) { return slideChange(e) && e.type !== "slides.select" && !!slidesOf(s) && !pale(s); },
+             fail: function (e, s) { return e.type === "slides.format" && e.what === "color" && pale(s) ? "pd.why_color" : null; },
+             hint: onSlide(n, function (s, sl) { return sl.menu === "color" ? "p-color:auto" : sl.box !== "body" ? "p-box:body" : "p-color"; }, "color") };
+  }
+  function theTomatoes(sl, n) { return sl ? sl.slides[n - 1].pictures.filter(function (p) { return p.name === d_("pic_tomatoes"); })[0] || null : null; }
+  // On the slide, and clear of the title and of the short points on the left.
+  function clearOfWords(p) { return !!p && p.x >= 34 && p.x + p.w <= 102 && p.y >= 20 && p.y + p.h <= 102; }
+  function addTomatoes(n) {
+    return { done: function (e, s) { return e.type === "slides.picture" && !!theTomatoes(slidesOf(s), n); },
+             hint: onSlide(n, function (s, sl) { return sl.panel === "picture" ? "p-picture:" + d_("pic_tomatoes") : "p-picture"; }, "picture") };
+  }
+  function moveTomatoes(n) {
+    return { done: function (e, s) { return /^slides\.(place|picture)$/.test(e.type) && clearOfWords(theTomatoes(slidesOf(s), n)); },
+             hint: onSlide(n, function (s, sl) {
+               var p = theTomatoes(sl, n);
+               if (!p) return addTomatoes(n).hint(s);
+               var i = sl.slides[n - 1].pictures.indexOf(p);
+               if (p.h > 76 || p.w > 60) return sl.box === "pic:" + i ? { target: "p-corner", action: "drag", by: [-12 * sl.unit, 0] } : "p-pic:" + i;
+               return { target: "p-pic:" + i, action: "drag", by: [(97 - p.w - p.x) * sl.unit, (96 - p.h - p.y) * sl.unit * 9 / 16] };
+             }, "picture") };
+  }
+  var DESIGNING_SLIDES = {
+    id: "designing-slides", group: "office", device: "desktop", next: "giving-a-presentation",
+    steps: [
+      { learn: "pd.learn_1", scenario: slidesPc(function (t) { return [SLIDE.first(t), longSlide(t)]; }, { at: 2 }), tasks: [
+        taskOf("pd.try_short", boxSays(2, "body", ["why_1", "why_2"])),
+        options("pd.try_rest", "pd.a_", ["small", "say", "extra"], "say", "pd.why_say")] },
+      { learn: "pd.learn_2", scenario: slidesPc(function (t) { return [SLIDE.first(t), paleSlide(t)]; }, { at: 2 }), tasks: [
+        taskOf("pd.try_size", bigPoints(2)),
+        taskOf("pd.try_color", clearPoints(2))] },
+      { learn: "pd.learn_3", scenario: slidesPc(function (t) { return [SLIDE.first(t), SLIDE.why(t), SLIDE.grow(t)]; }), tasks: [
+        { say: "pd.try_theme", done: function (e, s) { var sl = slidesOf(s); return e.type === "slides.theme" && !!sl && sl.theme !== "white"; }, hint: inSlides(slidesMenu("theme", "p-theme:leaf"), "theme") },
+        options("pd.try_same", "pd.a_", ["same", "mixed"], "same", "pd.why_same")] },
+      { learn: "pd.learn_4", scenario: slidesPc(function (t) { return [SLIDE.first(t), SLIDE.grow(t)]; }, { at: 2 }), tasks: [
+        taskOf("pd.try_picture", addTomatoes(2)),
+        taskOf("pd.try_place", moveTomatoes(2)),
+        { say: "pd.try_smaller", done: function (e) { return e.type === "slides.place" && e.how === "corner" && Math.abs(e.h / e.w - 4 / 3) < 0.05; },
+          fail: function (e) { return e.type === "slides.place" && e.how === "side" ? "pd.why_side" : null; },
+          hint: onSlide(2, function (s, sl) {
+            var p = theTomatoes(sl, 2);
+            if (!p) return addTomatoes(2).hint(s);
+            if (Math.abs(p.h / p.w - 4 / 3) >= 0.05) return "p-undo";
+            var i = sl.slides[1].pictures.indexOf(p);
+            return sl.box === "pic:" + i ? { target: "p-corner", action: "drag", by: [-10 * sl.unit, 0] } : "p-pic:" + i;
+          }, "picture") }] }
+    ],
+    check: [
+      taskOf("pd.check_short", boxSays(1, "body", ["why_1", "why_2"]), slidesPc(function (t) { return [longSlide(t), paleSlide(t)]; })),
+      taskOf("pd.check_size", bigPoints(2)),
+      taskOf("pd.check_color", clearPoints(2)),
+      taskOf("pd.check_picture", moveTomatoes(2)),
+      options("pd.check_stretch", "pd.a_", ["corner", "side", "far"], "side", "pd.why_stretch"),
+      options("pd.check_contrast", "pd.a_", ["yellow_white", "dark_small", "dark_white"], "dark_white", "pd.why_contrast")
+    ]
+  };
+
+  function gardenTalk(t) { return [SLIDE.first(t), SLIDE.why(t, { notes: t("pg.note_2") }), SLIDE.grow(t), SLIDE.thanks(t)]; }
+  function inShow(then) { return inSlides(function (s, sl) { return sl.show ? then(s, sl.show, sl) : "p-show"; }, "show"); }
+  // In the slideshow, on slide n (or the last one, when n is a function).
+  function showAt(n) {
+    function at(sl) { return typeof n === "function" ? n(sl) : n; }
+    return { done: function (e, s) { var sl = slidesOf(s); return /^show\.(start|go)$/.test(e.type) && !!sl && !!sl.show && sl.show.at === at(sl) && !sl.show.over; },
+             hint: inShow(function (s, show, sl) { return show.at < at(sl) || show.black ? "show-next" : show.at > at(sl) || show.over ? "show-back" : null; }) };
+  }
+  var endShow = { done: function (e) { return e.type === "show.end"; }, hint: inShow(function () { return "show-end"; }) };
+  var goBlack = { done: function (e) { return e.type === "show.black" && e.on; }, hint: inShow(function () { return "show-black"; }) };
+  var writeNote = {
+    done: function (e, s) { var sl = slidesOf(s); return e.type === "slides.notes" && !!sl && same(sl.slides[0].notes, w("pg.note")); },
+    hint: onSlide(1, function () { return { target: "p-notes", action: "type", text: w("pg.note") }; })
+  };
+  var GIVING = {
+    id: "giving-a-presentation", group: "office", device: "desktop", next: null,
+    steps: [
+      { learn: "pg.learn_1", scenario: slidesPc(gardenTalk), tasks: [
+        { say: "pg.try_start", done: function (e) { return e.type === "show.start"; }, hint: inShow(function () { return null; }) },
+        taskOf("pg.try_next", showAt(3)),
+        { say: "pg.try_back", done: function (e, s) { var sl = slidesOf(s); return e.type === "show.go" && e.back && !!sl && !!sl.show && sl.show.at === 2; },
+          hint: inShow(function (s, show) { return show.at > 2 ? "show-back" : "show-next"; }) },
+        taskOf("pg.try_end", endShow)] },
+      { learn: "pg.learn_2", scenario: slidesPc(gardenTalk, { projector: true }), tasks: [
+        taskOf("pg.try_note", writeNote),
+        taskOf("pg.try_presenter", showAt(2)),
+        options("pg.try_who", "pg.a_", ["all", "front", "you"], "you", "pg.why_who")] },
+      { learn: "pg.learn_3", scenario: slidesPc(gardenTalk), tasks: [
+        taskOf("pg.try_black", goBlack),
+        { say: "pg.try_unblack", done: function (e) { return e.type === "show.black" && !e.on; }, hint: inShow(function () { return "show-black"; }) },
+        options("pg.try_read", "pg.a_", ["face", "read", "silent"], "face", "pg.why_read")] },
+      { learn: "pg.learn_4", scenario: slidesPc(gardenTalk), tasks: [
+        taskOf("pg.try_pdf", slidesSave("pdf")),
+        options("pg.try_backup", "pg.a_", ["pptx", "pdf", "odp"], "pdf", "pg.why_backup")] }
+    ],
+    check: [
+      taskOf("pg.check_note", writeNote, slidesPc(gardenTalk, { projector: true })),
+      taskOf("pg.check_show", showAt(lastSlide)),
+      taskOf("pg.check_black", goBlack),
+      taskOf("pg.check_end", endShow),
+      taskOf("pg.check_pdf", slidesSave("pdf")),
+      options("pg.check_keys", "pg.a_", ["space", "left", "esc"], "left", "pg.why_keys")
     ]
   };
 
@@ -4224,6 +4447,6 @@
     INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, PHONE_SHORTCUTS, FIXING_A_PHONE, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
-                       FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
+                       FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
   window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS]);
 })();

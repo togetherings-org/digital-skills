@@ -109,7 +109,10 @@
         "checking-a-document": "lesson.checking-a-document",
         "spreadsheet-basics": "lesson.spreadsheet-basics",
         "formulas": "lesson.formulas",
-        "sorting-and-formatting": "lesson.sorting-and-formatting"
+        "sorting-and-formatting": "lesson.sorting-and-formatting",
+        "making-slides": "lesson.making-slides",
+        "designing-slides": "lesson.designing-slides",
+        "giving-a-presentation": "lesson.giving-a-presentation"
       },
       "total": {
         "label": "all_lessons_board",
@@ -880,6 +883,48 @@
       "description": "lesson.sorting-and-formatting.about",
       "config": {
         "lesson": "sorting-and-formatting",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "making-slides",
+      "title": "lesson.making-slides",
+      "description": "lesson.making-slides.about",
+      "config": {
+        "lesson": "making-slides",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "designing-slides",
+      "title": "lesson.designing-slides",
+      "description": "lesson.designing-slides.about",
+      "config": {
+        "lesson": "designing-slides",
+        "menu": {
+          "group": "office"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "giving-a-presentation",
+      "title": "lesson.giving-a-presentation",
+      "description": "lesson.giving-a-presentation.about",
+      "config": {
+        "lesson": "giving-a-presentation",
         "menu": {
           "group": "office"
         }
