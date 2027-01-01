@@ -1402,7 +1402,7 @@ def search_lesson(page, server_for, shots):
     pages by their words, suggests a spelling, marks ads, and understands quotes, minus, and site:; its results stand
     out in both themes."""
     for kind in ("desktop", "phone"):
-        play_through(page, server_for, "searching", kind, "Accounts and signing in")
+        play_through(page, server_for, "searching", kind, "Downloading files")
     play_through(page, server_for, "searching", "desktop", None, lang="fr")
 
     game = open_lesson(page, server_for, "searching")
@@ -1940,15 +1940,169 @@ def sheets_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
-def accounts_lessons(page, server_for, shots):
-    """Accounts and signing in, Online forms, Codes and account theft, and Password managers, done right on each
-    device they're for, in English and French."""
+def accounts_lessons(page, server_for, shots, only):
+    """Downloading files, Accounts and signing in, Password managers, Two-step verification, Email, Online forms, and
+    Account theft, done right on each device they're for, in English and French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Online forms"), ("online-forms", both, "Is this true?"),
-                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "Privacy")):
+    for lesson, kinds, nxt, pages in (
+            ("downloading-files", both, "Accounts and signing in", 5), ("accounts-and-signing-in", both, "Password managers", 5),
+            ("password-managers", both, "Two-step verification", 5), ("two-step-verification", ("phone",), "Email", 6),
+            ("email", both, "Online forms", 6), ("online-forms", both, "Is this true?", 5), ("account-theft", ("phone",), "Privacy", 5)):
+        if only and lesson not in only:
+            continue
         for kind in kinds:
-            play_through(page, server_for, lesson, kind, nxt, pages=5)
-            play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
+            play_through(page, server_for, lesson, kind, nxt, pages=pages)
+            play_through(page, server_for, lesson, kind, None, lang="fr", pages=pages)
+
+
+def mail_and_proofs(page, server_for, shots):
+    """Faya Mail, downloads, approving a sign-in, passkeys, and Authenticator, by hand: what they refuse and say, what they
+    keep, and the mistakes the lessons watch for; everything stands out in both themes, and fits the screen."""
+    state, bad = "emberGame.device().state()", []
+    wide = "(() => { var b = document.querySelector('%s .egd-page, %s .egd-web'); return b.scrollWidth - b.clientWidth; })()"
+
+    for kind, box, browser in (("phone", "#phone ", state + ".appState"), ("desktop", "#pc ", state + ".apps.browser")):
+        def at(lesson, n):
+            game = open_lesson(page, server_for, lesson)
+            if game.js("emberGame.kind()") != kind:
+                game.click("#use-" + kind)
+            for _ in range(n - 1):
+                game.click("#learn-next")
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(200)
+            return game
+
+        def loc(target):
+            return game.frame.locator(box + '[data-target="%s"]' % target).first
+
+        def press(target):
+            loc(target).click()
+            page.wait_for_timeout(80)
+
+        def look(name):
+            bad.extend(themes_contrast(game, name + ", " + kind))
+            assert game.js(wide % (box, box)) <= 1, "%s is wider than the %s" % (name, kind)
+            shot(page, shots, name.lower().replace(" ", "-") + "-" + kind)
+
+        mail = browser + ".made.app"
+        # Downloads: an ad is the mistake; a second copy gets a number; the picture's menu; a stopped download goes on.
+        game = at("downloading-files", 1)
+        look("Downloads page")
+        press("page:pic:tomatoes")
+        assert not game.js(browser + ".made.more.download"), "a tap on a picture saves nothing"
+        loc("page:pic:tomatoes").click(button="right")
+        loc("ctx:save-image").wait_for()
+        shot(page, shots, "downloads-picture-" + kind)
+        press("ctx:save-image")
+        game.wait_for(browser + ".made.more.download.status === 'done'")
+        press("link:https://school.faya/guide")
+        for name in ("tomato-guide.pdf", "tomato-guide (1).pdf"):
+            press("page:get:guide")
+            game.wait_for(browser + ".made.more.download.status === 'done' && " + browser + ".made.more.download.name === '%s'" % name)
+        look("Downloads done")
+        press("download-show")
+        assert loc("item:tomato-guide (1).pdf").count() == 1, "Show in Files opens Downloads"
+        game = at("downloading-files", 2)
+        look("Downloads ads")
+        press("page:ad-1")
+        assert "ad" in game.text("#try-why"), game.text("#try-why")
+        game = at("downloading-files", 4)
+        press("page:get:program")
+        game.wait_for("document.getElementById('try-why').textContent.indexOf('program') >= 0")
+        game = at("downloading-files", 5)
+        press("page:get:video")
+        game.wait_for(browser + ".made.more.download.status === 'stopped'")
+        look("Downloads stopped")
+        press("download-close")
+        assert not game.js(browser + ".made.more.download")
+
+        # Faya Mail: refusals, names, Cc and Bcc, a file that's too big, no subject, drafts, and going back.
+        game = at("email", 3)
+        look("Mail inbox")
+        press("mail-write")
+        press("mail-send")
+        assert "Who is it for" in game.text(box + ".egd-made-error"), "nobody to send to"
+        loc("mail-to").fill("musa")
+        loc("mail-pick:musa@mail.faya").wait_for()
+        look("Mail names")
+        loc("mail-to").fill("musa@mail")
+        press("mail-send")
+        assert "musa@mail" in game.text(box + ".egd-made-error") and loc("mail-to").get_attribute("aria-invalid") == "true"
+        loc("mail-to").fill("mus")
+        press("mail-pick:musa@mail.faya")
+        assert loc("mail-to").input_value() == "musa@mail.faya"
+        press("mail-attach")
+        look("Mail files")
+        press("mail-file:2")
+        assert "too big" in game.text(box + ".egd-made-error"), "310 MB"
+        press("mail-attach")
+        press("mail-file:0")
+        press("mail-more")
+        loc("mail-text").fill("Hello")
+        press("mail-send")
+        loc("mail-anyway").wait_for()
+        look("Mail no subject")
+        press("mail-fix")
+        press("mail-back")
+        assert game.js(mail + ".folder") == "drafts" and len(game.js(mail + ".ids")) == 1, "left half-written: a draft"
+        press("mail-item:" + game.js(mail + ".ids[0]"))
+        assert loc("mail-text").input_value() == "Hello" and game.js(mail + ".write.files") == ["garden.jpg"], "a draft goes on"
+        loc("mail-subject").fill("The match")
+        press("mail-send")
+        assert game.text("#try-why") or game.js("emberGame.over()"), "Musa, a subject, and a message are enough"
+        game = at("email", 5)
+        press("mail-item:garden")
+        look("Mail message")
+        press("mail-reply")
+        loc("mail-text").fill("Yes")
+        press("mail-send")
+        assert "Reply all" in game.text("#try-why"), game.text("#try-why")
+        press("mail-folder:inbox")
+        press("mail-item:garden")
+        press("mail-replyall")
+        assert "fatu@mail.faya" in loc("mail-to").input_value() and "aminata" not in loc("mail-to").input_value()
+        if kind == "phone":
+            press("nav:back")
+            assert game.js(mail + ".view") == "list", "Back leaves the email, not the page"
+        game = at("email", 6)
+        press("mail-item:prize")
+        press("mail-link")
+        assert "links" in game.text("#try-why"), game.text("#try-why")
+        press("mail-back")
+        press("mail-folder:spam")
+        look("Mail spam")
+
+    # On the phone: the wrong number, saying No, a wrong code, and codes from Authenticator.
+    kind, box, browser = "phone", "#phone ", state + ".appState"
+    game = at("two-step-verification", 2)
+    look("Two-step app")
+    loc("page:code").fill("111111")
+    press("page:app-on")
+    assert "Authenticator" in game.text(box + ".egd-made-error")
+    press("page:otp:class")
+    bad += themes_contrast(game, "Authenticator")
+    shot(page, shots, "two-step-authenticator")
+    code = game.js(state + ".appState.codes['class']")
+    assert len(code) == 6 and code.isdigit(), code
+    game = at("two-step-verification", 3)
+    loc("page:user").fill("aminata-7")
+    loc("page:password").fill("goat-river-window")
+    press("page:signin")
+    look("Two-step approve")
+    press("approve:12")
+    assert "number" in game.text("#try-why"), game.text("#try-why")
+    press("approve:no")
+    assert "stopped" in game.text(box + ".egd-web-page h1")
+    game = at("two-step-verification", 4)
+    press("page:passkey")
+    look("Two-step passkey")
+    press("passkey:no")
+    assert not game.js(browser + ".made.more.passkey")
+    game = at("account-theft", 1)
+    look("Two-step unasked")
+    press("approve:47")
+    assert "Press No" in game.text("#try-why"), game.text("#try-why")
+    assert not bad, "hard to read: %s" % bad
 
 
 def made_websites(page, server_for, shots):
@@ -2076,7 +2230,7 @@ def made_websites(page, server_for, shots):
         shot(page, shots, "passwords-fake-" + kind)
 
     # FayaChat: answering the thief is the mistake; a PIN needs 6 digits; a wrong code is refused.
-    game = at("codes-and-account-theft", "phone", 3)
+    game = at("two-step-verification", "phone", 5)
     game.tap("chat-menu")
     bad += themes_contrast(game, "FayaChat's account")
     shot(page, shots, "codes-account")
@@ -2087,9 +2241,9 @@ def made_websites(page, server_for, shots):
     assert "6 digits" in game.text("#phone .egd-made-error"), "a short PIN"
     bad += themes_contrast(game, "A PIN for FayaChat")
     shot(page, shots, "codes-pin")
-    game = at("codes-and-account-theft", "phone", 5)
+    game = at("account-theft", "phone", 4)
     game.tap("nav:back")
-    game = at("codes-and-account-theft", "phone", 5)
+    game = at("account-theft", "phone", 4)
     bad += themes_contrast(game, "A stolen account")
     game.tap("account-send")
     game.tap("code-box")
@@ -2099,6 +2253,8 @@ def made_websites(page, server_for, shots):
     bad += themes_contrast(game, "A stolen account's code")
     shot(page, shots, "codes-stolen")
     assert not bad, "hard to read: %s" % bad
+
+
 def slides_lessons(page, server_for, shots):
     """Making slides, Designing slides, and Giving a presentation: done right in English and French scores 100%. Faya
     Slides: typing in a slide's boxes, Bold without losing the cursor, adding, moving (by mouse, buttons, and keys), and
@@ -2270,7 +2426,7 @@ def tricks_lessons(page, server_for, shots):
     """Is this site real?, Fake apps, and Viruses and malware, done right on each device they're for, in English and
     French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("is-this-site-real", both, "Fake apps"), ("fake-apps", ("phone",), "Codes and account theft"),
+    for lesson, kinds, nxt in (("is-this-site-real", both, "Fake apps"), ("fake-apps", ("phone",), "Account theft"),
                                ("viruses-and-malware", both, "Digital wellbeing")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
@@ -2737,7 +2893,9 @@ def main():
                 ("slides", 36, lambda: slides_lessons(page, server_for, shots)),
                 ("software", 48, lambda: software_lessons(page, server_for, shots)),
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
-                ("accounts", 75, lambda: accounts_lessons(page, server_for, shots)),
+                ("accounts", 75, lambda: accounts_lessons(page, server_for, shots, ("accounts-and-signing-in", "password-managers", "online-forms", "account-theft"))),
+                ("email", 60, lambda: accounts_lessons(page, server_for, shots, ("downloading-files", "two-step-verification", "email"))),
+                ("email-by-hand", 60, lambda: mail_and_proofs(page, server_for, shots)),
                 ("tricks", 70, lambda: tricks_lessons(page, server_for, shots)),
                 ("tricks-by-hand", 30, lambda: tricks_by_hand(page, server_for, shots)),
                 ("judgement", 70, lambda: judgement_lessons(page, server_for, shots)),

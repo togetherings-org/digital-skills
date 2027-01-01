@@ -678,7 +678,9 @@
     // ---------------------------------------------------------------- windows and apps
 
     function context(id) {
+      var mine = sc;
       return {
+        live: function () { return sc === mine; },      // false once the computer starts again (a new scenario): stop timers
         t: t, h: h, icon: D.icon, bindItem: bindItem, fs: fs, web: opts.web || null,
         data: sc[id] || {},
         settings: function () { return copy(st.settings); },

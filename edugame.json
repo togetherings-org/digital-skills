@@ -72,14 +72,17 @@
         "networks": "lesson.networks",
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
         "searching": "lesson.searching",
+        "downloading-files": "lesson.downloading-files",
         "accounts-and-signing-in": "lesson.accounts-and-signing-in",
+        "password-managers": "lesson.password-managers",
+        "two-step-verification": "lesson.two-step-verification",
+        "email": "lesson.email",
         "online-forms": "lesson.online-forms",
         "is-this-true": "lesson.is-this-true",
         "scam-or-not": "lesson.scam-or-not",
         "is-this-site-real": "lesson.is-this-site-real",
         "fake-apps": "lesson.fake-apps",
-        "codes-and-account-theft": "lesson.codes-and-account-theft",
-        "password-managers": "lesson.password-managers",
+        "account-theft": "lesson.account-theft",
         "privacy": "lesson.privacy",
         "viruses-and-malware": "lesson.viruses-and-malware",
         "digital-wellbeing": "lesson.digital-wellbeing",
@@ -622,6 +625,21 @@
       }
     },
     {
+      "id": "downloading-files",
+      "title": "lesson.downloading-files",
+      "description": "lesson.downloading-files.about",
+      "config": {
+        "lesson": "downloading-files",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.basics"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "accounts-and-signing-in",
       "title": "lesson.accounts-and-signing-in",
       "description": "lesson.accounts-and-signing-in.about",
@@ -629,7 +647,52 @@
         "lesson": "accounts-and-signing-in",
         "menu": {
           "group": "internet",
-          "heading": "menu.accounts_and_tasks"
+          "heading": "menu.accounts"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "password-managers",
+      "title": "lesson.password-managers",
+      "description": "lesson.password-managers.about",
+      "config": {
+        "lesson": "password-managers",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.accounts"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "two-step-verification",
+      "title": "lesson.two-step-verification",
+      "description": "lesson.two-step-verification.about",
+      "config": {
+        "lesson": "two-step-verification",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.accounts"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "email",
+      "title": "lesson.email",
+      "description": "lesson.email.about",
+      "config": {
+        "lesson": "email",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.everyday_tasks"
         }
       },
       "exclude": [
@@ -644,7 +707,7 @@
         "lesson": "online-forms",
         "menu": {
           "group": "internet",
-          "heading": "menu.accounts_and_tasks"
+          "heading": "menu.everyday_tasks"
         }
       },
       "exclude": [
@@ -706,25 +769,11 @@
       ]
     },
     {
-      "id": "codes-and-account-theft",
-      "title": "lesson.codes-and-account-theft",
-      "description": "lesson.codes-and-account-theft.about",
+      "id": "account-theft",
+      "title": "lesson.account-theft",
+      "description": "lesson.account-theft.about",
       "config": {
-        "lesson": "codes-and-account-theft",
-        "menu": {
-          "group": "safety"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
-      "id": "password-managers",
-      "title": "lesson.password-managers",
-      "description": "lesson.password-managers.about",
-      "config": {
-        "lesson": "password-managers",
+        "lesson": "account-theft",
         "menu": {
           "group": "safety"
         }

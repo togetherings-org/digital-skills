@@ -395,6 +395,7 @@
     function back() {
       if (linkMenu || menu) { linkMenu = null; menu = false; draw(); return true; }
       if (view === "tabs") { view = "page"; draw(); return true; }
+      if (made && made.back()) return true;
       var tb = tab();
       if (tb.index > 0) { tb.index--; show(active, "back"); return true; }
       return false;

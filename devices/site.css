@@ -75,3 +75,56 @@
 .egd-protect-item > div { flex: 1 1 9rem; min-width: 0; }
 .egd-protect-item strong, .egd-protect-item div span { display: block; overflow-wrap: anywhere; }
 .egd-protect-item div span { color: var(--st-muted); font-size: 0.9rem; }
+
+/* Downloads, approving a sign-in, passkeys, and Authenticator (devices/downloads.js, devices/signin.js) */
+.egd-dl { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.5rem; padding: 0.45rem 2.4rem 0.45rem 0.7rem; border-bottom: 1px solid var(--st-line); background: var(--st-surface); color: var(--st-text); text-align: left; }
+.egd-dl .egd-sms-close { position: absolute; top: 0.45rem; right: 0.6rem; }
+.egd-dl-icon svg { display: block; width: 1.5rem; height: 1.5rem; color: var(--st-accent); }
+.egd-dl-text { flex: 1 1 8rem; min-width: 0; }
+.egd-dl-text > * { display: block; overflow-wrap: anywhere; }
+.egd-dl-bar { height: 0.35rem; margin-top: 0.25rem; border: 1px solid var(--st-edge); border-radius: 0.2rem; }
+.egd-dl-bar span { display: block; height: 100%; background: var(--st-accent); }
+.egd-phone button.egd-dl-btn, .egd-pc button.egd-dl-btn { min-width: 0; padding: 0.35rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 1rem; background: var(--st-surface); color: var(--st-accent); font-weight: 600; }
+.egd-phone .egd-web-page.egd-made button.egd-made-get, .egd-pc .egd-web-page.egd-made button.egd-made-get { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border: 1px solid var(--st-accent); border-radius: 0.4rem; background: var(--st-surface); color: var(--st-accent); text-align: left; font-weight: 600; }
+.egd-made-get svg { display: block; width: 1.2rem; height: 1.2rem; }
+.egd-phone .egd-web-page.egd-made button.egd-made-pic, .egd-pc .egd-web-page.egd-made button.egd-made-pic { display: block; width: 12rem; max-width: 100%; padding: 0; border: 1px solid var(--st-line); border-radius: 0.3rem; background: transparent; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.egd-made-pic svg { display: block; width: 100%; height: auto; }
+.egd-ask-row { display: flex !important; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.egd-phone .egd-ask button.egd-vault-btn, .egd-pc .egd-ask button.egd-vault-btn { min-width: 2.75rem; padding: 0.4rem 0.8rem; }
+.egd-vault-list button > .egd-otp-code { color: var(--st-text); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.egd-otp-left { margin: 0; color: var(--st-muted); }
+
+/* Faya Mail (devices/mail.js) */
+.egd-mail { color: var(--st-text); text-align: left; overflow-wrap: anywhere; }
+.egd-mail h1 { margin: 0.2rem 0 0.4rem; font-size: 1.25rem; }
+.egd-mail p { margin: 0 0 0.4rem; }
+.egd-mail-me, .egd-mail-time, .egd-mail-note, .egd-mail-line > span:first-child { color: var(--st-muted); }
+.egd-phone .egd-web-page .egd-mail button, .egd-pc .egd-web-page .egd-mail button { min-width: 0; color: var(--st-text); background: var(--st-surface); text-align: left; }
+.egd-phone .egd-web-page .egd-mail button.egd-mail-btn, .egd-pc .egd-web-page .egd-mail button.egd-mail-btn { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0 0.35rem 0.4rem 0; padding: 0.4rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 1.2rem; color: var(--st-accent); font-weight: 600; }
+.egd-phone .egd-web-page .egd-mail button.egd-mail-main, .egd-pc .egd-web-page .egd-mail button.egd-mail-main { background: var(--st-accent); color: var(--st-on-accent); }
+.egd-phone .egd-web-page .egd-mail button.egd-mail-quiet, .egd-pc .egd-web-page .egd-mail button.egd-mail-quiet { padding: 0.3rem 0.4rem; border-color: transparent; background: transparent; }
+.egd-mail button svg, .egd-mail-file svg, .egd-mail-warn svg { display: block; flex: none; width: 1.15rem; height: 1.15rem; }
+.egd-mail-folders { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.5rem; }
+.egd-phone .egd-web-page .egd-mail-folders button, .egd-pc .egd-web-page .egd-mail-folders button { padding: 0.35rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; }
+.egd-phone .egd-web-page .egd-mail-folders button[aria-current], .egd-pc .egd-web-page .egd-mail-folders button[aria-current] { border: 2px solid var(--st-accent); color: var(--st-accent); font-weight: 700; }
+.egd-phone .egd-web-page .egd-mail-list button, .egd-pc .egd-web-page .egd-mail-list button { display: block; width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--st-line); border-radius: 0.5rem; margin-bottom: 0.3rem; }
+.egd-mail-row { display: flex; align-items: baseline; gap: 0.4rem; }
+.egd-mail-row strong { flex: 1; min-width: 0; font-weight: 400; }
+.egd-mail-time { flex: none; font-size: 0.85rem; }
+.egd-mail-subject { display: block; }
+.egd-mail-unread strong, .egd-mail-unread .egd-mail-subject { font-weight: 700; }
+.egd-mail-dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--st-accent); }
+.egd-mail-has { display: flex; align-items: center; gap: 0.3rem; color: var(--st-muted); font-size: 0.9rem; }
+.egd-mail-warn { display: flex; align-items: center; gap: 0.4rem; color: var(--st-warn); font-weight: 600; }
+.egd-mail-body { margin: 0.5rem 0; padding: 0.5rem 0; border-top: 1px solid var(--st-line); border-bottom: 1px solid var(--st-line); }
+.egd-phone .egd-web-page .egd-mail button.egd-mail-link, .egd-pc .egd-web-page .egd-mail button.egd-mail-link { padding: 0.2rem 0; background: transparent; color: var(--st-accent); text-decoration: underline; }
+.egd-mail-quote { margin: 0.5rem 0; padding: 0 0 0 0.7rem; border-left: 3px solid var(--st-edge); color: var(--st-muted); }
+.egd-mail-file { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; padding: 0.35rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; background: var(--st-surface); }
+.egd-mail-fname { flex: 1; min-width: 0; }
+.egd-phone .egd-web-page .egd-mail button.egd-mail-small, .egd-pc .egd-web-page .egd-mail button.egd-mail-small { padding: 0.35rem; color: var(--st-accent); }
+.egd-mail-field { margin-bottom: 0.5rem; }
+.egd-web-page .egd-mail-field input, .egd-web-page .egd-mail-field textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 0.15rem; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; font-weight: 400; }
+.egd-web-page .egd-mail-field [aria-invalid="true"] { border: 2px solid var(--st-warn); }
+.egd-phone .egd-web-page .egd-mail-names button, .egd-pc .egd-web-page .egd-mail-names button { display: block; width: 100%; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-top: 0; }
+.egd-mail-names span { color: var(--st-muted); }
+.egd-mail-ask { padding: 0.6rem; border: 2px solid var(--st-accent); border-radius: 0.5rem; }

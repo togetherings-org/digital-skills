@@ -10,6 +10,13 @@
 - **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
   radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- **Faya Mail** on both devices (`scenario.mail`, devices/mail.js): a webmail with folders, Reply, Reply all, Forward, Cc and
+  Bcc, names from contacts, attachments with a biggest size, drafts, and spam. It opens in the browser.
+- **Downloads** in both browsers (devices/downloads.js): buttons and pictures on made-up websites save files in the
+  device's own Downloads; a download can lose its connection and be resumed.
+- **Signing in** (devices/signin.js): approving on the phone by choosing a number, passkeys, and **Authenticator**, a phone
+  app whose codes change every 30 seconds (`scenario.authenticator`).
+- Made-up websites take more parts: `D.siteApps`, `D.siteButtons`, `D.siteForms`, and `D.siteRules` (top of devices/site.js).
 - **Passwords**, a password manager on both devices (`scenario.vault`): locked with a master password; makes strong
   passwords, fills them in on the right site only, offers to save, and shows passwords used twice.
 - The phone's Settings have **Notifications** (`scenario.notifyApps`) and **Screen time** (`scenario.wellbeing`: each

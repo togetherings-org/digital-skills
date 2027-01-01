@@ -353,7 +353,7 @@
 
       // ------------------------------------------------------------ moving around
 
-      function back() { var tb = tab(); if (tb.index > 0) { tb.index--; show(active, "back"); } }
+      function back() { if (made && made.back()) return; var tb = tab(); if (tb.index > 0) { tb.index--; show(active, "back"); } }
       function forward() { var tb = tab(); if (tb.index < tb.history.length - 1) { tb.index++; show(active, "forward"); } }
       function switchTo(i) {
         if (i === active) return;

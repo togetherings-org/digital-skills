@@ -30,6 +30,8 @@ we'd like to fix it.
 - **Not by colour alone:** FayaChat's last message says Waiting, Sent, Delivered, or Read beside its ticks. Missed calls are red in Recents and also say "Missed"; the call buttons have names (Answer, Decline, End call) as well as their green and red.
 - **Where a link goes** (Is this site real?): on the computer, its address shows at the bottom when the mouse is on it or the keyboard reaches it; on the phone, in the menu from touch and hold or a right-click. Known gap: on the computer, a screen reader doesn't say that address; on the phone, the menu's name does.
 - **Forms on the made-up websites:** every field has a label, groups of round buttons and tick boxes have a name, and what's wrong is in words under its field, with a sign as well as red. A screen reader hears it, and the keyboard goes to the first field to fix. Text messages with a code stay until they're closed or used, and are read out.
+- **Faya Mail, downloads, and signing in:** every field and button has a label, what's wrong is in words under its field, and a finished or stopped download is said aloud. Codes in Authenticator change every 30 seconds, as real ones do, but an older code still works, so nobody is hurried. The seconds aren't read aloud as they change.
+- **Saving a picture** (Downloading files): touch and hold, a right-click, or the keyboard's menu key (or Shift+F10).
 - **Warnings in words:** Updates says in words when a download would use mobile data or a metered connection, as well as in red, and choosing an app in Open with works with the keyboard.
 
 ## Known gaps
