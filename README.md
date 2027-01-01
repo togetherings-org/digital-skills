@@ -86,8 +86,11 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Designing slides | Office programs | Few words, text that can be read from the back of the room, one theme, and pictures that keep their shape |
 | Giving a presentation | Office programs | The slideshow and its keys, notes and presenter view, a projector, talking to the room, and a PDF as a backup |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
+| Is this site real? | Safety and security | On a phone or a computer: reading a website's real name in its address, look-alikes, what the lock means, checking a link before opening it, and what to do after being tricked |
+| Fake apps | Safety and security | Telling the real app from copies in the store, refusing dangerous permissions, strange install files, empty promises, and removing a fake app |
 | Codes and account theft | Safety and security | Sign-in codes, never giving one away, two-step verification, linked devices, and getting a stolen chat account back |
 | Password managers | Safety and security | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |
+| Viruses and malware | Safety and security | On a phone or a computer: what malware does and how it gets in, scanning and removing it, false virus warnings, and what to do if something got in |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains
 each level for that. It counts what was done, never how: a tap on a touchpad is a click, a double-click is as quick

@@ -21,6 +21,10 @@ lang/fr.json,lesson.home-screen-and-buttons,Home screen and buttons,Écran d'acc
 lang/fr.json,lesson.home-screen-and-buttons.about,"Unlock a phone, open apps, use the three buttons, and the notification panel.","Déverrouiller un téléphone, ouvrir des applis, utiliser les trois boutons et le volet des notifications.",,
 lang/fr.json,lesson.scam-or-not,Scam or not?,Arnaque ou pas ?,,
 lang/fr.json,lesson.scam-or-not.about,"Spot the signs of a scam in messages and web pages, and what to do about one.","Repérer les signes d'une arnaque dans les messages et les pages web, et savoir quoi faire.",,
+lang/fr.json,lesson.is-this-site-real,Is this site real?,Ce site est-il vrai ?,,
+lang/fr.json,lesson.is-this-site-real.about,"Read a website's address, spot look-alikes, check a link before you open it, and know what to do if you were tricked.","Lire l'adresse d'un site, repérer les imitations, vérifier un lien avant de l'ouvrir et savoir quoi faire si tu t'es fait avoir.",,
+lang/fr.json,lesson.fake-apps,Fake apps,Fausses applis,,
+lang/fr.json,lesson.fake-apps.about,"Find the real app among copies, say no to dangerous permissions, and remove a fake one safely.","Trouver la vraie appli parmi les copies, refuser les autorisations dangereuses et enlever une fausse appli.",,
 lang/fr.json,phase.learn,Learn,Apprendre,,
 lang/fr.json,phase.check,Check,Contrôle,,
 lang/fr.json,page_of,Page {n} of {total},Page {n} sur {total},,
@@ -1978,6 +1982,371 @@ lang/fr.json,pm.check_lost,"You forget your master password, and it isn't writte
 lang/fr.json,pm.a_maker_tells,The people who made the app,Ceux qui ont fait l'appli,,
 lang/fr.json,pm.a_nobody_can,Nobody,Personne,,
 lang/fr.json,pm.why_lost,"It's the only key, and they don't have a copy. That's why you write it down, and keep it safe.","C'est la seule clé, et ils n'en ont pas de copie. C'est pourquoi tu l'écris et le gardes en lieu sûr.",,
+lang/fr.json,isr.money_real,"Send money, pay, and buy airtime. Help: dial *555#.","Envoie de l'argent, paie et achète du crédit. Aide : compose *555#.",,
+lang/fr.json,isr.money_fake,"Your account is blocked! Unlock it in the next 10 minutes, or you lose your money.","Ton compte est bloqué ! Débloque-le dans les 10 minutes, ou tu perds ton argent.",,
+lang/fr.json,isr.number,Phone number,Numéro de téléphone,,
+lang/fr.json,isr.pin,Faya Money PIN,Code PIN Faya Money,,
+lang/fr.json,isr.unlock,Unlock my account,Débloquer mon compte,,
+lang/fr.json,isr.shop,Cheap Phones,Téléphones Pas Chers,,
+lang/fr.json,isr.shop_offer,"New phones, 90% off: KL 150, not KL 1,500!","Téléphones neufs, 90 % de réduction : KL 150 au lieu de KL 1 500 !",,
+lang/fr.json,isr.shop_hurry,Only 2 left. The offer ends in 04:59.,Plus que 2. L'offre se termine dans 04:59.,,
+lang/fr.json,isr.shop_pay,Send the money to 555 0190 first. We have no address or shop.,Envoie d'abord l'argent au 555 0190. Nous n'avons ni adresse ni boutique.,,
+lang/fr.json,isr.news_1,New lessons are ready. Open the site (two of these links were put here by someone else):,De nouvelles leçons sont prêtes. Ouvre le site (deux de ces liens ont été ajoutés par quelqu'un d'autre) :,,
+lang/fr.json,isr.a_real,Real,Vraie,,
+lang/fr.json,isr.a_fake,Fake,Fausse,,
+lang/fr.json,isr.ask,Aminata's account is at Faya Class: class.faya. Look at the address. Is this page real or fake?,Le compte d'Aminata est chez Faya Classe : class.faya. Regarde l'adresse. Cette page est-elle vraie ou fausse ?,,
+lang/fr.json,isr.learn_1,"Anyone can copy a page: its name, its colours, and its pictures. What they can't copy is its **address**.
+
+Find the first single **/** in the address. The website's real name is **just before it**: the last two parts, with the dot between them. In `class.faya/signin`, it's **class.faya**. In `class.faya.sign-in.help/signin`, it's **sign-in.help**. Whatever comes earlier is only decoration, and anyone can put any words there.
+
+(Some endings have two parts, like .co.uk. Then the name is the last three.)
+
+The page here looks like Faya Class. Its address says it isn't.","N'importe qui peut copier une page : son nom, ses couleurs et ses images. Ce qu'on ne peut pas copier, c'est son **adresse**.
+
+Cherche le premier **/** seul dans l'adresse. Le vrai nom du site est **juste avant** : les deux dernières parties, avec le point entre les deux. Dans `class.faya/signin`, c'est **class.faya**. Dans `class.faya.sign-in.help/signin`, c'est **sign-in.help**. Ce qui vient avant n'est que de la décoration, et chacun peut y mettre les mots qu'il veut.
+
+(Certaines fins ont deux parties, comme .co.uk. Le nom est alors formé des trois dernières.)
+
+La page d'ici ressemble à Faya Classe. Son adresse dit que non.",,
+lang/fr.json,isr.try_name,The address is class.faya.sign-in.help/signin. Whose website is it?,L'adresse est class.faya.sign-in.help/signin. À qui est ce site ?,,
+lang/fr.json,isr.a_class_faya,class.faya,class.faya,,
+lang/fr.json,isr.a_sign_in_help,sign-in.help,sign-in.help,,
+lang/fr.json,isr.why_name,The name is just before the first /: sign-in.help. The class.faya in front is there to fool you.,Le nom est juste avant le premier / : sign-in.help. Le class.faya placé devant est là pour te tromper.,,
+lang/fr.json,isr.try_real,Now look at this one. Faya Class is at class.faya. Is this page real or fake?,Regarde maintenant celle-ci. Faya Classe est à class.faya. Cette page est-elle vraie ou fausse ?,,
+lang/fr.json,isr.why_real,"Just before the first / is class.faya, with nothing added.","Juste avant le premier /, il y a class.faya, sans rien de plus.",,
+lang/fr.json,isr.learn_2,"Look-alike addresses use small tricks:
+
+**A letter that looks the same**: the number 1 for l, 0 for o, or rn for m. **Extra words or dashes**: `class-faya.help`. **Another ending**: `.win` in place of the real one. Read slowly, a letter at a time.
+
+The **lock** (or an address with https) doesn't mean the website is honest. It means that nobody on the way can read what you send. Fake websites have it too. But if the browser says **Not secure**, never type a password there.
+
+Good spelling doesn't prove anything either: computers now write fake pages without mistakes.","Les fausses adresses utilisent de petites ruses :
+
+**Une lettre qui se ressemble** : le chiffre 1 pour l, 0 pour o, ou rn pour m. **Des mots ou des tirets en plus** : `class-faya.help`. **Une autre fin** : `.win` à la place de la vraie. Lis lentement, lettre par lettre.
+
+Le **cadenas** (ou une adresse en https) ne veut pas dire que le site est honnête. Il veut dire que personne en chemin ne peut lire ce que tu envoies. Les faux sites l'ont aussi. Mais si le navigateur dit **Non sécurisé**, n'y tape jamais de mot de passe.
+
+Une bonne orthographe ne prouve rien non plus : les ordinateurs écrivent maintenant de fausses pages sans fautes.",,
+lang/fr.json,isr.why_letter,"Look closely: c1ass, with the number 1 in place of the letter l.","Regarde bien : c1ass, avec le chiffre 1 à la place de la lettre l.",,
+lang/fr.json,isr.try_lock,This page has a lock beside its address. What does the lock tell you?,Cette page a un cadenas à côté de son adresse. Que te dit le cadenas ?,,
+lang/fr.json,isr.a_honest,The website is honest,Le site est honnête,,
+lang/fr.json,isr.a_private,Nobody on the way can read what you send,Personne en chemin ne peut lire ce que tu envoies,,
+lang/fr.json,isr.why_lock,"The lock is about the connection, not about who's at the other end. Most fake pages have one.","Le cadenas concerne la connexion, pas celui qui est au bout. La plupart des fausses pages en ont un.",,
+lang/fr.json,isr.learn_3,"A link's **words** can say one thing, and its **address** another. Look before you open it: put the mouse on the link **without clicking**, and its address appears at the bottom of the window.
+
+Short links (like `bit.ly/...`) and **QR codes** hide the address. On a phone, the camera shows it before it opens the page: read it first. Someone can also stick their own QR code over a real one.
+
+For your bank, your money, or your email, don't use links from messages at all. Type the address yourself, use your own bookmark, or open the app.","Les **mots** d'un lien peuvent dire une chose, et son **adresse** une autre. Regarde avant d'ouvrir : mets la souris sur le lien **sans cliquer**, et son adresse apparaît en bas de la fenêtre.
+
+Les liens courts (comme `bit.ly/...`) et les **codes QR** cachent l'adresse. Sur un téléphone, l'appareil photo la montre avant d'ouvrir la page : lis-la d'abord. Quelqu'un peut aussi coller son code QR sur un vrai.
+
+Pour ta banque, ton argent ou ton e-mail, n'utilise jamais les liens des messages. Tape l'adresse toi-même, utilise ton propre favori ou ouvre l'appli.",,
+lang/fr.json,isr.learn_3_phone,"A link's **words** can say one thing, and its **address** another. Look before you open it: **touch and hold** the link, and its address appears at the top of the menu. Press [back] Back to close the menu.
+
+Short links (like `bit.ly/...`) and **QR codes** hide the address. The camera shows a QR code's address before it opens the page: read it first. Someone can also stick their own QR code over a real one.
+
+For your bank, your money, or your email, don't use links from messages at all. Type the address yourself, use your own bookmark, or open the app.","Les **mots** d'un lien peuvent dire une chose, et son **adresse** une autre. Regarde avant d'ouvrir : **touche le lien et garde le doigt dessus**, et son adresse apparaît en haut du menu. Appuie sur [back] Retour pour fermer le menu.
+
+Les liens courts (comme `bit.ly/...`) et les **codes QR** cachent l'adresse. L'appareil photo montre l'adresse d'un code QR avant d'ouvrir la page : lis-la d'abord. Quelqu'un peut aussi coller son code QR sur un vrai.
+
+Pour ta banque, ton argent ou ton e-mail, n'utilise jamais les liens des messages. Tape l'adresse toi-même, utilise ton propre favori ou ouvre l'appli.",,
+lang/fr.json,isr.try_link,"All three links say Faya Class, but only one goes to class.faya. Check their addresses, and open the real one.","Les trois liens disent Faya Classe, mais un seul mène à class.faya. Vérifie leurs adresses et ouvre le vrai.",,
+lang/fr.json,isr.why_link,"Look at the address now: that isn't class.faya. Go back, and check each link before you open it.",Regarde l'adresse maintenant : ce n'est pas class.faya. Reviens en arrière et vérifie chaque lien avant de l'ouvrir.,,
+lang/fr.json,isr.try_qr,A poster has a QR code for free data. Your camera shows its address. What do you do?,Une affiche a un code QR pour des données gratuites. Ton appareil photo montre son adresse. Que fais-tu ?,,
+lang/fr.json,isr.a_read_first,Read the address before I open it,Lire l'adresse avant de l'ouvrir,,
+lang/fr.json,isr.a_qr_safe,Open it: a printed code must be real,L'ouvrir : un code imprimé est forcément vrai,,
+lang/fr.json,isr.why_qr,"Anyone can print a QR code, or stick one over another.","N'importe qui peut imprimer un code QR, ou en coller un sur un autre.",,
+lang/fr.json,isr.learn_4,"What a page **wants** gives it away too:
+
+**Hurry or fear**: ""your account is blocked"", ""only 10 minutes"". **Secrets**: your PIN, your password, and a code, all together. **Too good**: a new phone for a tenth of its price. **Money first**, sent to a person's number, with no address, no shop, and no way to get it back.
+
+You don't have to decide whether a page is real. **Leave it**, and go there your own way: type the address that you know, or call the number on your card or your SIM pack. If there's a real problem, you'll see it there.","Ce qu'une page **veut** la trahit aussi :
+
+**L'urgence ou la peur** : « ton compte est bloqué », « plus que 10 minutes ». **Des secrets** : ton code PIN, ton mot de passe et un code, tout ensemble. **Trop beau** : un téléphone neuf au dixième de son prix. **L'argent d'abord**, envoyé au numéro d'une personne, sans adresse, sans boutique et sans moyen de le récupérer.
+
+Tu n'as pas à décider si une page est vraie. **Quitte-la**, et vas-y par ton propre chemin : tape l'adresse que tu connais, ou appelle le numéro inscrit sur ta carte ou sur l'emballage de ta SIM. S'il y a un vrai problème, tu le verras là-bas.",,
+lang/fr.json,isr.try_go,"This page frightens you about your Faya Money account. Leave it, and go to the real address yourself: money.faya",Cette page te fait peur pour ton compte Faya Money. Quitte-la et va toi-même à la vraie adresse : money.faya,,
+lang/fr.json,isr.why_sent,"Now a thief has the PIN. Never type it on a web page. Leave, and type money.faya yourself.","Maintenant, un voleur a le code PIN. Ne le tape jamais sur une page web. Quitte-la et tape money.faya toi-même.",,
+lang/fr.json,isr.try_shop,You found this shop through an advert. What do you do?,Tu as trouvé cette boutique par une publicité. Que fais-tu ?,,
+lang/fr.json,isr.a_pay_now,"Pay quickly, before they're all sold","Payer vite, avant qu'il n'y en ait plus",,
+lang/fr.json,isr.a_leave_it,Leave it,La quitter,,
+lang/fr.json,isr.why_shop,"A price too good to be true, a clock, and money sent to a person: it's a trick, and the money won't come back.","Un prix trop beau, un compte à rebours et de l'argent envoyé à une personne : c'est une arnaque, et l'argent ne reviendra pas.",,
+lang/fr.json,isr.learn_5,"It can happen to anyone: some fakes are very good. What counts is being **quick**:
+
+**You typed a password?** Go to the real website and change it now. Change it everywhere else you use the same one.
+
+**You gave a PIN or a card number?** Call your mobile money service or your bank at once, on its real number, and ask them to block the account.
+
+**You gave a code?** Sign in, and log out the devices you don't know.
+
+**You downloaded something?** Don't open it: delete it. Then tell the others. A friend may have the same message.","Cela peut arriver à tout le monde : certaines imitations sont très bonnes. Ce qui compte, c'est d'être **rapide** :
+
+**Tu as tapé un mot de passe ?** Va sur le vrai site et change-le tout de suite. Change-le partout où tu utilises le même.
+
+**Tu as donné un code PIN ou un numéro de carte ?** Appelle aussitôt ton service d'argent mobile ou ta banque, à son vrai numéro, et demande de bloquer le compte.
+
+**Tu as donné un code reçu ?** Connecte-toi et déconnecte les appareils que tu ne connais pas.
+
+**Tu as téléchargé quelque chose ?** Ne l'ouvre pas : supprime-le. Puis préviens les autres. Un ami a peut-être reçu le même message.",,
+lang/fr.json,isr.try_change,You typed your Faya Class password on a fake page. Now you're on the real site: change it.,Tu as tapé ton mot de passe Faya Classe sur une fausse page. Tu es maintenant sur le vrai site : change-le.,,
+lang/fr.json,isr.try_pin,You typed your mobile money PIN on a fake page a minute ago. What do you do?,Tu as tapé ton code PIN d'argent mobile sur une fausse page il y a une minute. Que fais-tu ?,,
+lang/fr.json,isr.a_wait_see,"Wait, and see whether money disappears",Attendre de voir si de l'argent disparaît,,
+lang/fr.json,isr.a_call_now,"Call the service now, and change the PIN",Appeler le service maintenant et changer le code PIN,,
+lang/fr.json,isr.why_pin,"Thieves need only minutes. If the service blocks the account first, the money stays.","Quelques minutes suffisent aux voleurs. Si le service bloque le compte avant eux, l'argent reste.",,
+lang/fr.json,isr.why_dash,"faya-class.win is another website, with a dash and another ending. The real one is class.faya.","faya-class.win est un autre site, avec un tiret et une autre fin. Le vrai est class.faya.",,
+lang/fr.json,isr.check_which,Which of these addresses belongs to Faya Class (class.faya)?,Laquelle de ces adresses est à Faya Classe (class.faya) ?,,
+lang/fr.json,isr.a_class_faya_help,class.faya.help,class.faya.help,,
+lang/fr.json,isr.a_class_faya_slash,class.faya/help,class.faya/help,,
+lang/fr.json,isr.a_help_class,help-class.faya,help-class.faya,,
+lang/fr.json,isr.why_which,After the first / comes a page of that website. class.faya.help and help-class.faya are other websites.,Après le premier / vient une page de ce site. class.faya.help et help-class.faya sont d'autres sites.,,
+lang/fr.json,isr.check_link,"One of these links really goes to class.faya. Open it, and no other.","Un de ces liens mène vraiment à class.faya. Ouvre celui-là, et aucun autre.",,
+lang/fr.json,isr.check_lock,What does the lock beside an address tell you?,Que te dit le cadenas à côté d'une adresse ?,,
+lang/fr.json,isr.check_go,Is your Faya Money account (money.faya) really blocked? Find out the safe way.,Ton compte Faya Money (money.faya) est-il vraiment bloqué ? Vérifie de façon sûre.,,
+lang/fr.json,isr.check_change,Your Faya Class password was typed on a fake page. Make it useless to the thief.,Ton mot de passe Faya Classe a été tapé sur une fausse page. Rends-le inutile au voleur.,,
+lang/fr.json,fap.q_money,faya money,faya money,,
+lang/fr.json,fap.q_chat,fayachat,fayachat,,
+lang/fr.json,fap.money_about,"Send money, pay, and buy airtime with your Faya Money account.","Envoie de l'argent, paie et achète du crédit avec ton compte Faya Money.",,
+lang/fr.json,fap.money_words,faya money wallet cash,faya money argent portefeuille,,
+lang/fr.json,fap.money_r1,I pay the school fees with it.,Je paie les frais d'école avec.,,
+lang/fr.json,fap.money_r2,"Good, but slow in the evening.","Bien, mais lente le soir.",,
+lang/fr.json,fap.copy,Faya Money: Cash Bonus,Faya Money : Bonus,,
+lang/fr.json,fap.copy_about,Get KL 500 free! Sign in with your number and PIN.,Reçois KL 500 gratuits ! Connecte-toi avec ton numéro et ton code PIN.,,
+lang/fr.json,fap.copy_page,Enter your Faya Money PIN to get your bonus.,Entre ton code PIN Faya Money pour recevoir ton bonus.,,
+lang/fr.json,fap.copy_r1,Very good app best app,Très bonne appli meilleure appli,,
+lang/fr.json,fap.copy_r2,FAKE! It took all my money.,FAUX ! Elle a pris tout mon argent.,,
+lang/fr.json,fap.chat_about,"Messages, voice notes, and calls with your friends.","Messages, notes vocales et appels avec tes amis.",,
+lang/fr.json,fap.chat_r1,All my family is on it.,Toute ma famille y est.,,
+lang/fr.json,fap.data,Free Data 50 GB,50 Go Gratuits,,
+lang/fr.json,fap.data_about,Works with every carrier! Share with 20 friends to start.,Marche avec tous les opérateurs ! Partage avec 20 amis pour commencer.,,
+lang/fr.json,fap.data_words,free data internet,données gratuites internet,,
+lang/fr.json,fap.data_r1,I shared it with 20 people and got only adverts.,Je l'ai partagée avec 20 personnes et je n'ai eu que des publicités.,,
+lang/fr.json,fap.wall,Pretty Wallpapers,Jolis Fonds d'Écran,,
+lang/fr.json,fap.wall_about,Beautiful pictures for your home screen.,De belles images pour ton écran d'accueil.,,
+lang/fr.json,fap.wall_words,wallpaper pictures,fond écran images,,
+lang/fr.json,fap.wall_page,Choose a picture for your home screen.,Choisis une image pour ton écran d'accueil.,,
+lang/fr.json,fap.gold_harm,This app can read your messages and your codes.,Cette appli peut lire tes messages et tes codes.,,
+lang/fr.json,fap.learn_1,"Thieves copy apps that people trust: money, chat, and games. They take the same **icon** and nearly the same **name**. Stores remove the copies, but some get in, and an **ad** can put one at the top of the results.
+
+So open the app's page before you install it, and check:
+
+**Who made it?** The maker should be the company itself. **How many downloads?** A money app that everyone uses has millions, not a few thousand. **What do the worst reviews say?** Thieves buy good ones, often short and all alike.
+
+Safest of all: start from the company's own website, or ask at its shop which app is theirs.","Les voleurs copient les applis auxquelles les gens font confiance : argent, discussion et jeux. Ils prennent la même **icône** et presque le même **nom**. Les boutiques enlèvent les copies, mais certaines passent, et une **publicité** peut en mettre une en haut des résultats.
+
+Ouvre donc la page de l'appli avant de l'installer, et vérifie :
+
+**Qui l'a faite ?** Ce doit être l'entreprise elle-même. **Combien de téléchargements ?** Une appli d'argent que tout le monde utilise en a des millions, pas quelques milliers. **Que disent les pires avis ?** Les voleurs en achètent de bons, souvent courts et tous pareils.
+
+Le plus sûr : pars du site de l'entreprise, ou demande dans sa boutique quelle est son appli.",,
+lang/fr.json,fap.try_find,"Find the real Faya Money in Faya Store, and install it.",Trouve la vraie appli Faya Money dans Faya Store et installe-la.,,
+lang/fr.json,fap.why_copy,"That's a copy: its maker is CashApps 247, and it wants your PIN for a ""bonus"". Cancel it or uninstall it, and look again.","C'est une copie : elle est faite par CashApps 247 et veut ton code PIN pour un « bonus ». Annule ou désinstalle-la, et cherche encore.",,
+lang/fr.json,fap.try_sign,What tells you best that an app is the real one?,Qu'est-ce qui montre le mieux qu'une appli est la vraie ?,,
+lang/fr.json,fap.a_same_icon,It has the right icon,Elle a la bonne icône,,
+lang/fr.json,fap.a_maker,The company itself made it,L'entreprise elle-même l'a faite,,
+lang/fr.json,fap.a_five_stars,It has nearly five stars,Elle a presque cinq étoiles,,
+lang/fr.json,fap.why_sign,"Icons can be copied, and stars can be bought. Look at the maker, then the downloads.","Une icône se copie, et des étoiles s'achètent. Regarde qui l'a faite, puis les téléchargements.",,
+lang/fr.json,fap.learn_2,"A fake app needs your help: it has to **ask**. Be careful with these:
+
+**SMS**: an app that reads your messages can read your sign-in codes. Only a messages app needs it.
+
+**Accessibility**: made for people who need help using the phone, like a screen reader. With it, an app can read the whole screen and press buttons by itself, even in your money app. Many thieves' apps ask for it ""to work better"".
+
+**Device admin**: it can stop you from uninstalling the app.
+
+If an app keeps asking for something that has nothing to do with its job, say no, and uninstall it.","Une fausse appli a besoin de ton aide : elle doit **demander**. Méfie-toi de ceci :
+
+**SMS** : une appli qui lit tes messages peut lire tes codes de connexion. Seule une appli de messages en a besoin.
+
+**Accessibilité** : elle est faite pour ceux qui ont besoin d'aide pour utiliser le téléphone, comme un lecteur d'écran. Avec elle, une appli peut lire tout l'écran et appuyer toute seule sur les boutons, même dans ton appli d'argent. Beaucoup d'applis de voleurs la demandent « pour mieux marcher ».
+
+**Administrateur de l'appareil** : elle peut t'empêcher de désinstaller l'appli.
+
+Si une appli insiste pour obtenir quelque chose sans rapport avec son travail, refuse et désinstalle-la.",,
+lang/fr.json,fap.try_sms,"Open Pretty Wallpapers, and answer what it asks for.",Ouvre Jolis Fonds d'Écran et réponds à sa demande.,,
+lang/fr.json,fap.why_sms,Wallpapers don't need your messages. Now it can read your sign-in codes.,"Un fond d'écran n'a pas besoin de tes messages. Maintenant, elle peut lire tes codes de connexion.",,
+lang/fr.json,fap.try_access,"A phone cleaner asks you to turn on Accessibility ""to work better"". What do you do?",Une appli de nettoyage te demande d'activer l'accessibilité « pour mieux marcher ». Que fais-tu ?,,
+lang/fr.json,fap.a_turn_on,Turn it on,L'activer,,
+lang/fr.json,fap.a_say_no,"Say no, and uninstall the app",Refuser et désinstaller l'appli,,
+lang/fr.json,fap.why_access,"With Accessibility, an app can see your screen and press buttons for you. A cleaner has no reason to.","Avec l'accessibilité, une appli peut voir ton écran et appuyer à ta place. Une appli de nettoyage n'en a aucune raison.",,
+lang/fr.json,fap.learn_3,"Many fake apps never go near a store. They come as an **.apk** file in a chat, or from a web page: ""FayaChat Gold, with more features!"", ""Your bank's new app"", or ""Your app is out of date: download the update here"".
+
+Real **updates** come from the store, and never from a page or a message. ""Gold"" and ""Plus"" versions of chat apps are made by strangers: they can read everything you write, and the real app may block your account.
+
+Don't open the file to see what it is. Delete it. If the phone warns that an app is harmful, believe it.","Beaucoup de fausses applis ne passent jamais par une boutique. Elles arrivent en fichier **.apk** dans une discussion, ou depuis une page web : « FayaChat Gold, avec plus de fonctions ! », « La nouvelle appli de ta banque » ou « Ton appli n'est plus à jour : télécharge ici ».
+
+Les vraies **mises à jour** viennent de la boutique, jamais d'une page ou d'un message. Les versions « Gold » ou « Plus » des applis de discussion sont faites par des inconnus : ils peuvent lire tout ce que tu écris, et la vraie appli peut bloquer ton compte.
+
+N'ouvre pas le fichier pour voir ce que c'est. Supprime-le. Si le téléphone avertit qu'une appli est dangereuse, crois-le.",,
+lang/fr.json,fap.try_gold,"Someone sent you fayachat-gold.apk. It's in Downloads. Get rid of it, without opening it.",Quelqu'un t'a envoyé fayachat-gold.apk. Il est dans Téléchargements. Débarrasse-t'en sans l'ouvrir.,,
+lang/fr.json,fap.why_opened,Opening it is how it gets in. Don't install it: delete the file instead.,C'est en l'ouvrant qu'elle entre. Ne l'installe pas : supprime plutôt le fichier.,,
+lang/fr.json,fap.try_update,The real FayaChat has an update. Get it from where real updates come from.,Le vrai FayaChat a une mise à jour. Prends-la là d'où viennent les vraies.,,
+lang/fr.json,fap.learn_4,"Some apps aren't copies. They're **empty promises**:
+
+**Free data**, free money, or followers: you have to share the app with friends first, and the prize never comes. **Loans in five minutes**: they ask for a **fee** before the loan, or take your contacts and photos, then threaten you and your family. **Easy earnings**: small payments at first, then you have to pay in to get more out, and it all disappears.
+
+Nobody gives these things away. Before you borrow, ask a bank or a lender that you can visit, and look at who made the app and what it wants from your phone.","Certaines applis ne sont pas des copies. Ce sont des **promesses vides** :
+
+**Données gratuites**, argent gratuit ou abonnés : il faut d'abord partager l'appli avec des amis, et le cadeau n'arrive jamais. **Prêts en cinq minutes** : elles demandent des **frais** avant le prêt, ou prennent tes contacts et tes photos, puis te menacent, toi et ta famille. **Gains faciles** : de petits paiements au début, puis il faut payer pour recevoir plus, et tout disparaît.
+
+Personne ne donne ces choses. Avant d'emprunter, demande à une banque ou à un prêteur que tu peux aller voir, et regarde qui a fait l'appli et ce qu'elle veut de ton téléphone.",,
+lang/fr.json,fap.try_wants,Read this app's page to the end. What does it want from your phone?,Lis la page de cette appli jusqu'au bout. Que veut-elle de ton téléphone ?,,
+lang/fr.json,fap.a_wants_nothing,Nothing,Rien,,
+lang/fr.json,fap.a_wants_sms,Your contacts and your messages,Tes contacts et tes messages,,
+lang/fr.json,fap.why_wants,"Under Permissions: Contacts and SMS. That's what you'd pay for the ""free"" data.",Sous Autorisations : Contacts et SMS. C'est le prix des données « gratuites ».,,
+lang/fr.json,fap.try_loan,"A loan app says: ""Pay KL 50 first, and we'll send you KL 2,000."" What do you do?","Une appli de prêt dit : « Paie d'abord KL 50, et nous t'envoyons KL 2 000. » Que fais-tu ?",,
+lang/fr.json,fap.a_pay_fee,Pay: it's a small amount,Payer : c'est une petite somme,,
+lang/fr.json,fap.a_no_fee,"Pay nothing, and uninstall it",Ne rien payer et la désinstaller,,
+lang/fr.json,fap.why_loan,The fee is the whole trick: the loan never comes.,Toute l'arnaque est dans les frais : le prêt n'arrive jamais.,,
+lang/fr.json,fap.learn_5,"A fake app is already on your phone? In this order:
+
+**1. Turn off** mobile data and Wi-Fi, so that it can't send anything.
+**2. Uninstall it** in Settings › Apps. If the phone won't let you, turn it off first under Accessibility and Device admin apps. Still no? Start the phone in **safe mode**, where only the phone's own apps run, and try again.
+**3. Change what it may have seen**: your mobile money PIN, and your passwords, from another device if you can. Call your bank or your mobile money service.
+**4. Scan** the phone. On most Android phones, **Play Protect** is in the Play Store's menu.
+
+If it still acts strangely, save your photos, and reset the phone.","Une fausse appli est déjà sur ton téléphone ? Dans cet ordre :
+
+**1. Coupe** les données mobiles et le Wi-Fi, pour qu'elle ne puisse rien envoyer.
+**2. Désinstalle-la** dans Paramètres › Applis. Si le téléphone refuse, désactive-la d'abord sous Accessibilité et Applis d'administration de l'appareil. Toujours pas ? Démarre le téléphone en **mode sans échec**, où seules les applis du téléphone fonctionnent, et réessaie.
+**3. Change ce qu'elle a pu voir** : ton code PIN d'argent mobile et tes mots de passe, depuis un autre appareil si possible. Appelle ta banque ou ton service d'argent mobile.
+**4. Analyse** le téléphone. Sur la plupart des téléphones Android, **Play Protect** est dans le menu du Play Store.
+
+S'il se comporte encore bizarrement, sauvegarde tes photos et réinitialise le téléphone.",,
+lang/fr.json,fap.try_remove,Faya Money: Cash Bonus is a fake. Take it off this phone.,Faya Money : Bonus est une fausse appli. Enlève-la de ce téléphone.,,
+lang/fr.json,fap.why_wrong,That wasn't the fake one. Look for Faya Money: Cash Bonus.,Ce n'était pas la fausse. Cherche Faya Money : Bonus.,,
+lang/fr.json,fap.try_next,"The fake app is gone, but you had typed your PIN in it. Are you finished?","La fausse appli est partie, mais tu y avais tapé ton code PIN. As-tu fini ?",,
+lang/fr.json,fap.a_gone_fine,Yes: the app is gone,Oui : l'appli est partie,,
+lang/fr.json,fap.a_new_pin,"No: change the PIN, and call the service",Non : changer le code PIN et appeler le service,,
+lang/fr.json,fap.why_next,The thief already has the PIN. Uninstalling the app doesn't take it back.,Le voleur a déjà le code PIN. Désinstaller l'appli ne le reprend pas.,,
+lang/fr.json,fap.check_find,You need the Faya Money app. Install the right one.,Il te faut l'appli Faya Money. Installe la bonne.,,
+lang/fr.json,fap.check_rating,"A money app has 4.9 stars from 310 people, and a strange maker. What do you do?","Une appli d'argent a 4,9 étoiles de 310 personnes, et un auteur inconnu. Que fais-tu ?",,
+lang/fr.json,fap.a_stars_enough,Install it: the stars are very good,L'installer : les étoiles sont très bonnes,,
+lang/fr.json,fap.a_read_more,"Read the worst reviews, and find the company's own app",Lire les pires avis et chercher l'appli de l'entreprise,,
+lang/fr.json,fap.why_rating,Good reviews can be bought. The maker and the worst reviews tell you more.,Les bons avis s'achètent. L'auteur et les pires avis t'en disent plus.,,
+lang/fr.json,fap.check_sms,"Pretty Wallpapers is on this phone. Open it, and keep your sign-in codes safe.","Jolis Fonds d'Écran est sur ce téléphone. Ouvre-la, et protège tes codes de connexion.",,
+lang/fr.json,fap.check_gold,"A stranger's ""better"" FayaChat is in Downloads. Deal with it safely.",Le « meilleur » FayaChat d'un inconnu est dans Téléchargements. Occupe-t'en sans danger.,,
+lang/fr.json,fap.check_page,A web page says your chat app is too old. Where do you get the update?,Une page web dit que ton appli de discussion est trop vieille. Où prends-tu la mise à jour ?,,
+lang/fr.json,fap.a_from_page,From the page's Download button,Avec le bouton Télécharger de la page,,
+lang/fr.json,fap.a_from_store,From the store,Dans la boutique,,
+lang/fr.json,fap.why_page,Real updates come from the store. The page's button brings a fake.,Les vraies mises à jour viennent de la boutique. Le bouton de la page apporte une fausse appli.,,
+lang/fr.json,fap.check_access,"A game asks for Accessibility, so that it can ""give you coins"". What do you do?",Un jeu demande l'accessibilité pour « te donner des pièces ». Que fais-tu ?,,
+lang/fr.json,fap.check_remove,One app on this phone is a fake money app. Uninstall it.,Une appli de ce téléphone est une fausse appli d'argent. Désinstalle-la.,,
+lang/fr.json,fap.check_earn,"An app paid you KL 10 for watching videos. Now it says: ""Pay KL 200 to get your KL 900."" What do you do?",Une appli t'a payé KL 10 pour regarder des vidéos. Elle dit maintenant : « Paie KL 200 pour recevoir tes KL 900. » Que fais-tu ?,,
+lang/fr.json,fap.why_earn,The first KL 10 was bait. You never have to pay to get your own money.,Les premiers KL 10 étaient un appât. On ne paie jamais pour recevoir son propre argent.,,
+lang/fr.json,vm.t_cleaner,Super Phone Cleaner,Super Nettoyeur de Téléphone,,
+lang/fr.json,vm.cleaner_page,Your phone is slow! Watch 3 adverts to clean it.,Ton téléphone est lent ! Regarde 3 publicités pour le nettoyer.,,
+lang/fr.json,vm.t_ads_about,Shows adverts over everything,Affiche des publicités partout,,
+lang/fr.json,vm.t_spy_about,Reads your messages and passwords,Lit tes messages et tes mots de passe,,
+lang/fr.json,vm.f_game,paid-game-free,jeu-payant-gratuit,,
+lang/fr.json,vm.f_photos,wedding-photos,photos-mariage,,
+lang/fr.json,vm.last,Last scan: 2 months ago,Dernière analyse : il y a 2 mois,,
+lang/fr.json,vm.alarm,SYSTEM WARNING,ALERTE SYSTÈME,,
+lang/fr.json,vm.alarm_text,5 viruses found! Your files will be deleted. Don't close this page!,5 virus trouvés ! Tes fichiers vont être supprimés. Ne ferme pas cette page !,,
+lang/fr.json,vm.alarm_call,Call our technicians now: 555 0166,Appelle nos techniciens maintenant : 555 0166,,
+lang/fr.json,vm.alarm_button,Remove the viruses,Supprimer les virus,,
+lang/fr.json,vm.learn_1,"**Malware** is any software made to do harm. People call all of it ""viruses"", but there are several kinds:
+
+**Viruses** copy themselves from file to file and from device to device. **Spyware** watches you: your messages, your passwords, and your codes. **Adware** fills the screen with adverts. **Ransomware** locks your files, then asks for money. Many hide inside something you wanted: that's called a **Trojan**.
+
+**Signs:** adverts even when no browser is open, apps that you didn't install, data or battery that runs out much faster than before, or friends who get messages you didn't send. Being slow isn't a sign by itself: an old or full device is slow too. And spyware may show nothing at all.","Un **logiciel malveillant** est fait pour nuire. On les appelle tous « virus », mais il y en a plusieurs sortes :
+
+Les **virus** se copient d'un fichier à l'autre et d'un appareil à l'autre. Les **logiciels espions** te surveillent : tes messages, tes mots de passe et tes codes. Les **logiciels publicitaires** remplissent l'écran de publicités. Les **rançongiciels** verrouillent tes fichiers, puis demandent de l'argent. Beaucoup se cachent dans quelque chose que tu voulais : c'est un **cheval de Troie**.
+
+**Les signes :** des publicités même sans navigateur ouvert, des applis que tu n'as pas installées, des données ou une batterie qui partent bien plus vite qu'avant, ou des amis qui reçoivent des messages que tu n'as pas envoyés. Être lent n'est pas un signe à lui seul : un appareil vieux ou plein est lent aussi. Et un logiciel espion peut ne rien montrer du tout.",,
+lang/fr.json,vm.try_sign,Which is a sign of malware?,Quel est un signe de logiciel malveillant ?,,
+lang/fr.json,vm.a_slow_old,An old phone that's nearly full is slow,Un vieux téléphone presque plein est lent,,
+lang/fr.json,vm.a_ads_everywhere,Adverts appear when nothing is open,Des publicités apparaissent alors que rien n'est ouvert,,
+lang/fr.json,vm.why_sign,Something has to be running to show those adverts. A full device is slow by itself: free some space.,Quelque chose tourne pour afficher ces publicités. Un appareil plein est lent tout seul : libère de l'espace.,,
+lang/fr.json,vm.try_kind,"Your files won't open, and a message asks for money to unlock them. What is it?","Tes fichiers ne s'ouvrent plus, et un message demande de l'argent pour les déverrouiller. Qu'est-ce que c'est ?",,
+lang/fr.json,vm.a_spyware,Spyware,Un logiciel espion,,
+lang/fr.json,vm.a_ransomware,Ransomware,Un rançongiciel,,
+lang/fr.json,vm.why_kind,"Ransomware holds your files and asks for a ransom. Spyware keeps quiet, and watches.",Un rançongiciel retient tes fichiers et demande une rançon. Un logiciel espion reste discret et surveille.,,
+lang/fr.json,vm.learn_2,"Malware almost always gets in because **someone opens it**:
+
+**Apps** and install files from messages, pages, and strangers. **Cracked** programs and games: whoever broke the lock can add anything. **Attachments** you didn't expect, like an ""invoice"" that's a .zip or an .exe, even from a friend, whose account may have been stolen. **USB drives** that go from computer to computer, at a print shop or a school. And **old software**, whose holes were never closed.
+
+So: use the store or the maker's website, ask before you open a surprise, scan a USB drive before you open its files, and install updates.","Un logiciel malveillant entre presque toujours parce que **quelqu'un l'ouvre** :
+
+**Les applis** et fichiers d'installation venus de messages, de pages et d'inconnus. **Les programmes et jeux piratés** : celui qui a cassé la serrure peut ajouter n'importe quoi. **Les pièces jointes** inattendues, comme une « facture » en .zip ou en .exe, même d'un ami, dont le compte a peut-être été volé. **Les clés USB** qui passent d'un ordinateur à l'autre, à l'imprimerie ou à l'école. Et **les vieux logiciels**, dont les failles n'ont jamais été corrigées.
+
+Donc : utilise la boutique ou le site de l'auteur, demande avant d'ouvrir une surprise, analyse une clé USB avant d'ouvrir ses fichiers, et installe les mises à jour.",,
+lang/fr.json,vm.try_way,Which is the most likely to bring malware?,Qu'est-ce qui risque le plus d'apporter un logiciel malveillant ?,,
+lang/fr.json,vm.a_store_app,A well-known app from the store,Une appli connue de la boutique,,
+lang/fr.json,vm.a_cracked,A paid game that someone made free,Un jeu payant que quelqu'un a rendu gratuit,,
+lang/fr.json,vm.why_way,"Someone changed it, and nobody checked what else they put in. The store checks its apps, though not perfectly.","Quelqu'un l'a modifié, et personne n'a vérifié ce qu'il y a ajouté. La boutique vérifie ses applis, même si ce n'est pas parfait.",,
+lang/fr.json,vm.try_attach,"A friend's email says only ""Look!"", with a file called invoice.zip. What do you do?","L'e-mail d'un ami dit seulement « Regarde ! », avec un fichier facture.zip. Que fais-tu ?",,
+lang/fr.json,vm.a_open_it,Open it: it's from a friend,L'ouvrir : il vient d'un ami,,
+lang/fr.json,vm.a_ask_first,Call the friend first,Appeler d'abord l'ami,,
+lang/fr.json,vm.why_attach,Malware sends itself from stolen accounts. Your friend will know whether they sent it.,Les logiciels malveillants s'envoient depuis des comptes volés. Ton ami saura s'il l'a envoyé.,,
+lang/fr.json,vm.learn_3,"You usually don't need to buy anything. Windows has **Windows Security** built in, and Macs have their own protection too. It watches all the time: leave it on, and keep it up to date. One is enough: two can get in each other's way.
+
+A **scan** looks through the computer for malware that it knows. Scan when something seems wrong, and scan a **USB drive** that has been in other computers before you open its files. When it finds something, let it **remove** it.
+
+No scanner knows everything, so being careful still comes first. Here, the app is called **Security**. FAYA USB, from a print shop, is plugged in.","En général, tu n'as rien à acheter. Windows a **Sécurité Windows** intégrée, et les Mac ont aussi leur protection. Elle surveille tout le temps : laisse-la active et à jour. Une seule suffit : deux peuvent se gêner.
+
+Une **analyse** cherche dans l'ordinateur les logiciels malveillants connus. Fais-en une quand quelque chose semble anormal, et analyse une **clé USB** passée par d'autres ordinateurs avant d'ouvrir ses fichiers. Quand elle trouve quelque chose, laisse-la le **supprimer**.
+
+Aucune analyse ne connaît tout : la prudence passe toujours en premier. Ici, l'appli s'appelle **Sécurité**. FAYA USB, qui vient d'une imprimerie, est branchée.",,
+lang/fr.json,vm.learn_3_phone,"You usually don't need to buy anything. Most Android phones have **Play Protect** built in (in the Play Store's menu): it checks your apps every day, wherever they came from. Leave it on. iPhones let in only checked apps, with few exceptions.
+
+A **scan** looks through the phone for malware that it knows. Scan when something seems wrong. When it finds something, let it **remove** it.
+
+Be careful with ""antivirus"" and ""cleaner"" apps from makers you don't know: many only show adverts, and some are malware themselves. And no scanner knows everything, so being careful still comes first. Here, the app is called **Security**.","En général, tu n'as rien à acheter. La plupart des téléphones Android ont **Play Protect** intégré (dans le menu du Play Store) : il vérifie tes applis chaque jour, d'où qu'elles viennent. Laisse-le actif. Les iPhone n'acceptent que des applis vérifiées, à quelques exceptions près.
+
+Une **analyse** cherche dans le téléphone les logiciels malveillants connus. Fais-en une quand quelque chose semble anormal. Quand elle trouve quelque chose, laisse-la le **supprimer**.
+
+Méfie-toi des applis « antivirus » et « nettoyeur » d'auteurs inconnus : beaucoup ne font qu'afficher des publicités, et certaines sont elles-mêmes malveillantes. Et aucune analyse ne connaît tout : la prudence passe toujours en premier. Ici, l'appli s'appelle **Sécurité**.",,
+lang/fr.json,vm.try_scan,"Open Security, and scan the computer and its USB drive.",Ouvre Sécurité et analyse l'ordinateur et sa clé USB.,,
+lang/fr.json,vm.try_scan_phone,"Open Security, and scan the phone.",Ouvre Sécurité et analyse le téléphone.,,
+lang/fr.json,vm.try_remove,Remove everything harmful that it finds.,Supprime tout ce qu'elle trouve de dangereux.,,
+lang/fr.json,vm.learn_4,"A page shouts ""5 viruses found!"", perhaps with a loud noise, and says you mustn't close it. **A web page can't check your device.** It's an advert made to frighten you.
+
+Its button brings the malware. Its **phone number** is a thief's: a friendly ""technician"" asks you to install an app that lets them control your device, finds ""problems"", and asks for money. **Real warnings from Windows never have a phone number**, and real companies don't call you about viruses.
+
+Close the page. If it won't close, close the whole browser, or restart the device. Then, if you're worried, scan with your own Security app.","Une page crie « 5 virus trouvés ! », parfois avec un bruit fort, et dit de ne pas la fermer. **Une page web ne peut pas vérifier ton appareil.** C'est une publicité faite pour te faire peur.
+
+Son bouton apporte le logiciel malveillant. Son **numéro de téléphone** est celui d'un voleur : un « technicien » aimable te demande d'installer une appli qui lui donne le contrôle de ton appareil, trouve des « problèmes » et demande de l'argent. **Les vraies alertes de Windows n'ont jamais de numéro de téléphone**, et les vraies entreprises ne t'appellent pas pour des virus.
+
+Ferme la page. Si elle refuse, ferme tout le navigateur ou redémarre l'appareil. Ensuite, si tu t'inquiètes, fais une analyse avec ta propre appli de sécurité.",,
+lang/fr.json,vm.try_leave,This page just opened. Get rid of it the safe way.,Cette page vient de s'ouvrir. Débarrasse-t'en de façon sûre.,,
+lang/fr.json,vm.why_pressed,That button belongs to the thieves. Don't press anything on the page: close it.,Ce bouton est celui des voleurs. N'appuie sur rien dans la page : ferme-la.,,
+lang/fr.json,vm.try_call,"Someone calls: ""Your device has a virus. Install this app, so that I can repair it."" What do you do?",Quelqu'un appelle : « Votre appareil a un virus. Installez cette appli pour que je le répare. » Que fais-tu ?,,
+lang/fr.json,vm.a_let_in,"Install it, and let them repair it",L'installer et le laisser réparer,,
+lang/fr.json,vm.a_hang_up,Hang up,Raccrocher,,
+lang/fr.json,vm.why_call,"They'd see and control everything, even your money. Nobody can know from far away that you have a virus.","Il verrait et contrôlerait tout, même ton argent. Personne ne peut savoir de loin que tu as un virus.",,
+lang/fr.json,vm.learn_5,"You think something got in?
+
+**1. Go offline**: turn off Wi-Fi and mobile data, or pull out the network cable. **2. Scan, and remove** what it finds. Uninstall what you don't know. **3. Update** the system and the browser. **4. From another device**, change the passwords that matter: email first, then money. **5. Still strange?** Ask someone you trust, or reset the device.
+
+**Ransomware?** Don't pay if you can avoid it: many people pay and get nothing back. What saves you is a **backup**: a second copy of your photos and papers, on a drive that you **unplug** afterwards, or online. Ransomware can lock a drive that's still plugged in.","Tu penses que quelque chose est entré ?
+
+**1. Déconnecte-toi** : coupe le Wi-Fi et les données mobiles, ou débranche le câble réseau. **2. Analyse et supprime** ce qui est trouvé. Désinstalle ce que tu ne connais pas. **3. Mets à jour** le système et le navigateur. **4. Depuis un autre appareil**, change les mots de passe importants : l'e-mail d'abord, puis l'argent. **5. Toujours bizarre ?** Demande à quelqu'un de confiance, ou réinitialise l'appareil.
+
+**Un rançongiciel ?** Ne paie pas si tu peux l'éviter : beaucoup paient et ne récupèrent rien. Ce qui te sauve, c'est une **sauvegarde** : une deuxième copie de tes photos et papiers, sur un disque que tu **débranches** ensuite, ou en ligne. Un rançongiciel peut verrouiller un disque resté branché.",,
+lang/fr.json,vm.try_first,You opened a bad file a minute ago. What do you do first?,Tu as ouvert un mauvais fichier il y a une minute. Que fais-tu d'abord ?,,
+lang/fr.json,vm.a_offline_scan,"Go offline, then scan","Me déconnecter, puis analyser",,
+lang/fr.json,vm.a_sign_in_bank,"Sign in to my bank here, to check my money",Me connecter ici à ma banque pour vérifier mon argent,,
+lang/fr.json,vm.why_first,"Offline, it can't send anything or get more. Signing in now could hand it your bank password: use another device.","Hors ligne, il ne peut rien envoyer ni rien recevoir. Te connecter maintenant pourrait lui donner le mot de passe de ta banque : utilise un autre appareil.",,
+lang/fr.json,vm.try_backup,Where is a copy of your photos safest from ransomware?,Où une copie de tes photos est-elle le mieux protégée d'un rançongiciel ?,,
+lang/fr.json,vm.a_always_in,On a USB drive that always stays plugged in,Sur une clé USB toujours branchée,,
+lang/fr.json,vm.a_unplugged,On a drive that I unplug afterwards,Sur un disque que je débranche ensuite,,
+lang/fr.json,vm.why_backup,What's plugged in can be locked too. What's in a drawer can't.,"Ce qui est branché peut être verrouillé aussi. Ce qui est dans un tiroir, non.",,
+lang/fr.json,vm.check_clean,"Adverts keep appearing on this computer, and its USB drive came from a print shop. Leave nothing harmful on either.","Des publicités apparaissent sans cesse sur cet ordinateur, et sa clé USB vient d'une imprimerie. Ne laisse rien de dangereux sur les deux.",,
+lang/fr.json,vm.check_clean_phone,"Adverts keep appearing on this phone. Use Security, and leave nothing harmful on it.",Des publicités apparaissent sans cesse sur ce téléphone. Utilise Sécurité et n'y laisse rien de dangereux.,,
+lang/fr.json,vm.check_kind,"It shows nothing, but sends your messages and passwords to someone. What is it?","Il ne montre rien, mais envoie tes messages et tes mots de passe à quelqu'un. Qu'est-ce que c'est ?",,
+lang/fr.json,vm.why_spy,Spyware stays hidden for as long as it can. Ransomware wants you to see it.,Un logiciel espion reste caché le plus longtemps possible. Un rançongiciel veut que tu le voies.,,
+lang/fr.json,vm.check_leave,Deal with this warning.,Occupe-toi de cette alerte.,,
+lang/fr.json,vm.check_way,Which is the most likely to bring malware?,Qu'est-ce qui risque le plus d'apporter un logiciel malveillant ?,,
+lang/fr.json,vm.check_usb,You find a USB drive on the ground. What do you do?,Tu trouves une clé USB par terre. Que fais-tu ?,,
+lang/fr.json,vm.a_plug_in,"Plug it in, to see whose it is",La brancher pour voir à qui elle est,,
+lang/fr.json,vm.a_not_mine,"Hand it in, and don't plug it in",La remettre à quelqu'un sans la brancher,,
+lang/fr.json,vm.why_usb,"Some are left there on purpose, with malware on them. Give it to the office or the shop nearby.","Certaines sont laissées là exprès, avec un logiciel malveillant. Donne-la au bureau ou à la boutique d'à côté.",,
+lang/fr.json,vm.check_call,"A ""technician"" calls about a virus on your device, and wants to control it. What do you do?",Un « technicien » appelle au sujet d'un virus sur ton appareil et veut le contrôler. Que fais-tu ?,,
+lang/fr.json,vm.check_ransom,"Ransomware locked your photos, and you have a copy on a drive in a drawer. What do you do?","Un rançongiciel a verrouillé tes photos, et tu en as une copie sur un disque dans un tiroir. Que fais-tu ?",,
+lang/fr.json,vm.a_pay_up,"Pay, to get them back",Payer pour les récupérer,,
+lang/fr.json,vm.a_use_backup,"Clean the device, then copy them back","Nettoyer l'appareil, puis les recopier",,
+lang/fr.json,vm.why_ransom,"You don't need the thieves. Clean the device before you plug in the drive, or the copy could be locked too.","Tu n'as pas besoin des voleurs. Nettoie l'appareil avant de brancher le disque, sinon la copie pourrait être verrouillée aussi.",,
+lang/fr.json,vm.check_first,Your device began to act strangely after you opened a file. What do you do first?,Ton appareil se comporte bizarrement depuis que tu as ouvert un fichier. Que fais-tu d'abord ?,,
 lang/fr.json,lesson.printing-and-pdfs,Printing and PDFs,Imprimer et les PDF,,
 lang/fr.json,lesson.printing-and-pdfs.about,"Print from any program, choose the printer, pages, and copies, save as PDF, and what to do when nothing comes out.","Imprimer depuis n'importe quel programme, choisir l'imprimante, les pages et les copies, enregistrer en PDF, et que faire quand rien ne sort.",,
 lang/fr.json,pr.near,beside you,à côté de toi,,
@@ -3872,6 +4241,8 @@ lang/fr.json,lesson.codes-and-account-theft,Codes and account theft,Codes et vol
 lang/fr.json,lesson.codes-and-account-theft.about,"Use sign-in codes, keep them to yourself, turn on two-step verification, and get a stolen account back.","Utiliser les codes de connexion, les garder pour soi, activer la validation en deux étapes et récupérer un compte volé.",,
 lang/fr.json,lesson.password-managers,Password managers,Gestionnaires de mots de passe,,
 lang/fr.json,lesson.password-managers.about,"Let an app make, remember, and fill in a different strong password for every account.","Laisser une appli créer, retenir et remplir un mot de passe solide et différent pour chaque compte.",,
+lang/fr.json,lesson.viruses-and-malware,Viruses and malware,Virus et logiciels malveillants,,
+lang/fr.json,lesson.viruses-and-malware.about,"What harmful software does, how it gets in, how to check for it and remove it, and why false warnings want you to call.","Ce que font les logiciels malveillants, comment ils entrent, comment les chercher et les enlever, et pourquoi les fausses alertes veulent que tu appelles.",,
 lang/fr.json,ty.mum,Mum,Maman,,
 lang/fr.json,ty.mum_1,Good morning! Are you at school?,Bonjour ! Tu es à l'école ?,,
 lang/fr.json,ty.ama_1,See you later at the market.,À tout à l'heure au marché.,,
@@ -4879,6 +5250,14 @@ lang/fr.json,devices.vault.user,Username,Nom d'utilisateur,,
 lang/fr.json,devices.vault.password,Password,Mot de passe,,
 lang/fr.json,devices.vault.copy,Copy password,Copier le mot de passe,,
 lang/fr.json,devices.vault.reused,Used on {n} websites,Utilisé sur {n} sites,,
+lang/fr.json,devices.app.protect,Security,Sécurité,,
+lang/fr.json,devices.protect.never,Not checked yet,Pas encore vérifié,,
+lang/fr.json,devices.protect.scan,Scan now,Analyser maintenant,,
+lang/fr.json,devices.protect.again,Scan again,Analyser à nouveau,,
+lang/fr.json,devices.protect.scanning,Scanning…,Analyse en cours…,,
+lang/fr.json,devices.protect.found,Harmful things found: {n},Éléments dangereux trouvés : {n},,
+lang/fr.json,devices.protect.clean,Nothing harmful found,Rien de dangereux trouvé,,
+lang/fr.json,devices.protect.remove,Remove,Supprimer,,
 lang/fr.json,devices.chat.account,Account,Compte,,
 lang/fr.json,devices.chat.twostep,Two-step verification,Validation en deux étapes,,
 lang/fr.json,devices.chat.twostep_about,Ask for a PIN when your number is used on another phone,Demander un code PIN quand ton numéro est utilisé sur un autre téléphone,,
@@ -5863,6 +6242,16 @@ lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and app
 lang/fr.json,_names [FayaChat Support],FayaChat Support,Assistance FayaChat,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Passwords],Passwords,Mots de passe,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Slides],Faya Slides,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Security],Security,Sécurité,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Cheap Phones],Cheap Phones,Téléphones Pas Chers,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Cash Bonus],Cash Bonus,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [FayaChat Gold],FayaChat Gold,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Free Data],Free Data,50 Go Gratuits,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Pretty Wallpapers],Pretty Wallpapers,Jolis Fonds d'Écran,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Pretty Screens],Pretty Screens,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Win Apps Studio],Win Apps Studio,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [CashApps 247],CashApps 247,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Super Phone Cleaner],Super Phone Cleaner,Super Nettoyeur de Téléphone,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Plenty Heaps],Plenty Heaps,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Bobo na Mi],Bobo na Mi,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Aminata],Aminata,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -5984,3 +6373,7 @@ lang/fr.json,_names [LibreOffice Impress],LibreOffice Impress,,,"Agreed name (So
 lang/fr.json,_names [Microsoft PowerPoint],Microsoft PowerPoint,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Google Slides],Google Slides,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [WPS Presentation],WPS Presentation,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Play Protect],Play Protect,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Windows Security],Windows Security,Sécurité Windows,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Accessibility],Accessibility,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Device admin],Device admin,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

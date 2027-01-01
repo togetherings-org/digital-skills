@@ -66,3 +66,12 @@
 .egd-phone .egd-chat-account { padding: 0.8rem; }
 .egd-phone .egd-chat-account p { margin: 0 0 0.7rem; }
 .egd-phone [data-target="account-twostep"] .egd-row-text span { white-space: normal; overflow: visible; }
+
+/* Security (devices/apps/protect.js) */
+.egd-protect-state { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-weight: 600; }
+.egd-protect-state svg { flex: none; width: 1.6rem; height: 1.6rem; }
+.egd-protect-list { width: 100%; }
+.egd-protect-item { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; padding: 0.6rem 0.8rem; border: 1px solid var(--st-line); border-radius: 0.6rem; background: var(--st-surface); }
+.egd-protect-item > div { flex: 1 1 9rem; min-width: 0; }
+.egd-protect-item strong, .egd-protect-item div span { display: block; overflow-wrap: anywhere; }
+.egd-protect-item div span { color: var(--st-muted); font-size: 0.9rem; }

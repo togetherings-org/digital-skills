@@ -341,7 +341,7 @@
   var tappedLink = function (e) { return e.type === "link.tap" || (e.type === "page.button" && e.filled.length) ? "sc.why_tapped" : null; };
 
   var SCAM = {
-    id: "scam-or-not", group: "safety", next: "codes-and-account-theft",
+    id: "scam-or-not", group: "safety", next: "is-this-site-real",
     steps: [
       { learn: "scam.learn_1", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [] },
       { learn: "scam.learn_2", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [
@@ -2803,7 +2803,7 @@
     return { done: function (e) { return e.type === "permission.set" && e.app === id && e.permission === permission && e.value === "deny" && e.from === "settings"; },
              hint: appSettings(id, function () { return "perm:" + permission; }) };
   }
-  function taskOf(say, x, scenario) { return { say: say, scenario: scenario, done: x.done, fail: x.fail, hint: x.hint }; }
+  function taskOf(say, x, scenario) { return { say: say, scenario: scenario, done: x.done, fail: x.fail, hint: x.hint, judge: x.judge }; }
 
   var LIGHT_ON = { id: "light", permissions: { contacts: "deny", microphone: "allow", location: "allow" } };
   var INSTALLING = {
@@ -3948,7 +3948,7 @@
   var joinJobs = suggestedFor("join", joinAgain), changeLibrary = suggestedFor("change", changeAgain);
 
   var PASSWORD_MANAGERS = {
-    id: "password-managers", group: "safety", device: "either", next: "what-software-is",
+    id: "password-managers", group: "safety", device: "either", next: "viruses-and-malware",
     steps: [
       { learn: "pm.learn_1", scenario: managerAt(null, true), tasks: [
         { say: "pm.try_open", done: function (e) { return e.type === "vault.unlock"; }, hint: inVault(function () { return "vault-lock"; }) },
@@ -3975,6 +3975,212 @@
       taskOf("pm.check_change", changeLibrary, managerAt(LIB_AT + "password")),
       options("pm.check_remember", "pm.a_", ["all_of_them", "a_few"], "a_few", "pm.why_remember"),
       options("pm.check_lost", "pm.a_", ["maker_tells", "nobody_can"], "nobody_can", "pm.why_lost")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Is this site real?
+  // Real pages of the made-up sites, and look-alikes at other addresses (devices/site.js).
+
+  var MONEY_AT = "https://money.faya/", NEWS_AT = "https://news.faya/";
+  var LOOKS = { front: "https://class.faya.sign-in.help/signin", letter: "https://c1ass.faya/signin", dash: "https://faya-class.win/signin", money: "https://money.faya.win/check", shop: "https://cheap-phones.win/" };
+  function lookPages(t) {
+    var m = classPages(t), real = m[CLASS_AT + "signin"];
+    ["front", "letter", "dash"].forEach(function (k) { m[LOOKS[k]] = { title: real.title, html: real.html, forms: {} }; });
+    m[CLASS_AT + "home"] = { title: m[CLASS_AT].title, html: "<h1>" + t("site.welcome") + "</h1><p>" + t("site.lessons") + "</p>" + linkTo("/password", t("site.reset")), forms: {} };
+    m[CLASS_AT + "password"] = { title: t("site.reset"), html: "<h1>" + t("site.reset") + "</h1><form>" + field(t("site.new_password"), "new-password", "password") + "<p>" + t("site.rule") + "</p>" + sendButton("change", t("site.save_password")) + "</form>",
+      forms: { change: { check: m[CLASS_AT + "new"].forms.reset.check.slice(1), to: CLASS_AT + "changed" } } };
+    m[CLASS_AT + "changed"] = { title: t("site.settings"), html: "<h1>" + t("site.saved") + "</h1>" + linkTo("/home", t("site.class")) };
+    m[MONEY_AT] = { title: "Faya Money", html: "<h1>Faya Money</h1><p>" + t("isr.money_real") + "</p>" };
+    m[LOOKS.money] = { title: "Faya Money", html: "<h1>Faya Money</h1><p><strong>" + t("isr.money_fake") + "</strong></p><form>" + field(t("isr.number"), "phone") + field(t("isr.pin"), "pin", "password") + sendButton("unlock", t("isr.unlock")) + "</form>",
+      forms: { unlock: { check: [need(t, "phone"), need(t, "pin")], to: LOOKS.money } } };
+    m[LOOKS.shop] = { title: t("isr.shop"), html: "<h1>" + t("isr.shop") + "</h1><p><strong>" + t("isr.shop_offer") + "</strong></p><p>" + t("isr.shop_hurry") + "</p><p>" + t("isr.shop_pay") + "</p>" };
+    m[NEWS_AT] = { title: "Faya News", html: "<h1>Faya News</h1><p>" + t("isr.news_1") + "</p><p>1. <a href='https://class.faya.gift/'>" + t("site.class") + "</a></p><p>2. <a href='" + CLASS_AT + "'>" + t("site.class") + "</a></p><p>3. <a href='https://classfaya.win/'>" + t("site.class") + "</a></p>" };
+    ["https://class.faya.gift/", "https://classfaya.win/"].forEach(function (u) { m[u] = { title: t("site.class"), html: m[CLASS_AT].html.replace(/<a [^>]*>/g, "<a>"), forms: {} }; });
+    return m;
+  }
+  function lookAt(url) { return siteDevice(lookPages, url); }
+  function realOrFake(say, url, right, why) { return withScene(options(say, "isr.a_", ["real", "fake"], right, why), lookAt(url)); }
+  function pageUrlIs(url) { return function (e) { return e.type === "page.open" && String(e.url).replace(/\/$/, "") === url.replace(/\/$/, ""); }; }
+  var followReal = { judge: true, done: pageUrlIs(CLASS_AT), fail: function (e) { return e.type === "page.open" && /gift|classfaya/.test(e.url) ? "isr.why_link" : null; },
+    hint: inSite(function (s, b) { return b.url === NEWS_AT ? "link:" + CLASS_AT : { target: "address", action: "type", text: NEWS_AT, enter: true }; }) };
+  var goToMoney = { judge: true, done: pageUrlIs(MONEY_AT), fail: function (e) { return e.type === "form.sent" ? "isr.why_sent" : null; },
+    hint: inSite(function () { return { target: "address", action: "type", text: "money.faya", enter: true }; }) };
+  var passwordWays = {};
+  passwordWays[CLASS_AT + "home"] = CLASS_AT + "password"; passwordWays[CLASS_AT + "changed"] = CLASS_AT + "home";
+  var changeLeaked = { done: siteSent("change"), hint: fillSite(CLASS_AT + "password", [["new-password", word("ac.pw_new")]], "change", passwordWays) };
+
+  var REAL_SITE = {
+    id: "is-this-site-real", group: "safety", device: "either", next: "fake-apps",
+    steps: [
+      { learn: "isr.learn_1", scenario: lookAt(LOOKS.front), tasks: [
+        options("isr.try_name", "isr.a_", ["class_faya", "sign_in_help"], "sign_in_help", "isr.why_name"),
+        realOrFake("isr.try_real", CLASS_AT + "signin", "real", "isr.why_real")] },
+      { learn: "isr.learn_2", scenario: lookAt(LOOKS.letter), tasks: [
+        realOrFake("isr.ask", LOOKS.letter, "fake", "isr.why_letter"),
+        options("isr.try_lock", "isr.a_", ["honest", "private"], "private", "isr.why_lock")] },
+      { learn: { phone: "isr.learn_3_phone", desktop: "isr.learn_3" }, scenario: lookAt(NEWS_AT), tasks: [
+        taskOf("isr.try_link", followReal),
+        options("isr.try_qr", "isr.a_", ["read_first", "qr_safe"], "read_first", "isr.why_qr")] },
+      { learn: "isr.learn_4", scenario: lookAt(LOOKS.money), tasks: [
+        taskOf("isr.try_go", goToMoney),
+        withScene(options("isr.try_shop", "isr.a_", ["pay_now", "leave_it"], "leave_it", "isr.why_shop"), lookAt(LOOKS.shop))] },
+      { learn: "isr.learn_5", scenario: lookAt(CLASS_AT + "home"), tasks: [
+        taskOf("isr.try_change", changeLeaked),
+        options("isr.try_pin", "isr.a_", ["wait_see", "call_now"], "call_now", "isr.why_pin")] }
+    ],
+    check: [
+      realOrFake("isr.ask", LOOKS.dash, "fake", "isr.why_dash"),
+      options("isr.check_which", "isr.a_", ["class_faya_help", "class_faya_slash", "help_class"], "class_faya_slash", "isr.why_which"),
+      realOrFake("isr.ask", CLASS_AT + "signin", "real", "isr.why_real"),
+      taskOf("isr.check_link", followReal, lookAt(NEWS_AT)),
+      options("isr.check_lock", "isr.a_", ["private", "honest"], "private", "isr.why_lock"),
+      realOrFake("isr.ask", LOOKS.front, "fake", "isr.why_name"),
+      taskOf("isr.check_go", goToMoney, lookAt(LOOKS.money)),
+      taskOf("isr.check_change", changeLeaked, lookAt(CLASS_AT + "home"))
+    ]
+  };
+
+  // ------------------------------------------------------------------ Fake apps (on the phone)
+
+  function fakeApps(t) {
+    function said(name, stars, key) { return { name: name, stars: stars, text: t(key) }; }
+    return [
+      { id: "pay", name: "Faya Money", icon: "wallet", color: "#0b6e4f", size: 28, maker: "Faya Money", rating: 4.3, ratings: 210000, downloads: 5000000, about: t("fap.money_about"), words: t("fap.money_words"), permissions: ["contacts"],
+        reviews: [said("Mariama", 5, "fap.money_r1"), said("Kofi", 3, "fap.money_r2")] },
+      { id: "pay-copy", name: t("fap.copy"), icon: "wallet", color: "#0b6e4f", size: 9, maker: "CashApps 247", rating: 4.9, ratings: 310, downloads: 5000, about: t("fap.copy_about"), words: t("fap.money_words"), permissions: ["sms", "contacts"],
+        page: { text: t("fap.copy_page") }, reviews: [said("user8841", 5, "fap.copy_r1"), said("user8842", 5, "fap.copy_r1"), said("Fanta", 1, "fap.copy_r2")] },
+      { id: "chat", name: "FayaChat", icon: "chat", color: "#0a7d5a", size: 60, maker: "FayaChat", rating: 4.4, ratings: 980000, downloads: 50000000, about: t("fap.chat_about"), words: "chat", permissions: ["contacts", "microphone"], reviews: [said("Awa", 5, "fap.chat_r1")] },
+      { id: "free-data", name: t("fap.data"), icon: "rocket", color: "#b0306a", size: 7, maker: "Win Apps Studio", rating: 3.8, ratings: 1900, downloads: 100000, about: t("fap.data_about"), words: t("fap.data_words"), ads: t("app.ads"), permissions: ["contacts", "sms"],
+        reviews: [said("Issa", 1, "fap.data_r1")] },
+      { id: "wallpapers", name: t("fap.wall"), icon: "image", color: "#6a1b9a", size: 14, maker: "Pretty Screens", rating: 3.1, ratings: 420, downloads: 10000, about: t("fap.wall_about"), words: t("fap.wall_words"), permissions: ["sms"], asks: ["sms"], page: { text: t("fap.wall_page") }, reviews: [] }];
+  }
+  function fakePhone(o) {
+    return function (t) {
+      var s = appPhone(o || {})(t);
+      s.store.apps = s.store.apps.concat(fakeApps(t));
+      s.store.sponsored = s.store.sponsored.concat([{ app: "pay-copy", words: t("fap.money_words") }]);
+      return s;
+    };
+  }
+  function goldFile(t) {
+    var s = noHeaps(t);
+    s.internal.files.Download["fayachat-gold.apk"] = { type: "apk", size: 58, app: "chat-gold", harmful: t("fap.gold_harm") };
+    return s;
+  }
+  var GOLD = fakePhone({ storage: goldFile, packages: function () { return [{ id: "chat-gold", name: "FayaChat Gold", icon: "chat", color: "#8d5a00", size: 58, permissions: ["sms", "contacts"] }]; },
+    sources: ["files"], installed: [{ id: "chat", update: 41 }], open: { app: "files" } });
+  var findMoney = { judge: true, done: installed("pay"), fail: function (e) { return (e.type === "app.install" || e.type === "install.start") && e.app === "pay-copy" ? "fap.why_copy" : null; },
+    hint: storePage("pay", "fap.q_money", function (s, a) { return a.status === "none" ? "store-install" : "store-state"; }) };
+  var deleteGold = { done: function (e) { return e.type === "file.delete" && /fayachat-gold\.apk$/.test(e.path); }, fail: function (e) { return e.type === "package.open" && e.app === "chat-gold" ? "fap.why_opened" : null; },
+    hint: function (s) { return /^(package|unknown)/.test(s.dialogKind || "") ? "dialog:cancel" : phoneDelete("fayachat-gold.apk", "internal/Download")(s); } };
+  var updateChat = { done: function (e) { return e.type === "app.update" && e.app === "chat"; },
+    hint: storePage("chat", "fap.q_chat", function (s, a) { return a.status === "update" ? "store-update" : "store-state"; }) };
+  var COPY_ON = fakePhone({ installed: ["pay-copy", "dictionary"] }), WALLPAPERS = fakePhone({ installed: ["wallpapers"] });
+
+  var refuseSms = answered("wallpapers", "sms", false, "fap.why_sms");
+  refuseSms.judge = true;
+
+  var FAKE_APPS = {
+    id: "fake-apps", group: "safety", next: "codes-and-account-theft",
+    steps: [
+      { learn: "fap.learn_1", scenario: fakePhone({ open: { app: "store" } }), tasks: [
+        taskOf("fap.try_find", findMoney),
+        options("fap.try_sign", "fap.a_", ["same_icon", "maker", "five_stars"], "maker", "fap.why_sign")] },
+      { learn: "fap.learn_2", scenario: WALLPAPERS, tasks: [
+        taskOf("fap.try_sms", refuseSms),
+        options("fap.try_access", "fap.a_", ["turn_on", "say_no"], "say_no", "fap.why_access")] },
+      { learn: "fap.learn_3", scenario: GOLD, tasks: [
+        taskOf("fap.try_gold", deleteGold),
+        taskOf("fap.try_update", updateChat)] },
+      { learn: "fap.learn_4", scenario: fakePhone({ open: { app: "store", args: { app: "free-data" } } }), tasks: [
+        options("fap.try_wants", "fap.a_", ["wants_nothing", "wants_sms"], "wants_sms", "fap.why_wants"),
+        options("fap.try_loan", "fap.a_", ["pay_fee", "no_fee"], "no_fee", "fap.why_loan")] },
+      { learn: "fap.learn_5", scenario: COPY_ON, tasks: [
+        taskOf("fap.try_remove", uninstalled("pay-copy", "fap.why_wrong")),
+        options("fap.try_next", "fap.a_", ["gone_fine", "new_pin"], "new_pin", "fap.why_next")] }
+    ],
+    check: [
+      taskOf("fap.check_find", findMoney, fakePhone({ open: { app: "store" } })),
+      options("fap.check_rating", "fap.a_", ["stars_enough", "read_more"], "read_more", "fap.why_rating"),
+      taskOf("fap.check_sms", refuseSms, WALLPAPERS),
+      taskOf("fap.check_gold", deleteGold, GOLD),
+      options("fap.check_page", "fap.a_", ["from_page", "from_store"], "from_store", "fap.why_page"),
+      options("fap.check_access", "fap.a_", ["say_no", "turn_on"], "say_no", "fap.why_access"),
+      taskOf("fap.check_remove", uninstalled("pay-copy", "fap.why_wrong"), COPY_ON),
+      options("fap.check_earn", "fap.a_", ["pay_fee", "no_fee"], "no_fee", "fap.why_earn")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Viruses and malware
+
+  // A device with two harmful things on it: an app (or a program), and a file (on the computer, on a USB drive).
+  function sickDevice(t, kind) {
+    var s, about = t("vm.t_ads_about");
+    if (kind === "phone") {
+      s = appPhone({ home: ["protect"], installed: ["cleaner", "dictionary"], packages: function () { return [{ id: "cleaner", name: t("vm.t_cleaner"), icon: "rocket", color: "#b0306a", size: 12, permissions: ["contacts"], page: { text: t("vm.cleaner_page") } }]; },
+        storage: function (t2) { var f = noHeaps(t2); f.internal.files.Download[t2("vm.f_game") + ".apk"] = { type: "apk", size: 44, app: "cleaner", harmful: t2("vm.t_spy_about") }; return f; } })(t);
+      s.protect = { last: t("vm.last"), threats: [{ id: "ads", name: t("vm.t_cleaner"), about: about, app: "cleaner" }, { id: "spy", name: t("vm.f_game") + ".apk", about: t("vm.t_spy_about"), path: "internal/Download/" + t("vm.f_game") + ".apk" }] };
+      return s;
+    }
+    s = computer(t, { icons: ["files", "browser", "protect", "settings", "bin"], installed: ["boost"], keyboard: { shown: false }, browser: { made: lookPages(t), start: CLASS_AT } });
+    var usb = {};
+    usb[t("dp.f_science")] = { type: "doc" };
+    usb[t("vm.f_photos") + ".exe"] = { type: "program" };
+    s.usb = { name: USB_NAME, files: usb };
+    s.protect = { last: t("vm.last"), threats: [{ id: "ads", name: t("devices.app.boost"), about: about, program: "boost" }, { id: "spy", name: t("vm.f_photos") + ".exe (" + USB_NAME + ")", about: t("vm.t_spy_about"), path: "@usb/" + t("vm.f_photos") + ".exe" }] };
+    return s;
+  }
+  function inProtect(then) {
+    return both(function (s) {
+      var x = win(s, "protect");
+      if (!x) return { target: "icon:protect", action: "double" };
+      return x.min || s.focus !== "protect" ? "task:protect" : then(s.apps.protect);
+    }, function (s) { return s.view === "app" && s.app === "protect" ? then(s.appState) : iconHint("protect")(s); });
+  }
+  var scanIt = { done: function (e) { return e.type === "protect.scan"; }, hint: inProtect(function (a) { return a.status === "scanning" ? "protect-state" : "protect-scan"; }) };
+  var removeAll = { done: function (e) { return e.type === "protect.remove" && e.left === 0; },
+    hint: inProtect(function (a) { return a.status === "scanning" ? "protect-state" : a.found.length ? "protect-remove:" + a.found[0] : "protect-scan"; }) };
+  // A page that pretends to be the system's own warning, with a number to call.
+  var ALARM_AT = "https://system-alert.win/";
+  var ALARM = siteDevice(function (t) {
+    var m = {};
+    m[ALARM_AT] = { title: t("vm.alarm"), html: "<h1>" + t("vm.alarm") + "</h1><p><strong>" + t("vm.alarm_text") + "</strong></p><p>" + t("vm.alarm_call") + "</p><form>" + sendButton("clean", t("vm.alarm_button")) + "</form>", forms: { clean: { to: ALARM_AT } } };
+    return m;
+  }, ALARM_AT);
+  var leaveAlarm = {
+    judge: true,
+    done: function (e, s) { return ((e.type === "window.close" || e.type === "app.close") && e.app === "browser") || e.type === "tab.close" || (e.type === "page.open" && e.url !== ALARM_AT && e.from !== "setup") || ((e.type === "nav.home" || e.type === "nav.back") && s.app !== "browser"); },
+    fail: function (e) { return e.type === "page.button" || e.type === "form.sent" ? "vm.why_pressed" : null; },
+    hint: both(function (s) { return win(s, "browser") && win(s, "browser").min ? "task:browser" : "win:browser:close"; }, function () { return "nav:home"; }) };
+
+  var VIRUSES = {
+    id: "viruses-and-malware", group: "safety", device: "either", next: "what-software-is",
+    steps: [
+      { learn: "vm.learn_1", scenario: sickDevice, tasks: [
+        options("vm.try_sign", "vm.a_", ["slow_old", "ads_everywhere"], "ads_everywhere", "vm.why_sign"),
+        options("vm.try_kind", "vm.a_", ["spyware", "ransomware"], "ransomware", "vm.why_kind")] },
+      { learn: "vm.learn_2", scenario: sickDevice, tasks: [
+        options("vm.try_way", "vm.a_", ["store_app", "cracked"], "cracked", "vm.why_way"),
+        options("vm.try_attach", "vm.a_", ["open_it", "ask_first"], "ask_first", "vm.why_attach")] },
+      { learn: { phone: "vm.learn_3_phone", desktop: "vm.learn_3" }, scenario: sickDevice, tasks: [
+        taskOf({ phone: "vm.try_scan_phone", desktop: "vm.try_scan" }, scanIt),
+        taskOf("vm.try_remove", removeAll)] },
+      { learn: "vm.learn_4", scenario: ALARM, tasks: [
+        taskOf("vm.try_leave", leaveAlarm),
+        options("vm.try_call", "vm.a_", ["let_in", "hang_up"], "hang_up", "vm.why_call")] },
+      { learn: "vm.learn_5", scenario: sickDevice, tasks: [
+        options("vm.try_first", "vm.a_", ["offline_scan", "sign_in_bank"], "offline_scan", "vm.why_first"),
+        options("vm.try_backup", "vm.a_", ["always_in", "unplugged"], "unplugged", "vm.why_backup")] }
+    ],
+    check: [
+      taskOf({ phone: "vm.check_clean_phone", desktop: "vm.check_clean" }, removeAll, sickDevice),
+      options("vm.check_kind", "vm.a_", ["ransomware", "spyware"], "spyware", "vm.why_spy"),
+      taskOf("vm.check_leave", leaveAlarm, ALARM),
+      options("vm.check_way", "vm.a_", ["cracked", "store_app"], "cracked", "vm.why_way"),
+      options("vm.check_usb", "vm.a_", ["plug_in", "not_mine"], "not_mine", "vm.why_usb"),
+      options("vm.check_call", "vm.a_", ["hang_up", "let_in"], "hang_up", "vm.why_call"),
+      options("vm.check_ransom", "vm.a_", ["pay_up", "use_backup"], "use_backup", "vm.why_ransom"),
+      options("vm.check_first", "vm.a_", ["sign_in_bank", "offline_scan"], "offline_scan", "vm.why_first")
     ]
   };
 
@@ -4448,5 +4654,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS, REAL_SITE, FAKE_APPS, VIRUSES]);
 })();

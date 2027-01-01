@@ -556,6 +556,10 @@ headings, paragraphs, lists, tables, links, pictures, and form fields (no script
 a lesson sees every link and button. `EdugameDevices.web.fileFor(url)` is where a page is kept: its host and path
 (`simple.wikipedia.org/wiki/Cassava`), with `: * ? " < > | \` as `~`. A page the game doesn't have says so.
 
+**Security** (`devices/apps/protect.js`, with site.css; load it after both devices' apps) is a check for harmful apps and
+files on both devices: `scenario.protect = { last, threats: [{ id, name, about, app | program | path }] }`. It finds only
+what's really there. Events `protect.scan` `{found}` and `protect.remove` `{id, left}`; the top of the file has the rest.
+
 **Made-up websites with forms** (`devices/site.js` and `devices/site.css`; load them after both browsers) work in both
 browsers, with or without `opts.web`: `scenario.browser.made = { address: { title, html, values, files, forms } }`. The
 top of site.js says what a form's rules are, and its events and targets: `form.sent` `{url, id, values, kept}`,

@@ -229,8 +229,13 @@ the skill and point here.
 
 1. **Scam or not?** (done, `scam-or-not`, phone): signs of a scam in messages and web pages, deleting one without
    tapping its link, checking in the real app.
-2. **Is this site real?** (planned, either): look-alike addresses and fake pages.
-3. **Fake apps** (planned).
+2. **Is this site real?** (done, `is-this-site-real`, either): the site's real name, just before the first single /;
+   look-alike letters, added words, and other endings; what the lock does and doesn't say; seeing where a link goes
+   before opening it (hover, or touch and hold), short links, and QR codes; what a page wants (hurry, secrets, money
+   first); leaving it and typing the address you know; what to do after being tricked.
+3. **Fake apps** (done, `fake-apps`, phone): copies in the store (who made it, downloads, and the worst reviews), some of
+   them ads; SMS, Accessibility, and Device admin; install files and "Gold" versions, and updates only from the store;
+   empty promises (free data, loans with a fee first, easy earnings); getting rid of one, and changing what it saw.
 4. **Codes and account theft** (done, `codes-and-account-theft`, phone, where the codes come): a code after the password,
    and one nobody asked for; "send me the code" from a friend's stolen account, and from "support"; two-step
    verification with a PIN; linked devices and QR codes; getting an account back (the new code throws the thief out;
@@ -241,8 +246,10 @@ the skill and point here.
    a warning; passwords used twice, and which to change first; passkeys in a few words. KeePassDX and KeePassXC
    (offline), Bitwarden, and the phone's or browser's own are named; the one in the lesson, Passwords, is made up.
 6. **Privacy** (planned): what to share and what not to.
-7. **Viruses and malware** (planned): what they do, how they spread (fake apps, USB drives, pirated software), and
-   what helps.
+7. **Viruses and malware** (done, `viruses-and-malware`, either): kinds of malware and real signs (being slow isn't one);
+   how it gets in (strange apps, cracked programs, attachments, USB drives, old software); the protection that's built
+   in, scanning, and removing, in Security, a made-up app; false warnings with a number to call; what to do, in order,
+   and ransomware (backups on a drive that's unplugged, and not paying). Backups have more in The cloud and backups.
 8. **Digital wellbeing** (planned): screen time, notifications, bullying and harassment online, blocking and
    reporting.
 

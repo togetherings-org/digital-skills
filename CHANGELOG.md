@@ -11,8 +11,12 @@
   French: docs/translations/fr.csv.
 - Four new lessons: **Accounts and signing in** and **Online forms** in Internet, and **Codes and account theft** and
   **Password managers** in Safety and security. They have made-up websites with working forms, a made-up password
-  manager (Passwords), and account settings in FayaChat. Searching now leads to Accounts and signing in, and Scam or
-  not? to Codes and account theft.
+  manager (Passwords), and account settings in FayaChat. Searching now leads to Accounts and signing in.
+- Three more in Safety and security: **Is this site real?**, **Fake apps**, and **Viruses and malware**, with look-alike
+  websites and apps, and a made-up Security app that scans a device and removes what's harmful. Scam or not? now leads
+  to Is this site real?, and Password managers to Viruses and malware.
+- On Learn pages, tasks that ask learners to judge for themselves (which link is real?) show the ring only after Show
+  me, so that it doesn't give the answer away.
 - Long words in the answers to a question no longer run over the edge of their button.
 - Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
 - The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.

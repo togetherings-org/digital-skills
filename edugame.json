@@ -75,8 +75,11 @@
         "accounts-and-signing-in": "lesson.accounts-and-signing-in",
         "online-forms": "lesson.online-forms",
         "scam-or-not": "lesson.scam-or-not",
+        "is-this-site-real": "lesson.is-this-site-real",
+        "fake-apps": "lesson.fake-apps",
         "codes-and-account-theft": "lesson.codes-and-account-theft",
         "password-managers": "lesson.password-managers",
+        "viruses-and-malware": "lesson.viruses-and-malware",
         "touch-tap": "tp.level_tap",
         "touch-double-tap": "tp.level_double_tap",
         "touch-hold": "tp.level_hold",
@@ -625,6 +628,34 @@
       ]
     },
     {
+      "id": "is-this-site-real",
+      "title": "lesson.is-this-site-real",
+      "description": "lesson.is-this-site-real.about",
+      "config": {
+        "lesson": "is-this-site-real",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "fake-apps",
+      "title": "lesson.fake-apps",
+      "description": "lesson.fake-apps.about",
+      "config": {
+        "lesson": "fake-apps",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "codes-and-account-theft",
       "title": "lesson.codes-and-account-theft",
       "description": "lesson.codes-and-account-theft.about",
@@ -644,6 +675,20 @@
       "description": "lesson.password-managers.about",
       "config": {
         "lesson": "password-managers",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "viruses-and-malware",
+      "title": "lesson.viruses-and-malware",
+      "description": "lesson.viruses-and-malware.about",
+      "config": {
+        "lesson": "viruses-and-malware",
         "menu": {
           "group": "safety"
         }

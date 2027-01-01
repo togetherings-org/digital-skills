@@ -250,7 +250,7 @@ def scam_lesson(page, server_for, shots):
     kolibri_play.do_check(game)
     game.wait_for(DONE)
     assert "100%" in game.text("#result"), game.text("#result")
-    assert "Codes and account theft" in game.text("#next-name"), game.text("#next-name")
+    assert "Is this site real?" in game.text("#next-name"), game.text("#next-name")
     # On the Learn pages: a wrong answer is explained, and the link tapped can be tried again.
     game = open_lesson(page, server_for, "scam-or-not")
     game.click("#learn-next")
@@ -1945,7 +1945,7 @@ def accounts_lessons(page, server_for, shots):
     device they're for, in English and French."""
     both = ("phone", "desktop")
     for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Online forms"), ("online-forms", both, "Scam or not?"),
-                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "What software is")):
+                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "Viruses and malware")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
@@ -2266,6 +2266,124 @@ def slides_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def tricks_lessons(page, server_for, shots):
+    """Is this site real?, Fake apps, and Viruses and malware, done right on each device they're for, in English and
+    French."""
+    both = ("phone", "desktop")
+    for lesson, kinds, nxt in (("is-this-site-real", both, "Fake apps"), ("fake-apps", ("phone",), "Codes and account theft"),
+                               ("viruses-and-malware", both, "What software is")):
+        for kind in kinds:
+            play_through(page, server_for, lesson, kind, nxt, pages=5)
+            play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
+
+
+def tricks_by_hand(page, server_for, shots):
+    """The mistakes those lessons watch for: opening a look-alike link, typing a PIN on a fake page, installing the copy,
+    letting wallpapers read messages, opening the strange install file, and pressing a false warning's button; what
+    Security finds, and that it finds nothing afterwards. Everything stands out in both themes."""
+    state, bad = "emberGame.device().state()", []
+
+    def at(lesson, kind, n):
+        """A lesson's page n, on a device."""
+        game = open_lesson(page, server_for, lesson)
+        if game.js("emberGame.kind()") != kind:
+            game.click("#use-" + kind)
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(200)
+        return game
+
+    for kind, box in (("phone", "#phone "), ("desktop", "#pc ")):
+        def press(target, **how):
+            game.frame.locator(box + '[data-target="%s"]' % target).first.click(**how)
+            page.wait_for_timeout(80)
+
+        game = at("is-this-site-real", kind, 1)
+        assert "class.faya.sign-in.help" in (game.frame.locator(box + '[data-target="address"]').input_value()), "the whole name shows"
+        bad += themes_contrast(game, "A look-alike, " + kind)
+        shot(page, shots, "site-lookalike-" + kind)
+        game = at("is-this-site-real", kind, 3)
+        assert game.frame.locator(box + ".egd-glow").count() == 0, "no ring gives the answer away"
+        game.click("#try-show")
+        assert game.frame.locator(box + ".egd-glow").count() == 1, "Show me still shows it"
+        shot(page, shots, "site-links-" + kind)
+        if kind == "desktop":
+            game.frame.locator(box + '[data-target="link:https://classfaya.win/"]').hover()
+            assert "classfaya.win" in game.text(box + ".egd-web-status")
+        press("link:https://classfaya.win/")
+        assert "isn't class.faya" in game.text("#try-why"), game.text("#try-why")
+        game = at("is-this-site-real", kind, 4)
+        bad += themes_contrast(game, "A frightening page, " + kind)
+        shot(page, shots, "site-money-" + kind)
+        game.frame.locator(box + '[data-target="page:phone"]').fill("555 0100")
+        game.frame.locator(box + '[data-target="page:pin"]').fill("1234")
+        press("page:unlock")
+        assert "thief" in game.text("#try-why"), game.text("#try-why")
+
+        game = at("viruses-and-malware", kind, 4)
+        shot(page, shots, "malware-alarm-" + kind)
+        press("page:clean")
+        assert "Don't press" in game.text("#try-why"), game.text("#try-why")
+
+        # Security: it finds both things, one goes, and a scan afterwards finds only what's left.
+        game = at("viruses-and-malware", kind, 3)
+        if kind == "phone":
+            press("app:protect")
+        else:
+            game.frame.locator(box + '[data-target="icon:protect"]').dblclick()
+        app = state + (".appState" if kind == "phone" else ".apps.protect")
+        press("protect-scan")
+        page.wait_for_function("() => true")
+        page.wait_for_timeout(900)
+        assert game.js(app + ".found") == ["ads", "spy"], game.js(app)
+        bad += themes_contrast(game, "Security, " + kind)
+        shot(page, shots, "malware-security-" + kind)
+        press("protect-remove:spy")
+        press("protect-scan")
+        page.wait_for_timeout(900)
+        assert game.js(app + ".found") == ["ads"], game.js(app)
+        press("protect-remove:ads")
+        bad += themes_contrast(game, "Security, nothing found, " + kind)
+        assert "Nothing harmful" in game.text(box + ".egd-protect-state")
+
+    # On the phone, a held link's menu shows where it goes.
+    game = at("is-this-site-real", "phone", 3)
+    game.frame.locator('#phone [data-target="link:https://classfaya.win/"]').click(button="right")
+    assert "classfaya.win" in game.text("#phone .egd-sheet-title")
+
+    # Fake apps: the copy comes first, as an ad; installing it, allowing SMS, and opening the file are mistakes.
+    game = at("fake-apps", "phone", 1)
+    game.tap("store-search")
+    for key in "faya":
+        game.tap("key:" + key)
+    game.tap("store-go")
+    page.wait_for_timeout(200)
+    assert game.js(state + ".appState.results")[0] == "pay-copy", game.js(state + ".appState.results")
+    shot(page, shots, "fake-results")
+    game.frame.locator('#phone [data-target="store-app:pay-copy"]').first.click()
+    bad += themes_contrast(game, "A copy's page")
+    shot(page, shots, "fake-copy")
+    game.tap("store-install")
+    page.wait_for_timeout(1300)
+    assert "CashApps 247" in game.text("#try-why"), game.text("#try-why")
+    game = at("fake-apps", "phone", 2)
+    game.tap("app:wallpapers")
+    shot(page, shots, "fake-sms")
+    game.tap("dialog:allow")
+    assert "codes" in game.text("#try-why"), game.text("#try-why")
+    game = at("fake-apps", "phone", 3)
+    game.js("emberGame.device().open('files', { path: 'internal/Download' })")
+    page.wait_for_timeout(200)
+    game.tap("item:fayachat-gold.apk")
+    shot(page, shots, "fake-file")
+    assert "Opening it" in game.text("#try-why"), game.text("#try-why")
+    game = at("fake-apps", "phone", 4)
+    bad += themes_contrast(game, "Free data")
+    shot(page, shots, "fake-data")
+    assert not bad, "hard to read: %s" % bad
+
+
 def software_lessons(page, server_for, shots):
     """The Software lessons, done right on a phone and a computer, in English and French. Then opening files with
     another app, once or always, and the phone's Default apps; hidden extensions; updates over mobile data; the
@@ -2512,6 +2630,8 @@ def main():
                 ("software", 48, lambda: software_lessons(page, server_for, shots)),
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
                 ("accounts", 75, lambda: accounts_lessons(page, server_for, shots)),
+                ("tricks", 70, lambda: tricks_lessons(page, server_for, shots)),
+                ("tricks-by-hand", 30, lambda: tricks_by_hand(page, server_for, shots)),
                 ("made-websites", 40, lambda: made_websites(page, server_for, shots)),
                 ("practice", 10, lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", 13, lambda: practice_mistakes(page, server_for, shots)),

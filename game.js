@@ -228,8 +228,9 @@
     device.highlight(null);
     if (item && item.scenario) resetDevice(item.scenario);
     labelTask();
-    // The ring shows the way until the learner knows the lesson (Options: Help).
-    if (item && !item.ask && EduGame.helpOn(!!(results[lesson.id] && results[lesson.id].score >= PASS))) hint();
+    // The ring shows the way until the learner knows the lesson (Options: Help). Where the task is to judge (which link
+    // is real?), the ring would give the answer away: `judge: true` leaves it to Show me.
+    if (item && !item.ask && !item.judge && EduGame.helpOn(!!(results[lesson.id] && results[lesson.id].score >= PASS))) hint();
   }
 
   function labelTask() {
