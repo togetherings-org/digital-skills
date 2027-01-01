@@ -1944,7 +1944,7 @@ def accounts_lessons(page, server_for, shots):
     """Accounts and signing in, Online forms, Codes and account theft, and Password managers, done right on each
     device they're for, in English and French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Is this true?"), ("online-forms", both, "Scam or not?"),
+    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Online forms"), ("online-forms", both, "Is this true?"),
                                ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "Privacy")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
@@ -2387,7 +2387,7 @@ def tricks_by_hand(page, server_for, shots):
 def judgement_lessons(page, server_for, shots):
     """Is this true?, Privacy, and Digital wellbeing, done right on each device they're for, in English and French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("is-this-true", both, "Online forms"), ("privacy", both, "Viruses and malware"),
+    for lesson, kinds, nxt in (("is-this-true", both, "Scam or not?"), ("privacy", both, "Viruses and malware"),
                                ("digital-wellbeing", ("phone",), "What software is")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)

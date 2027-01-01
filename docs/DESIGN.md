@@ -15,6 +15,12 @@ yet agreed).
 - **Units are menu groups.** Each lesson's `config.menu.group` in `edugame.json`; the heading is
   `menu.<group>_heading` in `lang/`. A lesson's place in its unit is the order learners should meet it, but any
   lesson can be taken on its own.
+- **The longest units have headings** (Phones, Computers, Internet, and Office programs): `config.menu.heading` in
+  `edugame.json`, a word in `lang/`. Numbers run on through the unit. Keep lessons with the same heading together, and
+  add a heading when its first lesson is made. Shorter units don't need them.
+- **Lessons may overlap where it makes sense**, because learners may not do them in order, especially in different
+  units. Pages can overlap, but not most of a lesson. What's taught must be the same in both (read the other lesson
+  first, and change both together); how it's shown can fit the lesson it's in.
 - **Phones and Computers mirror each other**: the same lesson in the same place, then each device's own lessons.
 - **"Either" lessons** for what's the same on both devices (Internet, Safety and security): the learner chooses phone or
   computer, guessed from the screen (touch only: phone), always in view and easy to change. The choice is kept in
@@ -56,6 +62,8 @@ yet agreed).
 Most of this unit works on tablets too: most tablets run Android, like most phones. Kinds of phones says so, and
 says what needs a SIM card (calls, text messages, short codes).
 
+#### The basics
+
 1. **Kinds of phones** (done, `kinds-of-phones`): smartphones, feature phones, basic phones, and tablets; what every
    phone can do; Android (with each maker's look), iOS, and KaiOS; finding yours in About phone.
 2. **Touch screens** (done, `touch-screens`): tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom
@@ -72,6 +80,9 @@ says what needs a SIM card (calls, text messages, short codes).
    saver; what uses the most), Accessibility (TalkBack and its double tap, turning it off when it's on by mistake,
    magnification by triple tap, live caption). Wi-Fi and mobile data are in Networks and Data. Accessibility may
    become a lesson of its own.
+
+#### Files and apps
+
 6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
    touch and hold to select, Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space (videos take the
    most; the Trash still takes space until it's emptied). Many people don't know how, and phones with little
@@ -90,6 +101,9 @@ says what needs a SIM card (calls, text messages, short codes).
    from the store), Android's developer verification (a few countries from September 2026, others from 2027:
    unregistered apps need a setting, a restart, and a day's wait), and open alternatives (LocalSend, F-Droid's Nearby, a
    library of apps on an Internet-in-a-Box).
+
+#### Calls, messages, and codes
+
 10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and ending a
     call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a microSD card,
     and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose to ask for a call
@@ -116,6 +130,9 @@ says what needs a SIM card (calls, text messages, short codes).
     says Unknown, then the carrier's code); never dialling a code someone sends you, and what to do if you did; short
     numbers that send texts (subscriptions that cost airtime; STOP often ends them, or ask the carrier). To add, maybe:
     the SIM PIN and PUK (three wrong tries lock the SIM).
+
+#### Shortcuts and troubleshooting
+
 14. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
     (the camera, or the flashlight (or torch), in Settings › Gestures), sliding a finger along the space bar to move the
     cursor while typing, and gesture navigation (explained: the pretend phone keeps its three buttons, since a real back
@@ -128,6 +145,8 @@ says what needs a SIM card (calls, text messages, short codes).
     factory reset is last, and erases everything. Any way of fixing a problem counts.
 
 ### 2. Computers
+
+#### The basics
 
 1. **Kinds of computers** (done, `kinds-of-computers`): desktops, all-in-ones, laptops, Chromebooks, mini PCs like
    the Raspberry Pi, and servers (an Internet-in-a-Box is a Raspberry Pi working as a server); Windows, Linux, macOS,
@@ -147,6 +166,9 @@ says what needs a SIM card (calls, text messages, short codes).
    mode), Sound (the taskbar's sound button, volume, mute, what to check when there's no sound), Power (screen off,
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
    screen; the magnifier; high contrast). Wi-Fi is in Networks.
+
+#### Files and programs
+
 6. **Files on a computer** (done, `files-on-a-computer`): folders and places, Back and Up, new folders, renaming,
    moving and copying, the Trash, saving a note.
 7. **Drives and file paths** (done, `drives-and-file-paths`): drives (the computer's own, USB drives; Windows'
@@ -156,6 +178,9 @@ says what needs a SIM card (calls, text messages, short codes).
 8. **Installing programs** (done, `installing-programs`): the store (Faya Store), installer files from the maker's own
    website, never cracked programs, the admin prompt (did I start this, and who made it?), unwanted extras (Custom,
    not Quick), and uninstalling (deleting the icon isn't enough). The programs and the extras are made up.
+
+#### Sharing, printing, and connecting
+
 9. **Shared computers** (done, `shared-computers`): on one shared account (the usual set-up), take your files with you
    and empty the Trash, sign out of websites and the server's programs (closing the window isn't enough), don't let
    the browser save passwords, private windows and what they don't hide; where people have their own accounts,
@@ -167,6 +192,9 @@ says what needs a SIM card (calls, text messages, short codes).
     phone; the phone under Drives in Files, and copying photos from DCIM › Camera; sending files over the same Wi-Fi
     with no internet (LocalSend is named; the pretend app is Faya Send); charging from a computer, and Charging only on
     one you don't know.
+
+#### Shortcuts and troubleshooting
+
 12. **Keyboard shortcuts** (done, optional, `keyboard-shortcuts`): Alt+Tab, showing the desktop (Windows key+D), Ctrl+F,
     tabs (Ctrl+T, Ctrl+W, and Ctrl+Shift+T to reopen one), and page size (Ctrl and +, −, 0). On the pretend keyboard,
     since a real browser keeps some of these for itself.
@@ -178,6 +206,8 @@ says what needs a SIM card (calls, text messages, short codes).
     one thing at a time, restart, search for its exact words, and ask well.
 
 ### 3. Internet
+
+#### The basics
 
 1. **Using a browser** (done, `using-a-browser`, either device): addresses, links, Back and Forward, the address
    bar, secure pages, tabs; real pages from Wikipedia (Vikidia in French) and an Internet-in-a-Box. To add: finding
@@ -198,32 +228,47 @@ says what needs a SIM card (calls, text messages, short codes).
    promising a cure; quotes, minus, and `site:`. It searches the real pages the course already has
    (`web/<language>/_search.json`, made by `tools/web-pages/search_index.py`), and the scenario adds the ads and
    look-alikes.
-5. **Accounts and signing in** (done, `accounts-and-signing-in`, either): creating an account or signing in; usernames
+5. **Downloading files** (planned, either): the real button or an ad that looks like one; opening or saving; finding the
+   file again; checking what it is before opening it; a download that stops, and big ones on Wi-Fi. Finding the file is
+   also in both Files lessons, and the dangers in Fake apps, and Viruses and malware.
+
+#### Accounts and everyday tasks
+
+6. **Accounts and signing in** (done, `accounts-and-signing-in`, either): creating an account or signing in; usernames
    (taken ones), and long passwords of three or four words, a different one for each account; showing what you typed,
    and capitals; a forgotten password, with a code by text message; the phone number that codes go to, changed before
    the old SIM goes; signing out (Shared computers has more). Two-step verification and the attacks are in Codes and
    account theft. Passwords follow NIST SP 800-63B-4 (2025): length, not mixed characters, and no changing them every
    few months. The websites (Faya Class, Faya Library, Faya Jobs) are made up (`devices/site.js`).
-6. **Is this true?** (done, `is-this-true`, either): stopping before sharing; who wrote it, why, and when; checking in
-   other places (a false claim about malaria, answered by the real Wikipedia or Vikidia page, found with Faya Search);
-   how Wikipedia works, and its sources; old or made-up photos, copied voices, and putting a mistake right. It follows
-   the SIFT moves (Mike Caulfield: stop, investigate the source, find better coverage, trace claims). The false claims
-   are harmless ones, and never about politics or real people.
 7. **Online forms** (done, `online-forms`, either): boxes, lists, round buttons, tick boxes, and stars; what a form says
    when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
    and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
    already, never a PIN or another account's password).
-8. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
-   Jitsi (open source).
-9. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
-   up from Storage and SD cards.
-10. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
+8. **Email** (planned, either): webmail in the browser: writing one, with a clear subject; Reply and Reply all; Cc and Bcc;
+   attachments, and their biggest size; spam.
+9. **Shopping online** (planned, either): the whole cost, with delivery; ways to pay; receipts; returns; buying from a
+   person rather than a shop. Fake shops are also in Is this site real?, and Scam or not?.
+10. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
+    up from Storage and SD cards.
+
+#### Talking and sharing
+
+11. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
+    Jitsi (open source).
+12. **Social media** (planned, either): how a feed chooses what you see; paid posts and influencers; following people and
+    pages; using it for a business or a community. Who sees your posts is also in Privacy, and bullying and blocking in
+    Digital wellbeing.
+
+#### Checking and using information
+
+13. **Is this true?** (done, `is-this-true`, either): stopping before sharing; who wrote it, why, and when; checking in
+    other places (a false claim about malaria, answered by the real Wikipedia or Vikidia page, found with Faya Search);
+    how Wikipedia works, and its sources; old or made-up photos, copied voices, and putting a mistake right. It follows
+    the SIFT moves (Mike Caulfield: stop, investigate the source, find better coverage, trace claims). The false claims
+    are harmless ones, and never about politics or real people.
+14. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
     course does with real Wikipedia pages).
-11. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
-12. **Downloading safely** (proposed, either).
-13. **Email** (proposed, either): webmail in the browser.
-14. **Shopping online** (proposed, either).
-15. **Social media** (proposed, either).
+15. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
 
 ### 4. Safety and security
 
