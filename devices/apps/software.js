@@ -49,6 +49,7 @@
   // Apps marked extra are on a device only when its scenario's openWith names them.
   D.hasExtra = function (app, scenario) {
     if (!app.extra) return true;
+    if (app.needs) return !!scenario[app.needs];           // the password manager (devices/site.js)
     return Object.keys(scenario.openWith || {}).some(function (k) { return (scenario.openWith[k].apps || []).indexOf(app.id) >= 0; });
   };
 

@@ -29,6 +29,7 @@
     arrow_back: '<path ' + S + ' d="M19 12H5m6-6-6 6 6 6"/>',
     close: '<path ' + S + ' d="m6 6 12 12M18 6 6 18"/>',
     up: '<path ' + S + ' d="m6 15 6-6 6 6"/>',
+    key: '<circle ' + S + ' cx="8" cy="15" r="4"/><path ' + S + ' d="m11 12 8-8M16 7l3 3M13.500 9.500l2 2"/>',
     lock: '<rect ' + S + ' x="5" y="11" width="14" height="9" rx="2"/><path ' + S + ' d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     warning: '<path ' + S + ' d="M12 4 2.5 20h19z"/><path ' + S + ' d="M12 10v4"/><circle ' + F + ' cx="12" cy="17" r="1.2"/>',
     send: '<path ' + F + ' d="M3 20 21 12 3 4v6l12 2-12 2z"/>',

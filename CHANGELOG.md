@@ -9,6 +9,11 @@
 - **The repository is now `ember`,** so the lessons are at faya.games/ember.
 - **Edugame Kit 0.11.2** (was 0.8.1): a tidier About panel, with its credits folded. A spreadsheet for people who check the
   French: docs/translations/fr.csv.
+- Four new lessons: **Accounts and signing in** and **Online forms** in Internet, and **Codes and account theft** and
+  **Password managers** in Safety and security. They have made-up websites with working forms, a made-up password
+  manager (Passwords), and account settings in FayaChat. Searching now leads to Accounts and signing in, and Scam or
+  not? to Codes and account theft.
+- Long words in the answers to a question no longer run over the edge of their button.
 - Scam or not?: its Learn pages teach the signs of a scam and what to do again. They had shown Short codes' pages.
 - The checks take about a third of the time: the browser test runs as 4 jobs at once, and Kolibri as 5.
 - "Update web pages" only runs when someone starts it. It used to start by itself on some branches, fetch every page

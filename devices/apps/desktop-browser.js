@@ -26,6 +26,8 @@
       var h = ctx.h, t = ctx.t, web = D.search && ctx.web ? D.search.wrap(ctx.web, ctx) : ctx.web || {};
       var data = (priv ? ctx.scenario.browser : ctx.data) || {}, mine = {}, offer = null, sites = data.sites || {};
       if (data.sites) web = withSites(web);
+      var made = D.site ? D.site(ctx, function (url) { go(url, "link"); }, false) : null;      // websites with forms (devices/site.js)
+      if (made) web = made.wrap(web);
       var insecure = data.insecure || [];
       var tabs = [], active = 0, shownPage = null, hover = null;
 
@@ -34,7 +36,7 @@
       var view = h("div", { "class": "egd-web", tabindex: "-1" });
       var status = h("div", { "class": "egd-web-status", "aria-hidden": "true" });
       var offerBar = h("div", { "class": "egd-web-offer", role: "group", hidden: true });
-      var el = h("div", { "class": "egd-pc-browser" + (priv ? " egd-private" : "") }, [strip, bar, offerBar, view, status]);
+      var el = h("div", { "class": "egd-pc-browser" + (priv ? " egd-private" : "") }, [strip, bar, offerBar, made && made.bar, view, status]);
 
       // Made-up websites with accounts: which page they show depends on who's signed in.
       function site(url) { var o = String(url || "").match(/^[a-z]+:\/\/[^\/?#]+/i); return o && Object.prototype.hasOwnProperty.call(sites, o[0]) ? sites[o[0]] : null; }
@@ -331,6 +333,7 @@
           });
         }
         if (D.search) D.search.bind(body, function (to) { go(to, "search"); });
+        if (made) made.bind(body, url);
         Array.prototype.forEach.call(body.querySelectorAll("button"), function (b) {
           b.addEventListener("click", function () {
             var form = b.closest("[data-form]") || body;
@@ -389,7 +392,7 @@
         state: function () {
           var tb = tab();
           return { tabs: tabs.map(function (x) { return { url: x.url, title: x.title }; }), active: active, url: tb.url,
-                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60), offer: offer, "private": !!priv, find: found ? { text: found.text, count: found.count } : null, finding: !findBar.hidden, zoom: zoom, closed: closed.length,
+                   canBack: tb.index > 0, canForward: tb.index < tb.history.length - 1, links: (tb.links || []).slice(0, 60), offer: offer, made: made ? made.state() : null, "private": !!priv, find: found ? { text: found.text, count: found.count } : null, finding: !findBar.hidden, zoom: zoom, closed: closed.length,
                    filled: Array.prototype.filter.call(view.querySelectorAll("[data-form] input"), function (i) { return i.value !== ""; }).map(function (i) { return i.name; }) };
         }
       };

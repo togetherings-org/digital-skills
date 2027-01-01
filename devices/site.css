@@ -1,0 +1,68 @@
+/*
+  Edugame Devices: the looks of devices/site.js (websites with forms, a text message that just came, and the password
+  manager), on the phone and on the computer, in each one's own colours. Sizes are in rem.
+*/
+.egd-phone { --st-text: var(--egd-text); --st-muted: var(--egd-muted); --st-edge: var(--egd-muted); --st-line: var(--egd-line); --st-accent: var(--egd-accent); --st-on-accent: var(--egd-on-accent); --st-surface: var(--egd-surface); --st-bg: var(--egd-bg); --st-warn: var(--egd-warn); }
+.egd-pc { --st-text: var(--pc-text); --st-muted: var(--pc-muted); --st-edge: var(--pc-muted); --st-line: var(--pc-line); --st-accent: var(--pc-accent); --st-on-accent: var(--pc-on-accent); --st-surface: var(--pc-surface); --st-bg: var(--pc-bg); --st-warn: #b3261e; }
+.egd-pc[data-dark] { --st-warn: #ffb4ab; }
+
+/* Forms */
+.egd-web-page.egd-made [data-form] { display: block; max-width: 24rem; margin: 0.5rem 0; }
+.egd-web-page.egd-made [data-form] p { display: block; margin: 0 0 0.8rem !important; }
+.egd-made label { display: block; font-weight: 600; }
+.egd-web-page.egd-made [data-form] input:not([type="radio"]):not([type="checkbox"]), .egd-web-page.egd-made select { display: block; box-sizing: border-box; width: 100%; margin-top: 0.2rem; padding: 0.45rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; font-weight: 400; }
+.egd-web-page.egd-made [data-form] input[type="radio"], .egd-web-page.egd-made [data-form] input[type="checkbox"] { flex: none; width: 1.2rem; height: 1.2rem; margin: 0 0.5rem 0 0; accent-color: var(--st-accent); }
+.egd-web-page.egd-made [data-form] [aria-invalid="true"] { border: 2px solid var(--st-warn) !important; }
+.egd-made-label { display: block; font-weight: 600; }
+.egd-made-group label { display: flex; align-items: center; padding: 0.25rem 0; font-weight: 400; }
+.egd-web-page.egd-made button[data-send] { padding: 0.5rem 1.2rem; border-radius: 1.2rem; background: var(--st-accent); color: var(--st-on-accent); font-weight: 600; }
+.egd-made-error { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.3rem; color: var(--st-warn); font-weight: 600; }
+.egd-made-error svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.egd-made-password { display: flex; align-items: flex-end; gap: 0.4rem; }
+.egd-made-password input { flex: 1; min-width: 0; }
+.egd-phone .egd-web-page.egd-made .egd-made-password button, .egd-pc .egd-web-page.egd-made .egd-made-password button, .egd-phone .egd-web-page.egd-made button[data-target^="page:file:"], .egd-pc .egd-web-page.egd-made button[data-target^="page:file:"] { min-width: 0; padding: 0.4rem 0.7rem; border: 1px solid var(--st-accent); border-radius: 0.4rem; background: var(--st-surface); color: var(--st-accent); font-weight: 600; }
+.egd-phone .egd-web-page.egd-made button.egd-made-chip, .egd-pc .egd-web-page.egd-made button.egd-made-chip { display: flex; align-items: center; gap: 0.5rem; width: 100%; margin-top: 0.4rem; padding: 0.5rem 0.7rem; border: 1px solid var(--st-accent); border-radius: 0.6rem; background: var(--st-surface); color: var(--st-text); text-align: left; font-weight: 400; }
+.egd-made-chip strong, .egd-made-chip strong + span { display: block; }
+.egd-made-chip strong + span { font-size: 0.85rem; color: var(--st-muted); }
+.egd-made-chip svg, .egd-made-none svg { flex: none; width: 1.3rem; height: 1.3rem; }
+.egd-made-none { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; color: var(--st-muted); font-size: 0.9rem; }
+.egd-made-file { display: block; margin-top: 0.3rem; }
+.egd-made-files { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.4rem; padding: 0.4rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; }
+.egd-made-files[hidden], .egd-made-bar[hidden] { display: none; }
+.egd-phone .egd-web-page .egd-made-files button, .egd-pc .egd-web-page .egd-made-files button { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); text-align: left; }
+.egd-made-files button span:nth-child(2) { flex: 1; }
+.egd-made-files svg { width: 1.2rem; height: 1.2rem; }
+
+/* A text message that just came, and "Save your password?" */
+.egd-made-bar { flex: none; }
+.egd-sms { display: flex; gap: 0.6rem; margin: 0.4rem 0.5rem; padding: 0.5rem 0.7rem; border: 1px solid var(--st-edge); border-radius: 0.8rem; background: var(--st-surface); color: var(--st-text); text-align: left; }
+.egd-sms-icon svg { width: 1.5rem; height: 1.5rem; color: var(--st-accent); }
+.egd-sms-text { flex: 1; min-width: 0; }
+.egd-sms-text > * { display: block; }
+.egd-sms-where { font-size: 0.8rem; color: var(--st-muted); }
+.egd-phone button.egd-sms-close, .egd-pc button.egd-sms-close { align-self: flex-start; min-width: 0; padding: 0.2rem; background: transparent; color: var(--st-text); }
+.egd-sms-close svg { width: 1.1rem; height: 1.1rem; }
+.egd-made-offer { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.4rem 0.8rem; border-bottom: 1px solid var(--st-line); background: var(--st-surface); color: var(--st-text); }
+.egd-made-offer span { flex: 1 1 10rem; font-weight: 600; }
+.egd-phone .egd-made-offer button, .egd-pc .egd-made-offer button { min-width: 0; padding: 0.35rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 1rem; background: var(--st-surface); color: var(--st-accent); font-weight: 600; }
+
+/* Passwords, the app; and FayaChat's account pages */
+.egd-vault { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; flex: 1; min-height: 0; overflow-y: auto; padding: 0.9rem; background: var(--st-bg); color: var(--st-text); text-align: left; }
+.egd-vault h2 { margin: 0; font-size: 1.2rem; }
+.egd-vault-field, .egd-vault-field span, .egd-vault-list { display: block; width: 100%; }
+.egd-vault-field input { box-sizing: border-box; width: 100%; max-width: 22rem; margin-top: 0.2rem; padding: 0.45rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); font: inherit; }
+.egd-phone button.egd-vault-btn, .egd-pc button.egd-vault-btn { padding: 0.45rem 1.1rem; border: 1px solid var(--st-accent); border-radius: 1.2rem; background: var(--st-accent); color: var(--st-on-accent); font-weight: 600; }
+.egd-phone button.egd-vault-btn.egd-vault-quiet, .egd-pc button.egd-vault-btn.egd-vault-quiet { background: var(--st-surface); color: var(--st-accent); }
+.egd-phone .egd-vault-list button, .egd-pc .egd-vault-list button { display: block; width: 100%; margin-bottom: 0.4rem; padding: 0.6rem 0.8rem; border: 1px solid var(--st-line); border-radius: 0.6rem; background: var(--st-surface); color: var(--st-text); text-align: left; }
+.egd-vault-list strong, .egd-vault-list button > span { display: block; }
+.egd-vault-list button > span { color: var(--st-muted); font-size: 0.9rem; }
+.egd-vault .egd-vault-warn, .egd-vault-list button > .egd-vault-warn { display: flex; align-items: center; gap: 0.35rem; margin: 0; color: var(--st-warn); font-weight: 600; }
+.egd-vault-warn svg { flex: none; width: 1.1rem; height: 1.1rem; }
+.egd-vault dl { margin: 0; }
+.egd-vault dt { color: var(--st-muted); font-size: 0.85rem; }
+.egd-vault dd { margin: 0 0 0.5rem; }
+.egd-vault-secret { font-family: monospace; font-size: 1.05rem; overflow-wrap: anywhere; }
+.egd-vault-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.egd-phone .egd-chat-account { padding: 0.8rem; }
+.egd-phone .egd-chat-account p { margin: 0 0 0.7rem; }
+.egd-phone [data-target="account-twostep"] .egd-row-text span { white-space: normal; overflow: visible; }

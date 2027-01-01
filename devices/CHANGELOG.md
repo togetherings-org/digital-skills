@@ -7,6 +7,13 @@
   (or a right-click) to select, Move and Copy (choosing where, a folder at a time), Rename, Delete, and the Trash
   (Restore, Empty trash). Settings has **Storage**: used and free, by kind of file, and Eject SD card. Sizes are
   written as each language writes them (1.5 GB, 1,5 Go).
+- **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
+  radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
+  show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- **Passwords**, a password manager on both devices (`scenario.vault`): locked with a master password; makes strong
+  passwords, fills them in on the right site only, offers to save, and shows passwords used twice.
+- FayaChat has an account page (`scenario.chat.account`): two-step verification, linked devices, and getting a stolen
+  account back with a code.
 - The computer's windows get bigger and smaller by their edges and corners (`window.resize`), never smaller than
   220 by 140.
 - The computer can have a USB drive plugged in (`scenario.usb`): Files shows it under Drives, with an eject button

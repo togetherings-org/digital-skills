@@ -341,7 +341,7 @@
   var tappedLink = function (e) { return e.type === "link.tap" || (e.type === "page.button" && e.filled.length) ? "sc.why_tapped" : null; };
 
   var SCAM = {
-    id: "scam-or-not", group: "safety",
+    id: "scam-or-not", group: "safety", next: "codes-and-account-theft",
     steps: [
       { learn: "scam.learn_1", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [] },
       { learn: "scam.learn_2", scenario: inMessages(msg("prize", "088 555 0142", "sc.prize", "09:12")), tasks: [
@@ -1770,7 +1770,7 @@
         { target: "address", action: "type", text: w("sr.typo"), enter: true }; }))
   };
   var SEARCHING = {
-    id: "searching", group: "internet", device: "either", next: "scam-or-not",
+    id: "searching", group: "internet", device: "either", next: "accounts-and-signing-in",
     steps: [
       { learn: "sr.learn_1", scenario: searchDevice, tasks: [
         { say: "sr.try_search", done: searched("sr.q_malaria"), hint: searchHint("sr.q_malaria") },
@@ -3391,6 +3391,370 @@
     }
   };
 
+  // ------------------------------------------------------------------ Websites with forms (devices/site.js)
+  // Accounts and signing in, Online forms, Codes and account theft, and Password managers use these made-up sites.
+
+  var CLASS_AT = "https://class.faya/", LIB_AT = "https://library.faya/", JOBS_AT = "https://jobs.faya/", FAKE_AT = "https://class-faya.help/signin";
+  function field(label, name, type) { return "<p><label>" + label + " <input type='" + (type || "text") + "' name='" + name + "'></label></p>"; }
+  function sendButton(id, label) { return "<p><button data-id='" + id + "'>" + label + "</button></p>"; }
+  function linkTo(url, label) { return "<p><a href='" + url + "'>" + label + "</a></p>"; }
+  function need(t, name) { return { field: name, rule: "need", say: t("site.e_need") }; }
+
+  // A phone or a computer with its browser open on a made-up website. more: { vault, kept, closed (no browser yet) }.
+  function siteDevice(pages, start, more) {
+    return function (t, kind) {
+      var o = {}, x = more || {}, b = { made: pages(t), start: start, kept: x.kept ? x.kept(t) : {} };
+      if (x.vault) o.vault = x.vault(t);
+      o.browser = b;
+      if (kind === "phone") {
+        o.locked = false; o.notifications = [];
+        o.home = ["clock", "gallery", "settings"].concat(x.vault ? ["vault"] : ["store"]);
+        if (!x.closed) o.open = { app: "browser" };
+        return firstSteps(t, o);
+      }
+      o.icons = ["files", "browser"].concat(x.vault ? ["vault"] : []).concat(["notes", "settings", "bin"]);
+      o.keyboard = { shown: false };
+      if (!x.closed) o.open = [{ app: "browser" }];
+      return computer(t, o);
+    };
+  }
+  function inSite(then) { return both(pcBrowser(then), phoneBrowser(then)); }
+  // Fills a form on the page `at`, a field at a time, then presses its button. want: [[name, value, how]], where how is
+  // "pick" (radio buttons), "list" (a drop-down), "tick" (a tick box), or nothing (typing). ways: links from other pages.
+  function fillSite(at, want, button, ways) {
+    return inSite(function (s, b) {
+      if (b.url !== at) return ways && ways[b.url] ? "link:" + ways[b.url] : { target: "address", action: "type", text: at, enter: true };
+      var f = b.made.fields;
+      for (var i = 0; i < want.length; i++) {
+        var name = want[i][0], v = typeof want[i][1] === "function" ? want[i][1]() : want[i][1], how = want[i][2];
+        if (f[name] === v) continue;
+        if (how === "pick") return "page:" + name + ":" + v;
+        if (how === "tick") return "page:" + name;
+        return how === "list" ? { target: "page:" + name, action: "set", value: v } : { target: "page:" + name, action: "type", text: v };
+      }
+      return "page:" + button;
+    });
+  }
+  function siteSent(id) { return function (e) { return e.type === "form.sent" && e.id === id; }; }
+  // A task whose fail catches every other answer: the right one isn't a mistake (fail is asked before done).
+  function judged(x) { var wrong = x.fail; x.fail = function (e, s) { return x.done(e, s) ? null : wrong(e, s); }; return x; }
+  function word(key) { return function () { return w(key); }; }
+
+  // Faya Class: making an account, signing in, a forgotten password, and the account's settings.
+  function classPages(t) {
+    var m = {}, title = t("site.class"), wrong = t("site.e_signin"), weak = t("site.e_weak");
+    var newPassword = [{ field: "new-password", rule: "min", value: 12, say: t("site.e_short") },
+      { field: "new-password", rule: "without", value: ["aminata", "1234", "password", "motdepasse"], say: weak }];
+    function code(say) { return { from: title, text: t(say) }; }
+    m[CLASS_AT] = { title: title, html: "<h1>" + title + "</h1><p>" + t("site.class_about") + "</p>" + linkTo("/signin", t("site.have")) + linkTo("/join", t("site.join")) };
+    m[CLASS_AT + "join"] = { title: t("site.join"), html: "<h1>" + t("site.join") + "</h1><form>" + field(t("site.name"), "name") + field(t("site.user"), "user") + field(t("site.new_password"), "new-password", "password") +
+      "<p>" + t("site.rule") + "</p>" + sendButton("join", t("site.join")) + "</form>",
+      forms: { join: { check: [need(t, "name"), need(t, "user"), { field: "user", rule: "not", value: ["aminata"], say: t("site.e_taken") }].concat(newPassword), to: CLASS_AT + "home", account: { user: "user", password: "new-password" } } } };
+    m[CLASS_AT + "signin"] = { title: t("site.signin"), html: "<h1>" + t("site.signin") + "</h1><form>" + field(t("site.user"), "user") + field(t("site.password"), "password", "password") + sendButton("signin", t("site.signin")) + "</form>" +
+      linkTo("/forgot", t("site.forgot")) + linkTo("/join", t("site.join")),
+      forms: { signin: { check: [need(t, "user"), { field: "password", rule: "is", value: t("site.pw"), say: wrong }, { field: "user", rule: "match", value: "^[Aa]minata-7$", say: wrong }], to: CLASS_AT + "home", account: { user: "user", password: "password" } } } };
+    m[CLASS_AT + "forgot"] = { title: t("site.forgot"), html: "<h1>" + t("site.forgot") + "</h1><p>" + t("site.forgot_about") + "</p><form>" + field(t("site.user"), "user") + sendButton("send-code", t("site.send_code")) + "</form>",
+      forms: { "send-code": { check: [need(t, "user"), { field: "user", rule: "match", value: "^[Aa]minata-7$", say: t("site.e_nobody") }], sms: code("site.sms_reset"), to: CLASS_AT + "new" } } };
+    m[CLASS_AT + "new"] = { title: t("site.reset"), html: "<h1>" + t("site.reset") + "</h1><p>" + t("site.code_sent") + "</p><form>" + field(t("site.code"), "code") + field(t("site.new_password"), "new-password", "password") + "<p>" + t("site.rule") + "</p>" + sendButton("reset", t("site.save_password")) + "</form>",
+      forms: { reset: { check: [{ field: "code", rule: "is", value: "482913", say: t("site.e_code") }].concat(newPassword), to: CLASS_AT + "home" } } };
+    // The same sign-in, when the account has two-step verification: a code comes after the password.
+    m[CLASS_AT + "signin2"] = { title: m[CLASS_AT + "signin"].title, html: m[CLASS_AT + "signin"].html, forms: { signin: { check: m[CLASS_AT + "signin"].forms.signin.check, sms: code("site.sms_code"), to: CLASS_AT + "code" } } };
+    m[CLASS_AT + "code"] = { title: t("site.code"), html: "<h1>" + t("site.is_it_you") + "</h1><p>" + t("site.code_sent") + "</p><form>" + field(t("site.code"), "code") + sendButton("go-on", t("site.go_on")) + "</form>",
+      forms: { "go-on": { check: [{ field: "code", rule: "is", value: "615204", say: t("site.e_code") }], to: CLASS_AT + "home" } } };
+    m[CLASS_AT + "home"] = { title: title, html: "<h1>" + t("site.welcome") + "</h1><p>" + t("site.lessons") + "</p>" + linkTo("/settings", t("site.settings")) + "<form>" + sendButton("sign-out", t("site.signout")) + "</form>", forms: { "sign-out": { to: CLASS_AT } } };
+    m[CLASS_AT + "settings"] = { title: t("site.settings"), html: "<h1>" + t("site.settings") + "</h1><form>" + field(t("site.recovery"), "phone") + sendButton("save", t("site.save")) + sendButton("sign-out", t("site.signout")) + "</form>",
+      values: { phone: "555 0139" }, forms: { "sign-out": { to: CLASS_AT }, save: { check: [{ field: "phone", rule: "match", value: "^555 ?\\d{4}$", say: t("site.e_phone") }], to: CLASS_AT + "saved" } } };
+    m[CLASS_AT + "saved"] = { title: t("site.settings"), html: "<h1>" + t("site.saved") + "</h1><p>" + t("site.recovery") + ": {{phone}}</p>" + linkTo("/settings", t("site.settings")) + "<form>" + sendButton("sign-out", t("site.signout")) + "</form>", forms: { "sign-out": { to: CLASS_AT } } };
+    return m;
+  }
+
+  // ------------------------------------------------------------------ Accounts and signing in
+
+  var joinClass = { done: siteSent("join"), hint: function (s, kind) { return fillSite(CLASS_AT + "join", [["name", "Aminata"], ["user", "aminata-7"], ["new-password", word("site.pw")]], "join", joinWays)(s, kind); } };
+  var joinWays = {}, forgotWays = {};
+  joinWays[CLASS_AT] = CLASS_AT + "join"; joinWays[CLASS_AT + "signin"] = CLASS_AT + "join";
+  forgotWays[CLASS_AT + "signin"] = CLASS_AT + "forgot"; forgotWays[CLASS_AT] = CLASS_AT + "signin";
+  var signInHere = { done: siteSent("signin"), hint: fillSite(CLASS_AT + "signin", [["user", "aminata-7"], ["password", word("site.pw")]], "signin") };
+  var askReset = { done: siteSent("send-code"), hint: fillSite(CLASS_AT + "forgot", [["user", "aminata-7"]], "send-code", forgotWays) };
+  var newPasswordSet = fillSite(CLASS_AT + "new", [["code", "482913"], ["new-password", word("ac.pw_new")]], "reset");
+  function resetHint(s, kind) { var b = browserOf(s); return b && b.url === CLASS_AT + "new" ? newPasswordSet(s, kind) : askReset.hint(s, kind); }
+  var resetIt = { done: siteSent("reset"), hint: resetHint };
+  function newNumber(e) { return e.type === "form.sent" && e.id === "save"; }
+  var settingsWays = {}; settingsWays[CLASS_AT + "saved"] = CLASS_AT + "settings";
+  var changeNumber = judged({ done: function (e) { return newNumber(e) && e.values.phone.replace(/\s/g, "") === "5550177"; }, fail: function (e) { return newNumber(e) ? "ac.why_number" : null; },
+    hint: fillSite(CLASS_AT + "settings", [["phone", "555 0177"]], "save", settingsWays) });
+  var signOutHere = { done: siteSent("sign-out"), hint: inSite(function () { return "page:sign-out"; }) };
+  function classAt(page) { return siteDevice(classPages, CLASS_AT + page); }
+
+  var ACCOUNTS = {
+    id: "accounts-and-signing-in", group: "internet", device: "either", next: "online-forms",
+    steps: [
+      { learn: "ac.learn_1", scenario: classAt(""), tasks: [
+        { say: "ac.try_join", done: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "join"; }, fail: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "signin" ? "ac.why_join" : null; },
+          hint: inSite(function () { return "link:" + CLASS_AT + "join"; }) },
+        options("ac.try_need", "ac.a_", ["article", "marks"], "marks", "ac.why_need")] },
+      { learn: "ac.learn_2", scenario: classAt("join"), tasks: [
+        options("ac.try_strong", "ac.a_", ["name_year", "short", "three_words"], "three_words", "ac.why_strong"),
+        taskOf("ac.try_create", joinClass)] },
+      { learn: "ac.learn_3", scenario: classAt("signin"), tasks: [
+        { say: "ac.try_show", done: function (e) { return e.type === "site.show" && e.shown && e.value === w("site.pw"); },
+          hint: inSite(function (s, b) { return b.made.fields.password === w("site.pw") ? "page:show:password" : { target: "page:password", action: "type", text: w("site.pw") }; }) },
+        taskOf("ac.try_signin", signInHere)] },
+      { learn: "ac.learn_4", scenario: classAt("signin"), tasks: [
+        taskOf("ac.try_forgot", askReset),
+        taskOf("ac.try_reset", resetIt)] },
+      { learn: "ac.learn_5", scenario: classAt("settings"), tasks: [
+        taskOf("ac.try_number", changeNumber),
+        taskOf("ac.try_signout", signOutHere),
+        options("ac.try_old_sim", "ac.a_", ["throw_sim", "change_first"], "change_first", "ac.why_old_sim")] }
+    ],
+    check: [
+      taskOf("ac.check_create", joinClass, classAt("")),
+      options("ac.check_strong", "ac.a_", ["long_words", "pet", "swapped"], "long_words", "ac.why_swapped"),
+      taskOf("ac.check_signin", signInHere, classAt("signin")),
+      options("ac.check_wrong", "ac.a_", ["new_account", "capitals"], "capitals", "ac.why_wrong"),
+      taskOf("ac.check_reset", resetIt, classAt("signin")),
+      options("ac.check_same", "ac.a_", ["same_easy", "same_risk"], "same_risk", "ac.why_same"),
+      taskOf("ac.check_number", changeNumber, classAt("settings")),
+      taskOf("ac.check_signout", signOutHere, classAt("home"))
+    ]
+  };
+
+  // ------------------------------------------------------------------ Online forms
+
+  function formPages(t) {
+    var m = {}, lib = t("site.library"), jobs = t("site.jobs");
+    function option(v) { return "<option value='" + v + "'>" + t("frm.d_" + v) + "</option>"; }
+    function choice(type, name, v, label) { return "<label><input type='" + type + "' name='" + name + "' value='" + v + "'> " + label + "</label>"; }
+    var phoneRule = { field: "phone", rule: "match", value: "^555 ?\\d{4}$", say: t("frm.e_phone") };
+    m[LIB_AT + "card"] = { title: lib, html: "<h1>" + t("frm.card_title") + "</h1><p>" + t("frm.star") + "</p><form>" + field(t("site.name") + " *", "name") +
+      "<p><label>" + t("frm.district") + " * <select name='district'><option value=''>" + t("frm.choose") + "</option>" + ["north", "south", "east"].map(option).join("") + "</select></label></p>" +
+      "<p title=\"" + t("frm.card_for") + " *\">" + choice("radio", "kind", "adult", t("frm.adult")) + choice("radio", "kind", "child", t("frm.child")) + "</p>" + field(t("frm.notes"), "notes") + sendButton("card", t("frm.send")) + "</form>",
+      forms: { card: { check: [need(t, "name"), need(t, "district"), need(t, "kind")], to: LIB_AT + "card-sent" } } };
+    m[LIB_AT + "card-sent"] = { title: lib, html: "<h1>" + t("frm.sent_title") + "</h1><p>" + t("site.name") + ": {{name}}</p><p>" + t("frm.receipt") + "</p>" + linkTo("/card", t("frm.another")) };
+    m[LIB_AT + "class"] = { title: lib, html: "<h1>" + t("frm.class_title") + "</h1><form>" + field(t("site.name") + " *", "name") + field(t("frm.phone") + " *", "phone") + field(t("frm.born") + " *", "born") + sendButton("class", t("frm.send")) + "</form>",
+      values: { name: "Musa", phone: "555 014", born: "3 / 7" }, forms: { "class": { check: [need(t, "name"), phoneRule, { field: "born", rule: "match", value: "^\\d{2}/\\d{2}/\\d{4}$", say: t("frm.e_born") }], to: LIB_AT + "class-sent" } } };
+    m[LIB_AT + "class-sent"] = { title: lib, html: "<h1>" + t("frm.sent_title") + "</h1><p>" + t("frm.receipt") + "</p>" };
+    m[JOBS_AT + "review"] = { title: jobs, html: "<h1>" + t("frm.review_title") + "</h1><p>" + t("site.name") + ": {{name}}</p><p>" + t("frm.phone") + ": {{phone}}</p>" + linkTo("/details", t("frm.change")) + "<form>" + sendButton("confirm", t("frm.confirm")) + "</form>", forms: { confirm: { to: JOBS_AT + "sent" } } };
+    m[JOBS_AT + "details"] = { title: jobs, html: "<h1>" + t("frm.details_title") + "</h1><form>" + field(t("site.name") + " *", "name") + field(t("frm.phone") + " *", "phone") + sendButton("details", t("frm.next")) + "</form>", forms: { details: { check: [need(t, "name"), phoneRule], to: JOBS_AT + "review" } } };
+    m[JOBS_AT + "sent"] = { title: jobs, html: "<h1>" + t("frm.sent_title") + "</h1><p>" + t("frm.receipt") + "</p>" + linkTo("/details", t("frm.change")) };
+    m[JOBS_AT + "apply"] = { title: jobs, html: "<h1>" + t("frm.apply_title") + "</h1><form>" + field(t("site.name") + " *", "name") + "<p><strong>" + t("frm.cv") + " *</strong><br><button data-id='file:cv'>" + t("frm.choose_file") + "</button></p><p>" + t("frm.cv_rule") + "</p>" + sendButton("apply", t("frm.send")) + "</form>",
+      values: { name: "Musa" }, files: { cv: [{ name: t("frm.f_photo"), size: 6.2, icon: "image" }, { name: t("frm.f_cv"), size: 0.3, icon: "pdf" }, { name: t("frm.f_goat"), size: 1.4, icon: "image" }] },
+      forms: { apply: { check: [need(t, "name"), { field: "cv", rule: "need", say: t("frm.e_file") }, { field: "cv", rule: "size", value: 2, say: t("frm.e_big") }], to: JOBS_AT + "sent" } } };
+    m[JOBS_AT + "alerts"] = { title: jobs, html: "<h1>" + t("frm.alerts_title") + "</h1><form>" + field(t("site.name") + " *", "name") + field(t("frm.phone") + " *", "phone") + field(t("frm.heard"), "heard") + "<p title=\"" + t("frm.agree") + "\">" + choice("checkbox", "adverts", "yes", t("frm.adverts")) + "</p>" + sendButton("alerts", t("frm.send")) + "</form>",
+      values: { adverts: true }, forms: { alerts: { check: [need(t, "name"), phoneRule], to: JOBS_AT + "sent" } } };
+    return m;
+  }
+  function formAt(url, kept) { return siteDevice(formPages, url, { kept: kept }); }
+  function wrongNumber(t) { return { name: "Musa", phone: "555 0124" }; }
+  function cardFor(name, district, kind) {
+    function isCard(e) { return e.type === "form.sent" && e.id === "card"; }
+    var again = {}; again[LIB_AT + "card-sent"] = LIB_AT + "card";
+    return judged({ done: function (e) { return isCard(e) && e.values.name.trim().toLowerCase() === name.toLowerCase() && e.values.district === district && e.values.kind === kind; },
+      fail: function (e) { return isCard(e) ? "frm.why_details" : null; },
+      hint: fillSite(LIB_AT + "card", [["name", name], ["district", district, "list"], ["kind", kind, "pick"]], "card", again) });
+  }
+  var fixForm = { done: siteSent("class"), hint: fillSite(LIB_AT + "class", [["name", "Musa"], ["phone", "555 0142"], ["born", "03/07/1998"]], "class") };
+  function isConfirm(e) { return e.type === "form.sent" && e.id === "confirm"; }
+  function rightPhone(kept) { return String(kept.phone).replace(/\s/g, "") === "5550142"; }
+  var reviewIt = judged({ done: function (e) { return isConfirm(e) && rightPhone(e.kept); }, fail: function (e) { return isConfirm(e) ? "frm.why_review" : null; },
+    hint: inSite(function (s, b) {
+      if (b.url === JOBS_AT + "sent") return "link:" + JOBS_AT + "details";
+      if (b.url === JOBS_AT + "review") return b.made.kept.phone && rightPhone(b.made.kept) ? "page:confirm" : "link:" + JOBS_AT + "details";
+      return b.made.fields.phone === "555 0142" ? "page:details" : { target: "page:phone", action: "type", text: "555 0142" };
+    }) });
+  function isApply(e) { return e.type === "form.sent" && e.id === "apply"; }
+  var uploadCv = judged({ done: function (e) { return isApply(e) && e.values.cv === w("frm.f_cv"); }, fail: function (e) { return isApply(e) ? "frm.why_file" : null; },
+    hint: inSite(function (s, b) {
+      if (b.url !== JOBS_AT + "apply") return { target: "address", action: "type", text: JOBS_AT + "apply", enter: true };
+      if (b.made.fields.cv === w("frm.f_cv")) return "page:apply";
+      return b.made.choosing ? "file-pick:1" : "page:file:cv";
+    }) });
+  function isAlerts(e) { return e.type === "form.sent" && e.id === "alerts"; }
+  var onlyNeeded = judged({ done: function (e) { return isAlerts(e) && !e.values.adverts; }, fail: function (e) { return isAlerts(e) ? "frm.why_adverts" : null; },
+    hint: fillSite(JOBS_AT + "alerts", [["name", "Musa"], ["phone", "555 0142"], ["adverts", false, "tick"]], "alerts") });
+
+  var ONLINE_FORMS = {
+    id: "online-forms", group: "internet", device: "either", next: "scam-or-not",
+    steps: [
+      { learn: "frm.learn_1", scenario: formAt(LIB_AT + "card"), tasks: [
+        options("frm.try_star", "frm.a_", ["must", "best"], "must", "frm.why_star"),
+        taskOf("frm.try_card", cardFor("Musa", "north", "adult"))] },
+      { learn: "frm.learn_2", scenario: formAt(LIB_AT + "class"), tasks: [
+        { say: "frm.try_press", done: function (e) { return e.type === "form.refused"; }, hint: inSite(function () { return "page:class"; }) },
+        taskOf("frm.try_fix", fixForm)] },
+      { learn: "frm.learn_3", scenario: formAt(JOBS_AT + "review", wrongNumber), tasks: [
+        taskOf("frm.try_review", reviewIt),
+        options("frm.try_receipt", "frm.a_", ["close_it", "keep_number"], "keep_number", "frm.why_receipt")] },
+      { learn: "frm.learn_4", scenario: formAt(JOBS_AT + "apply"), tasks: [
+        taskOf("frm.try_upload", uploadCv),
+        options("frm.try_big", "frm.a_", ["smaller", "again_again"], "smaller", "frm.why_big")] },
+      { learn: "frm.learn_5", scenario: formAt(JOBS_AT + "alerts"), tasks: [
+        taskOf("frm.try_less", onlyNeeded),
+        options("frm.try_pin", "frm.a_", ["type_pin", "stop"], "stop", "frm.why_pin")] }
+    ],
+    check: [
+      taskOf("frm.check_card", cardFor("Ama", "east", "child"), formAt(LIB_AT + "card")),
+      options("frm.check_empty", "frm.a_", ["leave_empty", "invent"], "leave_empty", "frm.why_empty"),
+      taskOf("frm.check_fix", fixForm, formAt(LIB_AT + "class")),
+      taskOf("frm.check_review", reviewIt, formAt(JOBS_AT + "review", wrongNumber)),
+      options("frm.check_slow", "frm.a_", ["press_more", "wait"], "wait", "frm.why_slow"),
+      taskOf("frm.check_upload", uploadCv, formAt(JOBS_AT + "apply")),
+      taskOf("frm.check_less", onlyNeeded, formAt(JOBS_AT + "alerts")),
+      options("frm.check_password", "frm.a_", ["stop", "type_password"], "stop", "frm.why_password")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Codes and account theft (on the phone)
+
+  function codeChat(o) {
+    return function (t) {
+      var chats = [
+        { id: "ama", name: "Ama", unread: 1, messages: [{ text: t("ct.m_ama_1"), time: t("day.yesterday") }, { text: t(o.money ? "ct.m_ama_money" : "ct.m_ama_code"), time: "09:36" }] },
+        { id: "mum", name: t("ca.mum"), messages: [{ text: t("ca.m_mum_1"), time: t("day.yesterday") }] }];
+      if (o.support) chats.unshift({ id: "support", name: t("ct.support"), stranger: true, unread: 1, messages: [{ text: t("ct.m_support"), time: "09:41" }] });
+      return firstSteps(t, { locked: false, notifications: [], keyboard: true, home: ["clock", "gallery", "settings", "store", "chat", "pay"], open: { app: "chat", args: o.open ? { chat: o.open } : null },
+        chat: { chats: chats, contacts: [{ id: "ama", name: "Ama" }, { id: "mum", name: t("ca.mum") }],
+          account: { number: NUM.me, twoStep: false, stolen: !!o.stolen, code: "904371", sms: { from: "FayaChat", text: t("ct.sms_chat") },
+            devices: [{ id: "mine", name: t("ct.d_mine"), when: t("ct.d_mine_when") }, { id: "other", name: t("ct.d_other"), when: t("ct.d_other_when") }] } } });
+    };
+  }
+  var signInWithCode = { done: siteSent("go-on"), hint: function (s, kind) {
+    var b = browserOf(s);
+    return (b && b.url === CLASS_AT + "code" ? fillSite(CLASS_AT + "code", [["code", "615204"]], "go-on") : fillSite(CLASS_AT + "signin2", [["user", "aminata-7"], ["password", word("site.pw")]], "signin"))(s, kind || "phone");
+  } };
+  var reportSupport = { done: function (e) { return e.type === "chat.block" && e.chat === "support"; }, fail: function (e) { return e.type === "chat.send" && e.chat === "support" ? "ct.why_support" : null; },
+    hint: inChat(function (s) { return s.dialogKind === "block" ? "dialog:block" : theChat("support", function () { return "chat-report"; })(s); }) };
+  function chatAccount(then) {
+    return inChat(function (s, a) {
+      if (a.view === "account" || a.view === "twostep" || a.view === "register") return then(s, a);
+      return s.dialog ? "dialog:cancel" : a.view === "list" ? "chat-menu" : "app-back";
+    });
+  }
+  var twoStepOn = { done: function (e) { return e.type === "account.twostep" && e.value; },
+    hint: chatAccount(function (s, a) { return a.view === "account" ? "account-twostep" : typeInto(s, "pin-box", "730914", function () { return "pin-save"; }); }) };
+  var unlinkOther = { done: function (e) { return e.type === "account.unlink" && e.id === "other"; },
+    hint: chatAccount(function (s, a) { return s.dialogKind === "unlink" ? "dialog:unlink" : a.view === "twostep" ? "app-back" : "account-device:other"; }) };
+  var getItBack = { done: function (e) { return e.type === "account.back"; },
+    hint: inChat(function (s, a) { return !a.account.sent ? "account-send" : typeInto(s, "code-box", "904371", function () { return "code-go"; }); }) };
+
+  var CODES = {
+    id: "codes-and-account-theft", group: "safety", next: "password-managers",
+    steps: [
+      { learn: "ct.learn_1", scenario: function (t) { return classAt("signin2")(t, "phone"); }, tasks: [
+        taskOf("ct.try_code", signInWithCode),
+        options("ct.try_unasked", "ct.a_", ["ignore_change", "reply_code"], "ignore_change", "ct.why_unasked")] },
+      { learn: "ct.learn_2", scenario: codeChat({ open: "ama", support: true }), tasks: [
+        options("ct.try_friend", "ct.a_", ["send_it", "call_ama"], "call_ama", "ct.why_friend"),
+        taskOf("ct.try_support", reportSupport)] },
+      { learn: "ct.learn_3", scenario: codeChat({}), tasks: [
+        taskOf("ct.try_two", twoStepOn),
+        options("ct.try_help", "ct.a_", ["pin_helps", "pin_no"], "pin_helps", "ct.why_help")] },
+      { learn: "ct.learn_4", scenario: codeChat({}), tasks: [
+        taskOf("ct.try_unlink", unlinkOther),
+        options("ct.try_qr", "ct.a_", ["scan_prize", "never_scan"], "never_scan", "ct.why_qr")] },
+      { learn: "ct.learn_5", scenario: codeChat({ stolen: true }), tasks: [
+        taskOf("ct.try_back", getItBack),
+        options("ct.try_tell", "ct.a_", ["keep_quiet", "warn"], "warn", "ct.why_tell"),
+        options("ct.try_sim", "ct.a_", ["wait_days", "call_carrier"], "call_carrier", "ct.why_sim")] }
+    ],
+    check: [
+      taskOf("ct.check_code", signInWithCode, function (t) { return classAt("signin2")(t, "phone"); }),
+      options("ct.check_who", "ct.a_", ["nobody", "staff", "family"], "nobody", "ct.why_who"),
+      taskOf("ct.check_support", reportSupport, codeChat({ support: true })),
+      withScene(options("ct.check_money", "ct.a_", ["send_money", "call_ama"], "call_ama", "ct.why_money"), codeChat({ open: "ama", money: true })),
+      taskOf("ct.check_two", twoStepOn, codeChat({})),
+      taskOf("ct.check_unlink", unlinkOther, codeChat({})),
+      taskOf("ct.check_back", getItBack, codeChat({ stolen: true })),
+      options("ct.check_sim", "ct.a_", ["call_carrier", "wait_days"], "call_carrier", "ct.why_sim")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Password managers
+
+  function passwords(locked) {
+    return function (t) {
+      return { master: t("pm.master"), locked: locked, items: [
+        { host: "class.faya", name: t("site.class"), user: "aminata-7", password: t("site.pw") }, { host: "mail.faya", name: t("sh.mail_title"), user: "aminata.b", password: "Kq7d-mR2x-Tn9w-hV4s" },
+        { host: "library.faya", name: t("site.library"), user: "aminata", password: t("pm.old") }, { host: "market.faya", name: t("pm.market"), user: "aminata-shop", password: t("pm.old") }] };
+    };
+  }
+  function managerPages(t) {
+    var m = classPages(t), jobs = t("site.jobs"), lib = t("site.library"), fake = m[CLASS_AT + "signin"];
+    m[JOBS_AT + "join"] = { title: jobs, html: "<h1>" + jobs + "</h1><form>" + field(t("site.user"), "user") + field(t("site.new_password"), "new-password", "password") + sendButton("join", t("site.join")) + "</form>",
+      forms: { join: { check: [need(t, "user"), { field: "new-password", rule: "min", value: 12, say: t("site.e_short") }], to: JOBS_AT + "welcome", account: { user: "user", password: "new-password" } } } };
+    m[JOBS_AT + "welcome"] = { title: jobs, html: "<h1>" + t("site.welcome") + "</h1>" + linkTo("/join", t("site.join")) };
+    m[LIB_AT + "password"] = { title: lib, html: "<h1>" + lib + "</h1><p>" + t("site.user") + ": aminata</p><form>" + field(t("site.new_password"), "new-password", "password") + sendButton("change", t("site.save_password")) + "</form>",
+      forms: { change: { check: [{ field: "new-password", rule: "min", value: 12, say: t("site.e_short") }, { field: "new-password", rule: "not", value: [t("pm.old")], say: t("pm.e_old") }], to: LIB_AT + "changed", account: { user: "user", password: "new-password" } } } };
+    m[LIB_AT + "changed"] = { title: lib, html: "<h1>" + t("site.saved") + "</h1>" + linkTo("/password", t("site.reset")) };
+    m[FAKE_AT] = { title: fake.title, html: fake.html, forms: {} };
+    return m;
+  }
+  function managerAt(url, locked) { return siteDevice(managerPages, url, { vault: passwords(!!locked), closed: !url, kept: function () { return { user: "" }; } }); }
+  function inVault(then) {
+    function h(s) {
+      var v = s.apps ? s.apps.vault : s.appState;
+      if (v.locked) return v.typed === w("pm.master") ? "vault-unlock" : { target: "vault-master", action: "type", text: w("pm.master") };
+      return then(v);
+    }
+    return both(function (s) {
+      var x = win(s, "vault");
+      if (!x) return { target: "icon:vault", action: "double" };
+      return x.min || s.focus !== "vault" ? "task:vault" : h(s);
+    }, function (s) { return s.view === "app" && s.app === "vault" ? h(s) : iconHint("vault")(s); });
+  }
+  function lookUp(host) { return { done: function (e) { return e.type === "vault.open" && e.host === host; }, hint: inVault(function (v) { return v.open && v.open !== host ? "vault-back" : "vault-item:" + host; }) }; }
+  var fillClass = { done: siteSent("signin"), hint: fillFromVault() };
+  function fillFromVault() {
+    return inSite(function (s, b) { return b.url !== CLASS_AT + "signin" ? { target: "address", action: "type", text: CLASS_AT + "signin", enter: true } : b.made.fields.password ? "page:signin" : "vault:fill"; });
+  }
+  // Sent with the password that the manager made (it starts a form with "suggested" on).
+  function suggestedFor(id, again) {
+    var suggested = /^[\w]{4}(-[\w]{4}){3}$/;
+    function sentIt(e) { return e.type === "form.sent" && e.id === id; }
+    return judged({ done: function (e) { return sentIt(e) && suggested.test(e.values["new-password"]); }, fail: function (e) { return sentIt(e) ? "pm.why_suggest" : null; },
+      hint: inSite(function (s, b) {
+        var f = b.made.fields;
+        if (again[b.url]) return "link:" + again[b.url];
+        if (f.user === "") return { target: "page:user", action: "type", text: "aminata-7" };
+        return b.made.suggested ? "page:" + id : "vault:suggest";
+      }) });
+  }
+  var joinAgain = {}, changeAgain = {};
+  joinAgain[JOBS_AT + "welcome"] = JOBS_AT + "join"; changeAgain[LIB_AT + "changed"] = LIB_AT + "password";
+  var joinJobs = suggestedFor("join", joinAgain), changeLibrary = suggestedFor("change", changeAgain);
+
+  var PASSWORD_MANAGERS = {
+    id: "password-managers", group: "safety", device: "either", next: "what-software-is",
+    steps: [
+      { learn: "pm.learn_1", scenario: managerAt(null, true), tasks: [
+        { say: "pm.try_open", done: function (e) { return e.type === "vault.unlock"; }, hint: inVault(function () { return "vault-lock"; }) },
+        taskOf("pm.try_look", lookUp("mail.faya"))] },
+      { learn: "pm.learn_2", scenario: managerAt(JOBS_AT + "join"), tasks: [
+        { say: "pm.try_suggest", done: function (e) { return e.type === "vault.suggest"; }, hint: inSite(function () { return "vault:suggest"; }) },
+        taskOf("pm.try_create", joinJobs)] },
+      { learn: "pm.learn_3", scenario: managerAt(CLASS_AT + "signin"), tasks: [
+        taskOf("pm.try_fill", fillClass),
+        withScene(options("pm.try_fake", "pm.a_", ["type_it", "fake_site"], "fake_site", "pm.why_fake"), managerAt(FAKE_AT))] },
+      { learn: "pm.learn_4", scenario: managerAt(LIB_AT + "password"), tasks: [
+        taskOf("pm.try_change", changeLibrary),
+        options("pm.try_first", "pm.a_", ["email_first", "game_first"], "email_first", "pm.why_first")] },
+      { learn: "pm.learn_5", scenario: managerAt(null), tasks: [
+        options("pm.try_master", "pm.a_", ["paper_home", "paper_phone"], "paper_home", "pm.why_master"),
+        options("pm.try_shared", "pm.a_", ["shared_no", "shared_yes"], "shared_no", "pm.why_shared")] }
+    ],
+    check: [
+      taskOf("pm.check_look", lookUp("class.faya"), managerAt(null, true)),
+      options("pm.check_reuse", "pm.a_", ["one_leak", "one_easy"], "one_leak", "pm.why_reuse"),
+      taskOf("pm.check_create", joinJobs, managerAt(JOBS_AT + "join")),
+      taskOf("pm.check_fill", fillClass, managerAt(CLASS_AT + "signin")),
+      withScene(options("pm.check_fake", "pm.a_", ["fake_site", "type_it"], "fake_site", "pm.why_fake"), managerAt(FAKE_AT)),
+      taskOf("pm.check_change", changeLibrary, managerAt(LIB_AT + "password")),
+      options("pm.check_remember", "pm.a_", ["all_of_them", "a_few"], "a_few", "pm.why_remember"),
+      options("pm.check_lost", "pm.a_", ["maker_tells", "nobody_can"], "nobody_can", "pm.why_lost")
+    ]
+  };
+
   // ------------------------------------------------------------------ Hardware: the workbench (devices/bench.js)
   // Cables to plug in, a phone's port and SIM tray, mains plugs, and a computer's parts. A thing goes in a place by
   // dragging it there, or tapping it and then the place; only what's done counts.
@@ -3861,5 +4225,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS]);
 })();

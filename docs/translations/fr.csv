@@ -1543,6 +1543,441 @@ lang/fr.json,sh.site_password,Password,Mot de passe,,
 lang/fr.json,sh.class_title,Faya Class,Faya Class,,
 lang/fr.json,sh.class_hello,"Welcome back, Aminata","Contente de te revoir, Aminata",,
 lang/fr.json,sh.class_1,You have two lessons to finish this week.,Tu as deux leçons à finir cette semaine.,,
+lang/fr.json,site.class,Faya Class,Faya Classe,,
+lang/fr.json,site.library,Faya Library,Bibliothèque Faya,,
+lang/fr.json,site.jobs,Faya Jobs,Faya Emploi,,
+lang/fr.json,site.class_about,"Lessons for everyone. With an account, you keep your marks.","Des leçons pour tous. Avec un compte, tu gardes tes notes.",,
+lang/fr.json,site.have,I have an account: sign in,J'ai un compte : me connecter,,
+lang/fr.json,site.join,Create an account,Créer un compte,,
+lang/fr.json,site.signin,Sign in,Se connecter,,
+lang/fr.json,site.signout,Sign out,Se déconnecter,,
+lang/fr.json,site.name,Name,Nom,,
+lang/fr.json,site.user,Username,Nom d'utilisateur,,
+lang/fr.json,site.password,Password,Mot de passe,,
+lang/fr.json,site.new_password,New password,Nouveau mot de passe,,
+lang/fr.json,site.rule,At least 12 characters. Three or four words are good.,"Au moins 12 caractères. Trois ou quatre mots, c'est bien.",,
+lang/fr.json,site.forgot,Forgot your password?,Mot de passe oublié ?,,
+lang/fr.json,site.forgot_about,We'll send a code to the phone number in your account.,Nous enverrons un code au numéro de téléphone de ton compte.,,
+lang/fr.json,site.send_code,Send the code,Envoyer le code,,
+lang/fr.json,site.code,Code,Code,,
+lang/fr.json,site.code_sent,We sent a code in a text message.,Nous avons envoyé un code par SMS.,,
+lang/fr.json,site.reset,Choose a new password,Choisir un nouveau mot de passe,,
+lang/fr.json,site.save_password,Save the new password,Enregistrer le nouveau mot de passe,,
+lang/fr.json,site.is_it_you,Is it you?,C'est bien toi ?,,
+lang/fr.json,site.go_on,Continue,Continuer,,
+lang/fr.json,site.welcome,Welcome!,Bienvenue !,,
+lang/fr.json,site.lessons,You have two lessons to finish this week.,Tu as deux leçons à finir cette semaine.,,
+lang/fr.json,site.settings,Account settings,Paramètres du compte,,
+lang/fr.json,site.recovery,Phone number for codes,Numéro de téléphone pour les codes,,
+lang/fr.json,site.save,Save,Enregistrer,,
+lang/fr.json,site.saved,Saved,Enregistré,,
+lang/fr.json,site.sms_reset,482913 is your code for a new password. Never give it to anyone.,482913 est ton code pour un nouveau mot de passe. Ne le donne à personne.,,
+lang/fr.json,site.sms_code,615204 is your sign-in code. Never give it to anyone.,615204 est ton code de connexion. Ne le donne à personne.,,
+lang/fr.json,site.pw,goat-river-window,chevre-fleuve-nuage,,
+lang/fr.json,site.e_need,This is needed.,C'est obligatoire.,,
+lang/fr.json,site.e_taken,Someone already has this username. Try another.,Ce nom d'utilisateur est déjà pris. Essaie un autre.,,
+lang/fr.json,site.e_short,Too short: use at least 12 characters.,Trop court : il faut au moins 12 caractères.,,
+lang/fr.json,site.e_weak,"Too easy to guess. Don't use your name, 1234, or the word password.","Trop facile à deviner. N'utilise pas ton nom, 1234 ni le mot motdepasse.",,
+lang/fr.json,site.e_signin,That username or password isn't right.,Ce nom d'utilisateur ou ce mot de passe n'est pas bon.,,
+lang/fr.json,site.e_nobody,We don't know that username.,Nous ne connaissons pas ce nom d'utilisateur.,,
+lang/fr.json,site.e_code,That code isn't right. Look at the message again.,Ce code n'est pas bon. Relis le message.,,
+lang/fr.json,site.e_phone,Type a number like 555 0100.,Tape un numéro comme 555 0100.,,
+lang/fr.json,ac.learn_1,"An **account** is your own place on a website or in an app: it keeps your messages, your marks, or your photos, and shows them only to you. Reading a page usually doesn't need one.
+
+The first time, you **create an account** (or Sign up, or Register). After that, you **sign in** (or Log in) to the same one. Don't make a new account each time: your things stay in the old one.
+
+Faya Class is a made-up website.","Un **compte** est ta place à toi sur un site ou dans une appli : il garde tes messages, tes notes ou tes photos, et ne les montre qu'à toi. Lire une page n'en demande généralement pas.
+
+La première fois, tu **crées un compte** (ou Inscription). Ensuite, tu te **connectes** (ou Connexion) au même compte. N'en crée pas un nouveau à chaque fois : tes affaires restent dans l'ancien.
+
+Faya Classe est un site inventé.",,
+lang/fr.json,ac.try_join,Aminata has never used Faya Class. Open the page where she can start.,Aminata n'a jamais utilisé Faya Classe. Ouvre la page où elle peut commencer.,,
+lang/fr.json,ac.why_join,Signing in is for people who already have an account. She needs to create one first.,"Se connecter, c'est pour ceux qui ont déjà un compte. Elle doit d'abord en créer un.",,
+lang/fr.json,ac.try_need,Which of these needs an account?,Pour quoi faut-il un compte ?,,
+lang/fr.json,ac.a_article,Reading an article on Wikipedia,Lire un article sur Wikipédia,,
+lang/fr.json,ac.a_marks,Seeing your own marks,Voir tes propres notes,,
+lang/fr.json,ac.why_need,The website has to know who you are before it shows you your marks. Anyone can read Wikipedia.,Le site doit savoir qui tu es avant de te montrer tes notes. Tout le monde peut lire Wikipédia.,,
+lang/fr.json,ac.learn_2,"Your **username** says who you are. Nobody else on the website can have the same one, so you may have to add something to your name. Many websites use your email address or phone number instead.
+
+Your **password** proves it's you. **Long** beats complicated: three or four words that don't belong together are hard to guess and easy to remember. Don't use your name, your birthday, or a word with a few letters swapped: programs try those first.
+
+Use a **different password for each account**. If one leaks, the others stay safe.","Ton **nom d'utilisateur** dit qui tu es. Personne d'autre sur le site ne peut avoir le même : tu devras peut-être ajouter quelque chose à ton nom. Beaucoup de sites utilisent plutôt ton adresse e-mail ou ton numéro de téléphone.
+
+Ton **mot de passe** prouve que c'est toi. **Long** vaut mieux que compliqué : trois ou quatre mots sans rapport sont difficiles à deviner et faciles à retenir. N'utilise pas ton nom, ta date de naissance ni un mot avec quelques lettres changées : les programmes essaient cela en premier.
+
+Utilise un **mot de passe différent pour chaque compte**. Si l'un fuit, les autres restent sûrs.",,
+lang/fr.json,ac.try_strong,Which password is the strongest?,Quel mot de passe est le plus solide ?,,
+lang/fr.json,ac.a_name_year,aminata2008,aminata2008,,
+lang/fr.json,ac.a_short,K7!x,K7!x,,
+lang/fr.json,ac.a_three_words,lamp-mango-seven-bridge,lampe-mangue-sept-pont,,
+lang/fr.json,ac.why_strong,"Every extra character makes a password much harder to guess. Names and years are tried first, and short ones are quick to try.","Chaque caractère de plus rend un mot de passe bien plus dur à deviner. Les noms et les années sont essayés d'abord, et les courts sont vite trouvés.",,
+lang/fr.json,ac.try_create,"Create Aminata's account. The username aminata is taken, so add something to it. Choose a long password.",Crée le compte d'Aminata. Le nom aminata est pris : ajoute quelque chose. Choisis un long mot de passe.,,
+lang/fr.json,ac.learn_3,"To sign in, type your username and password **exactly**: capitals and small letters are different in a password.
+
+A password shows as dots, so that nobody reads it over your shoulder. When nobody is looking, **Show** (or the eye) lets you check what you typed.
+
+If the website says it isn't right, look for a capital at the start, a space at the end, or **Caps Lock**. Too many wrong tries may lock the account for a while.
+
+Some websites also let you sign in with an account you already have, like Google's. Then you need no new password there.","Pour te connecter, tape ton nom d'utilisateur et ton mot de passe **exactement** : dans un mot de passe, les majuscules et les minuscules sont différentes.
+
+Le mot de passe s'affiche en points, pour que personne ne le lise par-dessus ton épaule. Quand personne ne regarde, **Afficher** (ou l'œil) te permet de vérifier.
+
+Si le site dit que ce n'est pas bon, cherche une majuscule au début, une espace à la fin ou **Verr. Maj**. Trop d'erreurs peuvent bloquer le compte un moment.
+
+Certains sites te laissent aussi te connecter avec un compte que tu as déjà, comme celui de Google. Tu n'as alors pas besoin d'un nouveau mot de passe.",,
+lang/fr.json,ac.try_show,"Your password here is goat-river-window. Type it, then show it to check it.","Ici, ton mot de passe est chevre-fleuve-nuage. Tape-le, puis affiche-le pour vérifier.",,
+lang/fr.json,ac.try_signin,Your username is aminata-7. Sign in.,Ton nom d'utilisateur est aminata-7. Connecte-toi.,,
+lang/fr.json,ac.learn_4,"Everyone forgets a password sometimes. You don't need a new account: tap **Forgot your password?**
+
+The website sends a **code** or a link to your phone number or email, because only you can read those. Then you choose a **new password**. Nobody can tell you the old one: a good website doesn't know it either.
+
+Did nothing come? Wait a minute, then look in Spam in your email.","Tout le monde oublie un mot de passe un jour. Pas besoin d'un nouveau compte : touche **Mot de passe oublié ?**
+
+Le site envoie un **code** ou un lien à ton numéro de téléphone ou à ton adresse e-mail, car toi seul peux les lire. Puis tu choisis un **nouveau mot de passe**. Personne ne peut te dire l'ancien : un bon site ne le connaît pas non plus.
+
+Rien n'arrive ? Attends une minute, puis regarde dans les spams de ta messagerie.",,
+lang/fr.json,ac.try_forgot,You've forgotten your password. Your username is aminata-7. Ask for a code.,Tu as oublié ton mot de passe. Ton nom d'utilisateur est aminata-7. Demande un code.,,
+lang/fr.json,ac.try_reset,"Read the code in the text message, type it, and choose a new password.","Lis le code dans le SMS, tape-le et choisis un nouveau mot de passe.",,
+lang/fr.json,ac.pw_new,seven-lamps-dancing,sept-lampes-dansent,,
+lang/fr.json,ac.learn_5,"Codes go to the **phone number or email** in your account. If that number isn't yours any more, you can't get back in, and after a while the carrier may give it to someone else. So when your number changes, change it in your accounts **first**, while the old SIM still works.
+
+If you can, give an email address too: two ways back are better than one.
+
+**Sign out** when the phone or computer isn't yours. Closing the page isn't enough.","Les codes vont au **numéro de téléphone ou à l'adresse e-mail** de ton compte. Si ce numéro n'est plus à toi, tu ne peux plus revenir, et après un moment l'opérateur peut le donner à quelqu'un d'autre. Quand ton numéro change, change-le **d'abord** dans tes comptes, pendant que l'ancienne SIM marche encore.
+
+Si tu peux, donne aussi une adresse e-mail : deux moyens de revenir valent mieux qu'un.
+
+**Déconnecte-toi** quand le téléphone ou l'ordinateur n'est pas à toi. Fermer la page ne suffit pas.",,
+lang/fr.json,ac.try_number,"Your new number is 555 0177. Change it in your account, and save.",Ton nouveau numéro est le 555 0177. Change-le dans ton compte et enregistre.,,
+lang/fr.json,ac.why_number,"That was saved, but it isn't 555 0177. Codes would go to someone else.","C'est enregistré, mais ce n'est pas le 555 0177. Les codes iraient chez quelqu'un d'autre.",,
+lang/fr.json,ac.try_signout,This phone or computer isn't yours. Sign out.,Ce téléphone ou cet ordinateur n'est pas à toi. Déconnecte-toi.,,
+lang/fr.json,ac.try_old_sim,You have a new SIM card with a new number. What do you do with the old one?,Tu as une nouvelle carte SIM avec un nouveau numéro. Que fais-tu de l'ancienne ?,,
+lang/fr.json,ac.a_throw_sim,Throw it away today,La jeter aujourd'hui,,
+lang/fr.json,ac.a_change_first,Keep it until your accounts have the new number,La garder jusqu'à ce que tes comptes aient le nouveau numéro,,
+lang/fr.json,ac.why_old_sim,Some websites send a code to the old number before they change it.,Certains sites envoient un code à l'ancien numéro avant de le changer.,,
+lang/fr.json,ac.check_create,You're new at Faya Class. Create an account for Aminata. The username aminata is taken.,Tu débutes sur Faya Classe. Crée un compte pour Aminata. Le nom aminata est pris.,,
+lang/fr.json,ac.check_strong,Which password is the strongest?,Quel mot de passe est le plus solide ?,,
+lang/fr.json,ac.a_long_words,green-drum-eleven-shoes,tambour-vert-onze-sandales,,
+lang/fr.json,ac.a_pet,Your dog's name and your birthday,Le nom de ton chien et ta date de naissance,,
+lang/fr.json,ac.a_swapped,P@ssw0rd1,M0tdep@sse1,,
+lang/fr.json,ac.why_swapped,"Programs know the usual swaps, like 0 for o, and people who know you can guess the dog. Long and random wins.","Les programmes connaissent les échanges habituels, comme 0 pour o, et ceux qui te connaissent peuvent deviner le chien. Long et au hasard, c'est mieux.",,
+lang/fr.json,ac.check_signin,"Sign in to Faya Class: aminata-7, goat-river-window","Connecte-toi à Faya Classe : aminata-7, chevre-fleuve-nuage",,
+lang/fr.json,ac.check_wrong,"The website says your password isn't right, and you're sure you remember it. What do you try first?","Le site dit que ton mot de passe n'est pas bon, mais tu es sûr de t'en souvenir. Qu'essaies-tu d'abord ?",,
+lang/fr.json,ac.a_new_account,Make a new account,Créer un nouveau compte,,
+lang/fr.json,ac.a_capitals,"Show it, and check the capitals",L'afficher et vérifier les majuscules,,
+lang/fr.json,ac.why_wrong,"A phone often puts a capital at the start, and Caps Lock may be on. A new account wouldn't have your things in it.","Un téléphone met souvent une majuscule au début, et Verr. Maj est peut-être activée. Un nouveau compte n'aurait pas tes affaires.",,
+lang/fr.json,ac.check_reset,You can't remember the password for aminata-7. Get back in with a new one.,Tu ne te souviens plus du mot de passe d'aminata-7. Reviens avec un nouveau.,,
+lang/fr.json,ac.check_same,You use one password for everything. What's the problem?,Tu utilises un seul mot de passe pour tout. Quel est le problème ?,,
+lang/fr.json,ac.a_same_easy,None: it's easy to remember,Aucun : il est facile à retenir,,
+lang/fr.json,ac.a_same_risk,"If one website leaks it, every account is open","Si un site le laisse fuir, tous les comptes sont ouverts",,
+lang/fr.json,ac.why_same,Thieves try a leaked password on every other website too.,Les voleurs essaient aussi un mot de passe volé sur tous les autres sites.,,
+lang/fr.json,ac.check_number,Your number is now 555 0177. Make sure codes go there.,Ton numéro est maintenant le 555 0177. Fais en sorte que les codes y arrivent.,,
+lang/fr.json,ac.check_signout,"You've finished, on a friend's device. Leave the safe way.","Tu as fini, sur l'appareil d'un ami. Pars de façon sûre.",,
+lang/fr.json,frm.card_title,Ask for a library card,Demander une carte de bibliothèque,,
+lang/fr.json,frm.star,* is needed,* est obligatoire,,
+lang/fr.json,frm.district,District,Quartier,,
+lang/fr.json,frm.choose,Choose,Choisir,,
+lang/fr.json,frm.d_north,North,Nord,,
+lang/fr.json,frm.d_south,South,Sud,,
+lang/fr.json,frm.d_east,East,Est,,
+lang/fr.json,frm.card_for,Card for,Carte pour,,
+lang/fr.json,frm.adult,An adult,Un adulte,,
+lang/fr.json,frm.child,A child,Un enfant,,
+lang/fr.json,frm.notes,Anything else?,Autre chose ?,,
+lang/fr.json,frm.send,Send,Envoyer,,
+lang/fr.json,frm.sent_title,We've got your form,Nous avons reçu ton formulaire,,
+lang/fr.json,frm.receipt,Your number: FL-20417. Keep it to ask about your form.,Ton numéro : FL-20417. Garde-le pour demander où en est ton formulaire.,,
+lang/fr.json,frm.another,Fill in another form,Remplir un autre formulaire,,
+lang/fr.json,frm.class_title,Join the evening class,S'inscrire au cours du soir,,
+lang/fr.json,frm.phone,Phone number,Numéro de téléphone,,
+lang/fr.json,frm.born,Date of birth (DD/MM/YYYY),Date de naissance (JJ/MM/AAAA),,
+lang/fr.json,frm.e_phone,"Type all 7 digits, like 555 0100.","Tape les 7 chiffres, comme 555 0100.",,
+lang/fr.json,frm.e_born,"Type the day, the month, and the year, like 25/12/1990.","Tape le jour, le mois et l'année, comme 25/12/1990.",,
+lang/fr.json,frm.review_title,Check your answers,Vérifie tes réponses,,
+lang/fr.json,frm.details_title,Your details,Tes informations,,
+lang/fr.json,frm.change,Change your details,Modifier tes informations,,
+lang/fr.json,frm.confirm,Confirm and send,Confirmer et envoyer,,
+lang/fr.json,frm.next,Next,Suivant,,
+lang/fr.json,frm.apply_title,Apply for a job: driver,Postuler : chauffeur,,
+lang/fr.json,frm.cv,Your CV,Ton CV,,
+lang/fr.json,frm.cv_rule,"One file, 2 MB or less",Un fichier de 2 Mo au maximum,,
+lang/fr.json,frm.choose_file,Choose a file,Choisir un fichier,,
+lang/fr.json,frm.f_photo,photo-of-cv.jpg,photo-du-cv.jpg,,
+lang/fr.json,frm.f_cv,musa-cv.pdf,cv-musa.pdf,,
+lang/fr.json,frm.f_goat,our-goat.jpg,notre-chevre.jpg,,
+lang/fr.json,frm.e_file,Choose a file.,Choisis un fichier.,,
+lang/fr.json,frm.e_big,This file is too big: 2 MB at most.,Ce fichier est trop gros : 2 Mo au maximum.,,
+lang/fr.json,frm.alerts_title,Hear about new jobs,Recevoir les nouvelles offres,,
+lang/fr.json,frm.heard,How did you hear about us?,Comment nous as-tu connus ?,,
+lang/fr.json,frm.agree,Choices,Choix,,
+lang/fr.json,frm.adverts,Give my number to other companies for adverts,Donner mon numéro à d'autres entreprises pour de la publicité,,
+lang/fr.json,frm.learn_1,"An online **form** is like one on paper: you fill it in to apply for a job, register for an exam, or ask for a card.
+
+Each question has its own kind of answer. In a **box**, you type. A **list** opens when you press it, and you choose from it. Of the **round buttons**, you choose only one. **Tick boxes** can be on or off.
+
+A star (*) means the question needs an answer. You can leave the others empty.","Un **formulaire** en ligne ressemble à un formulaire papier : tu le remplis pour postuler, t'inscrire à un examen ou demander une carte.
+
+Chaque question a son type de réponse. Dans une **case de texte**, tu tapes. Une **liste** s'ouvre quand tu appuies dessus, et tu y fais ton choix. Parmi les **boutons ronds**, tu n'en choisis qu'un. Les **cases à cocher** peuvent être cochées ou non.
+
+Une étoile (*) veut dire que la réponse est obligatoire. Tu peux laisser les autres vides.",,
+lang/fr.json,frm.try_star,What does the star beside Name mean?,Que veut dire l'étoile à côté de Nom ?,,
+lang/fr.json,frm.a_must,You have to answer it,Il faut répondre,,
+lang/fr.json,frm.a_best,It's the best question,C'est la meilleure question,,
+lang/fr.json,frm.why_star,A form can't be sent until every question with a star has an answer.,On ne peut pas envoyer le formulaire tant qu'une question avec une étoile est vide.,,
+lang/fr.json,frm.try_card,"Musa is an adult, and lives in the North district. Ask for his library card.",Musa est adulte et habite le quartier Nord. Demande sa carte de bibliothèque.,,
+lang/fr.json,frm.why_details,"The form went, but with other details. Read the task again, and fill in another.","Le formulaire est parti, mais avec d'autres informations. Relis la consigne et remplis-en un autre.",,
+lang/fr.json,frm.learn_2,"If something is missing or wrong, the form **doesn't go**. It says what's wrong, usually in red under the question. What you typed usually stays, so fix only those answers and send it again.
+
+Many mistakes are about **how** to write something: a phone number with a digit missing, or a date in another order. Look at the example: **DD/MM/YYYY** means the day, the month, and the year, like 25/12/1990.
+
+Nothing happened when you pressed Send? Look up the page for a message in red.","S'il manque quelque chose ou s'il y a une erreur, le formulaire **ne part pas**. Il dit ce qui ne va pas, souvent en rouge sous la question. Ce que tu as tapé reste généralement : corrige seulement ces réponses et renvoie-le.
+
+Beaucoup d'erreurs concernent la **façon** d'écrire : un numéro où il manque un chiffre, ou une date dans un autre ordre. Regarde l'exemple : **JJ/MM/AAAA** veut dire le jour, le mois et l'année, comme 25/12/1990.
+
+Rien ne se passe quand tu appuies sur Envoyer ? Cherche un message en rouge plus haut dans la page.",,
+lang/fr.json,frm.try_press,"Musa filled this in too fast. Send it, and read what it says.",Musa a rempli ceci trop vite. Envoie-le et lis ce qui s'affiche.,,
+lang/fr.json,frm.try_fix,"His number is 555 0142, and he was born on 3 July 1998. Fix the form, and send it.","Son numéro est le 555 0142, et il est né le 3 juillet 1998. Corrige le formulaire et envoie-le.",,
+lang/fr.json,frm.learn_3,"A form can't tell that you typed someone else's phone number. So **read it all again** before you send it: your name, your number, and your dates. Many forms show your answers on a last page, with a way to change them.
+
+Press Send **once**, and wait. On a slow connection, pressing again can send it twice, or pay twice.
+
+Afterwards you often get a **number** or a message. Keep it: write it down, or take a screenshot. It shows that you sent the form, and helps if something goes wrong.","Un formulaire ne peut pas savoir que tu as tapé le numéro de quelqu'un d'autre. **Relis tout** avant d'envoyer : ton nom, ton numéro et tes dates. Beaucoup de formulaires montrent tes réponses sur une dernière page, avec un moyen de les modifier.
+
+Appuie **une seule fois** sur Envoyer, et attends. Avec une connexion lente, appuyer encore peut l'envoyer deux fois, ou payer deux fois.
+
+Ensuite, tu reçois souvent un **numéro** ou un message. Garde-le : note-le ou fais une capture d'écran. Il montre que tu as envoyé le formulaire, et t'aide en cas de problème.",,
+lang/fr.json,frm.try_review,"Musa's number is 555 0142. Check his answers, fix what's wrong, and send the form.","Le numéro de Musa est le 555 0142. Vérifie ses réponses, corrige l'erreur et envoie le formulaire.",,
+lang/fr.json,frm.why_review,It went with the wrong phone number: nobody can call Musa about the job. Read every answer first.,Il est parti avec un mauvais numéro : personne ne pourra appeler Musa pour le travail. Lis d'abord chaque réponse.,,
+lang/fr.json,frm.try_receipt,"The form has gone, and you see FL-20417. What do you do?","Le formulaire est parti, et tu vois FL-20417. Que fais-tu ?",,
+lang/fr.json,frm.a_close_it,Close the page: it's finished,Fermer la page : c'est fini,,
+lang/fr.json,frm.a_keep_number,"Write it down, or take a screenshot",Le noter ou faire une capture d'écran,,
+lang/fr.json,frm.why_receipt,"If your form gets lost, the number is your proof.","Si ton formulaire se perd, ce numéro est ta preuve.",,
+lang/fr.json,frm.learn_4,"Some forms want a **file**: a CV, a certificate, or a photo of a document. Press **Choose a file**, find it, and the form shows its name. Check that it's the right one.
+
+Forms have rules about files: often PDF or JPG, and a **biggest size**, like 2 MB. A photo from a phone can be bigger than that. Make it smaller in Gallery (crop it or resize it), or scan the page to a PDF with a scanning app.
+
+Give your files clear names, like musa-cv.pdf. Long forms can close while you look for things, so get your files and dates ready first.","Certains formulaires demandent un **fichier** : un CV, un diplôme ou la photo d'un document. Appuie sur **Choisir un fichier**, trouve-le, et le formulaire affiche son nom. Vérifie que c'est le bon.
+
+Il y a des règles pour les fichiers : souvent PDF ou JPG, et une **taille maximale**, comme 2 Mo. Une photo de téléphone peut être plus grosse. Réduis-la dans Galerie (recadre-la ou change sa taille), ou numérise la page en PDF avec une appli de numérisation.
+
+Donne à tes fichiers des noms clairs, comme cv-musa.pdf. Un long formulaire peut se fermer pendant que tu cherches : prépare d'abord tes fichiers et tes dates.",,
+lang/fr.json,frm.try_upload,"Add Musa's CV (musa-cv.pdf), and send the form.",Ajoute le CV de Musa (cv-musa.pdf) et envoie le formulaire.,,
+lang/fr.json,frm.why_file,That sent another file. They asked for his CV.,Un autre fichier est parti. On demandait son CV.,,
+lang/fr.json,frm.try_big,The form says your photo is too big. What do you do?,Le formulaire dit que ta photo est trop grosse. Que fais-tu ?,,
+lang/fr.json,frm.a_smaller,"Make the photo smaller, then choose it again","Réduire la photo, puis la choisir à nouveau",,
+lang/fr.json,frm.a_again_again,Send it again until it works,L'envoyer encore jusqu'à ce que ça marche,,
+lang/fr.json,frm.why_big,The limit stays the same however many times you try. Crop or resize the photo.,La limite reste la même à chaque essai. Recadre la photo ou réduis sa taille.,,
+lang/fr.json,frm.learn_5,"Before you fill in a form, ask: **who** wants this, and **why**? Look at the address, and for the lock.
+
+Give only what's needed. A question without a star can stay empty. Some boxes are **ticked already**, and say yes to adverts for you: read them, and untick them.
+
+**No real form asks for your mobile money PIN, or the password of another account.** If one does, close it, even if it looks official and offers a job. Be careful, too, with a form that wants money before it gives you work.","Avant de remplir un formulaire, demande-toi : **qui** veut cela, et **pourquoi** ? Regarde l'adresse et cherche le cadenas.
+
+Ne donne que le nécessaire. Une question sans étoile peut rester vide. Certaines cases sont **déjà cochées** et disent oui à la publicité à ta place : lis-les et décoche-les.
+
+**Aucun vrai formulaire ne demande ton code PIN d'argent mobile, ni le mot de passe d'un autre compte.** S'il le fait, ferme-le, même s'il a l'air officiel et propose un emploi. Méfie-toi aussi d'un formulaire qui veut de l'argent avant de te donner du travail.",,
+lang/fr.json,frm.try_less,"Musa (555 0142) wants to hear about jobs, but no adverts. Fill in the form, and send it.","Musa (555 0142) veut recevoir les offres, mais pas de publicité. Remplis le formulaire et envoie-le.",,
+lang/fr.json,frm.why_adverts,A box was ticked already: now other companies have his number.,Une case était déjà cochée : d'autres entreprises ont maintenant son numéro.,,
+lang/fr.json,frm.try_pin,"A job form asks for your Faya Money PIN, ""to pay your wages"". What do you do?","Un formulaire d'emploi demande ton code PIN Faya Money, « pour payer ton salaire ». Que fais-tu ?",,
+lang/fr.json,frm.a_type_pin,Type it: they need it to pay you,Le taper : ils en ont besoin pour te payer,,
+lang/fr.json,frm.a_stop,"Stop, and close the form",Arrêter et fermer le formulaire,,
+lang/fr.json,frm.why_pin,"To pay you, they need only your number. The PIN lets them take your money.","Pour te payer, il suffit de ton numéro. Le code PIN leur permet de prendre ton argent.",,
+lang/fr.json,frm.check_card,"Ama is a child, and lives in the East district. Ask for her library card.",Ama est une enfant et habite le quartier Est. Demande sa carte de bibliothèque.,,
+lang/fr.json,frm.check_empty,"A question has no star, and you don't want to answer. What do you do?","Une question n'a pas d'étoile, et tu ne veux pas répondre. Que fais-tu ?",,
+lang/fr.json,frm.a_leave_empty,Leave it empty,La laisser vide,,
+lang/fr.json,frm.a_invent,Invent something,Inventer quelque chose,,
+lang/fr.json,frm.why_empty,"Without a star, the form goes without it.","Sans étoile, le formulaire part sans cette réponse.",,
+lang/fr.json,frm.check_fix,"Musa's number is 555 0142, and he was born on 3 July 1998. Put this form right, and send it.","Le numéro de Musa est le 555 0142, et il est né le 3 juillet 1998. Corrige ce formulaire et envoie-le.",,
+lang/fr.json,frm.check_review,This is the last page before it goes. Musa's number is 555 0142. Send a form with no mistakes.,C'est la dernière page avant l'envoi. Le numéro de Musa est le 555 0142. Envoie un formulaire sans erreur.,,
+lang/fr.json,frm.check_slow,"You pressed Pay, and the page is slow. What do you do?","Tu as appuyé sur Payer, et la page est lente. Que fais-tu ?",,
+lang/fr.json,frm.a_press_more,Press Pay a few more times,Appuyer encore plusieurs fois sur Payer,,
+lang/fr.json,frm.a_wait,"Wait, then check whether the money has gone","Attendre, puis vérifier si l'argent est parti",,
+lang/fr.json,frm.why_slow,Each press could pay again. Check your balance or your messages before you try again.,Chaque appui pourrait payer à nouveau. Vérifie ton solde ou tes messages avant de réessayer.,,
+lang/fr.json,frm.check_upload,Apply for the job with Musa's CV.,Postule avec le CV de Musa.,,
+lang/fr.json,frm.check_less,"Sign Musa (555 0142) up for jobs, without giving his number to anyone else.","Inscris Musa (555 0142) aux offres, sans donner son numéro à d'autres.",,
+lang/fr.json,frm.check_password,A form to win a phone asks for your email address and your email password. What do you do?,Un formulaire pour gagner un téléphone demande ton adresse e-mail et son mot de passe. Que fais-tu ?,,
+lang/fr.json,frm.a_type_password,"Type both, to have a chance","Taper les deux, pour avoir une chance",,
+lang/fr.json,frm.why_password,"With your email password, they can reset all your other accounts.","Avec le mot de passe de ton e-mail, ils peuvent changer ceux de tous tes autres comptes.",,
+lang/fr.json,ct.support,FayaChat Support,Assistance FayaChat,,
+lang/fr.json,ct.m_ama_1,See you tomorrow!,À demain !,,
+lang/fr.json,ct.m_ama_code,Hi! I sent a code to your phone by mistake. Please send it to me quickly!,Salut ! J'ai envoyé un code sur ton téléphone par erreur. Envoie-le-moi vite !,,
+lang/fr.json,ct.m_ama_money,"I have a problem, I can't talk. Send KL 200 to 555 0188 now, please. I'll pay you back tomorrow.","J'ai un problème, je ne peux pas parler. Envoie KL 200 au 555 0188 maintenant, s'il te plaît. Je te rembourse demain.",,
+lang/fr.json,ct.m_support,"Your account will be closed today. To keep it, reply with the code we sent you.","Ton compte sera fermé aujourd'hui. Pour le garder, réponds avec le code que nous t'avons envoyé.",,
+lang/fr.json,ct.sms_chat,904371 is your FayaChat code. Never give it to anyone.,904371 est ton code FayaChat. Ne le donne à personne.,,
+lang/fr.json,ct.d_mine,Library computer,Ordinateur de la bibliothèque,,
+lang/fr.json,ct.d_mine_when,You linked it last week,Tu l'as lié la semaine dernière,,
+lang/fr.json,ct.d_other,Unknown computer,Ordinateur inconnu,,
+lang/fr.json,ct.d_other_when,Linked today at 03:12,Lié aujourd'hui à 03:12,,
+lang/fr.json,ct.learn_1,"A **code** sent to your phone is a key that works once. It proves that you have the phone. Chat apps send one when you use your number on a new phone. Websites send one when you forget a password, or **each time you sign in**, after your password. That's **two-step verification**: a thief who has your password still can't get in.
+
+A code should come only when **you** have just asked for it. If one comes by itself, someone may be trying to get into your account. Don't give it to anyone. If that account has a password, change it, in the real app or website.","Un **code** envoyé sur ton téléphone est une clé qui marche une fois. Il prouve que tu as le téléphone. Les applis de discussion en envoient un quand tu utilises ton numéro sur un nouveau téléphone. Les sites en envoient un quand tu oublies un mot de passe, ou **à chaque connexion**, après ton mot de passe. C'est la **validation en deux étapes** : un voleur qui a ton mot de passe ne peut toujours pas entrer.
+
+Un code ne devrait arriver que si **tu** viens de le demander. S'il arrive tout seul, quelqu'un essaie peut-être d'entrer dans ton compte. Ne le donne à personne. Si ce compte a un mot de passe, change-le, dans la vraie appli ou sur le vrai site.",,
+lang/fr.json,ct.try_code,"Sign in to Faya Class (aminata-7, goat-river-window), then type the code that comes.","Connecte-toi à Faya Classe (aminata-7, chevre-fleuve-nuage), puis tape le code reçu.",,
+lang/fr.json,ct.try_unasked,"A sign-in code for your email comes, and you didn't ask for it. What do you do?","Un code de connexion pour ton e-mail arrive, et tu ne l'as pas demandé. Que fais-tu ?",,
+lang/fr.json,ct.a_ignore_change,"Tell nobody the code, and change that password",Ne donner le code à personne et changer ce mot de passe,,
+lang/fr.json,ct.a_reply_code,Reply to the message with the code,Répondre au message avec le code,,
+lang/fr.json,ct.why_unasked,"Someone probably has your password, and only the code is stopping them.","Quelqu'un a sans doute ton mot de passe, et seul le code l'arrête.",,
+lang/fr.json,ct.learn_2,"Most stolen chat accounts aren't broken into: the owner **gives the code away**. The thief writes, ""I sent you a code by mistake"", or says they're from the app, the carrier, or the bank.
+
+**Nobody who is honest needs your code**: not a friend, and not someone who works there.
+
+The message may come from a **friend's real account**, because theirs was stolen first. Then it asks you for codes, or for money. **Call your friend**, or ask them in person. Don't ask in the chat: the thief would answer.","La plupart des comptes de discussion volés n'ont pas été forcés : leur propriétaire a **donné le code**. Le voleur écrit « je t'ai envoyé un code par erreur », ou dit qu'il travaille pour l'appli, l'opérateur ou la banque.
+
+**Aucune personne honnête n'a besoin de ton code** : ni un ami, ni quelqu'un qui y travaille.
+
+Le message peut venir du **vrai compte d'un ami**, parce que le sien a été volé d'abord. Il te demande alors des codes ou de l'argent. **Appelle ton ami**, ou demande-lui en personne. Ne demande pas dans la discussion : c'est le voleur qui répondrait.",,
+lang/fr.json,ct.try_friend,Ama's message asks for a code. What do you do?,Le message d'Ama demande un code. Que fais-tu ?,,
+lang/fr.json,ct.a_send_it,Send it: Ama is a friend,L'envoyer : Ama est une amie,,
+lang/fr.json,ct.a_call_ama,Call Ama,Appeler Ama,,
+lang/fr.json,ct.why_friend,"Someone may have stolen Ama's account. With your code, they'd have yours too.","Quelqu'un a peut-être volé le compte d'Ama. Avec ton code, il aurait aussi le tien.",,
+lang/fr.json,ct.try_support,"Someone says they're from FayaChat. Go back to your chats, then report and block them.","Quelqu'un dit travailler pour FayaChat. Reviens à tes discussions, puis signale et bloque ce compte.",,
+lang/fr.json,ct.why_support,Don't answer. Apps never ask for your code in a chat. Report and block them.,Ne réponds pas. Les applis ne demandent jamais ton code dans une discussion. Signale et bloque ce compte.,,
+lang/fr.json,ct.learn_3,"In a chat app, your number and one code are enough to open your account on another phone. **Two-step verification** adds a **PIN that you choose**. Then the code alone isn't enough.
+
+It's in the app's settings, often under Account. Choose 6 digits that aren't your birthday or your mobile money PIN, and remember them. If the app asks for an email address, give it: it helps if you forget the PIN.
+
+On websites, look for two-step verification (or 2FA) in the security settings. Start with your **email**: with it, someone could reset everything else.","Dans une appli de discussion, ton numéro et un code suffisent pour ouvrir ton compte sur un autre téléphone. La **validation en deux étapes** ajoute un **code PIN que tu choisis**. Le code reçu ne suffit alors plus.
+
+Elle est dans les paramètres de l'appli, souvent sous Compte. Choisis 6 chiffres qui ne sont ni ta date de naissance ni ton code PIN d'argent mobile, et retiens-les. Si l'appli demande une adresse e-mail, donne-la : elle aide si tu oublies le code PIN.
+
+Sur les sites, cherche la validation en deux étapes (ou 2FA) dans les paramètres de sécurité. Commence par ton **e-mail** : avec lui, quelqu'un pourrait changer tous les autres mots de passe.",,
+lang/fr.json,ct.try_two,Turn on two-step verification in FayaChat. The settings are at the top right of your chats.,Active la validation en deux étapes dans FayaChat. Les paramètres sont en haut à droite de tes discussions.,,
+lang/fr.json,ct.try_help,"You gave someone your code by mistake, but two-step verification is on. Does it help?","Tu as donné ton code par erreur, mais la validation en deux étapes est active. Est-ce que ça aide ?",,
+lang/fr.json,ct.a_pin_helps,Yes: they don't know your PIN,Oui : ils ne connaissent pas ton code PIN,,
+lang/fr.json,ct.a_pin_no,No: the code is all they need,Non : le code leur suffit,,
+lang/fr.json,ct.why_help,The PIN is the second lock. Never tell anyone that either.,Le code PIN est la deuxième serrure. Ne le donne jamais non plus.,,
+lang/fr.json,ct.learn_4,"You can use a chat app on a computer too, by **linking** it: you scan a square **QR code** on its screen, or type a code. The computer then shows all your messages.
+
+Thieves use this as well. They send a QR code or a linking code ""to win a prize"" or ""to join a group"". If you scan it **in the chat app's Linked devices**, you link their computer. They can read everything, and your phone goes on working as usual.
+
+So look at **Linked devices** now and then, and log out any that you don't know.","Tu peux aussi utiliser une appli de discussion sur un ordinateur, en le **liant** : tu scannes un **code QR** carré sur son écran, ou tu tapes un code. L'ordinateur affiche alors tous tes messages.
+
+Les voleurs s'en servent aussi. Ils envoient un code QR ou un code de liaison « pour gagner un prix » ou « pour rejoindre un groupe ». Si tu le scannes **dans Appareils liés de l'appli**, tu lies leur ordinateur. Ils peuvent tout lire, et ton téléphone continue de marcher normalement.
+
+Regarde donc **Appareils liés** de temps en temps, et déconnecte ceux que tu ne connais pas.",,
+lang/fr.json,ct.try_unlink,"Look at FayaChat's linked devices, and log out the one you don't know.","Regarde les appareils liés de FayaChat, et déconnecte celui que tu ne connais pas.",,
+lang/fr.json,ct.try_qr,"A message says: ""Open Linked devices and scan this code to win a phone."" What do you do?",Un message dit : « Ouvre Appareils liés et scanne ce code pour gagner un téléphone. » Que fais-tu ?,,
+lang/fr.json,ct.a_scan_prize,Scan it: a QR code can't do any harm,Le scanner : un code QR ne peut pas faire de mal,,
+lang/fr.json,ct.a_never_scan,Don't scan it,Ne pas le scanner,,
+lang/fr.json,ct.why_qr,It would link the thief's computer to your account.,Il lierait l'ordinateur du voleur à ton compte.,,
+lang/fr.json,ct.learn_5,"Has someone taken your chat account? Be quick. Open the app, type **your own number**, and ask for a new code. It comes to your SIM, not to the thief. In WhatsApp, that code throws the thief out, even if they added a PIN. If the app then asks for a PIN you don't know, you may have to wait up to 7 days to get in yourself.
+
+**Warn your friends** another way: a call, or a text. The thief may be asking them for money. Then check Linked devices, and turn on two-step verification.
+
+**No signal for hours, where others have it?** Someone may have moved your number to another SIM. Call your carrier from another phone at once, then your mobile money service.","Quelqu'un a pris ton compte de discussion ? Fais vite. Ouvre l'appli, tape **ton propre numéro** et demande un nouveau code. Il arrive sur ta SIM, pas chez le voleur. Dans WhatsApp, ce code met le voleur dehors, même s'il a ajouté un code PIN. Si l'appli te demande ensuite un code PIN que tu ne connais pas, tu devras peut-être attendre jusqu'à 7 jours pour entrer toi-même.
+
+**Préviens tes amis** autrement : un appel ou un SMS. Le voleur leur demande peut-être de l'argent. Vérifie ensuite Appareils liés et active la validation en deux étapes.
+
+**Pas de réseau depuis des heures, alors que les autres en ont ?** Quelqu'un a peut-être transféré ton numéro sur une autre SIM. Appelle tout de suite ton opérateur avec un autre téléphone, puis ton service d'argent mobile.",,
+lang/fr.json,ct.try_back,Your account is being used on another phone. Get it back.,Ton compte est utilisé sur un autre téléphone. Récupère-le.,,
+lang/fr.json,ct.try_tell,Your account was stolen for an hour. What do you tell your friends?,Ton compte a été volé pendant une heure. Que dis-tu à tes amis ?,,
+lang/fr.json,ct.a_keep_quiet,Nothing: you have it back,Rien : tu l'as récupéré,,
+lang/fr.json,ct.a_warn,That messages asking for money weren't from you,Que les messages demandant de l'argent ne venaient pas de toi,,
+lang/fr.json,ct.why_tell,They may have been asked for money or codes in your name.,On leur a peut-être demandé de l'argent ou des codes en ton nom.,,
+lang/fr.json,ct.try_sim,"Your SIM has had no signal since this morning, and your friends on the same network have signal. What do you do?","Ta SIM n'a pas de réseau depuis ce matin, mais tes amis chez le même opérateur en ont. Que fais-tu ?",,
+lang/fr.json,ct.a_wait_days,Wait a few days,Attendre quelques jours,,
+lang/fr.json,ct.a_call_carrier,Call the carrier today from another phone,Appeler l'opérateur aujourd'hui avec un autre téléphone,,
+lang/fr.json,ct.why_sim,"It may only be a broken SIM. But if someone has your number, they get your codes, so don't wait.","C'est peut-être juste une SIM abîmée. Mais si quelqu'un a ton numéro, il reçoit tes codes : n'attends pas.",,
+lang/fr.json,ct.check_code,"This account has two-step verification. Sign in: aminata-7, goat-river-window","Ce compte a la validation en deux étapes. Connecte-toi : aminata-7, chevre-fleuve-nuage",,
+lang/fr.json,ct.check_who,Who may you give a sign-in code to?,À qui peux-tu donner un code de connexion ?,,
+lang/fr.json,ct.a_nobody,Nobody,Personne,,
+lang/fr.json,ct.a_staff,Someone who works for the app,Quelqu'un qui travaille pour l'appli,,
+lang/fr.json,ct.a_family,A cousin who asks in a chat,Un cousin qui le demande dans une discussion,,
+lang/fr.json,ct.why_who,You type it only in the app or website where you're signing in. Nobody else needs it.,Tu le tapes seulement dans l'appli ou sur le site où tu te connectes. Personne d'autre n'en a besoin.,,
+lang/fr.json,ct.check_support,One of these chats is a thief. Report and block them.,Une de ces discussions vient d'un voleur. Signale et bloque ce compte.,,
+lang/fr.json,ct.check_money,Ama asks for money. What do you do first?,Ama demande de l'argent. Que fais-tu d'abord ?,,
+lang/fr.json,ct.a_send_money,Send it quickly: she needs help,L'envoyer vite : elle a besoin d'aide,,
+lang/fr.json,ct.why_money,"""I can't talk"", a strange number, and a hurry: her account may be stolen. Her voice will tell you.","« Je ne peux pas parler », un numéro inconnu et l'urgence : son compte est peut-être volé. Sa voix te le dira.",,
+lang/fr.json,ct.check_two,Make sure that a code alone can't open your FayaChat.,Fais en sorte qu'un code seul ne puisse pas ouvrir ton FayaChat.,,
+lang/fr.json,ct.check_unlink,Someone may be reading your FayaChat on their computer. Log them out.,Quelqu'un lit peut-être ton FayaChat sur son ordinateur. Déconnecte-le.,,
+lang/fr.json,ct.check_back,Someone has taken your FayaChat account. Get it back.,Quelqu'un a pris ton compte FayaChat. Récupère-le.,,
+lang/fr.json,ct.check_sim,"Your phone suddenly has no signal for hours, and everyone else has signal. What do you do?","Ton téléphone n'a soudain plus de réseau pendant des heures, alors que tout le monde en a. Que fais-tu ?",,
+lang/fr.json,pm.master,yellow goats climb slowly,chevres jaunes montent lentement,,
+lang/fr.json,pm.old,mango-river-42,mangue-fleuve-42,,
+lang/fr.json,pm.market,Faya Market,Faya Marché,,
+lang/fr.json,pm.e_old,That's your old password.,C'est ton ancien mot de passe.,,
+lang/fr.json,pm.learn_1,"Every account needs its own long password, and nobody can remember fifty of them. A **password manager** can. It's an app that keeps them all, locked, and you remember only one: the **master password** (or your phone's fingerprint or PIN).
+
+You may have one already: phones and browsers like Chrome and Firefox have one built in. Apps of their own include **Bitwarden**, which also works across your devices, and **KeePassDX** (phones) and **KeePassXC** (computers), which need no internet. All three are open source.
+
+The one here is called Passwords.","Chaque compte a besoin de son propre long mot de passe, et personne ne peut en retenir cinquante. Un **gestionnaire de mots de passe**, si. C'est une appli qui les garde tous, verrouillés, et tu n'en retiens qu'un : le **mot de passe principal** (ou l'empreinte ou le code PIN de ton téléphone).
+
+Tu en as peut-être déjà un : les téléphones et les navigateurs comme Chrome et Firefox en ont un intégré. Il y a aussi des applis à part : **Bitwarden**, qui marche sur tous tes appareils, et **KeePassDX** (téléphones) et **KeePassXC** (ordinateurs), qui n'ont pas besoin d'internet. Ces trois-là sont open source.
+
+Celui d'ici s'appelle Mots de passe.",,
+lang/fr.json,pm.try_open,"Open Passwords, and unlock it. The master password is: yellow goats climb slowly",Ouvre Mots de passe et déverrouille-le. Le mot de passe principal est : chevres jaunes montent lentement,,
+lang/fr.json,pm.try_look,Which username does Aminata have at Faya Mail? Open it to see.,Quel nom d'utilisateur Aminata a-t-elle chez Faya Mail ? Ouvre-le pour voir.,,
+lang/fr.json,pm.learn_2,"When you make an account, the manager offers a **strong password**: long, random, and different every time. You don't need to read it or remember it. Choose it, create the account, and the manager saves it.
+
+For an account that you have already, sign in as usual. The browser asks whether to **save** the password: on your own phone or computer, say yes.","Quand tu crées un compte, le gestionnaire propose un **mot de passe solide** : long, au hasard et différent à chaque fois. Pas besoin de le lire ni de le retenir. Choisis-le, crée le compte, et le gestionnaire l'enregistre.
+
+Pour un compte que tu as déjà, connecte-toi comme d'habitude. Le navigateur demande s'il faut **enregistrer** le mot de passe : sur ton propre téléphone ou ordinateur, dis oui.",,
+lang/fr.json,pm.try_suggest,You're joining Faya Jobs. Let the manager make the password.,Tu t'inscris sur Faya Emploi. Laisse le gestionnaire créer le mot de passe.,,
+lang/fr.json,pm.try_create,"Choose the username aminata-7, and create the account with that strong password.",Choisis le nom aminata-7 et crée le compte avec ce mot de passe solide.,,
+lang/fr.json,pm.why_suggest,"That works, but you'd have to remember it. Let the manager make one: choose Use a strong password.","Ça marche, mais il faudrait le retenir. Laisse le gestionnaire en créer un : choisis Utiliser un mot de passe solide.",,
+lang/fr.json,pm.learn_3,"Next time, the manager **fills in** your username and password. You don't type anything.
+
+It also looks at the **address**. A fake page can look just like the real one, but its address is different, so the manager **offers nothing**. That's a warning: stop, and read the address before you type a password yourself.
+
+More and more websites offer a **passkey** instead: you sign in with your fingerprint, your face, or your screen's PIN. There's no password to type, and a fake page can't steal it.","La prochaine fois, le gestionnaire **remplit** ton nom d'utilisateur et ton mot de passe. Tu n'as rien à taper.
+
+Il regarde aussi l'**adresse**. Une fausse page peut ressembler à la vraie, mais son adresse est différente, alors le gestionnaire **ne propose rien**. C'est un avertissement : arrête-toi, et lis l'adresse avant de taper toi-même un mot de passe.
+
+De plus en plus de sites proposent une **clé d'accès** (passkey) à la place : tu te connectes avec ton empreinte, ton visage ou le code PIN de ton écran. Il n'y a pas de mot de passe à taper, et une fausse page ne peut pas la voler.",,
+lang/fr.json,pm.try_fill,"Sign in to Faya Class, and let the manager fill it in.","Connecte-toi à Faya Classe, et laisse le gestionnaire remplir.",,
+lang/fr.json,pm.try_fake,"A message's link opened this page, and the manager has nothing for it. Look at the address. What do you do?","Le lien d'un message a ouvert cette page, et le gestionnaire n'a rien pour elle. Regarde l'adresse. Que fais-tu ?",,
+lang/fr.json,pm.a_type_it,Type the password yourself,Taper toi-même le mot de passe,,
+lang/fr.json,pm.a_fake_site,Close it: it isn't Faya Class,La fermer : ce n'est pas Faya Classe,,
+lang/fr.json,pm.why_fake,"The real address is class.faya. This one is class-faya.help, so your password isn't saved for it.",La vraie adresse est class.faya. Celle-ci est class-faya.help : ton mot de passe n'est pas enregistré pour elle.,,
+lang/fr.json,pm.learn_4,"A manager can also show which passwords are **used twice**, easy to guess, or leaked. In the list here, two websites have the same one.
+
+You don't have to fix everything today. Start with your **email**, then money, then chat, and do the others when you next use them. Change the password **on the website**, in its account settings: let the manager make a new one, and it saves the change.
+
+You don't need to change a good password every few months. Change it when it has leaked, when you've told someone, or when you use it in two places.","Un gestionnaire peut aussi montrer les mots de passe **utilisés deux fois**, faciles à deviner ou volés. Dans la liste d'ici, deux sites ont le même.
+
+Tu n'as pas à tout corriger aujourd'hui. Commence par ton **e-mail**, puis l'argent, puis les discussions, et fais les autres quand tu les utiliseras. Change le mot de passe **sur le site**, dans les paramètres du compte : laisse le gestionnaire en créer un nouveau, et il enregistre le changement.
+
+Pas besoin de changer un bon mot de passe tous les quelques mois. Change-le s'il a été volé, si tu l'as dit à quelqu'un ou si tu l'utilises à deux endroits.",,
+lang/fr.json,pm.try_change,Faya Library and Faya Market have the same password. Change Faya Library's to a strong one.,La Bibliothèque Faya et Faya Marché ont le même mot de passe. Donne un mot de passe solide à la Bibliothèque Faya.,,
+lang/fr.json,pm.try_first,You have 20 old passwords to change. Which comes first?,Tu as 20 vieux mots de passe à changer. Lequel d'abord ?,,
+lang/fr.json,pm.a_email_first,Your main email,Ton e-mail principal,,
+lang/fr.json,pm.a_game_first,A game you play sometimes,Un jeu que tu utilises parfois,,
+lang/fr.json,pm.why_first,Codes and new passwords for other accounts go to your email.,Les codes et les nouveaux mots de passe des autres comptes arrivent dans ton e-mail.,,
+lang/fr.json,pm.learn_5,"A few things still belong in your head: your phone's **PIN**, the **master password**, and your **mobile money PIN**. Learn your main **email** password too, in case you lose your phone.
+
+Make the master password long: four words or more. With most managers, **nobody can give it back to you**, not even the people who made the app. So write it on paper, and keep it somewhere safe at home, never with the phone. A notebook at home is also a good place for passwords if you'd rather not use an app.
+
+Use the manager only on **your own** devices, with a screen lock. If yours keeps its passwords in a file, like KeePass, keep a copy of that file somewhere else.","Quelques choses doivent rester dans ta tête : le **code PIN** de ton téléphone, le **mot de passe principal** et ton **code PIN d'argent mobile**. Apprends aussi le mot de passe de ton **e-mail** principal, au cas où tu perdrais ton téléphone.
+
+Choisis un long mot de passe principal : quatre mots ou plus. Avec la plupart des gestionnaires, **personne ne peut te le rendre**, même pas ceux qui ont fait l'appli. Écris-le donc sur papier et garde-le dans un endroit sûr à la maison, jamais avec le téléphone. Un carnet à la maison convient aussi pour les mots de passe si tu préfères ne pas utiliser d'appli.
+
+Utilise le gestionnaire seulement sur **tes propres** appareils, avec un verrouillage d'écran. Si le tien garde les mots de passe dans un fichier, comme KeePass, garde une copie de ce fichier ailleurs.",,
+lang/fr.json,pm.try_master,Where do you keep your master password on paper?,Où gardes-tu ton mot de passe principal sur papier ?,,
+lang/fr.json,pm.a_paper_home,In a safe place at home,Dans un endroit sûr à la maison,,
+lang/fr.json,pm.a_paper_phone,In your phone's case,Dans la coque de ton téléphone,,
+lang/fr.json,pm.why_master,Whoever takes the phone would take the key as well.,Celui qui prend le téléphone prendrait aussi la clé.,,
+lang/fr.json,pm.try_shared,You're on a computer that many people share. Do you let its browser save your password?,Tu es sur un ordinateur que beaucoup de gens partagent. Laisses-tu son navigateur enregistrer ton mot de passe ?,,
+lang/fr.json,pm.a_shared_no,No,Non,,
+lang/fr.json,pm.a_shared_yes,Yes,Oui,,
+lang/fr.json,pm.why_shared,The next person could sign in as you.,La personne suivante pourrait se connecter à ta place.,,
+lang/fr.json,pm.check_look,"Unlock Passwords (yellow goats climb slowly), and open Faya Class.",Déverrouille Mots de passe (chevres jaunes montent lentement) et ouvre Faya Classe.,,
+lang/fr.json,pm.check_reuse,"Two websites have the same password, and one of them leaks it. What can happen?","Deux sites ont le même mot de passe, et l'un des deux le laisse fuir. Que peut-il arriver ?",,
+lang/fr.json,pm.a_one_leak,Thieves can open both accounts,Les voleurs peuvent ouvrir les deux comptes,,
+lang/fr.json,pm.a_one_easy,Only one account is in danger,Un seul compte est en danger,,
+lang/fr.json,pm.why_reuse,They try a leaked password everywhere.,Ils essaient un mot de passe volé partout.,,
+lang/fr.json,pm.check_create,"Create an account at Faya Jobs for aminata-7, with a password that you won't have to remember.","Crée un compte sur Faya Emploi pour aminata-7, avec un mot de passe que tu n'auras pas à retenir.",,
+lang/fr.json,pm.check_fill,"Sign in to Faya Class. You don't know the password, but the manager does.","Connecte-toi à Faya Classe. Tu ne connais pas le mot de passe, mais le gestionnaire, si.",,
+lang/fr.json,pm.check_fake,"It looks like Faya Class, but the manager has no password for it. Look at the address. What do you do?","On dirait Faya Classe, mais le gestionnaire n'a pas de mot de passe pour cette page. Regarde l'adresse. Que fais-tu ?",,
+lang/fr.json,pm.check_change,This password is used on two websites. Give Faya Library its own.,Ce mot de passe sert sur deux sites. Donne à la Bibliothèque Faya le sien.,,
+lang/fr.json,pm.check_remember,"With a password manager, how many passwords and PINs must you remember?","Avec un gestionnaire, combien de mots de passe et de codes PIN dois-tu retenir ?",,
+lang/fr.json,pm.a_all_of_them,All of them,Tous,,
+lang/fr.json,pm.a_a_few,"Only a few, like the master password","Quelques-uns seulement, comme le mot de passe principal",,
+lang/fr.json,pm.why_remember,"The master password, your phone's PIN, your mobile money PIN, and your main email. The manager keeps the rest.","Le mot de passe principal, le code PIN du téléphone, celui de l'argent mobile et ton e-mail principal. Le gestionnaire garde le reste.",,
+lang/fr.json,pm.check_lost,"You forget your master password, and it isn't written down. Who can tell you what it was?","Tu oublies ton mot de passe principal, et il n'est écrit nulle part. Qui peut te le redire ?",,
+lang/fr.json,pm.a_maker_tells,The people who made the app,Ceux qui ont fait l'appli,,
+lang/fr.json,pm.a_nobody_can,Nobody,Personne,,
+lang/fr.json,pm.why_lost,"It's the only key, and they don't have a copy. That's why you write it down, and keep it safe.","C'est la seule clé, et ils n'en ont pas de copie. C'est pourquoi tu l'écris et le gardes en lieu sûr.",,
 lang/fr.json,lesson.printing-and-pdfs,Printing and PDFs,Imprimer et les PDF,,
 lang/fr.json,lesson.printing-and-pdfs.about,"Print from any program, choose the printer, pages, and copies, save as PDF, and what to do when nothing comes out.","Imprimer depuis n'importe quel programme, choisir l'imprimante, les pages et les copies, enregistrer en PDF, et que faire quand rien ne sort.",,
 lang/fr.json,pr.near,beside you,à côté de toi,,
@@ -3429,6 +3864,14 @@ lang/fr.json,lesson.typing-on-a-phone.about,"The on-screen keyboard: capitals, n
 lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, and accessibility (TalkBack, magnification) in Settings.","L'affichage, le son et le vibreur, la batterie, et l'accessibilité (TalkBack, agrandissement) dans Paramètres.",,
 lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, and accessibility (screen reader, magnifier, high contrast) in Settings.","L'affichage, le son, l'alimentation et la veille, et l'accessibilité (lecteur d'écran, loupe, contraste élevé) dans Paramètres.",,
 lang/fr.json,lesson.searching.about,"Search with words, read the results, spot ads and look-alikes, and search better with quotes, minus, and site:.","Chercher avec des mots, lire les résultats, repérer les publicités et les imitations, et mieux chercher avec les guillemets, le moins et site:.",,
+lang/fr.json,lesson.accounts-and-signing-in,Accounts and signing in,Comptes et connexion,,
+lang/fr.json,lesson.accounts-and-signing-in.about,"Make an account, choose a good password, sign in, reset a forgotten password, and keep a way back in.","Créer un compte, choisir un bon mot de passe, se connecter, remplacer un mot de passe oublié et garder un moyen de revenir.",,
+lang/fr.json,lesson.online-forms,Online forms,Formulaires en ligne,,
+lang/fr.json,lesson.online-forms.about,"Fill in a form, fix what it says is wrong, check it before you send it, attach a file, and share only what's needed.","Remplir un formulaire, corriger les erreurs, vérifier avant d'envoyer, joindre un fichier et ne donner que le nécessaire.",,
+lang/fr.json,lesson.codes-and-account-theft,Codes and account theft,Codes et vol de compte,,
+lang/fr.json,lesson.codes-and-account-theft.about,"Use sign-in codes, keep them to yourself, turn on two-step verification, and get a stolen account back.","Utiliser les codes de connexion, les garder pour soi, activer la validation en deux étapes et récupérer un compte volé.",,
+lang/fr.json,lesson.password-managers,Password managers,Gestionnaires de mots de passe,,
+lang/fr.json,lesson.password-managers.about,"Let an app make, remember, and fill in a different strong password for every account.","Laisser une appli créer, retenir et remplir un mot de passe solide et différent pour chaque compte.",,
 lang/fr.json,ty.mum,Mum,Maman,,
 lang/fr.json,ty.mum_1,Good morning! Are you at school?,Bonjour ! Tu es à l'école ?,,
 lang/fr.json,ty.ama_1,See you later at the market.,À tout à l'heure au marché.,,
@@ -4414,6 +4857,45 @@ lang/fr.json,devices.chat.group_name,Group name,Nom du groupe,,
 lang/fr.json,devices.chat.create,Create the group,Créer le groupe,,
 lang/fr.json,devices.chat.members [one],{n} member,{n} membre,,
 lang/fr.json,devices.chat.members [other],{n} members,{n} membres,,
+lang/fr.json,devices.app.vault,Passwords,Mots de passe,,
+lang/fr.json,devices.site.sms,New text message,Nouveau SMS,,
+lang/fr.json,devices.site.sms_phone,Text message on your phone,SMS sur ton téléphone,,
+lang/fr.json,devices.site.show,Show,Afficher,,
+lang/fr.json,devices.site.hide,Hide,Masquer,,
+lang/fr.json,devices.site.no_file,No file chosen,Aucun fichier choisi,,
+lang/fr.json,devices.vault.suggest,Use a strong password,Utiliser un mot de passe solide,,
+lang/fr.json,devices.vault.suggest_about,Passwords makes it and remembers it,Mots de passe le crée et le retient,,
+lang/fr.json,devices.vault.fill,Sign in as {user},Se connecter : {user},,
+lang/fr.json,devices.vault.fill_about,Saved for {host},Enregistré pour {host},,
+lang/fr.json,devices.vault.none_here,No password saved for {host},Aucun mot de passe enregistré pour {host},,
+lang/fr.json,devices.vault.locked,Passwords is locked,Mots de passe est verrouillé,,
+lang/fr.json,devices.vault.master,Master password,Mot de passe principal,,
+lang/fr.json,devices.vault.wrong,That isn't the master password.,Ce n'est pas le mot de passe principal.,,
+lang/fr.json,devices.vault.unlock,Unlock,Déverrouiller,,
+lang/fr.json,devices.vault.lock,Lock,Verrouiller,,
+lang/fr.json,devices.vault.all,All passwords,Tous les mots de passe,,
+lang/fr.json,devices.vault.site,Website,Site web,,
+lang/fr.json,devices.vault.user,Username,Nom d'utilisateur,,
+lang/fr.json,devices.vault.password,Password,Mot de passe,,
+lang/fr.json,devices.vault.copy,Copy password,Copier le mot de passe,,
+lang/fr.json,devices.vault.reused,Used on {n} websites,Utilisé sur {n} sites,,
+lang/fr.json,devices.chat.account,Account,Compte,,
+lang/fr.json,devices.chat.twostep,Two-step verification,Validation en deux étapes,,
+lang/fr.json,devices.chat.twostep_about,Ask for a PIN when your number is used on another phone,Demander un code PIN quand ton numéro est utilisé sur un autre téléphone,,
+lang/fr.json,devices.chat.linked,Linked devices,Appareils liés,,
+lang/fr.json,devices.chat.linked_none,No other device is using your account.,Aucun autre appareil n'utilise ton compte.,,
+lang/fr.json,devices.chat.unlink,Log out,Déconnecter,,
+lang/fr.json,devices.chat.unlink_ask,Log out of FayaChat on {name}?,Déconnecter FayaChat sur {name} ?,,
+lang/fr.json,devices.chat.pin,PIN (6 digits),Code PIN (6 chiffres),,
+lang/fr.json,devices.chat.pin_about,Choose a PIN of 6 digits that only you know.,Choisis un code PIN de 6 chiffres que toi seul connais.,,
+lang/fr.json,devices.chat.pin_wrong,Type 6 digits.,Tape 6 chiffres.,,
+lang/fr.json,devices.chat.pin_save,Turn on,Activer,,
+lang/fr.json,devices.chat.stolen,Your account is being used on another phone.,Ton compte est utilisé sur un autre téléphone.,,
+lang/fr.json,devices.chat.stolen_about,"To use it here again, get a code by text message at {number}.","Pour l'utiliser à nouveau ici, reçois un code par SMS au {number}.",,
+lang/fr.json,devices.chat.send_code,Send me a code,M'envoyer un code,,
+lang/fr.json,devices.chat.code,Code,Code,,
+lang/fr.json,devices.chat.code_about,Type the code we sent to {number}.,Tape le code envoyé au {number}.,,
+lang/fr.json,devices.chat.code_wrong,That code isn't right. Look at the message again.,Ce code n'est pas bon. Relis le message.,,
 lang/fr.json,app.dictionary,Faya Dictionary,Faya Dictionnaire,,
 lang/fr.json,app.dictionary_about,"Look up words, with or without the internet. Say a word out loud to search for it.","Cherche des mots, avec ou sans internet. Dis un mot à voix haute pour le chercher.",,
 lang/fr.json,app.dictionary_words,words meaning spelling school,mots sens orthographe école,,"Words that find the app in Faya Store, separated by spaces (all app._words are)."
@@ -5101,6 +5583,13 @@ lang/fr.json,_names [Smart Calculator Plus],Smart Calculator Plus,Calculatrice M
 lang/fr.json,_names [Faya Video Lite],Faya Video Lite,Faya Vidéo Lite,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Maps],Faya Maps,Faya Cartes,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Maps Lite],Faya Maps Lite,Faya Cartes Lite,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Class],Faya Class,Faya Classe,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Library],Faya Library,Bibliothèque Faya,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Jobs],Faya Jobs,Faya Emploi,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Market],Faya Market,Faya Marché,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [FayaChat Support],FayaChat Support,Assistance FayaChat,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Passwords],Passwords,Mots de passe,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Plenty Heaps],Plenty Heaps,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Bobo na Mi],Bobo na Mi,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Aminata],Aminata,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -5211,3 +5700,8 @@ lang/fr.json,_names [Default apps],Default apps,Applis par défaut,,"Agreed name
 lang/fr.json,_names [System update],System update,Mise à jour du système,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Market song],Market song,Chanson du marché,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Morning song],Morning song,Chanson du matin,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Bitwarden],Bitwarden,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [KeePassDX],KeePassDX,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [KeePassXC],KeePassXC,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Linked devices],Linked devices,Appareils liés,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Two-step verification],Two-step verification,Validation en deux étapes,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

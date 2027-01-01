@@ -12,6 +12,12 @@
     contacts: [{ id, name }],                    // to start a chat or a group with (default: the people in chats)
     photos: [{ id, label, size }]                // what the paper clip offers
   }
+  scenario.chat.account = { number, twoStep: false, devices: [{ id, name, when }], stolen: true, sms: { from, text }, code }:
+  the account's page (the menu at the top): two-step verification, with a PIN of 6 digits, and the linked devices. stolen:
+  someone else is using the account; the app asks for the phone's number, and the code that comes in a text message.
+  Events: account.twostep { value }, account.unlink { id }, account.code, account.refused { text }, account.back.
+  Targets: chat-menu, account-twostep, pin-box, pin-save, account-device:<id>, account-send, code-box, code-go.
+  state().account: { twoStep, devices: [ids], sent }.
   Without the internet a message waits (a clock), and goes by itself once the phone is connected.
   Events: chat.open { chat }, chat.send { chat, text, status }, chat.voice { chat, seconds }, chat.photo { chat, photo },
   chat.delivered { chat, text }, chat.select { chat, n }, chat.forward { from, to: [ids], text, many }, chat.delete
@@ -36,6 +42,8 @@
       var chats = JSON.parse(JSON.stringify(data.chats || []));
       var view = "list", open = null, selected = null, forwarding = null, to = [], members = [], blocked = [];
       var boxes = {}, nameBox = null, recording = null, made = 0, list = null;
+      var account = data.account ? JSON.parse(JSON.stringify(data.account)) : null, pinBox = null, codeBox = null, wrong = null, sent = false;
+      if (account && account.stolen) view = "register";
       var el = h("div", { "class": "egd-app egd-messages egd-chat" });
 
       function find(id) { return chats.filter(function (c) { return c.id === id; })[0] || null; }
@@ -97,11 +105,12 @@
       function draw() {
         el.innerHTML = ""; list = null;
         if (open && !find(open)) { open = null; view = "list"; }
-        ({ list: drawList, chat: drawChat, info: drawInfo, attach: drawAttach, forward: drawForward, "new": drawNew, members: drawMembers, name: drawName })[view]();
+        ({ list: drawList, chat: drawChat, info: drawInfo, attach: drawAttach, forward: drawForward, "new": drawNew, members: drawMembers, name: drawName, account: drawAccount, twostep: drawTwoStep, register: drawRegister })[view]();
       }
 
       function drawList() {
-        el.appendChild(h("div", { "class": "egd-bar" }, [title(t("devices.app.chat")), iconButton("chat-new", "plus", t("devices.chat.new"), function () { go("new"); })]));
+        el.appendChild(h("div", { "class": "egd-bar" }, [title(t("devices.app.chat")), iconButton("chat-new", "plus", t("devices.chat.new"), function () { go("new"); }),
+          account ? iconButton("chat-menu", "settings", t("devices.chat.account"), function () { go("account"); }) : null]));
         if (!online()) el.appendChild(h("p", { "class": "egd-chat-offline", text: t("devices.chat.offline") }));
         var rows = h("div", { "class": "egd-list", role: "list" });
         if (!chats.length) rows.appendChild(h("p", { "class": "egd-empty", text: t("devices.chat.none") }));
@@ -270,6 +279,48 @@
           c.messages.splice(n, 1); selected = null; redraw(); ctx.emit("chat.delete", { chat: c.id, n: n }); } }], { kind: "delete" });
       }
 
+      // ------------------------------------------------------------ the account
+
+      function wrongLine() { return wrong ? h("p", { "class": "egd-made-error", role: "alert" }, [h("span", { html: ctx.icon("warning") }), h("span", { text: wrong })]) : null; }
+      function drawAccount() {
+        el.appendChild(h("div", { "class": "egd-bar" }, [backButton(), title(t("devices.chat.account"))]));
+        var rows = h("div", { "class": "egd-list" });
+        rows.appendChild(h("button", { type: "button", "class": "egd-row egd-toggle-row", role: "switch", "aria-checked": account.twoStep ? "true" : "false", "data-target": "account-twostep", onclick: function () {
+          if (account.twoStep) { account.twoStep = false; redraw(); ctx.emit("account.twostep", { value: false }); } else { pinBox = null; wrong = null; go("twostep"); } } }, [
+          h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.chat.twostep") }), h("span", { text: t("devices.chat.twostep_about") })]),
+          h("span", { "class": "egd-switch" + (account.twoStep ? " egd-on" : ""), "aria-hidden": "true" })]));
+        rows.appendChild(h("h3", { "class": "egd-list-head", text: t("devices.chat.linked") }));
+        if (!(account.devices || []).length) rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.chat.linked_none") }));
+        (account.devices || []).forEach(function (d) {
+          rows.appendChild(h("button", { type: "button", "class": "egd-row", "data-target": "account-device:" + d.id, onclick: function () {
+            ctx.dialog(t("devices.chat.unlink_ask", { name: d.name }), [{ label: t("devices.phone.cancel"), target: "dialog:cancel" }, { label: t("devices.chat.unlink"), target: "dialog:unlink", run: function () {
+              account.devices = account.devices.filter(function (x) { return x !== d; }); redraw(); ctx.emit("account.unlink", { id: d.id }); } }], { kind: "unlink" });
+          } }, [h("span", { "class": "egd-row-icon", html: ctx.icon("desktop") }), h("span", { "class": "egd-row-text" }, [h("strong", { text: d.name }), h("span", { text: d.when })])]));
+        });
+        el.appendChild(rows);
+      }
+      function savePin() {
+        if (!/^\d{6}$/.test(pinBox.text())) { wrong = t("devices.chat.pin_wrong"); redraw(); return; }
+        wrong = null; account.twoStep = true; go("account"); ctx.emit("account.twostep", { value: true });
+      }
+      function drawTwoStep() {
+        if (!pinBox) pinBox = ctx.textBox({ target: "pin-box", label: t("devices.chat.pin"), placeholder: t("devices.chat.pin"), numeric: true, enter: "done", onEnter: savePin });
+        el.appendChild(h("div", { "class": "egd-bar" }, [backButton(), title(t("devices.chat.twostep"))]));
+        el.appendChild(h("div", { "class": "egd-add egd-chat-account" }, [h("p", { text: t("devices.chat.pin_about") }), pinBox.el, wrongLine(), bigButton("pin-save", "devices.chat.pin_save", savePin)]));
+      }
+      function checkCode() {
+        if (codeBox.text() !== String(account.code)) { wrong = t("devices.chat.code_wrong"); redraw(); ctx.emit("account.refused", { text: codeBox.text() }); return; }
+        wrong = null; account.stolen = false; account.devices = []; sent = false; go("list"); ctx.emit("account.back");
+      }
+      function drawRegister() {
+        if (!codeBox) codeBox = ctx.textBox({ target: "code-box", label: t("devices.chat.code"), placeholder: t("devices.chat.code"), numeric: true, enter: "done", onEnter: checkCode });
+        el.appendChild(h("div", { "class": "egd-bar" }, [title(t("devices.app.chat"))]));
+        if (sent) el.appendChild(D.smsCard(ctx, { from: account.sms.from, text: account.sms.text, where: t("devices.site.sms") }));
+        el.appendChild(h("div", { "class": "egd-add egd-chat-account" }, sent ? [h("p", { text: t("devices.chat.code_about", { number: account.number }) }), codeBox.el, wrongLine(), bigButton("code-go", "devices.chat.next", checkCode)] :
+          [h("p", { text: t("devices.chat.stolen") }), h("p", { text: t("devices.chat.stolen_about", { number: account.number }) }),
+           bigButton("account-send", "devices.chat.send_code", function () { sent = true; redraw(); ctx.say(account.sms.from + ": " + account.sms.text); ctx.emit("account.code"); })]));
+      }
+
       // ------------------------------------------------------------ a new chat, and a new group
 
       function drawNew() {
@@ -307,8 +358,8 @@
       function back() {
         if (recording === "locked") { recording = null; draw(); return true; }
         if (view === "chat" && selected !== null) { selected = null; draw(); return true; }
-        if (view === "list") return false;
-        view = { chat: "list", info: "chat", attach: "chat", forward: "chat", "new": "list", members: "new", name: "members" }[view];
+        if (view === "list" || view === "register") return false;
+        view = { chat: "list", info: "chat", attach: "chat", forward: "chat", "new": "list", members: "new", name: "members", account: "list", twostep: "account" }[view];
         if (view === "list") open = null;
         draw();
         return true;
@@ -325,6 +376,7 @@
       return { el: el, back: back, show: show, redraw: function () { flush(); draw(); }, state: function () {
         var c = open ? find(open) : null, m = c && c.messages[c.messages.length - 1];
         return { view: view, chat: open, selected: selected, recording: recording, to: to.slice(), members: members.slice(), blocked: blocked.slice(),
+                 account: account ? { twoStep: !!account.twoStep, devices: (account.devices || []).map(function (x) { return x.id; }), sent: sent } : null,
                  last: m ? { me: !!m.me, text: m.text || "", status: m.status || null } : null, chats: chats.map(function (x) { return x.id; }) };
       } };
     }
