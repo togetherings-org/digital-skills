@@ -3,6 +3,12 @@
   Settings pages: Network and internet (Wi-Fi, mobile data, airplane mode), Display (dark theme), About phone (the
   device's name, its Android version, and the maker's look: scenario.deviceName, android, makerLook).
   Events: settings.page {page}, setting.change {key, value} (from the phone).
+  Notifications: scenario.notifyApps = [{ id, name, icon, color, on, about }]: which apps may notify. notify.set { id,
+  value, on: [ids still on] }. Target notify:<id>.
+  Screen time: scenario.wellbeing = { apps: [{ id, name, icon, color, minutes, timer }] }: today's minutes, a daily timer
+  for each app (timer.set { id, minutes }, 0 for none), and bedtime mode (the setting "bedtime"). Targets time-app:<id>,
+  timer:<id>:<0|15|30|60>, toggle:bedtime. state() has timers: { id: minutes }, timing (the app whose timer is open), and
+  notify: [ids that may notify].
 */
 (function () {
   "use strict";
@@ -18,6 +24,8 @@
       ["slider", "brightness", "devices.settings.brightness", 0, 100],
       ["choice", "font", "devices.settings.font", ["small", "default", "large", "largest"]],
       ["choice", "timeout", "devices.settings.timeout", ["15s", "30s", "1m", "2m", "5m", "10m"]]] },
+    notifications: { word: "devices.settings.notifications", icon: "bell", when: function (ctx) { return !!ctx.scenario.notifyApps; } },
+    wellbeing: { word: "devices.settings.wellbeing", icon: "clock", when: function (ctx) { return !!ctx.scenario.wellbeing; } },
     battery: { word: "devices.settings.battery", icon: "battery", rows: [["battery"], ["toggle", "batterySaver", "devices.settings.batterySaver"]] },
     accessibility: { word: "devices.settings.accessibility", icon: "accessibility", rows: [
       ["toggle", "talkback", "devices.settings.talkback"], ["toggle", "magnify", "devices.settings.magnify"],
@@ -37,7 +45,7 @@
   D.registerApp({
     id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568",
     open: function (ctx, args) {
-      var h = ctx.h, t = ctx.t, page = null, picking = false;
+      var h = ctx.h, t = ctx.t, page = null, picking = false, timing = null;
       var appId = null, unknown = false;           // Apps: one app's page, or "Install unknown apps"
       var el = h("div", { "class": "egd-app egd-settings" });
 
@@ -93,6 +101,8 @@
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
         if (page === "apps" && ctx.installer) { if (appId) onePage(rows); else if (unknown) unknownPage(rows); else appsPage(rows); }
         if (page === "emergency") emergencyPage(rows);
+        if (page === "notifications") notifyPage(rows);
+        if (page === "wellbeing") timePage(rows, s);
         if (page === "defaults") defaultsPage(rows);
         if (page === "update") D.updates.page(ctx, { redraw: draw, network: updateNetwork }).forEach(function (x) { rows.appendChild(x); });
         if (page === "about") {
@@ -112,6 +122,42 @@
         var s = ctx.settings(), c = ctx.network().connection;
         if (c ? c.wifi && c.wifi.internet : s.wifi) return "wifi";
         return (c ? c.internet : s.data) ? "data" : null;
+      }
+      function appIcon(a) { return h("span", { "class": "egd-card-icon", style: "background:" + (a.color || "#455a64"), html: ctx.icon(a.icon || "apps") }); }
+      // Notifications: a switch for each app.
+      function notifyPage(rows) {
+        var list = ctx.scenario.notifyApps;
+        rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.settings.notifications_note") }));
+        list.forEach(function (a) {
+          var r = switchRow("notify:" + a.id, a.name, a.about || "", !!a.on, function () {
+            a.on = !a.on; draw(); ctx.render();
+            ctx.emit("notify.set", { id: a.id, value: a.on, on: list.filter(function (x) { return x.on; }).map(function (x) { return x.id; }) });
+          });
+          r.insertBefore(appIcon(a), r.firstChild);
+          rows.appendChild(r);
+        });
+      }
+      // Screen time: today's minutes for each app, its daily timer, and bedtime mode.
+      function spell(n) { return n < 60 ? t("devices.settings.minutes", { n: n }) : n % 60 === 0 ? t("devices.settings.hours_only", { h: n / 60 }) : t("devices.settings.hours", { h: Math.floor(n / 60), n: n % 60 }); }
+      function timePage(rows, s) {
+        var list = ctx.scenario.wellbeing.apps, total = list.reduce(function (n, a) { return n + a.minutes; }, 0);
+        rows.appendChild(h("div", { "class": "egd-row egd-info", "data-target": "time-total" }, [h("span", { "class": "egd-row-text" }, [h("strong", { text: spell(total) }), h("span", { text: t("devices.settings.today") })])]));
+        list.slice().sort(function (a, b) { return b.minutes - a.minutes; }).forEach(function (a) {
+          var open = timing === a.id;
+          rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "time-app:" + a.id, "aria-expanded": open ? "true" : "false", onclick: function () { timing = open ? null : a.id; draw(); ctx.render(); } }, [
+            appIcon(a), h("span", { "class": "egd-row-text" }, [h("strong", { text: a.name }), h("span", { text: spell(a.minutes) + (a.timer ? " · " + t("devices.settings.timer_is", { time: spell(a.timer) }) : "") }),
+              h("span", { "class": "egd-store-bar", "aria-hidden": "true" }, [h("span", { style: "width:" + Math.round(a.minutes / total * 100) + "%" })])])]));
+          if (!open) return;
+          var group = h("div", { "class": "egd-row egd-choice-row", role: "radiogroup", "aria-label": t("devices.settings.timer") + ": " + a.name }, [h("strong", { text: t("devices.settings.timer") })]), opts = h("div", { "class": "egd-choices" });
+          [0, 15, 30, 60].forEach(function (n) {
+            var on = (a.timer || 0) === n;
+            opts.appendChild(h("button", { type: "button", role: "radio", "aria-checked": on ? "true" : "false", "class": "egd-choice" + (on ? " egd-on" : ""), "data-target": "timer:" + a.id + ":" + n,
+              text: n ? spell(n) : t("devices.settings.timer_none"), onclick: function () { a.timer = n; draw(); ctx.render(); ctx.emit("timer.set", { id: a.id, minutes: n }); } }));
+          });
+          group.appendChild(opts);
+          rows.appendChild(group);
+        });
+        rows.appendChild(switchRow("toggle:bedtime", t("devices.settings.bedtime"), t("devices.settings.bedtime_about"), !!s.bedtime, function () { ctx.set("bedtime", !ctx.settings().bedtime); }));
       }
       // Default apps (scenario.openWith): for each kind of file, the app that opens it, or ask every time.
       function defaultsPage(rows) {
@@ -324,7 +370,7 @@
 
       function show(a) {
         page = a && PAGES[a.page] ? a.page : null;
-        picking = false;
+        picking = false; timing = null;
         appId = page === "apps" && a.app && ctx.installer && ctx.installer.has(a.app) ? a.app : null;
         unknown = page === "apps" && !!a.unknown;
         if (page) ctx.emit("settings.page", { page: page, id: appId, unknown: unknown });
@@ -335,7 +381,9 @@
         if (!page) return false; page = null; draw(); return true; }
 
       show(args);
-      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking, app: appId, unknown: unknown }; } };
+      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking, app: appId, unknown: unknown, timing: timing,
+        timers: ((ctx.scenario.wellbeing || {}).apps || []).reduce(function (m, a) { m[a.id] = a.timer || 0; return m; }, {}),
+        notify: (ctx.scenario.notifyApps || []).filter(function (a) { return a.on; }).map(function (a) { return a.id; }) }; } };
     }
   });
 

@@ -73,13 +73,16 @@
         "data-sizes-and-speeds": "lesson.data-sizes-and-speeds",
         "searching": "lesson.searching",
         "accounts-and-signing-in": "lesson.accounts-and-signing-in",
+        "is-this-true": "lesson.is-this-true",
         "online-forms": "lesson.online-forms",
         "scam-or-not": "lesson.scam-or-not",
         "is-this-site-real": "lesson.is-this-site-real",
         "fake-apps": "lesson.fake-apps",
         "codes-and-account-theft": "lesson.codes-and-account-theft",
         "password-managers": "lesson.password-managers",
+        "privacy": "lesson.privacy",
         "viruses-and-malware": "lesson.viruses-and-malware",
+        "digital-wellbeing": "lesson.digital-wellbeing",
         "touch-tap": "tp.level_tap",
         "touch-double-tap": "tp.level_double_tap",
         "touch-hold": "tp.level_hold",
@@ -600,6 +603,17 @@
       ]
     },
     {
+      "id": "is-this-true",
+      "title": "lesson.is-this-true",
+      "description": "lesson.is-this-true.about",
+      "config": {
+        "lesson": "is-this-true",
+        "menu": {
+          "group": "internet"
+        }
+      }
+    },
+    {
       "id": "online-forms",
       "title": "lesson.online-forms",
       "description": "lesson.online-forms.about",
@@ -684,11 +698,39 @@
       ]
     },
     {
+      "id": "privacy",
+      "title": "lesson.privacy",
+      "description": "lesson.privacy.about",
+      "config": {
+        "lesson": "privacy",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "viruses-and-malware",
       "title": "lesson.viruses-and-malware",
       "description": "lesson.viruses-and-malware.about",
       "config": {
         "lesson": "viruses-and-malware",
+        "menu": {
+          "group": "safety"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "digital-wellbeing",
+      "title": "lesson.digital-wellbeing",
+      "description": "lesson.digital-wellbeing.about",
+      "config": {
+        "lesson": "digital-wellbeing",
         "menu": {
           "group": "safety"
         }

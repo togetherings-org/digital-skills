@@ -12,6 +12,8 @@
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
 - **Passwords**, a password manager on both devices (`scenario.vault`): locked with a master password; makes strong
   passwords, fills them in on the right site only, offers to save, and shows passwords used twice.
+- The phone's Settings have **Notifications** (`scenario.notifyApps`) and **Screen time** (`scenario.wellbeing`: each
+  app's minutes, daily timers, and bedtime mode), and its power menu can take a **screenshot** (`scenario.screenshots`).
 - **Security** on both devices (`scenario.protect`, devices/apps/protect.js): scans for harmful apps, programs, and files,
   a USB drive's too, and removes them.
 - FayaChat has an account page (`scenario.chat.account`): two-step verification, linked devices, and getting a stolen

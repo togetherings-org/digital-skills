@@ -122,3 +122,4 @@ button.choice.on::before { content: "✓ "; }
 #pp-arena { width: 100%; height: 100%; }
 body[data-screen=pp-done] .practice { text-align: center; }
 body[data-screen=pp-done] .practice .buttons { justify-content: center; }
+#learn-text p { white-space: pre-line; }      /* one line break in a paragraph starts a new line: numbered steps */

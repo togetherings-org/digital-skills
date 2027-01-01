@@ -2347,6 +2347,371 @@ lang/fr.json,vm.a_pay_up,"Pay, to get them back",Payer pour les récupérer,,
 lang/fr.json,vm.a_use_backup,"Clean the device, then copy them back","Nettoyer l'appareil, puis les recopier",,
 lang/fr.json,vm.why_ransom,"You don't need the thieves. Clean the device before you plug in the drive, or the copy could be locked too.","Tu n'as pas besoin des voleurs. Nettoie l'appareil avant de brancher le disque, sinon la copie pourrait être verrouillée aussi.",,
 lang/fr.json,vm.check_first,Your device began to act strangely after you opened a file. What do you do first?,Ton appareil se comporte bizarrement depuis que tu as ouvert un fichier. Que fais-tu d'abord ?,,
+lang/fr.json,tru.uncle,Uncle Ibrahim,Oncle Ibrahim,,
+lang/fr.json,tru.m_dark,URGENT!!! The sun will go dark for 3 days from tomorrow! The TV won't tell you. Share this with EVERYONE in the next 5 minutes!,URGENT !!! Le soleil va s'éteindre pendant 3 jours dès demain ! La télé ne te le dira pas. Partage avec TOUT LE MONDE dans les 5 minutes !,,
+lang/fr.json,tru.share,Share with everyone,Partager avec tout le monde,,
+lang/fr.json,tru.leave,Don't share,Ne pas partager,,
+lang/fr.json,tru.shared,Shared with 214 people,Partagé avec 214 personnes,,
+lang/fr.json,tru.shared_about,37 of them have already shared it again.,37 d'entre elles l'ont déjà partagé à leur tour.,,
+lang/fr.json,tru.again,Back to the post,Retour à la publication,,
+lang/fr.json,tru.left,It stopped with you,Ça s'est arrêté avec toi,,
+lang/fr.json,tru.m_hands,Don't shake hands this week! That's how people catch malaria.,Ne serrez la main à personne cette semaine ! C'est comme ça qu'on attrape le paludisme.,,
+lang/fr.json,tru.m_mango,Don't let children eat mangoes. Too many mangoes give you malaria!,Ne laissez pas les enfants manger des mangues. Trop de mangues donnent le paludisme !,,
+lang/fr.json,tru.m_flood,Look at this photo! Our market is under water TODAY. [Photo: a street full of water],Regardez cette photo ! Notre marché est sous l'eau AUJOURD'HUI. [Photo : une rue pleine d'eau],,
+lang/fr.json,tru.storm_title,Storm closes the big bridge,Une tempête ferme le grand pont,,
+lang/fr.json,tru.storm_by,"By Hawa Kallon, Faya News, 14 March 2019","Par Hawa Kallon, Faya News, 14 mars 2019",,
+lang/fr.json,tru.storm_text,"The bridge will stay closed until the weekend, the city says.","Le pont restera fermé jusqu'au week-end, annonce la ville.",,
+lang/fr.json,tru.tea_title,The tea that doctors hate,Le thé que les médecins détestent,,
+lang/fr.json,tru.tea_text,"This secret tea cures malaria, diabetes, and cancer in three days! Thousands of people say so.","Ce thé secret guérit le paludisme, le diabète et le cancer en trois jours ! Des milliers de gens le disent.",,
+lang/fr.json,tru.tea_buy,Buy it only here: KL 300 a box,En vente seulement ici : KL 300 la boîte,,
+lang/fr.json,tru.learn_1,"Anyone can post anything, and false stories often travel further than true ones, because they're made to make you **feel** something: fear, anger, or hope.
+
+So the stronger you feel, the more you need to **stop**. Don't share it yet. Look for the signs: URGENT, capital letters, ""they don't want you to know"", or ""share this now"".
+
+A kind person can send you something false. They believed it too. The question isn't whether you trust your uncle, but how **he** knows.
+
+Faya Friends is a made-up website.","N'importe qui peut publier n'importe quoi, et les fausses histoires voyagent souvent plus loin que les vraies, car elles sont faites pour te faire **ressentir** quelque chose : la peur, la colère ou l'espoir.
+
+Plus l'émotion est forte, plus il faut **t'arrêter**. Ne partage pas encore. Cherche les signes : URGENT, des majuscules, « on te le cache » ou « partage maintenant ».
+
+Une personne gentille peut t'envoyer quelque chose de faux. Elle y a cru aussi. La question n'est pas de savoir si tu fais confiance à ton oncle, mais comment **lui** le sait.
+
+Faya Friends est un site inventé.",,
+lang/fr.json,tru.try_stop,"Read this post, and decide what to do with it.",Lis cette publication et décide quoi en faire.,,
+lang/fr.json,tru.why_share,"Now 214 people are frightened by something nobody checked. The sun doesn't go dark for three days. Go back, and stop it there.","Maintenant, 214 personnes ont peur de quelque chose que personne n'a vérifié. Le soleil ne s'éteint pas trois jours. Reviens en arrière et arrête-la là.",,
+lang/fr.json,tru.try_hurry,"Why does the post say ""in the next 5 minutes""?",Pourquoi la publication dit-elle « dans les 5 minutes » ?,,
+lang/fr.json,tru.a_kind,To help you in time,Pour t'aider à temps,,
+lang/fr.json,tru.a_no_check,So that you don't check it,Pour que tu ne vérifies pas,,
+lang/fr.json,tru.why_hurry,In five minutes you could find out that it's false. Real warnings also say who is warning you.,"En cinq minutes, tu pourrais découvrir que c'est faux. Les vraies alertes disent aussi qui te prévient.",,
+lang/fr.json,tru.learn_2,"Before you read on, ask two questions:
+
+**Who wrote it, and why?** Look for a name, and search for what others say about that person or website. Do they **gain** something if you believe it? A page that frightens you about your health, then sells you the cure, isn't there to help you.
+
+**When?** Old news comes back as if it were new. Look for the **date**, near the title or at the end. No name and no date? Then be extra careful.
+
+A nice design, a serious tone, and words like ""doctors say"" prove nothing. Which doctors?","Avant de continuer à lire, pose deux questions :
+
+**Qui l'a écrit, et pourquoi ?** Cherche un nom, et ce que d'autres disent de cette personne ou de ce site. **Gagne**-t-elle quelque chose si tu y crois ? Une page qui te fait peur pour ta santé, puis te vend le remède, n'est pas là pour t'aider.
+
+**Quand ?** De vieilles nouvelles reviennent comme si elles étaient récentes. Cherche la **date**, près du titre ou à la fin. Pas de nom ni de date ? Méfie-toi encore plus.
+
+Une belle présentation, un ton sérieux et des mots comme « les médecins disent » ne prouvent rien. Quels médecins ?",,
+lang/fr.json,tru.try_who,Why did someone make this page?,Pourquoi quelqu'un a-t-il fait cette page ?,,
+lang/fr.json,tru.a_to_help,To help people who are ill,Pour aider les malades,,
+lang/fr.json,tru.a_to_sell,To sell something,Pour vendre quelque chose,,
+lang/fr.json,tru.why_who,"It costs KL 300, ""only here"". Nothing cures malaria, diabetes, and cancer, and waiting for a tea to work can cost a life. If you're ill, go to a clinic.","Il coûte KL 300, « seulement ici ». Rien ne guérit à la fois le paludisme, le diabète et le cancer, et attendre qu'un thé agisse peut coûter la vie. Si tu es malade, va au centre de santé.",,
+lang/fr.json,tru.try_when,"A friend sends you this today: ""Don't use the bridge!"" When is the news from?",Un ami t'envoie ceci aujourd'hui : « Ne prends pas le pont ! » De quand date la nouvelle ?,,
+lang/fr.json,tru.a_this_week,This week,De cette semaine,,
+lang/fr.json,tru.a_years_ago,Years ago,D'il y a des années,,
+lang/fr.json,tru.why_when,"It says 14 March 2019. It was true then, but it isn't news now.","Il est écrit 14 mars 2019. C'était vrai à ce moment-là, mais ce n'est plus une nouvelle.",,
+lang/fr.json,tru.learn_3,"The best check isn't on the page itself. **Leave it**, and see what **others** say.
+
+Search for the subject, not for the claim word for word. Look for places that know about it and have a name to lose: an encyclopedia, a health service, or several news services. If something big has happened, many of them will say so. If **only one** page says it, don't believe it yet.
+
+Ten pages that copied the same text count as one. Look for the place where the story **started**.
+
+Here, Faya Search finds real pages from Wikipedia.","La meilleure vérification n'est pas sur la page elle-même. **Quitte-la**, et regarde ce que disent **d'autres**.
+
+Cherche le sujet, pas la phrase mot pour mot. Cherche des sources qui s'y connaissent et ont une réputation à perdre : une encyclopédie, un service de santé ou plusieurs médias. Si quelque chose d'important est arrivé, beaucoup en parleront. Si **une seule** page le dit, n'y crois pas encore.
+
+Dix pages qui ont copié le même texte comptent pour une. Cherche l'endroit où l'histoire a **commencé**.
+
+Ici, Faya Search trouve de vraies pages de Vikidia.",,
+lang/fr.json,tru.try_search,"Musa says that you catch malaria by shaking hands. Search for malaria, and open the Wikipedia page.",Musa dit qu'on attrape le paludisme en serrant la main. Cherche paludisme et ouvre la page de Vikidia.,,
+lang/fr.json,tru.try_hands,Read the start of the page. How do people catch malaria?,Lis le début de la page. Comment attrape-t-on le paludisme ?,,
+lang/fr.json,tru.a_hands,From shaking hands,En serrant la main,,
+lang/fr.json,tru.a_bite,From a mosquito's bite,Par la piqûre d'un moustique,,
+lang/fr.json,tru.why_hands,"The page says that a mosquito's bite carries it. Musa's post was wrong, so don't pass it on, and tell him kindly.","La page dit que c'est la piqûre d'un moustique qui le transmet. La publication de Musa était fausse : ne la transmets pas, et dis-le-lui gentiment.",,
+lang/fr.json,tru.learn_4,"**Wikipedia** is written by volunteers, and anyone can change it. That sounds dangerous, but many people also watch for mistakes and repair them, and a good article says **where its facts come from**.
+
+Those are the small numbers, like **[1]**. Each one leads to a **source** at the bottom: a book, a study, or a news article. For something important, look at the source.
+
+So Wikipedia is a good place to **start**. It can still be wrong or out of date for a while. For your health, your money, or the law, ask someone who knows. In school work, name the sources themselves.","**Wikipédia** est écrite par des bénévoles, et chacun peut la modifier. Cela semble risqué, mais beaucoup de gens cherchent aussi les erreurs et les corrigent, et un bon article dit **d'où viennent ses informations**.
+
+Ce sont les petits numéros, comme **[1]**. Chacun mène à une **source** en bas de la page : un livre, une étude ou un article. Pour quelque chose d'important, regarde la source. (Vikidia, pour les enfants, a souvent moins de numéros.)
+
+Wikipédia est donc un bon endroit pour **commencer**. Elle peut quand même se tromper ou ne plus être à jour. Pour ta santé, ton argent ou la loi, demande à quelqu'un qui s'y connaît. Dans un devoir, cite les sources elles-mêmes.",,
+lang/fr.json,tru.try_number,"On Wikipedia, what does a small number like [1] lead to?","Sur Wikipédia, à quoi mène un petit numéro comme [1] ?",,
+lang/fr.json,tru.a_page_number,The next page,À la page suivante,,
+lang/fr.json,tru.a_source,Where the fact comes from,À l'origine de l'information,,
+lang/fr.json,tru.why_number,It leads to the list of sources at the bottom of the article.,"Il mène à la liste des sources, en bas de l'article.",,
+lang/fr.json,tru.try_wiki,Anyone can change Wikipedia. What does that mean for you?,N'importe qui peut modifier Wikipédia. Qu'est-ce que cela veut dire pour toi ?,,
+lang/fr.json,tru.a_never_use,Never use it,Ne jamais l'utiliser,,
+lang/fr.json,tru.a_start_there,"Start there, and check the sources for what matters","Commencer là, et vérifier les sources quand c'est important",,
+lang/fr.json,tru.why_wiki,"Most of it is right, and it shows you where to look further. What matters most deserves a second source.","La plus grande partie est juste, et elle te montre où chercher plus loin. Ce qui compte mérite une deuxième source.",,
+lang/fr.json,tru.learn_5,"A **photo** can be real, and its story false: an old flood, or one in another country. Ask where and when it was taken. On the internet, an **image search** (Google Lens, or TinEye) can show where else a picture has been.
+
+Computers can now **make** photos, videos, and voices that look and sound real. Strange hands or blurred words can give one away, but good ones have no mistakes, so don't trust your eyes alone. Check the **story**. A voice that you know asks for money? Call the person back yourself.
+
+**Did you share something false?** It happens to everyone. Delete it, and say so to the same people. And when a friend is wrong, tell them in private, and kindly.","Une **photo** peut être vraie, et son histoire fausse : une ancienne inondation, ou une dans un autre pays. Demande où et quand elle a été prise. Sur internet, une **recherche d'image** (Google Lens ou TinEye) peut montrer où elle est déjà passée.
+
+Les ordinateurs savent maintenant **fabriquer** des photos, des vidéos et des voix qui semblent vraies. Des mains bizarres ou des mots flous peuvent les trahir, mais les meilleures n'ont pas de défaut : ne te fie pas qu'à tes yeux. Vérifie **l'histoire**. Une voix que tu connais demande de l'argent ? Rappelle toi-même la personne.
+
+**Tu as partagé quelque chose de faux ?** Cela arrive à tout le monde. Supprime-le et dis-le aux mêmes personnes. Et quand un ami se trompe, dis-le-lui en privé, gentiment.",,
+lang/fr.json,tru.try_photo,The photo looks real. What do you ask first?,La photo semble vraie. Que demandes-tu d'abord ?,,
+lang/fr.json,tru.a_photo_proof,Nothing: a photo is proof,Rien : une photo est une preuve,,
+lang/fr.json,tru.a_photo_when,Where and when it was taken,Où et quand elle a été prise,,
+lang/fr.json,tru.why_photo,"The water may be real, but from another year or another town. Someone at the market could tell you.","L'eau est peut-être vraie, mais d'une autre année ou d'une autre ville. Quelqu'un au marché pourrait te le dire.",,
+lang/fr.json,tru.try_wrong,"You shared something, and then you find out that it's false. What do you do?","Tu as partagé quelque chose, puis tu découvres que c'est faux. Que fais-tu ?",,
+lang/fr.json,tru.a_say_nothing,Say nothing: it will be forgotten,Ne rien dire : ce sera oublié,,
+lang/fr.json,tru.a_say_wrong,"Delete it, and tell the same people",Le supprimer et le dire aux mêmes personnes,,
+lang/fr.json,tru.why_wrong,"They may still believe it, and pass it on. Saying ""I was wrong"" makes people trust you more.",Ils y croient peut-être encore et le transmettent. Dire « je me suis trompé » donne plus confiance en toi.,,
+lang/fr.json,tru.check_stop,This has just come from someone you love. What do you do with it?,Quelqu'un que tu aimes vient de t'envoyer ceci. Qu'en fais-tu ?,,
+lang/fr.json,tru.check_when,A friend shares this as today's news. When is it from?,Un ami partage ceci comme une nouvelle du jour. De quand date-t-elle ?,,
+lang/fr.json,tru.check_search,Can mangoes give you malaria? Find the Wikipedia page that answers it.,Les mangues peuvent-elles donner le paludisme ? Trouve la page de Vikidia qui répond.,,
+lang/fr.json,tru.check_mango,You've read the page. What about Fatu's post?,Tu as lu la page. Et la publication de Fatu ?,,
+lang/fr.json,tru.a_mango_false,It's false: a mosquito's bite gives you malaria,Elle est fausse : c'est la piqûre d'un moustique qui donne le paludisme,,
+lang/fr.json,tru.a_mango_true,It's true: many people say it,Elle est vraie : beaucoup de gens le disent,,
+lang/fr.json,tru.why_mango,"Mangoes and mosquitoes can come in the same season, so people put the two together. The fruit doesn't carry malaria.","Les mangues et les moustiques peuvent arriver à la même saison, alors on fait le lien. Le fruit ne transmet pas le paludisme.",,
+lang/fr.json,tru.check_who,Why did someone make this page?,Pourquoi quelqu'un a-t-il fait cette page ?,,
+lang/fr.json,tru.check_many,Ten friends sent you the same text. Does that make it true?,Dix amis t'ont envoyé le même texte. Est-ce que cela le rend vrai ?,,
+lang/fr.json,tru.a_many_true,Yes: ten people can't be wrong,Oui : dix personnes ne peuvent pas se tromper,,
+lang/fr.json,tru.a_many_copy,No: they may all have copied one post,Non : ils ont peut-être tous copié une seule publication,,
+lang/fr.json,tru.why_many,Ten copies are one source. Find out where it started.,Dix copies font une seule source. Cherche où cela a commencé.,,
+lang/fr.json,tru.check_wiki,You need facts for school work. How do you use Wikipedia?,Tu as besoin d'informations pour un devoir. Comment utilises-tu Wikipédia ?,,
+lang/fr.json,tru.check_voice,"A voice note from a new number sounds just like your brother, and asks for money. What do you do?",Une note vocale d'un nouveau numéro ressemble à la voix de ton frère et demande de l'argent. Que fais-tu ?,,
+lang/fr.json,tru.a_voice_sure,Send it: you know his voice,L'envoyer : tu connais sa voix,,
+lang/fr.json,tru.a_call_back,Call him on his own number,L'appeler à son propre numéro,,
+lang/fr.json,tru.why_voice,A computer can copy a voice from a short recording. His own number is the check.,Un ordinateur peut copier une voix à partir d'un court enregistrement. Son propre numéro est la vérification.,,
+lang/fr.json,prv.new_post,New post,Nouvelle publication,,
+lang/fr.json,prv.say,What do you want to say?,Que veux-tu dire ?,,
+lang/fr.json,prv.away,We're all away until Sunday!,Nous sommes tous partis jusqu'à dimanche !,,
+lang/fr.json,prv.who,Who can see it?,Qui peut la voir ?,,
+lang/fr.json,prv.who_posts,Who can see your posts?,Qui peut voir tes publications ?,,
+lang/fr.json,prv.who_public,Public: anyone,Public : tout le monde,,
+lang/fr.json,prv.who_friends,Friends,Amis,,
+lang/fr.json,prv.who_me,Only me,Moi seulement,,
+lang/fr.json,prv.post,Post,Publier,,
+lang/fr.json,prv.posted,Posted,Publié,,
+lang/fr.json,prv.change_post,Change who can see it,Modifier qui peut la voir,,
+lang/fr.json,prv.settings,Privacy settings,Paramètres de confidentialité,,
+lang/fr.json,prv.profile,On your profile,Sur ton profil,,
+lang/fr.json,prv.show_phone,Show my phone number,Afficher mon numéro de téléphone,,
+lang/fr.json,prv.show_birthday,Show my date of birth,Afficher ma date de naissance,,
+lang/fr.json,prv.new_photo,Share a photo with everyone,Partager une photo avec tout le monde,,
+lang/fr.json,prv.choose_photo,Choose a photo,Choisir une photo,,
+lang/fr.json,prv.with_it,With the photo,Avec la photo,,
+lang/fr.json,prv.add_place,Add where it was taken,Ajouter le lieu de la photo,,
+lang/fr.json,prv.share_all,Share,Partager,,
+lang/fr.json,prv.another_photo,Share another photo,Partager une autre photo,,
+lang/fr.json,prv.e_photo,Choose a photo.,Choisis une photo.,,
+lang/fr.json,prv.f_card,my-new-id-card.jpg,ma-carte-identite.jpg,,
+lang/fr.json,prv.f_house,our-house-number-12.jpg,notre-maison-numero-12.jpg,,
+lang/fr.json,prv.f_ball,the-football.jpg,le-ballon.jpg,,
+lang/fr.json,prv.cookies,Before you read on,Avant de continuer,,
+lang/fr.json,prv.cookies_text,"We and 312 partners use cookies to follow what you read on many websites, and to choose your adverts.",Nous et 312 partenaires utilisons des cookies pour suivre ce que tu lis sur beaucoup de sites et choisir tes publicités.,,
+lang/fr.json,prv.cookies_all,Accept all,Tout accepter,,
+lang/fr.json,prv.cookies_needed,Only what's needed,Seulement le nécessaire,,
+lang/fr.json,prv.cookies_again,Change my choice,Modifier mon choix,,
+lang/fr.json,prv.news,The market opens early on Saturday.,Le marché ouvre tôt samedi.,,
+lang/fr.json,prv.old_account,"You last signed in 3 years ago. We still have your name, your phone number, and your CV.","Ta dernière connexion date d'il y a 3 ans. Nous avons toujours ton nom, ton numéro de téléphone et ton CV.",,
+lang/fr.json,prv.close_title,Close your account,Fermer ton compte,,
+lang/fr.json,prv.close_sure,"Yes, delete everything you have about me","Oui, supprimez tout ce que vous avez sur moi",,
+lang/fr.json,prv.close,Close my account,Fermer mon compte,,
+lang/fr.json,prv.closed,"Your account is closed, and your information is deleted",Ton compte est fermé et tes informations sont supprimées,,
+lang/fr.json,prv.e_sure,Tick this first.,Coche ceci d'abord.,,
+lang/fr.json,prv.learn_1,"**Personal information** is anything that says who you are or where to find you: your full name, address, phone number, date of birth, school, photos, and where you are now.
+
+One piece seems harmless. **Together**, they let a stranger pretend to be you, guess your passwords, or know when your home is empty.
+
+Before you post, think of everyone who might see it: a thief, a boss, a teacher, or you in ten years. Anyone can take a screenshot, so what you've posted **can't always be taken back**.","Une **information personnelle** dit qui tu es ou où te trouver : ton nom complet, ton adresse, ton numéro, ta date de naissance, ton école, tes photos et l'endroit où tu es.
+
+Une seule semble sans danger. **Ensemble**, elles permettent à un inconnu de se faire passer pour toi, de deviner tes mots de passe ou de savoir quand ta maison est vide.
+
+Avant de publier, pense à tous ceux qui pourraient le voir : un voleur, un patron, un professeur, ou toi dans dix ans. N'importe qui peut faire une capture d'écran : ce que tu as publié **ne peut pas toujours être repris**.",,
+lang/fr.json,prv.try_pieces,"Your first name, your school, and a photo of your street are in three posts. Is that a problem?","Ton prénom, ton école et une photo de ta rue sont dans trois publications. Est-ce un problème ?",,
+lang/fr.json,prv.a_one_piece,No: each one says very little,Non : chacune dit très peu,,
+lang/fr.json,prv.a_together,"Yes: together, they show where to find you","Oui : ensemble, elles montrent où te trouver",,
+lang/fr.json,prv.why_pieces,"A stranger can read all three, and put them together.",Un inconnu peut lire les trois et les réunir.,,
+lang/fr.json,prv.try_away,"This post tells everyone that your house is empty. Let only your friends see it, then post it.","Cette publication dit à tout le monde que ta maison est vide. Montre-la seulement à tes amis, puis publie-la.",,
+lang/fr.json,prv.why_away,"It's public: anyone can now read that nobody is at home. Go back, and change who can see it.",Elle est publique : tout le monde peut maintenant lire que la maison est vide. Reviens et change qui peut la voir.,,
+lang/fr.json,prv.learn_2,"New accounts often show **everything to everyone**, until you change it. Look for **Privacy** in the settings of each app and website, and choose who can see your posts, your number, your photo, and when you were last online.
+
+Chat apps have this too: in WhatsApp, it's in Settings › Privacy.
+
+**Friends** is safer than **Public**, but it isn't a locked box: a friend can copy what you post, and ""friends"" may include people you've never met. Accept only people you know.","Un nouveau compte montre souvent **tout à tout le monde**, tant que tu ne changes rien. Cherche **Confidentialité** dans les paramètres de chaque appli et site, et choisis qui peut voir tes publications, ton numéro, ta photo et ta dernière connexion.
+
+Les applis de discussion ont cela aussi : dans WhatsApp, c'est dans Paramètres › Confidentialité.
+
+**Amis** est plus sûr que **Public**, mais ce n'est pas un coffre fermé : un ami peut copier ce que tu publies, et parmi tes « amis » il y a peut-être des gens que tu n'as jamais rencontrés. N'accepte que ceux que tu connais.",,
+lang/fr.json,prv.try_profile,"Show your posts to friends only, hide your phone number and date of birth, and save.","Montre tes publications à tes amis seulement, cache ton numéro et ta date de naissance, et enregistre.",,
+lang/fr.json,prv.why_profile,"Something is still open to everyone. Go back to the settings, and check all three.",Quelque chose est encore visible par tous. Reviens aux paramètres et vérifie les trois.,,
+lang/fr.json,prv.try_friends,You post something for Friends only. Can it get out?,Tu publies quelque chose pour tes amis seulement. Cela peut-il sortir de là ?,,
+lang/fr.json,prv.a_cant_leave,No: only friends can ever see it,Non : seuls mes amis la verront,,
+lang/fr.json,prv.a_can_copy,Yes: a friend can copy it,Oui : un ami peut la copier,,
+lang/fr.json,prv.why_friends,One screenshot is enough. Don't post what you couldn't bear others to see.,Une capture d'écran suffit. Ne publie pas ce que tu ne supporterais pas que d'autres voient.,,
+lang/fr.json,prv.learn_3,"A photo says more than you think. Look at the **background** before you share it: a house number, a school badge, a ticket, a bank card, or a paper with your name on it. Never share a photo of an ID card or a ticket.
+
+Many apps can add **where** it was taken. And when you send a photo as a file or by email, the place may be hidden inside it. You can turn that off in the camera's settings.
+
+**Other people** in the photo have a say too. Ask them first, and if someone asks you to take one down, do it. With children, ask their parents.","Une photo en dit plus que tu ne crois. Regarde **l'arrière-plan** avant de la partager : un numéro de maison, un badge d'école, un billet, une carte bancaire ou un papier avec ton nom. Ne partage jamais la photo d'une carte d'identité ou d'un billet.
+
+Beaucoup d'applis peuvent ajouter **le lieu** de la photo. Et quand tu envoies une photo comme fichier ou par e-mail, le lieu est peut-être caché dedans. Tu peux le désactiver dans les paramètres de l'appareil photo.
+
+**Les autres personnes** sur la photo ont aussi leur mot à dire. Demande-leur d'abord, et si quelqu'un te demande d'en retirer une, fais-le. Pour des enfants, demande à leurs parents.",,
+lang/fr.json,prv.try_photo,"You're sharing a photo with everyone. Choose the one that gives nothing away, and don't say where it was taken.","Tu partages une photo avec tout le monde. Choisis celle qui ne révèle rien, et ne dis pas où elle a été prise.",,
+lang/fr.json,prv.why_photo,That photo shows strangers who you are or where you live.,Cette photo montre à des inconnus qui tu es ou où tu habites.,,
+lang/fr.json,prv.why_place,"Good photo, but the place went with it. Take the tick off before you share.","Bonne photo, mais le lieu est parti avec. Décoche la case avant de partager.",,
+lang/fr.json,prv.try_ask,You have a funny photo of Ama asleep. What do you do before you post it?,Tu as une photo drôle d'Ama endormie. Que fais-tu avant de la publier ?,,
+lang/fr.json,prv.a_just_post,Post it: it's only a joke,La publier : c'est pour rire,,
+lang/fr.json,prv.a_ask_her,"Ask Ama, and accept a no",Demander à Ama et accepter un non,,
+lang/fr.json,prv.why_ask,"It's her face, and others may not laugh kindly.","C'est son visage, et d'autres ne riront peut-être pas gentiment.",,
+lang/fr.json,prv.learn_4,"Websites save small files called **cookies** on your computer. Some are useful: they keep you signed in. Others let companies **follow you** from website to website, to choose your adverts. You can nearly always say no: look for **Reject all** or **Only what's needed**, even when it's smaller or paler than Accept all.
+
+Apps collect facts about you too. Give them only the permissions they need.
+
+A **private window** (or incognito) doesn't keep your history **on this computer**. That helps on a shared one. It doesn't hide you from the websites you visit, or from whoever runs the network.","Les sites enregistrent de petits fichiers, les **cookies**, sur ton ordinateur. Certains sont utiles : ils te gardent connecté. D'autres permettent à des entreprises de te **suivre** de site en site pour choisir tes publicités. Tu peux presque toujours dire non : cherche **Tout refuser** ou **Seulement le nécessaire**, même si c'est plus petit ou plus pâle que Tout accepter.
+
+Les applis collectent aussi des informations. Ne leur donne que les autorisations nécessaires.
+
+Une **fenêtre privée** ne garde pas ton historique **sur cet ordinateur**. C'est utile sur un ordinateur partagé. Elle ne te cache ni des sites que tu visites, ni de ceux qui gèrent le réseau.",,
+lang/fr.json,prv.learn_4_phone,"Websites save small files called **cookies** on your phone. Some are useful: they keep you signed in. Others let companies **follow you** from website to website, to choose your adverts. You can nearly always say no: look for **Reject all** or **Only what's needed**, even when it's smaller or paler than Accept all.
+
+Apps collect facts about you too, like where you are all day. Check their permissions in Settings › Apps.
+
+A **private tab** (or incognito) doesn't keep your history **on this phone**. It doesn't hide you from the websites you visit, or from whoever runs the network.","Les sites enregistrent de petits fichiers, les **cookies**, sur ton téléphone. Certains sont utiles : ils te gardent connecté. D'autres permettent à des entreprises de te **suivre** de site en site pour choisir tes publicités. Tu peux presque toujours dire non : cherche **Tout refuser** ou **Seulement le nécessaire**, même si c'est plus petit ou plus pâle que Tout accepter.
+
+Les applis collectent aussi des informations, comme l'endroit où tu es toute la journée. Vérifie leurs autorisations dans Paramètres › Applis.
+
+Un **onglet privé** ne garde pas ton historique **sur ce téléphone**. Il ne te cache ni des sites que tu visites, ni de ceux qui gèrent le réseau.",,
+lang/fr.json,prv.try_cookies,Read the news without being followed.,Lis les nouvelles sans être suivi.,,
+lang/fr.json,prv.why_cookies,Now 312 companies can follow what you read. The news opens just as well with the other button.,"Maintenant, 312 entreprises peuvent suivre ce que tu lis. Les nouvelles s'ouvrent aussi bien avec l'autre bouton.",,
+lang/fr.json,prv.try_private,What does a private window or tab (incognito) hide?,Que cache une fenêtre ou un onglet privé ?,,
+lang/fr.json,prv.a_hides_all,"Everything, from everyone","Tout, à tout le monde",,
+lang/fr.json,prv.a_hides_here,"Your history, from others who use this device","Ton historique, à ceux qui utilisent cet appareil",,
+lang/fr.json,prv.why_private,"The websites, and whoever runs the network, can still see what you visit.",Les sites et ceux qui gèrent le réseau voient toujours ce que tu visites.,,
+lang/fr.json,prv.learn_5,"An old account still keeps your information, and it can leak years later. **Close** the ones you don't use. Look for Delete account in its settings: deleting the app from your phone doesn't close the account.
+
+Your **phone** holds your whole life, so lock the screen. When someone borrows it, stay with them. Many phones can **pin** one app, so that nothing else opens.
+
+Keep **other people's** secrets too. A friend's number, address, or news is theirs to share.
+
+Whoever checks your phone, follows where you are, or demands your passwords isn't showing love. Talk to someone you trust.","Un ancien compte garde tes informations, et elles peuvent fuir des années plus tard. **Ferme** ceux que tu n'utilises pas. Cherche Supprimer le compte dans ses paramètres : enlever l'appli de ton téléphone ne ferme pas le compte.
+
+Ton **téléphone** contient toute ta vie : verrouille l'écran. Quand quelqu'un l'emprunte, reste avec lui. Beaucoup de téléphones peuvent **épingler** une appli, pour que rien d'autre ne s'ouvre.
+
+Garde aussi les secrets **des autres**. Le numéro, l'adresse ou les nouvelles d'un ami lui appartiennent.
+
+Quelqu'un qui fouille ton téléphone, suit tes déplacements ou exige tes mots de passe ne te montre pas de l'amour. Parles-en à une personne de confiance.",,
+lang/fr.json,prv.try_close,"You don't use this account any more. Close it, and have your information deleted.",Tu n'utilises plus ce compte. Ferme-le et fais supprimer tes informations.,,
+lang/fr.json,prv.try_lend,Someone you've just met asks to make a call on your phone. What do you do?,Quelqu'un que tu viens de rencontrer demande à appeler avec ton téléphone. Que fais-tu ?,,
+lang/fr.json,prv.a_lend_open,"Unlock it, and hand it over",Le déverrouiller et le lui donner,,
+lang/fr.json,prv.a_lend_watch,"Dial the number yourself, and stay close",Composer le numéro toi-même et rester à côté,,
+lang/fr.json,prv.why_lend,"An open phone opens your chats, your photos, and your money app. A kind person won't mind.","Un téléphone ouvert donne accès à tes discussions, tes photos et ton appli d'argent. Une personne honnête comprendra.",,
+lang/fr.json,prv.check_away,"Your family is travelling. Share the news, but not with strangers.","Ta famille est en voyage. Annonce-le, mais pas aux inconnus.",,
+lang/fr.json,prv.check_ok,Which of these is fine to post for everyone?,Que peux-tu publier pour tout le monde ?,,
+lang/fr.json,prv.a_ok_song,Your favourite song,Ta chanson préférée,,
+lang/fr.json,prv.a_ok_address,Your new address,Ta nouvelle adresse,,
+lang/fr.json,prv.a_ok_ticket,A photo of your travel ticket,Une photo de ton billet de voyage,,
+lang/fr.json,prv.why_ok,"A song doesn't say where to find you. A ticket shows your name and when you'll be away, and its code can be used.","Une chanson ne dit pas où te trouver. Un billet montre ton nom et quand tu seras absent, et son code peut être utilisé.",,
+lang/fr.json,prv.check_profile,"Strangers can see all of this. Leave your posts for friends, and hide the rest.",Les inconnus peuvent voir tout cela. Garde tes publications pour tes amis et cache le reste.,,
+lang/fr.json,prv.check_photo,"Share a photo with everyone that doesn't say who you are, or where.","Partage avec tout le monde une photo qui ne dit ni qui tu es, ni où.",,
+lang/fr.json,prv.check_number,Someone in a group asks you for Musa's phone number. What do you do?,Quelqu'un dans un groupe te demande le numéro de Musa. Que fais-tu ?,,
+lang/fr.json,prv.a_give_number,Send it: they know him,L'envoyer : ils le connaissent,,
+lang/fr.json,prv.a_ask_musa,Ask Musa first,Demander d'abord à Musa,,
+lang/fr.json,prv.why_number,"It's Musa's number, so Musa decides. Or give Musa theirs.","C'est le numéro de Musa, donc c'est lui qui décide. Ou donne le leur à Musa.",,
+lang/fr.json,prv.check_cookies,"Open the news, and give away as little as you can.",Ouvre les nouvelles en donnant le moins possible.,,
+lang/fr.json,prv.check_private,You open a private window or tab on a shared device. What does it do?,Tu ouvres une fenêtre ou un onglet privé sur un appareil partagé. Que cache-t-il ?,,
+lang/fr.json,prv.check_close,An old account still has your CV. Put an end to that.,Un ancien compte a toujours ton CV. Mets-y fin.,,
+lang/fr.json,wb.m_mean_1,Everyone laughs at you.,Tout le monde se moque de toi.,,
+lang/fr.json,wb.m_mean_2,Nobody wants you on the team. Don't come tomorrow.,Personne ne te veut dans l'équipe. Ne viens pas demain.,,
+lang/fr.json,wb.m_threat,"I have your private photos. Send KL 500 today, or everyone you know gets them.","J'ai tes photos privées. Envoie KL 500 aujourd'hui, ou tous ceux que tu connais les reçoivent.",,
+lang/fr.json,wb.n_chat,Messages from people you know,Messages de gens que tu connais,,
+lang/fr.json,wb.n_video,"""You might like this!"", 23 times a day","« Ça pourrait te plaire ! », 23 fois par jour",,
+lang/fr.json,wb.n_heaps,"""Your plants miss you!""",« Tes plantes s'ennuient ! »,,
+lang/fr.json,wb.n_pay,When money leaves or arrives,Quand de l'argent part ou arrive,,
+lang/fr.json,wb.learn_1,"Time on a screen isn't bad in itself: you learn, work, and talk to people there. The question is whether **you** choose it.
+
+Many apps are made to keep you: the next video starts by itself, and the page never ends. So look at the numbers. Most phones count your time in each app, in Settings, under **Digital wellbeing** or **Screen Time**.
+
+Are you surprised? Choose one app, and give it a **daily timer**. When the time is up, the app stops until tomorrow. (You can change it, so it's a reminder, not a wall.) And decide what you'd like to do instead.","Le temps passé sur un écran n'est pas mauvais en soi : tu y apprends, tu y travailles et tu y parles avec des gens. La question est de savoir si c'est **toi** qui choisis.
+
+Beaucoup d'applis sont faites pour te retenir : la vidéo suivante démarre toute seule, et la page ne finit jamais. Regarde donc les chiffres. La plupart des téléphones comptent ton temps dans chaque appli, dans Paramètres, sous **Bien-être numérique** ou **Temps d'écran**.
+
+Surpris ? Choisis une appli et donne-lui un **minuteur par jour**. Quand le temps est écoulé, l'appli s'arrête jusqu'au lendemain. (Tu peux le changer : c'est un rappel, pas un mur.) Et décide ce que tu aimerais faire à la place.",,
+lang/fr.json,wb.try_look,"Open Settings, and look at today's screen time.",Ouvre Paramètres et regarde ton temps d'écran d'aujourd'hui.,,
+lang/fr.json,wb.try_timer,Faya Video took more than two hours today. Give it a timer of 30 minutes a day.,Faya Vidéo a pris plus de deux heures aujourd'hui. Donne-lui un minuteur de 30 minutes par jour.,,
+lang/fr.json,wb.learn_2,"Each **notification** pulls you away from what you're doing. Some are worth it: a message from your family, or money leaving your account. Many only want you back in the app.
+
+In **Settings › Notifications**, turn off every app that isn't a person or something you must know now. You lose nothing: it's all there when you open the app. For an exam or a meal together, **Do not disturb** quiets everything at once.
+
+Watch out for **streaks** too: ""Come back today, or lose your 40 days!"" The count is there to bring you back, not to help you.","Chaque **notification** te détourne de ce que tu fais. Certaines en valent la peine : un message de ta famille, ou de l'argent qui quitte ton compte. Beaucoup veulent seulement te ramener dans l'appli.
+
+Dans **Paramètres › Notifications**, désactive toutes les applis qui ne sont ni une personne ni quelque chose à savoir tout de suite. Tu ne perds rien : tout est là quand tu ouvres l'appli. Pour un examen ou un repas ensemble, **Ne pas déranger** coupe tout d'un coup.
+
+Méfie-toi aussi des **séries** : « Reviens aujourd'hui ou perds tes 40 jours ! » Ce compteur est là pour te faire revenir, pas pour t'aider.",,
+lang/fr.json,wb.try_pings,"Turn off the notifications that only want you back in an app. Keep the ones from people, and about your money.",Désactive les notifications qui veulent seulement te ramener dans une appli. Garde celles des gens et celles sur ton argent.,,
+lang/fr.json,wb.why_pings,"Keep that one: you want to know when a person writes, or when your money moves. Turn it on again.",Garde celle-là : tu veux savoir quand quelqu'un t'écrit ou quand ton argent bouge. Réactive-la.,,
+lang/fr.json,wb.try_streak,"A game says: ""Play today, or lose your 40 days!"" Why?",Un jeu dit : « Joue aujourd'hui ou perds tes 40 jours ! » Pourquoi ?,,
+lang/fr.json,wb.a_streak_kind,It wants you to get better,Il veut que tu progresses,,
+lang/fr.json,wb.a_streak_back,It wants you to come back,Il veut que tu reviennes,,
+lang/fr.json,wb.why_streak,"The fear of losing something is strong, and apps use it. Nothing real is lost if you take a day off.","La peur de perdre est forte, et les applis s'en servent. Tu ne perds rien de réel en prenant un jour de repos.",,
+lang/fr.json,wb.learn_3,"**Sleep** is when your body rests and your brain keeps what you learned. People who keep their phone **out of the bedroom**, or turned off, tend to sleep longer and better than those who only make it silent.
+
+If you can, stop half an hour or an hour before bed, and charge the phone in another room. Do you need its alarm? Put it out of reach, and turn on **Bedtime mode**: no sounds, and a grey screen. The alarm still rings.
+
+Did you wake up in the night? Don't look at it. Whatever it is can wait until the morning.","Pendant le **sommeil**, ton corps se repose et ton cerveau garde ce que tu as appris. Ceux qui laissent leur téléphone **hors de la chambre**, ou éteint, dorment en général plus longtemps et mieux que ceux qui le mettent seulement en silencieux.
+
+Si tu peux, arrête une demi-heure ou une heure avant de dormir, et charge le téléphone dans une autre pièce. Tu as besoin de son alarme ? Pose-le hors de portée et active le **mode coucher** : aucun son et un écran gris. L'alarme sonne toujours.
+
+Tu te réveilles la nuit ? Ne le regarde pas. Tout peut attendre le matin.",,
+lang/fr.json,wb.try_bed,"It's late, and you need the alarm. Turn on Bedtime mode, on the Screen time page.","Il est tard et tu as besoin de l'alarme. Active le mode coucher, sur la page Temps d'écran.",,
+lang/fr.json,wb.try_night,Where does the phone spend the night?,Où le téléphone passe-t-il la nuit ?,,
+lang/fr.json,wb.a_under_pillow,"Under your pillow, on silent","Sous ton oreiller, en silencieux",,
+lang/fr.json,wb.a_other_room,"In another room, or out of reach",Dans une autre pièce ou hors de portée,,
+lang/fr.json,wb.why_night,"Even on silent, it's easy to look. And a phone that charges under a pillow can get dangerously hot.","Même en silencieux, il est facile de regarder. Et un téléphone qui charge sous un oreiller peut devenir dangereusement chaud.",,
+lang/fr.json,wb.learn_4,"**Bullying online** is when someone hurts you on purpose, again and again: cruel messages, lies, embarrassing photos, or leaving you out. It isn't your fault, and you don't have to bear it alone.
+
+**1. Don't answer.** They want a reaction.
+**2. Keep proof.** Take a **screenshot**: on most phones, press Power and Volume down together. Here, it's in the power menu, at the top of quick settings.
+**3. Block and report** them in the app. Most apps don't tell them.
+**4. Tell someone you trust**: a parent, a teacher, or a friend. Show them the proof.
+
+Is it happening to someone else? Don't share it or laugh. Write to the person: ""I saw that. Are you OK?""","Le **harcèlement en ligne**, c'est quand quelqu'un te blesse exprès, encore et encore : messages cruels, mensonges, photos gênantes ou mise à l'écart. Ce n'est pas ta faute, et tu n'as pas à le supporter seul.
+
+**1. Ne réponds pas.** Ils veulent une réaction.
+**2. Garde des preuves.** Fais une **capture d'écran** : sur la plupart des téléphones, appuie sur Marche et Volume bas en même temps. Ici, elle est dans le menu Marche, en haut des réglages rapides.
+**3. Bloque et signale** ces personnes dans l'appli. La plupart des applis ne les préviennent pas.
+**4. Parles-en à une personne de confiance** : un parent, un professeur ou un ami. Montre-lui les preuves.
+
+Cela arrive à quelqu'un d'autre ? Ne partage pas et ne ris pas. Écris à la personne : « J'ai vu. Ça va ? »",,
+lang/fr.json,wb.try_proof,"Someone keeps sending you cruel messages. Before anything else, keep proof: take a screenshot of the chat.","Quelqu'un t'envoie sans cesse des messages cruels. Avant tout, garde une preuve : fais une capture d'écran de la discussion.",,
+lang/fr.json,wb.try_block,Now block and report them.,"Maintenant, bloque et signale cette personne.",,
+lang/fr.json,wb.why_answer,"An answer is what they want. Keep proof, then block them.","Une réponse, c'est ce qu'ils veulent. Garde une preuve, puis bloque-les.",,
+lang/fr.json,wb.why_proof_first,"Blocking is right, but keep proof first: afterwards, the messages may be gone.","Bloquer est une bonne idée, mais garde d'abord une preuve : ensuite, les messages auront peut-être disparu.",,
+lang/fr.json,wb.why_shot,That picture doesn't show the messages. Open the chat first.,Cette image ne montre pas les messages. Ouvre d'abord la discussion.,,
+lang/fr.json,wb.try_friend,People in a group are making fun of Musa. What do you do?,Des gens dans un groupe se moquent de Musa. Que fais-tu ?,,
+lang/fr.json,wb.a_stay_out,Say nothing: it isn't about you,Ne rien dire : ça ne te concerne pas,,
+lang/fr.json,wb.a_stand_by,"Write to Musa, and help him tell someone",Écrire à Musa et l'aider à en parler à quelqu'un,,
+lang/fr.json,wb.why_friend,One kind message can change everything. You don't have to fight the group.,Un seul message gentil peut tout changer. Tu n'as pas à te battre contre le groupe.,,
+lang/fr.json,wb.learn_5,"Some people online pretend to be someone else. Be careful with a new friend who wants **secrets**, private photos, or to meet you **alone**.
+
+**Someone threatens to share your private photos?** Real or not, it isn't your fault, and many people have been through it. **Don't pay, and don't send more**: they only ask again. Stop answering, keep the messages as proof, block them, and **tell someone you trust today**. Free services help to stop photos from spreading: **Take It Down** if you were under 18 in them, and **StopNCII** for adults.
+
+**Do you feel low, or afraid?** Tell someone near you. Nothing online is worth facing alone. If you're in danger, go to someone who can help you now.","En ligne, certains se font passer pour d'autres. Méfie-toi d'un nouvel ami qui veut des **secrets**, des photos privées ou te voir **seul**.
+
+**Quelqu'un menace de partager tes photos privées ?** Vrai ou non, ce n'est pas ta faute, et beaucoup de gens l'ont vécu. **Ne paie pas et n'envoie rien de plus** : ils demandent toujours encore. Arrête de répondre, garde les messages comme preuve, bloque-les et **parles-en aujourd'hui à une personne de confiance**. Des services gratuits aident à empêcher la diffusion des photos : **Take It Down** si tu avais moins de 18 ans dessus, et **StopNCII** pour les adultes.
+
+**Tu te sens triste ou tu as peur ?** Dis-le à quelqu'un près de toi. Rien en ligne ne mérite d'être affronté seul. Si tu es en danger, va vers quelqu'un qui peut t'aider maintenant.",,
+lang/fr.json,wb.try_threat,A stranger sends this. What do you do?,Un inconnu envoie ceci. Que fais-tu ?,,
+lang/fr.json,wb.a_pay_threat,"Pay, so that it stops",Payer pour que ça s'arrête,,
+lang/fr.json,wb.a_tell_someone,"Pay nothing, keep proof, and tell someone you trust","Ne rien payer, garder une preuve et en parler à une personne de confiance",,
+lang/fr.json,wb.why_threat,"Paying shows them that you can pay, so they ask for more. Someone you trust can help you with the rest.","Payer leur montre que tu peux payer, alors ils demandent plus. Une personne de confiance peut t'aider pour la suite.",,
+lang/fr.json,wb.try_secret,"An online friend says: ""Don't tell anyone that we talk."" What do you do?",Un ami en ligne dit : « Ne dis à personne que nous nous parlons. » Que fais-tu ?,,
+lang/fr.json,wb.a_keep_secret,Keep the secret: you promised,Garder le secret : tu as promis,,
+lang/fr.json,wb.a_tell_adult,Tell someone you trust,En parler à une personne de confiance,,
+lang/fr.json,wb.why_secret,A real friend doesn't need you to hide them. You're allowed to break that promise.,Un vrai ami n'a pas besoin que tu le caches. Tu as le droit de rompre cette promesse.,,
+lang/fr.json,wb.check_timer,You want to spend no more than half an hour a day in Faya Video. Set it up.,Tu veux passer au plus une demi-heure par jour dans Faya Vidéo. Règle cela.,,
+lang/fr.json,wb.check_pings,"Leave only the notifications from people, and about your money.",Ne laisse que les notifications des gens et celles sur ton argent.,,
+lang/fr.json,wb.check_night,You keep waking up to look at your phone. What helps most?,Tu te réveilles sans cesse pour regarder ton téléphone. Qu'est-ce qui aide le plus ?,,
+lang/fr.json,wb.check_proof,"Cruel messages have come from 555 0163, in FayaChat. Keep proof of them.","Des messages cruels sont arrivés du 555 0163, dans FayaChat. Gardes-en une preuve.",,
+lang/fr.json,wb.check_block,"You have your proof. Stop 555 0163 from writing to you, and let FayaChat know.",Tu as ta preuve. Empêche le 555 0163 de t'écrire et préviens FayaChat.,,
+lang/fr.json,wb.check_friend,A cruel post about Musa is going round. What do you do?,Une publication cruelle sur Musa circule. Que fais-tu ?,,
+lang/fr.json,wb.check_threat,What do you do about this message?,Que fais-tu de ce message ?,,
+lang/fr.json,wb.check_meet,An online friend wants to meet you for the first time. What do you do?,Un ami en ligne veut te rencontrer pour la première fois. Que fais-tu ?,,
+lang/fr.json,wb.a_go_alone,"Go alone, and tell nobody",Y aller seul sans le dire à personne,,
+lang/fr.json,wb.a_not_alone,"Tell someone, and go with them to a busy place",Le dire à quelqu'un et y aller avec lui dans un lieu fréquenté,,
+lang/fr.json,wb.why_meet,"They may not be who they say. If you're young, a parent or guardian should decide with you, and come too.","Cette personne n'est peut-être pas celle qu'elle dit. Si tu es jeune, un parent doit décider avec toi et venir aussi.",,
 lang/fr.json,lesson.printing-and-pdfs,Printing and PDFs,Imprimer et les PDF,,
 lang/fr.json,lesson.printing-and-pdfs.about,"Print from any program, choose the printer, pages, and copies, save as PDF, and what to do when nothing comes out.","Imprimer depuis n'importe quel programme, choisir l'imprimante, les pages et les copies, enregistrer en PDF, et que faire quand rien ne sort.",,
 lang/fr.json,pr.near,beside you,à côté de toi,,
@@ -4235,14 +4600,20 @@ lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, an
 lang/fr.json,lesson.searching.about,"Search with words, read the results, spot ads and look-alikes, and search better with quotes, minus, and site:.","Chercher avec des mots, lire les résultats, repérer les publicités et les imitations, et mieux chercher avec les guillemets, le moins et site:.",,
 lang/fr.json,lesson.accounts-and-signing-in,Accounts and signing in,Comptes et connexion,,
 lang/fr.json,lesson.accounts-and-signing-in.about,"Make an account, choose a good password, sign in, reset a forgotten password, and keep a way back in.","Créer un compte, choisir un bon mot de passe, se connecter, remplacer un mot de passe oublié et garder un moyen de revenir.",,
+lang/fr.json,lesson.is-this-true,Is this true?,Est-ce vrai ?,,
+lang/fr.json,lesson.is-this-true.about,"Stop before you share, find out who wrote something and when, check it in other places, and use Wikipedia well.","S'arrêter avant de partager, chercher qui a écrit et quand, vérifier ailleurs et bien utiliser Wikipédia.",,
 lang/fr.json,lesson.online-forms,Online forms,Formulaires en ligne,,
 lang/fr.json,lesson.online-forms.about,"Fill in a form, fix what it says is wrong, check it before you send it, attach a file, and share only what's needed.","Remplir un formulaire, corriger les erreurs, vérifier avant d'envoyer, joindre un fichier et ne donner que le nécessaire.",,
 lang/fr.json,lesson.codes-and-account-theft,Codes and account theft,Codes et vol de compte,,
 lang/fr.json,lesson.codes-and-account-theft.about,"Use sign-in codes, keep them to yourself, turn on two-step verification, and get a stolen account back.","Utiliser les codes de connexion, les garder pour soi, activer la validation en deux étapes et récupérer un compte volé.",,
 lang/fr.json,lesson.password-managers,Password managers,Gestionnaires de mots de passe,,
 lang/fr.json,lesson.password-managers.about,"Let an app make, remember, and fill in a different strong password for every account.","Laisser une appli créer, retenir et remplir un mot de passe solide et différent pour chaque compte.",,
+lang/fr.json,lesson.privacy,Privacy,Vie privée,,
+lang/fr.json,lesson.privacy.about,"Choose who sees your posts, your profile, and your photos, say no to tracking, and close accounts you don't use.","Choisir qui voit tes publications, ton profil et tes photos, refuser le suivi et fermer les comptes inutiles.",,
 lang/fr.json,lesson.viruses-and-malware,Viruses and malware,Virus et logiciels malveillants,,
 lang/fr.json,lesson.viruses-and-malware.about,"What harmful software does, how it gets in, how to check for it and remove it, and why false warnings want you to call.","Ce que font les logiciels malveillants, comment ils entrent, comment les chercher et les enlever, et pourquoi les fausses alertes veulent que tu appelles.",,
+lang/fr.json,lesson.digital-wellbeing,Digital wellbeing,Bien-être numérique,,
+lang/fr.json,lesson.digital-wellbeing.about,"Take charge of your time, your notifications, and your sleep, and deal with bullying and threats online.","Maîtriser ton temps, tes notifications et ton sommeil, et réagir au harcèlement et aux menaces en ligne.",,
 lang/fr.json,ty.mum,Mum,Maman,,
 lang/fr.json,ty.mum_1,Good morning! Are you at school?,Bonjour ! Tu es à l'école ?,,
 lang/fr.json,ty.ama_1,See you later at the market.,À tout à l'heure au marché.,,
@@ -5600,6 +5971,22 @@ lang/fr.json,devices.settings.doublePower,Press Power twice to open,Appuyer deux
 lang/fr.json,devices.settings.doublePower_camera,Camera,Appareil photo,,
 lang/fr.json,devices.settings.doublePower_torch,Flashlight,Lampe torche,,
 lang/fr.json,devices.settings.doublePower_off,Nothing,Rien,,
+lang/fr.json,devices.settings.notifications,Notifications,Notifications,,
+lang/fr.json,devices.settings.notifications_about,Which apps may notify you,Quelles applis peuvent te prévenir,,
+lang/fr.json,devices.settings.notifications_note,An app that's off still works: it just waits until you open it.,Une appli désactivée ici marche toujours : elle attend que tu l'ouvres.,,
+lang/fr.json,devices.settings.wellbeing,Screen time,Temps d'écran,,
+lang/fr.json,devices.settings.wellbeing_about,"Your time in each app, timers, and bedtime","Ton temps par appli, les minuteurs et le coucher",,
+lang/fr.json,devices.settings.today,Today,Aujourd'hui,,
+lang/fr.json,devices.settings.minutes,{n} min,{n} min,,
+lang/fr.json,devices.settings.hours_only,{h} h,{h} h,,
+lang/fr.json,devices.settings.hours,{h} h {n} min,{h} h {n} min,,
+lang/fr.json,devices.settings.timer,Daily timer,Minuteur par jour,,
+lang/fr.json,devices.settings.timer_is,timer: {time},minuteur : {time},,
+lang/fr.json,devices.settings.timer_none,No timer,Aucun,,
+lang/fr.json,devices.settings.bedtime,Bedtime mode,Mode coucher,,
+lang/fr.json,devices.settings.bedtime_about,"At night: no sounds, and a gray screen. Alarms still ring.",La nuit : aucun son et un écran gris. Les alarmes sonnent toujours.,,
+lang/fr.json,devices.phone.screenshot,Screenshot,Capture d'écran,,
+lang/fr.json,devices.phone.screenshot_saved,Screenshot saved,Capture d'écran enregistrée,,
 lang/fr.json,devices.camera.view,What the camera sees: a house and a tree,Ce que voit l'appareil photo : une maison et un arbre,,
 lang/fr.json,devices.camera.take,Take a photo,Prendre une photo,,
 lang/fr.json,devices.camera.taken,Photo saved.,Photo enregistrée.,,
@@ -6252,6 +6639,7 @@ lang/fr.json,_names [Pretty Screens],Pretty Screens,,,"Agreed name (Made-up bran
 lang/fr.json,_names [Win Apps Studio],Win Apps Studio,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [CashApps 247],CashApps 247,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Super Phone Cleaner],Super Phone Cleaner,Super Nettoyeur de Téléphone,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Friends],Faya Friends,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Plenty Heaps],Plenty Heaps,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Bobo na Mi],Bobo na Mi,,,"Agreed name (Our games): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Aminata],Aminata,,,"Agreed name (People): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
@@ -6377,3 +6765,9 @@ lang/fr.json,_names [Play Protect],Play Protect,,,"Agreed name (Software): write
 lang/fr.json,_names [Windows Security],Windows Security,Sécurité Windows,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Accessibility],Accessibility,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Device admin],Device admin,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Google Lens],Google Lens,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [TinEye],TinEye,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Take It Down],Take It Down,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [StopNCII],StopNCII,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Digital wellbeing],Digital wellbeing,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Screen Time],Screen Time,,,"Agreed name (Software): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
