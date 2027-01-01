@@ -12,6 +12,8 @@
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
 - **Passwords**, a password manager on both devices (`scenario.vault`): locked with a master password; makes strong
   passwords, fills them in on the right site only, offers to save, and shows passwords used twice.
+- **Security** on both devices (`scenario.protect`, devices/apps/protect.js): scans for harmful apps, programs, and files,
+  a USB drive's too, and removes them.
 - FayaChat has an account page (`scenario.chat.account`): two-step verification, linked devices, and getting a stolen
   account back with a code.
 - The computer's windows get bigger and smaller by their edges and corners (`window.resize`), never smaller than
