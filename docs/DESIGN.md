@@ -18,6 +18,8 @@ yet agreed).
 - **The longest units have headings** (Phones, Computers, Internet, and Office programs): `config.menu.heading` in
   `edugame.json`, a word in `lang/`. Numbers run on through the unit. Keep lessons with the same heading together, and
   add a heading when its first lesson is made. Shorter units don't need them.
+- **Which unit a lesson goes in:** setting up and using something normally goes in that thing's unit; someone trying to
+  trick or harm you goes in Safety and security (owner, 2027-01-01).
 - **Lessons may overlap where it makes sense**, because learners may not do them in order, especially in different
   units. Pages can overlap, but not most of a lesson. What's taught must be the same in both (read the other lesson
   first, and change both together); how it's shown can fit the lesson it's in.
@@ -117,7 +119,7 @@ says what needs a SIM card (calls, text messages, short codes).
     than text messages); ticks, and a message that waits for the internet; voice notes and photos, and what uses the
     most data; groups (who sees what, mute, leave one you didn't ask for); forwarding, and "Forwarded many times";
     WhatsApp, Telegram, and Signal, and end-to-end encryption; blocking and reporting a stranger, and never sending a
-    code (Codes and account theft goes further).
+    code (Account theft goes further).
 12. **Short codes** (done, `short-codes`): what a short code is (works on any phone, no internet); each carrier
     has its own, so these are made up (Faya Mobile's `*555#`, Faya Telecom's `*444#`) and learners find their own
     carrier's; answering a menu, confirming before paying, Back, and menus that close (said, never timed: learners
@@ -228,47 +230,64 @@ says what needs a SIM card (calls, text messages, short codes).
    promising a cure; quotes, minus, and `site:`. It searches the real pages the course already has
    (`web/<language>/_search.json`, made by `tools/web-pages/search_index.py`), and the scenario adds the ads and
    look-alikes.
-5. **Downloading files** (planned, either): the real button or an ad that looks like one; opening or saving; finding the
-   file again; checking what it is before opening it; a download that stops, and big ones on Wi-Fi. Finding the file is
-   also in both Files lessons, and the dangers in Fake apps, and Viruses and malware.
+5. **Downloading files** (done, `downloading-files`, either): opening or saving, and saving a picture; the real button or an ad;
+   finding the file again, and a second copy; checking the end of its name before opening it; a download that stops, its
+   size, and Wi-Fi. Files land in the device's own Downloads (`devices/downloads.js`). Finding the file is also in both
+   Files lessons, endings in File types and default apps, and the dangers in Fake apps, and Viruses and malware.
 
-#### Accounts and everyday tasks
+#### Accounts
 
 6. **Accounts and signing in** (done, `accounts-and-signing-in`, either): creating an account or signing in; usernames
    (taken ones), and long passwords of three or four words, a different one for each account; showing what you typed,
    and capitals; a forgotten password, with a code by text message; the phone number that codes go to, changed before
-   the old SIM goes; signing out (Shared computers has more). Two-step verification and the attacks are in Codes and
-   account theft. Passwords follow NIST SP 800-63B-4 (2025): length, not mixed characters, and no changing them every
+   the old SIM goes; signing out (Shared computers has more). Two-step verification is its own
+   lesson, and the attacks are in Account theft. It says what an email address is for, since many websites ask for one. Passwords follow NIST SP 800-63B-4 (2025): length, not mixed characters, and no changing them every
    few months. The websites (Faya Class, Faya Library, Faya Jobs) are made up (`devices/site.js`).
-7. **Online forms** (done, `online-forms`, either): boxes, lists, round buttons, tick boxes, and stars; what a form says
-   when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
-   and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
-   already, never a PIN or another account's password).
-8. **Email** (planned, either): webmail in the browser: writing one, with a clear subject; Reply and Reply all; Cc and Bcc;
-   attachments, and their biggest size; spam.
-9. **Shopping online** (planned, either): the whole cost, with delivery; ways to pay; receipts; returns; buying from a
-   person rather than a shop. Fake shops are also in Is this site real?, and Scam or not?.
-10. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
+7. **Password managers** (done, `password-managers`, either): strong passwords are hard to remember. Remember a few (the
+   phone's PIN, the password manager's own, your main email, your mobile money PIN), and let the manager make and keep
+   the rest, with the master password on paper, kept safe. It fills in only on the right address, so nothing offered is
+   a warning; passwords used twice, and which to change first; passkeys in a few words (more in Two-step verification). KeePassDX and KeePassXC
+   (offline), Bitwarden, and the phone's or browser's own are named; the one in the lesson, Passwords, is made up.
+8. **Two-step verification** (done, `two-step-verification`, phone, where the codes come): why a second proof (2FA); all the
+   common kinds: codes by text message, call, or email; an authenticator app (added and used: `devices/signin.js`);
+   approving on the phone by choosing a number, and No when nobody asked; passkeys and security keys, the strongest,
+   since they don't work on a fake page; a chat app's PIN; backup codes on paper, and moving to a new phone. Text
+   messages are weaker, but much better than nothing (the order follows CISA's). Google's and Microsoft's apps are named,
+   and Aegis and Ente Auth (open source). Codes from Authenticator stay good here, so nobody is hurried.
+
+#### Everyday tasks
+
+9. **Email** (done, `email`, either): Faya Mail, a made-up webmail (`devices/mail.js`). The address, and why this is the account
+   to protect first; reading and replying, and writing to an office; To, a subject, and Drafts; attachments, the biggest
+   size, and a file nobody expected; Reply all, Cc, and Bcc; spam, a good email in Spam, and Unsubscribe. It comes right
+   after the accounts lessons (owner, 2027-01-01). It teaches attaching a file in full, as Online forms does.
+10. **Online forms** (done, `online-forms`, either): boxes, lists, round buttons, tick boxes, and stars; what a form says
+    when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
+    and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
+    already, never a PIN or another account's password).
+11. **Shopping online** (planned, either): the whole cost, with delivery; ways to pay; receipts; returns; buying from a
+    person rather than a shop. Fake shops are also in Is this site real?, and Scam or not?.
+12. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
     up from Storage and SD cards.
 
 #### Talking and sharing
 
-11. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
+13. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
     Jitsi (open source).
-12. **Social media** (planned, either): how a feed chooses what you see; paid posts and influencers; following people and
+14. **Social media** (planned, either): how a feed chooses what you see; paid posts and influencers; following people and
     pages; using it for a business or a community. Who sees your posts is also in Privacy, and bullying and blocking in
     Digital wellbeing.
 
 #### Checking and using information
 
-13. **Is this true?** (done, `is-this-true`, either): stopping before sharing; who wrote it, why, and when; checking in
+15. **Is this true?** (done, `is-this-true`, either): stopping before sharing; who wrote it, why, and when; checking in
     other places (a false claim about malaria, answered by the real Wikipedia or Vikidia page, found with Faya Search);
     how Wikipedia works, and its sources; old or made-up photos, copied voices, and putting a mistake right. It follows
     the SIFT moves (Mike Caulfield: stop, investigate the source, find better coverage, trace claims). The false claims
     are harmless ones, and never about politics or real people.
-14. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
+16. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
     course does with real Wikipedia pages).
-15. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
+17. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
 
 ### 4. Safety and security
 
@@ -284,24 +303,20 @@ the skill and point here.
 3. **Fake apps** (done, `fake-apps`, phone): copies in the store (who made it, downloads, and the worst reviews), some of
    them ads; SMS, Accessibility, and Device admin; install files and "Gold" versions, and updates only from the store;
    empty promises (free data, loans with a fee first, easy earnings); getting rid of one, and changing what it saw.
-4. **Codes and account theft** (done, `codes-and-account-theft`, phone, where the codes come): a code after the password,
-   and one nobody asked for; "send me the code" from a friend's stolen account, and from "support"; two-step
-   verification with a PIN; linked devices and QR codes; getting an account back (the new code throws the thief out;
-   WhatsApp's wait of up to 7 days for an unknown PIN), warning friends, and a number moved to another SIM.
-5. **Password managers** (done, `password-managers`, either): strong passwords are hard to remember. Remember a few (the
-   phone's PIN, the password manager's own, your main email, your mobile money PIN), and let the manager make and keep
-   the rest, with the master password on paper, kept safe. It fills in only on the right address, so nothing offered is
-   a warning; passwords used twice, and which to change first; passkeys in a few words. KeePassDX and KeePassXC
-   (offline), Bitwarden, and the phone's or browser's own are named; the one in the lesson, Passwords, is made up.
-6. **Privacy** (done, `privacy`, either): personal information, and what small pieces say together; who can see a post
+4. **Account theft** (done, `account-theft`, phone, where the codes come): a code, or "Are you signing in?", that nobody
+   asked for; "send me the code" from a friend's stolen account, and from "support"; linked devices and QR codes;
+   getting a chat account back (the new code throws the thief out; WhatsApp's wait of up to 7 days for an unknown PIN),
+   and warning friends; another account whose password was changed; a number moved to another SIM. Setting up
+   two-step verification is in Internet.
+5. **Privacy** (done, `privacy`, either): personal information, and what small pieces say together; who can see a post
    and a profile; photos (the background, the place, and asking the people in them); cookies, permissions, and what a
    private window does and doesn't hide; closing old accounts, lending a phone, other people's information, and someone
    who demands your passwords. Faya Friends, a made-up website, is where learners post.
-7. **Viruses and malware** (done, `viruses-and-malware`, either): kinds of malware and real signs (being slow isn't one);
+6. **Viruses and malware** (done, `viruses-and-malware`, either): kinds of malware and real signs (being slow isn't one);
    how it gets in (strange apps, cracked programs, attachments, USB drives, old software); the protection that's built
    in, scanning, and removing, in Security, a made-up app; false warnings with a number to call; what to do, in order,
    and ransomware (backups on a drive that's unplugged, and not paying). Backups have more in The cloud and backups.
-8. **Digital wellbeing** (done, `digital-wellbeing`, phone): screen time and daily timers (time on a screen isn't bad in
+7. **Digital wellbeing** (done, `digital-wellbeing`, phone): screen time and daily timers (time on a screen isn't bad in
    itself); notifications, and streaks; sleep, and bedtime mode; bullying (don't answer, keep a screenshot, block and
    report, tell someone), and standing by others; threats to share private photos (never pay, tell someone today; Take
    It Down and StopNCII), and strangers who want secrets or to meet. No helpline numbers: they differ by country.

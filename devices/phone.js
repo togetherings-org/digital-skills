@@ -817,7 +817,9 @@
     // ---------------------------------------------------------------- apps' view of the phone
 
     function context(id) {
+      var mine = sc;
       return {
+        live: function () { return sc === mine; },      // false once the phone starts again (a new scenario): stop timers
         t: t, h: h, icon: D.icon,
         data: sc[id] || {},            // the scenario's data for this app: scenario.messages, scenario.browser ...
         settings: function () { return copy(st.settings); },

@@ -572,6 +572,11 @@ top of site.js says what a form's rules are, and its events and targets: `form.s
 strong passwords and fills them in on the right site: `vault.unlock`, `vault.open`, `vault.suggest`, `vault.fill`, and
 `vault.save`. FayaChat's account page (`scenario.chat.account`) is described at the top of `apps/chat.js`.
 
+Three more parts load after site.js, and the top of each file has its scenario, events, and targets. `devices/downloads.js`:
+`<button data-id="get:guide">` with the page's `downloads` saves a file in the device's Downloads, and `pic:` is a picture to
+save. `devices/signin.js`: a form's `approve` and `passkey`, and **Authenticator** (the phone's app, `scenario.authenticator`).
+`devices/mail.js`: **Faya Mail**, a page with `app: "mail"`, and `scenario.mail` `{ me, contacts, files, limit, messages }`.
+
 `scenario.browser = { home, insecure: [hosts that are http], start, shortcuts: [{ title, url }] }` (shortcuts are
 on a new tab). `state().apps.browser` is `{ tabs: [{ url, title }], active, url, canBack, canForward, links }`,
 `links` being the page's links to other pages the game has.

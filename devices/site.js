@@ -15,6 +15,11 @@
   <button data-id="file:cv"> opens the page's list of files to choose from. <p title="Card for"> with radio buttons or
   tick boxes in it is a group with that name. Password fields get a Show button.
 
+  More parts add to these pages (load them after this file): D.siteApps (a page with app: "mail" is an app of its own:
+  devices/mail.js), D.siteButtons (buttons whose data-id starts with a name: "get:guide", devices/downloads.js),
+  D.siteForms (what else a form does once it's right, and what a page's starts: { ... } does as it opens:
+  devices/signin.js), and D.siteRules (more rules). Each gets the api that parts() makes.
+
   scenario.vault = { master, locked: true, items: [{ host, name, user, password }] }: the password manager, an app
   ("vault") on both devices. In the browser it offers a strong password for a field called new-password, and fills in
   user and password on the site they're saved for, and on no other.
@@ -45,6 +50,8 @@
       close ? h("button", { type: "button", "class": "egd-sms-close", "data-target": "sms-close", "aria-label": ctx.t("devices.pc.close"), html: ctx.icon("close"), onclick: close }) : null]);
   };
 
+  D.siteApps = D.siteApps || {}; D.siteButtons = D.siteButtons || {}; D.siteForms = D.siteForms || {}; D.siteRules = D.siteRules || {};
+
   // ------------------------------------------------------------------ the password manager's passwords
 
   var LETTERS = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -73,15 +80,25 @@
     var bar = h("div", { "class": "egd-made-bar", hidden: true });
     function page(url) { return own(made, plain(url)) ? made[plain(url)] : null; }
     function emit(type, detail) { ctx.emit(type, detail); }
+    // What the other parts are given: cards under the address bar (sticky ones stay when another page opens), a place to
+    // keep things, and words for the state.
+    var cards = {}, mem = {}, told = {}, app = null;
+    var api = { ctx: ctx, h: h, t: t, phone: phone, go: go, emit: emit, told: told, kept: kept,
+      here: function () { return here; }, page: function () { return page(here); }, body: function () { return body; },
+      mem: function (k) { return (mem[k] = mem[k] || {}); },
+      card: function (k, el, sticky) { if (el) cards[k] = { el: el, sticky: !!sticky }; else delete cards[k]; drawBar(); },
+      live: function () { return !ctx.live || ctx.live(); } };
+    function starts(what) { Object.keys(what || {}).forEach(function (k) { if (D.siteForms[k]) D.siteForms[k](api, what[k]); }); }
 
     function drawBar() {
       bar.innerHTML = "";
+      Object.keys(cards).forEach(function (k) { bar.appendChild(cards[k].el); });
       if (sms) bar.appendChild(D.smsCard(ctx, { from: sms.from, text: sms.text, where: t(phone ? "devices.site.sms" : "devices.site.sms_phone") }, function () { sms = null; drawBar(); }));
       if (offer) bar.appendChild(h("div", { "class": "egd-made-offer", role: "group" }, [
         h("span", { text: t("devices.browser.save_password", { host: offer.host }) }),
         h("button", { type: "button", "data-target": "save-password:no", text: t("devices.browser.dont_save"), onclick: function () { answer(false); } }),
         h("button", { type: "button", "data-target": "save-password:yes", text: t("devices.notes.save"), onclick: function () { answer(true); } })]));
-      bar.hidden = !sms && !offer;
+      bar.hidden = !sms && !offer && !Object.keys(cards).length;
     }
     function answer(saved) {
       var o = offer;
@@ -113,7 +130,7 @@
         case "match": return new RegExp(r.value).test(text);
         case "size": return !chosen[r.field] || chosen[r.field].size <= r.value;
       }
-      return true;
+      return D.siteRules[r.rule] ? D.siteRules[r.rule](api, String(v || "").replace(/\s/g, ""), r.value) : true;
     }
     function spot(name) { return body.querySelector('[data-target="page:' + name + '"], [data-target^="page:' + name + ':"], [data-target="page:file:' + name + '"]'); }
     function send(id) {
@@ -149,6 +166,7 @@
       suggested = null;
       drawBar();
       if (f.to) go(f.to);
+      starts(f);
       emit("form.sent", { url: url, id: id, values: v, kept: JSON.parse(JSON.stringify(kept)) });
       if (sms) { ctx.say(sms.from + ": " + sms.text); emit("sms.arrive", { from: sms.from }); }
     }
@@ -196,11 +214,14 @@
 
     /** A page that just opened: its fields, buttons, and what they held before. */
     function bind(el, url) {
-      var p = page(url);
-      here = url; choosing = null; suggested = null;
+      var p = page(url), moved = plain(here) !== plain(url);
+      here = url; choosing = null; suggested = null; app = null;
+      if (moved) Object.keys(cards).forEach(function (k) { if (!cards[k].sticky) delete cards[k]; });
+      drawBar();
       if (!p) { body = null; return; }
       body = el; chosen = {};
       el.classList.add("egd-made");
+      if (p.app && D.siteApps[p.app]) { app = D.siteApps[p.app](api, el, p); return; }
       Array.prototype.forEach.call(el.querySelectorAll("p[title]"), function (g) {
         var title = g.getAttribute("title");
         g.removeAttribute("title");
@@ -226,14 +247,18 @@
       Array.prototype.forEach.call(el.querySelectorAll("button[data-id]"), function (b) {
         var id = b.getAttribute("data-id");
         if (id.indexOf("file:") === 0) { fileField(b); return; }
+        var part = id.split(":");
+        if (part.length > 1 && D.siteButtons[part[0]]) { b.setAttribute("data-target", "page:" + id); D.siteButtons[part[0]](api, b, part[1], p); return; }
         b.setAttribute("data-target", "page:" + id);
         b.setAttribute("data-send", "");
         b.addEventListener("click", function () { send(id); });
       });
+      if (moved) starts(p.starts);
     }
 
     return {
       bar: bar, bind: bind,
+      back: function () { return !!(api.onback && api.onback()) || !!(app && app.back && app.back()); },
       wrap: function (web) {
         var x = {};
         Object.keys(web || {}).forEach(function (k) { x[k] = web[k]; });
@@ -244,7 +269,8 @@
         };
         return x;
       },
-      state: function () { return { fields: body ? values() : {}, kept: JSON.parse(JSON.stringify(kept)), suggested: !!suggested, sms: sms ? sms.text : null, offer: offer ? offer.host : null, choosing: choosing }; }
+      state: function () { return { fields: body ? values() : {}, kept: JSON.parse(JSON.stringify(kept)), suggested: !!suggested, sms: sms ? sms.text : null, offer: offer ? offer.host : null, choosing: choosing,
+        more: JSON.parse(JSON.stringify(told)), codes: D.otpCodes ? D.otpCodes(ctx) : {}, app: app && app.state ? app.state() : null }; }
     };
   };
 

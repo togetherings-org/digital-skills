@@ -63,7 +63,11 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Networks | Internet | On a phone or a computer: Wi-Fi and routers, joining a network, a local network with an Internet-in-a-Box and no internet ("Connected, no internet"), hotspots and whose data they use, and local addresses |
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
+| Downloading files | Internet | On a phone or a computer: saving a file or a picture, the real button or an ad, finding a file again, checking what it is, and a download that stops |
 | Accounts and signing in | Internet | On a phone or a computer: creating an account, long passwords, signing in, a forgotten password, the number codes go to, and signing out |
+| Password managers | Internet | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |
+| Two-step verification | Internet | On a phone: codes by text message, an authenticator app, approving a sign-in, passkeys, a chat app's PIN, and backup codes |
+| Email | Internet | On a phone or a computer, in Faya Mail: reading, replying, writing, attachments, Reply all, Cc and Bcc, and spam |
 | Online forms | Internet | On a phone or a computer: boxes, lists, and stars, fixing what a form says is wrong, checking before sending, attaching a file, and sharing only what's needed |
 | Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
@@ -89,8 +93,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |
 | Is this site real? | Safety and security | On a phone or a computer: reading a website's real name in its address, look-alikes, what the lock means, checking a link before opening it, and what to do after being tricked |
 | Fake apps | Safety and security | Telling the real app from copies in the store, refusing dangerous permissions, strange install files, empty promises, and removing a fake app |
-| Codes and account theft | Safety and security | Sign-in codes, never giving one away, two-step verification, linked devices, and getting a stolen chat account back |
-| Password managers | Safety and security | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |
+| Account theft | Safety and security | Questions and codes nobody asked for, never giving a code away, linked devices, getting a stolen account back, and a number moved to another SIM |
 | Privacy | Safety and security | On a phone or a computer: who sees a post, a profile, and a photo, saying no to cookies, what a private window hides, and closing old accounts |
 | Viruses and malware | Safety and security | On a phone or a computer: what malware does and how it gets in, scanning and removing it, false virus warnings, and what to do if something got in |
 | Digital wellbeing | Safety and security | Screen time, notifications, sleep, keeping proof of bullying and blocking it, and what to do about threats |

@@ -1770,7 +1770,7 @@
         { target: "address", action: "type", text: w("sr.typo"), enter: true }; }))
   };
   var SEARCHING = {
-    id: "searching", group: "internet", device: "either", next: "accounts-and-signing-in",
+    id: "searching", group: "internet", device: "either", next: "downloading-files",
     steps: [
       { learn: "sr.learn_1", scenario: searchDevice, tasks: [
         { say: "sr.try_search", done: searched("sr.q_malaria"), hint: searchHint("sr.q_malaria") },
@@ -3615,7 +3615,7 @@
   };
 
   // ------------------------------------------------------------------ Websites with forms (devices/site.js)
-  // Accounts and signing in, Online forms, Codes and account theft, and Password managers use these made-up sites.
+  // Accounts and signing in, Password managers, Two-step verification, Online forms, and Account theft use these made-up sites.
 
   var CLASS_AT = "https://class.faya/", LIB_AT = "https://library.faya/", JOBS_AT = "https://jobs.faya/", FAKE_AT = "https://class-faya.help/signin";
   function field(label, name, type) { return "<p><label>" + label + " <input type='" + (type || "text") + "' name='" + name + "'></label></p>"; }
@@ -3710,7 +3710,7 @@
   function classAt(page) { return siteDevice(classPages, CLASS_AT + page); }
 
   var ACCOUNTS = {
-    id: "accounts-and-signing-in", group: "internet", device: "either", next: "online-forms",
+    id: "accounts-and-signing-in", group: "internet", device: "either", next: "password-managers",
     steps: [
       { learn: "ac.learn_1", scenario: classAt(""), tasks: [
         { say: "ac.try_join", done: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "join"; }, fail: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "signin" ? "ac.why_join" : null; },
@@ -3828,7 +3828,7 @@
     ]
   };
 
-  // ------------------------------------------------------------------ Codes and account theft (on the phone)
+  // ------------------------------------------------------------------ Account theft (on the phone, where the codes come)
 
   function codeChat(o) {
     return function (t) {
@@ -3861,34 +3861,44 @@
   var getItBack = { done: function (e) { return e.type === "account.back"; },
     hint: inChat(function (s, a) { return !a.account.sent ? "account-send" : typeInto(s, "code-box", "904371", function () { return "code-go"; }); }) };
 
-  var CODES = {
-    id: "codes-and-account-theft", group: "safety", next: "password-managers",
+  // A question from Faya Class that nobody asked for, while reading something else.
+  function askedAt(t) {
+    var m = classPages(t);
+    m[LIB_AT] = { title: t("site.library"), html: "<h1>" + t("site.library") + "</h1><p>" + t("tsv.reading") + "</p>", starts: { approve: { site: t("site.class"), number: 47, choices: [12, 47, 83], to: CLASS_AT + "home", no: CLASS_AT + "stopped" } } };
+    m[CLASS_AT + "stopped"] = { title: t("site.class"), html: "<h1>" + t("tsv.stopped") + "</h1><p>" + t("tsv.stopped_about") + "</p>" };
+    return m;
+  }
+  var ASKED = siteDevice(askedAt, LIB_AT);
+  var notMe = { judge: true, done: function (e) { return e.type === "approve.no"; }, fail: function (e) { return e.type === "approve.yes" || e.type === "approve.wrong" ? "tsv.why_unasked" : null; },
+    hint: inSite(function (s, b) { return b.made.more.approve ? "approve:no" : { target: "address", action: "type", text: LIB_AT, enter: true }; }) };
+
+  var ACCOUNT_THEFT = {
+    id: "account-theft", group: "safety", next: "privacy",
     steps: [
-      { learn: "ct.learn_1", scenario: function (t) { return classAt("signin2")(t, "phone"); }, tasks: [
-        taskOf("ct.try_code", signInWithCode),
+      { learn: "ct.learn_1", scenario: ASKED, tasks: [
+        taskOf("ct.try_prompt", notMe),
         options("ct.try_unasked", "ct.a_", ["ignore_change", "reply_code"], "ignore_change", "ct.why_unasked")] },
       { learn: "ct.learn_2", scenario: codeChat({ open: "ama", support: true }), tasks: [
         options("ct.try_friend", "ct.a_", ["send_it", "call_ama"], "call_ama", "ct.why_friend"),
         taskOf("ct.try_support", reportSupport)] },
-      { learn: "ct.learn_3", scenario: codeChat({}), tasks: [
-        taskOf("ct.try_two", twoStepOn),
-        options("ct.try_help", "ct.a_", ["pin_helps", "pin_no"], "pin_helps", "ct.why_help")] },
       { learn: "ct.learn_4", scenario: codeChat({}), tasks: [
         taskOf("ct.try_unlink", unlinkOther),
         options("ct.try_qr", "ct.a_", ["scan_prize", "never_scan"], "never_scan", "ct.why_qr")] },
       { learn: "ct.learn_5", scenario: codeChat({ stolen: true }), tasks: [
         taskOf("ct.try_back", getItBack),
-        options("ct.try_tell", "ct.a_", ["keep_quiet", "warn"], "warn", "ct.why_tell"),
+        options("ct.try_tell", "ct.a_", ["keep_quiet", "warn"], "warn", "ct.why_tell")] },
+      { learn: "ct.learn_6", scenario: classAt("signin"), tasks: [
+        taskOf("ct.try_reset", resetIt),
         options("ct.try_sim", "ct.a_", ["wait_days", "call_carrier"], "call_carrier", "ct.why_sim")] }
     ],
     check: [
-      taskOf("ct.check_code", signInWithCode, function (t) { return classAt("signin2")(t, "phone"); }),
+      taskOf("ct.check_prompt", notMe, ASKED),
       options("ct.check_who", "ct.a_", ["nobody", "staff", "family"], "nobody", "ct.why_who"),
       taskOf("ct.check_support", reportSupport, codeChat({ support: true })),
       withScene(options("ct.check_money", "ct.a_", ["send_money", "call_ama"], "call_ama", "ct.why_money"), codeChat({ open: "ama", money: true })),
-      taskOf("ct.check_two", twoStepOn, codeChat({})),
       taskOf("ct.check_unlink", unlinkOther, codeChat({})),
       taskOf("ct.check_back", getItBack, codeChat({ stolen: true })),
+      taskOf("ct.check_reset", resetIt, classAt("signin")),
       options("ct.check_sim", "ct.a_", ["call_carrier", "wait_days"], "call_carrier", "ct.why_sim")
     ]
   };
@@ -3948,7 +3958,7 @@
   var joinJobs = suggestedFor("join", joinAgain), changeLibrary = suggestedFor("change", changeAgain);
 
   var PASSWORD_MANAGERS = {
-    id: "password-managers", group: "safety", device: "either", next: "privacy",
+    id: "password-managers", group: "internet", device: "either", next: "two-step-verification",
     steps: [
       { learn: "pm.learn_1", scenario: managerAt(null, true), tasks: [
         { say: "pm.try_open", done: function (e) { return e.type === "vault.unlock"; }, hint: inVault(function () { return "vault-lock"; }) },
@@ -3975,6 +3985,282 @@
       taskOf("pm.check_change", changeLibrary, managerAt(LIB_AT + "password")),
       options("pm.check_remember", "pm.a_", ["all_of_them", "a_few"], "a_few", "pm.why_remember"),
       options("pm.check_lost", "pm.a_", ["maker_tells", "nobody_can"], "nobody_can", "pm.why_lost")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Downloading files
+  // Files land in the device's own Downloads (devices/downloads.js), and Files opens them.
+
+  var GARDEN_AT = "https://school.faya/garden", GUIDE_AT = "https://school.faya/guide", SOUP_AT = "https://recipes.faya/soup", AD_AT = "https://speed-up.win/scan", CHOIR_AT = "https://choir.faya/songs", RAIN_AT = "https://school.faya/rain";
+  function downloadPages(phone) {
+    return function (t) {
+      var m = {}, school = t("dl.garden"), song = t("dl.f_song") + ".mp3";
+      function get(id, label) { return "<p><button data-id='get:" + id + "'>" + label + "</button></p>"; }
+      function mb(n) { return EdugameDevices.size(n, t); }
+      m[GARDEN_AT] = { title: school, html: "<h1>" + school + "</h1><p>" + t("dl.garden_text") + "</p><p><button data-id='pic:tomatoes'>" + t("dl.picture") + "</button></p>" + linkTo("/guide", t("dl.read_guide")),
+        downloads: { tomatoes: { name: t("dl.f_picture"), size: 1.2, type: "image", art: "tomatoes" } } };
+      m[GUIDE_AT] = { title: t("dl.f_guide"), html: get("guide", t("dl.get")) + "<h1>" + t("dl.f_guide") + "</h1><p>" + t("dl.guide_text") + "</p>" + linkTo("/garden", school),
+        downloads: { guide: { name: t("dl.f_guide"), size: 1.4, type: "pdf", pages: [t("dl.guide_text")] } } };
+      m[SOUP_AT] = { title: t("dl.recipes"), html: "<form>" + sendButton("ad-1", t("dl.ad_big")) + "</form><p><small>" + t("dl.ad_small") + "</small></p><h1>" + t("dl.soup_title") + "</h1><p>" + t("dl.soup_text") + "</p>" +
+          get("soups", t("dl.f_soup") + " (" + mb(1.8) + ")") + "<form>" + sendButton("ad-2", t("dl.ad_start")) + "</form><p><small>" + t("dl.ad_small") + "</small></p>",
+        forms: { "ad-1": { to: AD_AT }, "ad-2": { to: AD_AT } }, downloads: { soups: { name: t("dl.f_soup"), size: 1.8, type: "pdf", pages: [t("dl.soup_title")] } } };
+      m[AD_AT] = { title: t("dl.ad_title"), html: "<h1>" + t("dl.ad_title") + "</h1><p><strong>" + t("dl.ad_text") + "</strong></p>" };
+      m[CHOIR_AT] = { title: t("dl.song_title"), html: "<h1>" + t("dl.song_title") + "</h1><p>" + t("dl.song_text") + "</p>" + get("program", song + (phone ? ".apk" : ".exe") + " (" + mb(4) + ")") + get("song", song + " (" + mb(4.1) + ")"),
+        downloads: { program: { name: song + (phone ? ".apk" : ".exe"), size: 4, type: phone ? "apk" : "program" }, song: { name: song, size: 4.1, type: "audio" } } };
+      m[RAIN_AT] = { title: t("dl.lesson_title"), html: "<h1>" + t("dl.lesson_title") + "</h1><p>" + t("dl.lesson_text") + "</p>" + get("video", t("dl.f_video") + " (" + mb(180) + ")"),
+        downloads: { video: { name: t("dl.f_video"), size: 180, type: "video", stop: 0.5 } } };
+      return m;
+    };
+  }
+  function pdfWith(kind) { var app = kind === "phone" ? "reader" : "pdf"; return { pdf: { apps: [app], use: app } }; }
+  function downloadAt(url) {
+    return function (t, kind) {
+      var s = siteDevice(downloadPages(kind === "phone"), url)(t, kind);
+      s.openWith = pdfWith(kind);
+      if (kind === "phone") { s.storage = noHeaps(t); s.home = ["clock", "gallery", "files", "settings", "store"]; }
+      return s;
+    };
+  }
+  // The guide is in Downloads already, and nothing is open.
+  function guideKept(t, kind) {
+    var s = downloadAt(null)(t, kind), name = t("dl.f_guide");
+    delete s.open;
+    if (kind === "phone") s.storage.internal.files.Download[name] = file("doc", 1.4);
+    else s.files.Downloads[name] = { type: "pdf", size: 1.4, pages: [t("dl.guide_text")] };
+    return s;
+  }
+  function gotFile(id) { return function (e) { return e.type === "download.done" && e.id === id; }; }
+  // On the page (found by its address, or by ways: links from other pages), press; while it downloads, its card.
+  function downloadHint(at, press, ways) {
+    return inSite(function (s, b) {
+      var d = b.made && b.made.more.download;
+      if (b.url !== at) return ways && ways[b.url] ? "link:" + ways[b.url] : { target: "address", action: "type", text: at, enter: true };
+      if (d && d.status === "stopped") return "download-resume";
+      return d && d.status === "going" ? "download" : typeof press === "function" ? press(s, b) : press;
+    });
+  }
+  var guideWays = {}; guideWays[GARDEN_AT] = GUIDE_AT;
+  var getGuide = { done: gotFile("guide"), hint: downloadHint(GUIDE_AT, "page:get:guide", guideWays) };
+  var onPicture = downloadHint(GARDEN_AT, function (s, b) { return b.made.more.sheet ? "ctx:save-image" : { target: "page:pic:tomatoes", action: s.windows ? "right" : "hold" }; });
+  var savePicture = { done: gotFile("tomatoes"), hint: function (s, kind) { return s.contextMenu === "picture" ? "ctx:save-image" : onPicture(s, kind); } };
+  var getSoups = { judge: true, done: gotFile("soups"), fail: function (e) { return e.type === "form.sent" && /^ad-/.test(e.id) ? "dl.why_ad" : null; }, hint: downloadHint(SOUP_AT, "page:get:soups") };
+  var getSong = { judge: true, done: gotFile("song"), fail: function (e) { return e.type === "download.done" && e.id === "program" ? "dl.why_program" : null; }, hint: downloadHint(CHOIR_AT, "page:get:song") };
+  var getVideo = { done: gotFile("video"), hint: downloadHint(RAIN_AT, "page:get:video") };
+  var openGuide = { done: function (e) { return fileOpened(w("dl.f_guide"))(e); }, hint: openFile(function () { return w("dl.f_guide"); }) };
+
+  var DOWNLOADING = {
+    id: "downloading-files", group: "internet", device: "either", next: "accounts-and-signing-in",
+    steps: [
+      { learn: { phone: "dl.learn_1_phone", desktop: "dl.learn_1" }, scenario: downloadAt(GARDEN_AT), tasks: [
+        taskOf("dl.try_guide", getGuide),
+        taskOf("dl.try_picture", savePicture),
+        options("dl.try_offline", "dl.a_", ["opened", "downloaded"], "downloaded", "dl.why_offline")] },
+      { learn: "dl.learn_2", scenario: downloadAt(SOUP_AT), tasks: [
+        taskOf("dl.try_real", getSoups),
+        withScene(options("dl.try_opened_ad", "dl.a_", ["install_it", "go_back"], "go_back", "dl.why_back"), downloadAt(AD_AT))] },
+      { learn: { phone: "dl.learn_3_phone", desktop: "dl.learn_3" }, scenario: guideKept, tasks: [
+        taskOf("dl.try_find", openGuide),
+        options("dl.try_twice", "dl.a_", ["twice", "page_one"], "twice", "dl.why_twice")] },
+      { learn: "dl.learn_4", scenario: downloadAt(CHOIR_AT), tasks: [
+        taskOf("dl.try_song", getSong),
+        options("dl.try_surprise", "dl.a_", ["open_see", "delete_it"], "delete_it", "dl.why_surprise")] },
+      { learn: "dl.learn_5", scenario: downloadAt(RAIN_AT), tasks: [
+        taskOf("dl.try_resume", getVideo),
+        options("dl.try_big", "dl.a_", ["now", "wait_wifi"], "wait_wifi", "dl.why_big")] }
+    ],
+    check: [
+      taskOf("dl.check_guide", getGuide, downloadAt(GARDEN_AT)),
+      taskOf("dl.check_real", getSoups, downloadAt(SOUP_AT)),
+      options("dl.check_lost", "dl.a_", ["again", "look"], "look", "dl.why_lost"),
+      taskOf("dl.check_song", getSong, downloadAt(CHOIR_AT)),
+      options("dl.check_which", "dl.a_", ["letter_exe", "letter_pdf", "letter_apk"], "letter_pdf", "dl.why_which"),
+      taskOf("dl.check_picture", savePicture, downloadAt(GARDEN_AT)),
+      taskOf("dl.check_find", openGuide, guideKept),
+      taskOf("dl.check_resume", getVideo, downloadAt(RAIN_AT))
+    ]
+  };
+
+  // ------------------------------------------------------------------ Two-step verification (on the phone, where the codes come)
+
+  function twoStepPages(t) {
+    var m = askedAt(t), title = t("site.class"), signin = m[CLASS_AT + "signin"], home = CLASS_AT + "home";
+    function again(name, form) {
+      form.check = signin.forms.signin.check;
+      m[CLASS_AT + name] = { title: signin.title, html: signin.html, forms: { signin: form } };
+    }
+    function otp(next) { return { check: [{ field: "code", rule: "totp", value: "class", say: t("tsv.e_otp") }], to: next }; }
+    again("signin-ask", { to: CLASS_AT + "waiting", approve: { site: title, number: 47, choices: [12, 47, 83], to: home, no: CLASS_AT + "stopped" } });
+    m[CLASS_AT + "waiting"] = { title: title, html: "<h1>" + t("tsv.check_phone") + "</h1><p><strong>" + t("tsv.number") + "</strong></p>" + linkTo("/signin-ask", t("site.signin")) };
+    m[CLASS_AT + "app"] = { title: t("tsv.security"), html: "<h1>" + t("tsv.app_title") + "</h1><p>" + t("tsv.app_1") + "</p><p><button data-id='otp:class'>" + t("tsv.app_open") + "</button></p><p>" + t("tsv.app_2") + "</p><form>" + field(t("site.code"), "code") + sendButton("app-on", t("tsv.turn_on")) + "</form>",
+      forms: { "app-on": otp(CLASS_AT + "app-done") } };
+    m[CLASS_AT + "app-done"] = { title: t("tsv.security"), html: "<h1>" + t("tsv.is_on") + "</h1><p>" + t("tsv.keep") + "</p>" };
+    m[CLASS_AT + "app-code"] = { title: title, html: "<h1>" + t("site.is_it_you") + "</h1><p>" + t("tsv.app_code") + "</p><form>" + field(t("site.code"), "code") + sendButton("app-code", t("site.go_on")) + "</form>", forms: { "app-code": otp(home) } };
+    m[CLASS_AT + "key"] = { title: signin.title, html: "<h1>" + t("site.signin") + "</h1><form>" + sendButton("passkey", t("tsv.with_passkey")) + "</form>" + linkTo("/signin", t("site.password")),
+      forms: { passkey: { passkey: { site: "class.faya", user: "aminata-7", to: home } } } };
+    m[CLASS_AT + "lost"] = { title: title, html: m[CLASS_AT + "code"].html + linkTo("/backup", t("tsv.other_way")), forms: m[CLASS_AT + "code"].forms };
+    m[CLASS_AT + "backup"] = { title: title, html: "<h1>" + t("tsv.backup") + "</h1><form>" + field(t("tsv.backup"), "code") + sendButton("backup", t("site.go_on")) + "</form>",
+      forms: { backup: { check: [{ field: "code", rule: "match", value: "^4821[ -]?7733$", say: t("tsv.e_backup") }], to: home } } };
+    return m;
+  }
+  function twoStepAt(page, added) {
+    return function (t) {
+      var s = siteDevice(twoStepPages, CLASS_AT + page)(t, "phone"), me = { name: t("site.class"), user: "aminata-7" }, mail = { id: "mail", name: t("sh.mail_title"), user: "aminata@mail.faya" };
+      s.home = ["clock", "gallery", "settings", "store", "authenticator"];
+      s.authenticator = { accounts: added ? [mail, { id: "class", name: me.name, user: me.user }] : [mail], waiting: { "class": me } };
+      return s;
+    };
+  }
+  // A code from Authenticator, typed on the page `at`: get(b) is how to see it when it hasn't been shown yet.
+  function appCode(at, id, get) {
+    return function (s) {
+      var seen = s.app === "authenticator" && s.view === "app";
+      if (!seen && s.view === "home" && !get && s.recents[0] !== "authenticator") return "app:authenticator";
+      return phoneBrowser(function (s2, b) {
+        var c = b.made.codes["class"];
+        if (b.url !== at) return { target: "address", action: "type", text: at, enter: true };
+        if (!c) return get || "nav:home";
+        return b.made.fields.code === c ? "page:" + id : { target: "page:code", action: "type", text: c };
+      })(s);
+    };
+  }
+  var addApp = { done: siteSent("app-on"), hint: appCode(CLASS_AT + "app", "app-on", "page:otp:class") };
+  var useApp = { done: siteSent("app-code"), hint: appCode(CLASS_AT + "app-code", "app-code", null) };
+  var signInAsk = fillSite(CLASS_AT + "signin-ask", [["user", "aminata-7"], ["password", word("site.pw")]], "signin");
+  var approveIt = { done: function (e) { return e.type === "approve.yes"; }, fail: function (e) { return e.type === "approve.wrong" ? "tsv.why_number" : e.type === "approve.no" ? "tsv.why_no" : null; },
+    hint: function (s) { var b = browserOf(s); return b && b.made && b.made.more.approve ? "approve:47" : signInAsk(s, "phone"); } };
+  var usePasskey = { done: function (e) { return e.type === "passkey.use"; },
+    hint: inSite(function (s, b) { return b.made.more.passkey ? "passkey:ok" : b.url === CLASS_AT + "key" ? "page:passkey" : { target: "address", action: "type", text: CLASS_AT + "key", enter: true }; }) };
+  var backupWays = {}; backupWays[CLASS_AT + "lost"] = CLASS_AT + "backup";
+  var useBackup = { done: siteSent("backup"), hint: fillSite(CLASS_AT + "backup", [["code", "4821 7733"]], "backup", backupWays) };
+
+  var TWO_STEP = {
+    id: "two-step-verification", group: "internet", next: "email",
+    steps: [
+      { learn: "tsv.learn_1", scenario: classAt("signin2"), tasks: [
+        taskOf("tsv.try_code", signInWithCode),
+        options("tsv.try_first", "tsv.a_", ["email_first", "game_first"], "email_first", "tsv.why_first")] },
+      { learn: "tsv.learn_2", scenario: twoStepAt("app"), tasks: [
+        taskOf("tsv.try_app", addApp),
+        options("tsv.try_signal", "tsv.a_", ["by_text", "by_app"], "by_app", "tsv.why_signal")] },
+      { learn: "tsv.learn_3", scenario: twoStepAt("signin-ask"), tasks: [
+        taskOf("tsv.try_approve", approveIt),
+        taskOf("tsv.try_unasked", notMe, ASKED)] },
+      { learn: "tsv.learn_4", scenario: twoStepAt("key"), tasks: [
+        taskOf("tsv.try_passkey", usePasskey),
+        options("tsv.try_fake", "tsv.a_", ["steal_code", "steal_passkey", "steal_password"], "steal_passkey", "tsv.why_fake")] },
+      { learn: "tsv.learn_5", scenario: codeChat({}), tasks: [
+        taskOf("tsv.try_two", twoStepOn),
+        options("tsv.try_help", "tsv.a_", ["pin_helps", "pin_no"], "pin_helps", "tsv.why_help")] },
+      { learn: "tsv.learn_6", scenario: twoStepAt("lost"), tasks: [
+        taskOf("tsv.try_backup", useBackup),
+        options("tsv.try_new_phone", "tsv.a_", ["just_erase", "move_app"], "move_app", "tsv.why_new_phone")] }
+    ],
+    check: [
+      taskOf("tsv.check_code", signInWithCode, classAt("signin2")),
+      taskOf("tsv.check_app", useApp, twoStepAt("app-code", true)),
+      options("tsv.check_strong", "tsv.a_", ["only_password", "passkey", "password_text"], "passkey", "tsv.why_strong"),
+      taskOf("tsv.try_approve", approveIt, twoStepAt("signin-ask")),
+      taskOf("tsv.try_unasked", notMe, ASKED),
+      options("tsv.check_keep", "tsv.a_", ["in_case", "at_home"], "at_home", "tsv.why_keep"),
+      taskOf("tsv.check_backup", useBackup, twoStepAt("lost")),
+      options("tsv.try_signal", "tsv.a_", ["by_app", "by_text"], "by_app", "tsv.why_signal")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Email
+  // Faya Mail (devices/mail.js), made up, in the browser.
+
+  var MAIL_AT = "https://mail.faya/", MUSA = "musa@mail.faya", CONTEH = "conteh@school.faya", FATU = "fatu@mail.faya", IBRAHIM = "ibrahim@mail.faya";
+  function mailDevice(t, kind) {
+    var made = {}, me = "aminata@mail.faya", jobs = t("site.jobs");
+    made[MAIL_AT] = { title: t("sh.mail_title"), html: "", app: "mail" };
+    var s = siteDevice(function () { return made; }, MAIL_AT)(t, kind);
+    function mail(id, name, address, key, more) {
+      var x = { id: id, folder: "inbox", from: { name: name, address: address }, to: [me], subject: t("em.s_" + key), text: t("em.m_" + key), time: "09:12", unread: true };
+      Object.keys(more || {}).forEach(function (k) { x[k] = more[k]; });
+      return x;
+    }
+    s.mail = { me: { name: "Aminata", address: me }, limit: 25,
+      contacts: [{ name: "Musa", address: MUSA }, { name: t("em.conteh"), address: CONTEH }, { name: "Fatu", address: FATU }, { name: "Ibrahim", address: IBRAHIM }],
+      files: [{ name: t("em.f_photo"), size: 3.2, icon: "image" }, { name: t("em.f_report"), size: 0.4, icon: "pdf" }, { name: t("em.f_video"), size: 310, icon: "video" }],
+      messages: [
+        mail("trip", t("em.conteh"), CONTEH, "trip"),
+        mail("prize", t("em.prize"), "win@prizes-247.win", "prize", { time: "08:40", link: { text: t("em.claim"), url: "https://prizes-247.win/" } }),
+        mail("garden", "Musa", MUSA, "garden", { to: [me, FATU, IBRAHIM], time: "08:05" }),
+        mail("books", t("site.library"), "news@library.faya", "books", { time: t("day.yesterday"), unread: false, link: { text: t("em.unsubscribe"), url: "https://library.faya/unsubscribe" } }),
+        mail("watches", t("em.watches"), "sale@watch-deals.win", "watch", { folder: "spam", time: t("day.yesterday") }),
+        mail("interview", jobs, "jobs@jobs.faya", "interview", { folder: "spam", time: t("day.yesterday") })] };
+    return s;
+  }
+  function inMail(then) { return inSite(function (s, b) { return b.url === MAIL_AT && b.made.app ? then(b.made.app) : { target: "address", action: "type", text: MAIL_AT, enter: true }; }); }
+  function toMessage(a, id, folder, then) {
+    if (a.view === "message") return a.open === id ? then : "mail-back";
+    if (a.view === "write") return "mail-back";
+    return a.folder !== folder ? "mail-folder:" + folder : "mail-item:" + id;
+  }
+  // Writes an email: start is "new", or [the email's id, "reply" or "replyall"]; want: { to, bcc, subject, text, file }, as word keys.
+  function writeMail(start, want) {
+    var kind = start === "new" ? start : start[1];
+    return inMail(function (a) {
+      var x = a.write;
+      if (!x || x.kind !== kind || (kind !== "new" && x.of !== start[0])) return kind === "new" ? a.view === "list" ? "mail-write" : "mail-back" : toMessage(a, start[0], "inbox", "mail-" + kind);
+      if (x.asking) return "mail-fix";
+      if (want.bcc && !x.more) return "mail-more";
+      var fields = [["to", want.to], ["cc", want.bcc ? "" : undefined], ["bcc", want.bcc], ["subject", want.subject && w(want.subject)], ["text", w(want.text)]];
+      for (var i = 0; i < fields.length; i++) if (fields[i][1] !== undefined && x[fields[i][0]] !== fields[i][1]) return { target: "mail-" + fields[i][0], action: "type", text: fields[i][1] };
+      if (want.file && x.files.indexOf(w(want.file)) < 0) return x.picking ? "mail-file:1" : "mail-attach";
+      return "mail-send";
+    });
+  }
+  function sentMail(ok, why, hint, judge) {
+    function isSent(e) { return e.type === "mail.send"; }
+    return judged({ judge: judge, done: function (e) { return isSent(e) && ok(e); }, fail: function (e) { return isSent(e) ? why : null; }, hint: hint });
+  }
+  function everyone(e) { return e.to.concat(e.cc).map(function (x) { return x.toLowerCase(); }); }
+  function reaches(e, list) { var all = everyone(e); return list.every(function (x) { return all.indexOf(x) >= 0; }); }
+  var readTrip = { done: function (e) { return e.type === "mail.open" && e.id === "trip"; }, hint: inMail(function (a) { return toMessage(a, "trip", "inbox", "mail-back"); }) };
+  var replyTrip = sentMail(function (e) { return reaches(e, [CONTEH]) && e.text.trim() !== ""; }, "em.why_reply", writeMail(["trip", "reply"], { text: "em.t_yes" }));
+  var writeMusa = sentMail(function (e) { return reaches(e, [MUSA]) && e.subject !== "" && e.text.trim() !== ""; }, "em.why_new", writeMail("new", { to: MUSA, subject: "em.t_match_s", text: "em.t_match" }));
+  var sendReport = sentMail(function (e) { return reaches(e, [CONTEH]) && e.files.indexOf(w("em.f_report")) >= 0; }, "em.why_attach", writeMail("new", { to: CONTEH, subject: "em.t_report_s", text: "em.t_report", file: "em.f_report" }));
+  var tellAll = sentMail(function (e) { return reaches(e, [MUSA, FATU, IBRAHIM]) && e.text.trim() !== ""; }, "em.why_all", writeMail(["garden", "replyall"], { text: "em.t_water" }), true);
+  var hideBoth = sentMail(function (e) { var b = e.bcc.map(function (x) { return x.toLowerCase(); }); return b.indexOf(FATU) >= 0 && b.indexOf(IBRAHIM) >= 0 && !everyone(e).some(function (x) { return x === FATU || x === IBRAHIM; }); },
+    "em.why_hidden", writeMail("new", { to: "", bcc: FATU + ", " + IBRAHIM, subject: "em.t_party_s", text: "em.t_party" }));
+  var reportSpam = { judge: true, done: function (e) { return e.type === "mail.spam" && e.id === "prize"; },
+    fail: function (e) { return e.type === "mail.link" && e.id === "prize" ? "em.why_link" : e.type === "mail.spam" && e.id !== "prize" ? "em.why_good" : null; }, hint: inMail(function (a) { return toMessage(a, "prize", "inbox", "mail-spam"); }) };
+  var rescueJob = { judge: true, done: function (e) { return e.type === "mail.notspam" && e.id === "interview"; }, fail: function (e) { return e.type === "mail.notspam" && e.id !== "interview" ? "em.why_still_spam" : null; },
+    hint: inMail(function (a) { return toMessage(a, "interview", "spam", "mail-notspam"); }) };
+
+  var EMAIL = {
+    id: "email", group: "internet", device: "either", next: "online-forms",
+    steps: [
+      { learn: "em.learn_1", scenario: mailDevice, tasks: [
+        taskOf("em.try_open", readTrip),
+        options("em.try_address", "em.a_", ["space", "right", "no_at"], "right", "em.why_address")] },
+      { learn: "em.learn_2", scenario: mailDevice, tasks: [
+        taskOf("em.try_reply", replyTrip),
+        options("em.try_tone", "em.a_", ["hey", "hello"], "hello", "em.why_tone")] },
+      { learn: "em.learn_3", scenario: mailDevice, tasks: [
+        taskOf("em.try_new", writeMusa),
+        options("em.try_subject", "em.a_", ["s_hi", "s_homework", "s_urgent"], "s_homework", "em.why_subject")] },
+      { learn: "em.learn_4", scenario: mailDevice, tasks: [
+        taskOf("em.try_attach", sendReport),
+        options("em.try_big", "em.a_", ["try_again", "link"], "link", "em.why_big")] },
+      { learn: "em.learn_5", scenario: mailDevice, tasks: [
+        taskOf("em.try_all", tellAll),
+        options("em.try_bcc", "em.a_", ["to", "cc", "bcc"], "bcc", "em.why_bcc")] },
+      { learn: "em.learn_6", scenario: mailDevice, tasks: [
+        taskOf("em.try_spam", reportSpam),
+        taskOf("em.try_notspam", rescueJob)] }
+    ],
+    check: [
+      taskOf("em.check_reply", replyTrip, mailDevice),
+      options("em.check_first", "em.a_", ["full", "resets"], "resets", "em.why_resets"),
+      taskOf("em.check_new", writeMusa, mailDevice),
+      taskOf("em.check_attach", sendReport, mailDevice),
+      options("em.check_file", "em.a_", ["open_it", "ask_first"], "ask_first", "em.why_file"),
+      taskOf("em.check_all", tellAll, mailDevice),
+      taskOf("em.check_bcc", hideBoth, mailDevice),
+      taskOf("em.check_spam", reportSpam, mailDevice)
     ]
   };
 
@@ -4081,7 +4367,7 @@
   refuseSms.judge = true;
 
   var FAKE_APPS = {
-    id: "fake-apps", group: "safety", next: "codes-and-account-theft",
+    id: "fake-apps", group: "safety", next: "account-theft",
     steps: [
       { learn: "fap.learn_1", scenario: fakePhone({ open: { app: "store" } }), tasks: [
         taskOf("fap.try_find", findMoney),
@@ -4871,5 +5157,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
 })();

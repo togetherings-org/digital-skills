@@ -1547,6 +1547,440 @@ lang/fr.json,sh.site_password,Password,Mot de passe,,
 lang/fr.json,sh.class_title,Faya Class,Faya Class,,
 lang/fr.json,sh.class_hello,"Welcome back, Aminata","Contente de te revoir, Aminata",,
 lang/fr.json,sh.class_1,You have two lessons to finish this week.,Tu as deux leçons à finir cette semaine.,,
+lang/fr.json,dl.garden,The school garden,Le jardin de l'école,,
+lang/fr.json,dl.garden_text,Our first tomatoes! We planted them in March.,Nos premières tomates ! Nous les avons plantées en mars.,,
+lang/fr.json,dl.picture,Three ripe tomatoes,Trois tomates mûres,,
+lang/fr.json,dl.read_guide,Read the tomato guide (PDF),Lire le guide des tomates (PDF),,
+lang/fr.json,dl.guide_text,Water the plants early in the morning. Tie each one to a stick when it's as tall as your knee.,Arrose les plants tôt le matin. Attache chacun à un bâton quand il t'arrive au genou.,,
+lang/fr.json,dl.get,Download,Télécharger,,
+lang/fr.json,dl.f_guide,tomato-guide.pdf,guide-tomates.pdf,,
+lang/fr.json,dl.f_picture,tomatoes.jpg,tomates.jpg,,
+lang/fr.json,dl.recipes,Faya Recipes,Faya Recettes,,
+lang/fr.json,dl.soup_title,"Groundnut soup, and nine others",Soupe d'arachide et neuf autres,,
+lang/fr.json,dl.soup_text,Ten recipes to print or keep on your device.,Dix recettes à imprimer ou à garder sur ton appareil.,,
+lang/fr.json,dl.ad_big,DOWNLOAD NOW,TÉLÉCHARGER MAINTENANT,,
+lang/fr.json,dl.ad_start,Start download,Lancer le téléchargement,,
+lang/fr.json,dl.ad_small,Ad,Annonce,,
+lang/fr.json,dl.f_soup,ten-soups.pdf,dix-soupes.pdf,,
+lang/fr.json,dl.ad_title,Your device is slow!,Ton appareil est lent !,,
+lang/fr.json,dl.ad_text,Install Super Fast Cleaner now to continue.,Installe Super Fast Cleaner maintenant pour continuer.,,
+lang/fr.json,dl.song_title,Songs from our choir,Les chansons de notre chorale,,
+lang/fr.json,dl.song_text,Listen offline: choose a file.,Écoute sans internet : choisis un fichier.,,
+lang/fr.json,dl.f_song,morning-song,chanson-du-matin,,
+lang/fr.json,dl.lesson_title,Lesson 4: How rain is made,Leçon 4 : comment se forme la pluie,,
+lang/fr.json,dl.lesson_text,A video of 12 minutes.,Une vidéo de 12 minutes.,,
+lang/fr.json,dl.f_video,rain-lesson.mp4,lecon-pluie.mp4,,
+lang/fr.json,dl.learn_1,"To **download** is to copy a file from the internet to your own device. Then it's yours: you can open it again with no internet, and with no more data.
+
+A link to a PDF often just **opens** it, on a page. To keep it, look for **Download**, or an arrow pointing down.
+
+To keep a **picture**, **right-click** it, then choose **Save image**.","**Télécharger**, c'est copier un fichier d'internet sur ton propre appareil. Il est alors à toi : tu peux l'ouvrir de nouveau sans internet et sans dépenser de données.
+
+Souvent, un lien vers un PDF l'**ouvre** seulement, sur une page. Pour le garder, cherche **Télécharger**, ou une flèche vers le bas.
+
+Pour garder une **image**, fais un **clic droit** dessus, puis choisis **Enregistrer l'image**.",,
+lang/fr.json,dl.learn_1_phone,"To **download** is to copy a file from the internet to your own device. Then it's yours: you can open it again with no internet, and with no more data.
+
+A link to a PDF often just **opens** it, on a page. To keep it, look for **Download**, or an arrow pointing down.
+
+To keep a **picture**, **touch and hold** it, then choose **Save image** (or Download image).","**Télécharger**, c'est copier un fichier d'internet sur ton propre appareil. Il est alors à toi : tu peux l'ouvrir de nouveau sans internet et sans dépenser de données.
+
+Souvent, un lien vers un PDF l'**ouvre** seulement, sur une page. Pour le garder, cherche **Télécharger**, ou une flèche vers le bas.
+
+Pour garder une **image**, **touche-la longtemps**, puis choisis **Enregistrer l'image** (ou Télécharger l'image).",,
+lang/fr.json,dl.try_guide,"Open the tomato guide, then download it.","Ouvre le guide des tomates, puis télécharge-le.",,
+lang/fr.json,dl.try_picture,Save the picture of the tomatoes.,Enregistre l'image des tomates.,,
+lang/fr.json,dl.try_offline,Tomorrow you'll have no internet. Which guide can you still read?,"Demain, tu n'auras pas internet. Quel guide pourras-tu encore lire ?",,
+lang/fr.json,dl.a_opened,The one you opened on a page yesterday,Celui que tu as ouvert sur une page hier,,
+lang/fr.json,dl.a_downloaded,The one you downloaded,Celui que tu as téléchargé,,
+lang/fr.json,dl.why_offline,A page usually needs the internet again. A downloaded file is on your device.,Une page a en général encore besoin d'internet. Un fichier téléchargé est sur ton appareil.,,
+lang/fr.json,dl.learn_2,"Some pages put **ads** that look like download buttons beside the real one. They want you to install something, or to pay.
+
+The real button usually says the file's **name**, its **kind**, and its **size**, like ""ten-soups.pdf (1.8 MB)"". Ads are big, bright, and vague: ""DOWNLOAD NOW"", ""Start"". Look for a small **Ad** nearby.
+
+Did a page open that you didn't ask for? Don't press anything on it. Go back, or close it.","Certaines pages placent, à côté du vrai bouton, des **pubs** qui ressemblent à des boutons de téléchargement. Elles veulent te faire installer quelque chose ou payer.
+
+Le vrai bouton dit en général le **nom** du fichier, sa **sorte** et sa **taille**, comme « dix-soupes.pdf (1,8 Mo) ». Les pubs sont grandes, vives et vagues : « TÉLÉCHARGER MAINTENANT », « Lancer ». Cherche un petit **Annonce** à côté.
+
+Une page que tu n'as pas demandée s'ouvre ? N'appuie sur rien. Reviens en arrière ou ferme-la.",,
+lang/fr.json,dl.try_real,Download the ten soup recipes.,Télécharge les dix recettes de soupe.,,
+lang/fr.json,dl.why_ad,"That was an ad. Go back, and look for the button with the file's name and size.",C'était une pub. Reviens en arrière et cherche le bouton avec le nom et la taille du fichier.,,
+lang/fr.json,dl.try_opened_ad,"You pressed an ad, and a page says that your device is slow. What do you do?","Tu as appuyé sur une pub, et une page dit que ton appareil est lent. Que fais-tu ?",,
+lang/fr.json,dl.a_install_it,Install what it offers,Installer ce qu'elle propose,,
+lang/fr.json,dl.a_go_back,"Go back, or close the page",Revenir en arrière ou fermer la page,,
+lang/fr.json,dl.why_back,A web page can't tell if your device is slow. Nothing happens if you leave.,"Une page web ne peut pas savoir si ton appareil est lent. Si tu la quittes, il ne se passe rien.",,
+lang/fr.json,dl.learn_3,"Downloads go to one place: the **Downloads** folder. Open **Files**, then Downloads. The browser can also show a file just after it arrives.
+
+**Can't see it?** Don't download it again: look in Downloads first. If you get the same file twice, the second one gets a number in its name, like ""form (1).pdf"".
+
+Downloads fills up. Now and then, move what you want to keep into another folder, and delete the rest.","Les téléchargements vont au même endroit : le dossier **Téléchargements**. Ouvre **Fichiers**, puis Téléchargements. Le navigateur peut aussi montrer un fichier qui vient d'arriver.
+
+**Tu ne le vois pas ?** Ne le télécharge pas encore une fois : regarde d'abord dans Téléchargements. Si tu prends deux fois le même fichier, le deuxième reçoit un numéro dans son nom, comme « formulaire (1).pdf ».
+
+Téléchargements se remplit. De temps en temps, déplace ce que tu veux garder dans un autre dossier et supprime le reste.",,
+lang/fr.json,dl.learn_3_phone,"Downloads go to one place: the **Download** folder. Open **Files**, then tap Downloads. The browser can also show a file just after it arrives.
+
+**Can't see it?** Don't download it again: look in Downloads first. If you get the same file twice, the second one gets a number in its name, like ""form (1).pdf"".
+
+Downloads fills up. Now and then, move what you want to keep into another folder, and delete the rest.","Les téléchargements vont au même endroit : le dossier **Download**. Ouvre **Fichiers**, puis touche Téléchargements. Le navigateur peut aussi montrer un fichier qui vient d'arriver.
+
+**Tu ne le vois pas ?** Ne le télécharge pas encore une fois : regarde d'abord dans Téléchargements. Si tu prends deux fois le même fichier, le deuxième reçoit un numéro dans son nom, comme « formulaire (1).pdf ».
+
+Téléchargements se remplit. De temps en temps, déplace ce que tu veux garder dans un autre dossier et supprime le reste.",,
+lang/fr.json,dl.try_find,"You downloaded tomato-guide.pdf yesterday. Find it in Files, and open it.",Tu as téléchargé guide-tomates.pdf hier. Trouve-le dans Fichiers et ouvre-le.,,
+lang/fr.json,dl.try_twice,Downloads has form.pdf and form (1).pdf. What does the (1) mean?,Téléchargements contient formulaire.pdf et formulaire (1).pdf. Que veut dire le (1) ?,,
+lang/fr.json,dl.a_twice,The same file was probably downloaded twice,Le même fichier a sans doute été téléchargé deux fois,,
+lang/fr.json,dl.a_page_one,It's the form's first page,C'est la première page du formulaire,,
+lang/fr.json,dl.why_twice,"Two files in a folder can't have the same name, so the second one gets a number. Open both to check, then delete one.","Deux fichiers d'un dossier ne peuvent pas avoir le même nom, alors le deuxième reçoit un numéro. Ouvre les deux pour vérifier, puis supprimes-en un.",,
+lang/fr.json,dl.learn_4,"Before you open a file, read the **end of its name**. It says what kind of file it is: **.pdf** and **.docx** are documents, **.jpg** is a picture, and **.mp3** is a song.
+
+**.exe**, **.msi**, **.dmg**, **.deb**, and **.apk** are programs. A song or a photo never is. If you wanted a song and got a program, delete it without opening it.
+
+Did a file arrive that you didn't ask for? Delete that too. It can't do anything until someone opens it.","Avant d'ouvrir un fichier, lis la **fin de son nom**. Elle dit de quelle sorte de fichier il s'agit : **.pdf** et **.docx** sont des documents, **.jpg** est une image et **.mp3** est une chanson.
+
+**.exe**, **.msi**, **.dmg**, **.deb** et **.apk** sont des programmes. Une chanson ou une photo n'en est jamais un. Si tu voulais une chanson et que tu reçois un programme, supprime-le sans l'ouvrir.
+
+Un fichier que tu n'as pas demandé est arrivé ? Supprime-le aussi. Il ne peut rien faire tant que personne ne l'ouvre.",,
+lang/fr.json,dl.try_song,Download the song. Read the whole names first.,Télécharge la chanson. Lis d'abord les noms en entier.,,
+lang/fr.json,dl.why_program,"That one is a program, not a song: look at the end of its name. Delete a file like that.","Celui-là est un programme, pas une chanson : regarde la fin de son nom. Supprime un fichier comme ça.",,
+lang/fr.json,dl.try_surprise,A file called photo.jpg.exe downloaded by itself. What do you do?,Un fichier appelé photo.jpg.exe s'est téléchargé tout seul. Que fais-tu ?,,
+lang/fr.json,dl.a_open_see,Open it to see what it is,L'ouvrir pour voir ce que c'est,,
+lang/fr.json,dl.a_delete_it,Delete it without opening it,Le supprimer sans l'ouvrir,,
+lang/fr.json,dl.why_surprise,"The end of its name is .exe, so it's a program that pretends to be a photo.",Son nom finit par .exe : c'est un programme qui se fait passer pour une photo.,,
+lang/fr.json,dl.learn_5,"A download stops when the connection is lost. Usually you don't have to start again: press **Resume**, and it goes on from where it was.
+
+Look at the **size** before you start. A PDF is often 1 or 2 MB, a song about 4 MB, and a video can be hundreds. Get big files on **Wi-Fi**, not on mobile data. A school's own server, like an Internet-in-a-Box, costs no data at all.
+
+Is there **enough space**? If not, the download fails. Delete what you don't need, then try again.","Un téléchargement s'arrête quand la connexion est perdue. En général, pas besoin de tout recommencer : appuie sur **Reprendre**, et il continue d'où il était.
+
+Regarde la **taille** avant de commencer. Un PDF fait souvent 1 ou 2 Mo, une chanson environ 4 Mo, et une vidéo peut en faire des centaines. Télécharge les gros fichiers en **Wi-Fi**, pas avec les données mobiles. Le serveur d'une école, comme un Internet-in-a-Box, ne coûte aucune donnée.
+
+Y a-t-il **assez d'espace** ? Sinon, le téléchargement échoue. Supprime ce qui ne te sert pas, puis réessaie.",,
+lang/fr.json,dl.try_resume,"Download the lesson's video. If it stops, carry on with it.","Télécharge la vidéo de la leçon. Si elle s'arrête, reprends-la.",,
+lang/fr.json,dl.try_big,"The video is 180 MB, and you have 200 MB of mobile data left this month. What's best?","La vidéo fait 180 Mo, et il te reste 200 Mo de données mobiles ce mois-ci. Qu'est-ce qui est le mieux ?",,
+lang/fr.json,dl.a_now,Download it now: it fits,La télécharger maintenant : elle passe,,
+lang/fr.json,dl.a_wait_wifi,Wait for Wi-Fi,Attendre le Wi-Fi,,
+lang/fr.json,dl.why_big,It would take nearly all your data for the month.,Elle prendrait presque toutes tes données du mois.,,
+lang/fr.json,dl.check_guide,Keep the tomato guide on this device.,Garde le guide des tomates sur cet appareil.,,
+lang/fr.json,dl.check_real,Get the ten soup recipes from this page.,Prends les dix recettes de soupe sur cette page.,,
+lang/fr.json,dl.check_picture,Keep a copy of the picture on this device.,Garde une copie de l'image sur cet appareil.,,
+lang/fr.json,dl.check_lost,"You downloaded a form an hour ago, and you can't see it now. What do you do first?","Tu as téléchargé un formulaire il y a une heure, et tu ne le vois plus. Que fais-tu d'abord ?",,
+lang/fr.json,dl.a_look,Look in Downloads,Regarder dans Téléchargements,,
+lang/fr.json,dl.a_again,Download it again,Le télécharger encore une fois,,
+lang/fr.json,dl.why_lost,"It's almost always there. Downloading it again uses more data, and leaves you with two.","Il y est presque toujours. Le télécharger encore utilise des données, et tu en aurais deux.",,
+lang/fr.json,dl.check_song,"Get the song, safely.","Prends la chanson, sans risque.",,
+lang/fr.json,dl.check_find,"Open tomato-guide.pdf, which is already on this device.","Ouvre guide-tomates.pdf, qui est déjà sur cet appareil.",,
+lang/fr.json,dl.check_resume,Get the lesson's video onto this device.,Mets la vidéo de la leçon sur cet appareil.,,
+lang/fr.json,dl.check_which,You want to download a letter to read. Which file is most likely to be one?,Tu veux télécharger une lettre à lire. Quel fichier en est sans doute une ?,,
+lang/fr.json,dl.a_letter_pdf,letter.pdf,lettre.pdf,,
+lang/fr.json,dl.a_letter_exe,letter.pdf.exe,lettre.pdf.exe,,
+lang/fr.json,dl.a_letter_apk,letter.apk,lettre.apk,,
+lang/fr.json,dl.why_which,The last part of the name counts. .exe and .apk are programs.,C'est la dernière partie du nom qui compte. .exe et .apk sont des programmes.,,
+lang/fr.json,tsv.security,Two-step verification,Validation en deux étapes,,
+lang/fr.json,tsv.app_title,Use an authenticator app,Utiliser une appli d'authentification,,
+lang/fr.json,tsv.app_1,1. Add Faya Class to your app.,1. Ajoute Faya Classe à ton appli.,,
+lang/fr.json,tsv.app_open,Open in Authenticator,Ouvrir dans Authenticator,,
+lang/fr.json,tsv.app_2,2. Type the code that the app shows.,2. Tape le code que l'appli affiche.,,
+lang/fr.json,tsv.turn_on,Turn on,Activer,,
+lang/fr.json,tsv.is_on,Two-step verification is on,La validation en deux étapes est activée,,
+lang/fr.json,tsv.keep,"Your backup codes: 4821 7733, 9054 1268, 3317 6402. Write them down. Each one works once.","Tes codes de secours : 4821 7733, 9054 1268, 3317 6402. Note-les sur papier. Chacun marche une fois.",,
+lang/fr.json,tsv.app_code,Type the code from your authenticator app.,Tape le code de ton appli d'authentification.,,
+lang/fr.json,tsv.check_phone,Check your phone,Regarde ton téléphone,,
+lang/fr.json,tsv.number,Choose this number on your phone: 47,Choisis ce nombre sur ton téléphone : 47,,
+lang/fr.json,tsv.stopped,The sign-in was stopped,La connexion a été bloquée,,
+lang/fr.json,tsv.stopped_about,"If it wasn't you, change your password.","Si ce n'était pas toi, change ton mot de passe.",,
+lang/fr.json,tsv.with_passkey,Sign in with a passkey,Se connecter avec une clé d'accès,,
+lang/fr.json,tsv.other_way,Try another way,Essayer autrement,,
+lang/fr.json,tsv.backup,Backup code,Code de secours,,
+lang/fr.json,tsv.e_otp,"That code isn't right. Open Authenticator, and look again.",Ce code n'est pas bon. Ouvre Authenticator et regarde de nouveau.,,
+lang/fr.json,tsv.e_backup,That backup code isn't right. Look at your paper again.,Ce code de secours n'est pas bon. Regarde de nouveau ton papier.,,
+lang/fr.json,tsv.reading,Books to read this week: three stories about rivers.,À lire cette semaine : trois histoires de fleuves.,,
+lang/fr.json,tsv.learn_1,"A password can be guessed, leaked, or stolen. **Two-step verification** asks for a second proof that it's you. It's also called **2FA**, two-factor authentication, or 2-step verification.
+
+The commonest second proof is a **code** that works once. It comes in a **text message**, a **call**, or an **email**. You type it after your password.
+
+Codes by text message aren't the strongest way, because a thief can trick you into giving one away, or take over your number. But they're **much better than a password alone**. Turn two-step verification on for your **email** first, then for money and chat.","Un mot de passe peut être deviné, divulgué ou volé. La **validation en deux étapes** demande une deuxième preuve que c'est bien toi. On l'appelle aussi **2FA**, ou authentification à deux facteurs.
+
+La deuxième preuve la plus courante est un **code** qui marche une fois. Il arrive par **SMS**, par **appel** ou par **e-mail**. Tu le tapes après ton mot de passe.
+
+Les codes par SMS ne sont pas le moyen le plus sûr, car un voleur peut te pousser à en donner un ou prendre ton numéro. Mais c'est **bien mieux qu'un mot de passe seul**. Active la validation en deux étapes d'abord pour ton **e-mail**, puis pour l'argent et les discussions.",,
+lang/fr.json,tsv.try_code,"Sign in to Faya Class (aminata-7, goat-river-window), then type the code that comes.","Connecte-toi à Faya Classe (aminata-7, chevre-fleuve-nuage), puis tape le code reçu.",,
+lang/fr.json,tsv.try_first,Which account needs two-step verification first?,Quel compte a besoin en premier de la validation en deux étapes ?,,
+lang/fr.json,tsv.a_email_first,Your email,Ton e-mail,,
+lang/fr.json,tsv.a_game_first,A game,Un jeu,,
+lang/fr.json,tsv.why_first,Whoever gets into your email can ask for new passwords for your other accounts.,Qui entre dans ton e-mail peut demander de nouveaux mots de passe pour tes autres comptes.,,
+lang/fr.json,tsv.learn_2,"An **authenticator app** makes the codes on your own phone. It shows six digits for each account, and they change every 30 seconds.
+
+It works with **no signal and no internet**, and nobody can take your codes by taking over your number.
+
+Google and Microsoft make one. **Aegis** (Android) and **Ente Auth** are open source. The one here is called Authenticator.
+
+To set it up, go to the website's security settings. It shows a **QR code** to scan, or a button to open your app. Then type the app's code once, to show that it works.","Une **appli d'authentification** crée les codes sur ton propre téléphone. Elle affiche six chiffres pour chaque compte, et ils changent toutes les 30 secondes.
+
+Elle marche **sans réseau et sans internet**, et personne ne peut avoir tes codes en prenant ton numéro.
+
+Google et Microsoft en proposent une. **Aegis** (Android) et **Ente Auth** sont des logiciels libres. Celle d'ici s'appelle Authenticator.
+
+Pour la configurer, va dans les paramètres de sécurité du site. Il affiche un **code QR** à scanner, ou un bouton pour ouvrir ton appli. Tape ensuite une fois le code de l'appli, pour montrer qu'elle marche.",,
+lang/fr.json,tsv.try_app,"Add Faya Class to Authenticator, then go back to the browser and type its code. Take your time: an older code still works here.","Ajoute Faya Classe à Authenticator, puis reviens au navigateur et tape son code. Prends ton temps : ici, un code plus ancien marche encore.",,
+lang/fr.json,tsv.try_signal,You're in a place with no signal for your phone. Which code can you still get?,Ton téléphone n'a pas de réseau là où tu es. Quel code peux-tu encore avoir ?,,
+lang/fr.json,tsv.a_by_text,A code by text message,Un code par SMS,,
+lang/fr.json,tsv.a_by_app,A code from an authenticator app,Un code d'une appli d'authentification,,
+lang/fr.json,tsv.why_signal,The app makes the code on the phone itself.,L'appli crée le code sur le téléphone lui-même.,,
+lang/fr.json,tsv.learn_3,"Some apps don't use a code. They ask on your phone: **""Are you signing in?""** You press Yes, or choose the **number** that the sign-in page shows.
+
+Say yes only when **you** are signing in, right now. If it asks when you aren't, someone has your password. Press **No**, then change your password.
+
+Thieves may send the question again and again, hoping that you get tired and press Yes. Keep saying No.","Certaines applis n'utilisent pas de code. Elles demandent sur ton téléphone : **« Es-tu en train de te connecter ? »** Tu appuies sur Oui, ou tu choisis le **nombre** affiché sur la page de connexion.
+
+Dis oui seulement quand c'est **toi** qui te connectes, à ce moment-là. Si la question arrive alors que tu ne te connectes pas, quelqu'un a ton mot de passe. Appuie sur **Non**, puis change ton mot de passe.
+
+Les voleurs envoient parfois la question encore et encore, en espérant que tu te lasses et que tu dises Oui. Continue de dire Non.",,
+lang/fr.json,tsv.try_approve,"Sign in (aminata-7, goat-river-window), then approve it on your phone.","Connecte-toi (aminata-7, chevre-fleuve-nuage), puis donne ton accord sur ton téléphone.",,
+lang/fr.json,tsv.why_number,"Look at the number on the sign-in page, and choose the same one.","Regarde le nombre sur la page de connexion, et choisis le même.",,
+lang/fr.json,tsv.why_no,"This time it was you. Sign in again, and choose the number.","Cette fois, c'était toi. Connecte-toi de nouveau et choisis le nombre.",,
+lang/fr.json,tsv.try_unasked,"You're reading about books, and this question comes. Answer it.","Tu lis une page sur des livres, et cette question arrive. Réponds-y.",,
+lang/fr.json,tsv.why_unasked,"You weren't signing in, so someone else was. Press No.",Tu n'étais pas en train de te connecter : c'était quelqu'un d'autre. Appuie sur Non.,,
+lang/fr.json,tsv.learn_4,"A **passkey** is a newer way, and the strongest here. There's no password and no code: your phone or computer proves that it's you, and you unlock it with your **fingerprint**, your **face**, or your **screen's PIN**. Your fingerprint never leaves the device.
+
+A passkey works **only on the real website**. A fake page gets nothing, and there's nothing to give away to a caller.
+
+A **security key** does the same. It's a small thing, like a USB drive, that you plug in or tap on your phone. Some jobs give you one.
+
+If a website offers you a passkey on your own device, say yes. Never make one on a shared device.","Une **clé d'accès** (ou passkey) est un moyen plus récent, et le plus sûr d'ici. Ni mot de passe ni code : ton téléphone ou ton ordinateur prouve que c'est toi, et tu le déverrouilles avec ton **empreinte**, ton **visage** ou le **code PIN de ton écran**. Ton empreinte ne quitte jamais l'appareil.
+
+Une clé d'accès marche **seulement sur le vrai site**. Une fausse page n'obtient rien, et il n'y a rien à donner à quelqu'un qui appelle.
+
+Une **clé de sécurité** fait la même chose. C'est un petit objet, comme une clé USB, que tu branches ou que tu approches de ton téléphone. Certains employeurs en donnent une.
+
+Si un site te propose une clé d'accès sur ton propre appareil, accepte. N'en crée jamais sur un appareil partagé.",,
+lang/fr.json,tsv.try_passkey,Sign in to Faya Class with your passkey.,Connecte-toi à Faya Classe avec ta clé d'accès.,,
+lang/fr.json,tsv.try_fake,A page that looks like your bank's is fake. What can't it steal from you?,Une page qui ressemble à celle de ta banque est fausse. Que ne peut-elle pas te voler ?,,
+lang/fr.json,tsv.a_steal_code,The code from a text message,Le code reçu par SMS,,
+lang/fr.json,tsv.a_steal_passkey,Your passkey,Ta clé d'accès,,
+lang/fr.json,tsv.a_steal_password,Your password,Ton mot de passe,,
+lang/fr.json,tsv.why_fake,You could type a password or a code into a fake page. A passkey doesn't work there.,Tu pourrais taper un mot de passe ou un code sur une fausse page. Une clé d'accès n'y marche pas.,,
+lang/fr.json,tsv.learn_5,"A **chat app** works the other way round. Its first proof is a code by text message, and the second is a **PIN that you choose**. So if someone tricks you into giving them the code, they still can't get in.
+
+It's in the app's settings, often under Account. Choose 6 digits that aren't your birthday or your mobile money PIN, and remember them. The app asks for it now and then.
+
+If the app asks for an email address, give it: it helps if you forget the PIN.","Dans une **appli de discussion**, c'est l'inverse. La première preuve est un code par SMS, et la deuxième est un **code PIN que tu choisis**. Si quelqu'un te pousse à donner le code reçu, il ne peut donc toujours pas entrer.
+
+C'est dans les paramètres de l'appli, souvent sous Compte. Choisis 6 chiffres qui ne sont ni ta date de naissance ni ton code PIN d'argent mobile, et retiens-les. L'appli te le demande de temps en temps.
+
+Si l'appli demande une adresse e-mail, donne-la : elle aide si tu oublies le code PIN.",,
+lang/fr.json,tsv.try_two,Turn on two-step verification in FayaChat. The settings are at the top right of your chats.,Active la validation en deux étapes dans FayaChat. Les paramètres sont en haut à droite de tes discussions.,,
+lang/fr.json,tsv.try_help,"You gave someone your code by mistake, but two-step verification is on. Does it help?","Tu as donné ton code par erreur, mais la validation en deux étapes est active. Est-ce que ça aide ?",,
+lang/fr.json,tsv.a_pin_helps,Yes: they don't know your PIN,Oui : ils ne connaissent pas ton code PIN,,
+lang/fr.json,tsv.a_pin_no,No: the code is enough for them,Non : le code leur suffit,,
+lang/fr.json,tsv.why_help,The PIN is the second lock. Never give that to anyone either.,Le code PIN est la deuxième serrure. Ne le donne jamais non plus.,,
+lang/fr.json,tsv.learn_6,"What if you **lose your phone**? When you turn on two-step verification, many websites give you **backup codes**. Each one works once, in place of the usual code.
+
+**Write them on paper**, and keep it at home with your important papers, not in your phone's case. A password manager is good too.
+
+**Getting a new phone?** Move your authenticator app to it first, and check that the codes work there. Then erase the old phone. If you give your number up, change it in your accounts first.","Et si tu **perds ton téléphone** ? Quand tu actives la validation en deux étapes, beaucoup de sites te donnent des **codes de secours**. Chacun marche une fois, à la place du code habituel.
+
+**Note-les sur papier** et garde-les à la maison avec tes papiers importants, pas dans la coque de ton téléphone. Un gestionnaire de mots de passe convient aussi.
+
+**Tu changes de téléphone ?** Passe d'abord ton appli d'authentification sur le nouveau, et vérifie que les codes y marchent. Efface ensuite l'ancien. Si tu abandonnes ton numéro, change-le d'abord dans tes comptes.",,
+lang/fr.json,tsv.try_backup,"Your phone is lost, and you're on your sister's. Your paper says 4821 7733. Use it to sign in.","Ton téléphone est perdu, et tu utilises celui de ta sœur. Ton papier dit 4821 7733. Sers-t'en pour te connecter.",,
+lang/fr.json,tsv.try_new_phone,You have a new phone. What do you do before you erase the old one?,Tu as un nouveau téléphone. Que fais-tu avant d'effacer l'ancien ?,,
+lang/fr.json,tsv.a_just_erase,Nothing: the codes are in my accounts,Rien : les codes sont dans mes comptes,,
+lang/fr.json,tsv.a_move_app,"Move the authenticator app, and check its codes",Déplacer l'appli d'authentification et vérifier ses codes,,
+lang/fr.json,tsv.why_new_phone,"The app's codes are made on the old phone. Erase it too early, and you can't sign in.","L'appli crée les codes sur l'ancien téléphone. Si tu l'effaces trop tôt, tu ne peux plus te connecter.",,
+lang/fr.json,tsv.check_code,"This account has two-step verification. Sign in: aminata-7, goat-river-window","Ce compte a la validation en deux étapes. Connecte-toi : aminata-7, chevre-fleuve-nuage",,
+lang/fr.json,tsv.check_app,Sign in to Faya Class with the code from Authenticator.,Termine la connexion à Faya Classe avec le code d'Authenticator.,,
+lang/fr.json,tsv.check_strong,Which of these is the strongest?,Lequel de ces moyens est le plus sûr ?,,
+lang/fr.json,tsv.a_only_password,A password alone,Un mot de passe seul,,
+lang/fr.json,tsv.a_password_text,A password and a code by text message,Un mot de passe et un code par SMS,,
+lang/fr.json,tsv.a_passkey,A passkey,Une clé d'accès,,
+lang/fr.json,tsv.why_strong,"A passkey can't be typed into a fake page, or given to a caller.","On ne peut ni taper une clé d'accès sur une fausse page, ni la donner à quelqu'un qui appelle.",,
+lang/fr.json,tsv.check_backup,Your phone is lost. Your paper says 4821 7733. Sign in from this phone.,Ton téléphone est perdu. Ton papier dit 4821 7733. Connecte-toi depuis ce téléphone.,,
+lang/fr.json,tsv.check_keep,Where do you keep your backup codes?,Où gardes-tu tes codes de secours ?,,
+lang/fr.json,tsv.a_in_case,On a paper in the phone's case,Sur un papier dans la coque du téléphone,,
+lang/fr.json,tsv.a_at_home,"On a paper at home, somewhere safe","Sur un papier à la maison, en lieu sûr",,
+lang/fr.json,tsv.why_keep,"If the phone is lost or stolen, the paper in its case goes with it.","Si le téléphone est perdu ou volé, le papier dans sa coque part avec lui.",,
+lang/fr.json,em.conteh,Mrs. Conteh,Mme Conteh,,
+lang/fr.json,em.prize,Prize Office,Bureau des prix,,
+lang/fr.json,em.s_trip,Trip on Friday,Sortie de vendredi,,
+lang/fr.json,em.m_trip,"Hello Aminata,
+We leave at 7:30 on Friday morning. Can you come?
+Mrs. Conteh","Bonjour Aminata,
+Nous partons vendredi matin à 7 h 30. Peux-tu venir ?
+Mme Conteh",,
+lang/fr.json,em.s_garden,Water for the school garden,De l'eau pour le jardin de l'école,,
+lang/fr.json,em.m_garden,"Hello everyone,
+Who can bring water on Saturday? Please answer all of us, so that we can plan.
+Musa","Bonjour à tous,
+Qui peut apporter de l'eau samedi ? Répondez à tout le monde, pour qu'on s'organise.
+Musa",,
+lang/fr.json,em.s_books,New books this month,Les nouveaux livres du mois,,
+lang/fr.json,em.m_books,"Three new books are waiting for you. You asked for this email when you got your library card. To stop it, choose Unsubscribe.","Trois nouveaux livres t'attendent. Tu as demandé cet e-mail en prenant ta carte de bibliothèque. Pour ne plus le recevoir, choisis Se désabonner.",,
+lang/fr.json,em.unsubscribe,Unsubscribe,Se désabonner,,
+lang/fr.json,em.s_prize,"You have WON KL 5,000,000!!!",Tu as GAGNÉ 5 000 000 KL !!!,,
+lang/fr.json,em.m_prize,"Dear customer,
+Your email was chosen. Pay KL 100 today to get your money, or you lose it.","Cher client,
+Ton e-mail a été choisi. Paie 100 KL aujourd'hui pour recevoir ton argent, sinon tu le perds.",,
+lang/fr.json,em.claim,Get your money,Recevoir ton argent,,
+lang/fr.json,em.s_interview,Your interview on Tuesday,Ton entretien de mardi,,
+lang/fr.json,em.m_interview,"Hello Aminata,
+Thank you for applying on Faya Jobs. Please come on Tuesday at 10:00.
+Faya Jobs","Bonjour Aminata,
+Merci pour ta candidature sur Faya Emploi. Viens mardi à 10 h.
+Faya Emploi",,
+lang/fr.json,em.s_watch,"Cheap watches, today only","Montres pas chères, aujourd'hui seulement",,
+lang/fr.json,em.m_watch,90% off. Buy now!,90 % de réduction. Achète maintenant !,,
+lang/fr.json,em.watches,Watch Deals,Promo Montres,,
+lang/fr.json,em.f_report,rain-report.pdf,rapport-pluie.pdf,,
+lang/fr.json,em.f_photo,garden.jpg,jardin.jpg,,
+lang/fr.json,em.f_video,trip-video.mp4,video-sortie.mp4,,
+lang/fr.json,em.t_yes,"Hello Mrs. Conteh, yes, I can come. Thank you! Aminata","Bonjour Mme Conteh, oui, je peux venir. Merci ! Aminata",,
+lang/fr.json,em.t_match_s,What time is the match?,À quelle heure est le match ?,,
+lang/fr.json,em.t_match,"Hello Musa, what time does the match start on Sunday? Aminata","Bonjour Musa, à quelle heure commence le match dimanche ? Aminata",,
+lang/fr.json,em.t_report_s,My report about rain,Mon rapport sur la pluie,,
+lang/fr.json,em.t_report,"Hello Mrs. Conteh, here is my report. Aminata","Bonjour Mme Conteh, voici mon rapport. Aminata",,
+lang/fr.json,em.t_water,I can bring water. Aminata,Je peux apporter de l'eau. Aminata,,
+lang/fr.json,em.t_party_s,Party on Saturday,Fête samedi,,
+lang/fr.json,em.t_party,Come to my house on Saturday at 4. Aminata,Venez chez moi samedi à 16 h. Aminata,,
+lang/fr.json,em.learn_1,"**Email** is like a letter that arrives in seconds. It's free, and it works between all email services. Schools, employers, and websites use it.
+
+Your **address** has three parts: a **name**, the sign **@** (""at""), and a **place**: `aminata@mail.faya`. It has no spaces. One wrong letter, and the email goes to somebody else, or comes back.
+
+**Look after this account first.** Your other accounts send their codes and new passwords here. Give it a long password of its own, turn on two-step verification, and keep its recovery phone number up to date.
+
+Faya Mail is made up. Real ones include Gmail, Outlook, and Proton Mail.","L'**e-mail** est comme une lettre qui arrive en quelques secondes. Il est gratuit et marche entre tous les services d'e-mail. Les écoles, les employeurs et les sites l'utilisent.
+
+Ton **adresse** a trois parties : un **nom**, le signe **@** (« arobase ») et un **domaine** : `aminata@mail.faya`. Elle n'a pas d'espace. Une seule lettre fausse, et l'e-mail va chez quelqu'un d'autre ou te revient.
+
+**Protège ce compte en premier.** Tes autres comptes envoient ici leurs codes et leurs nouveaux mots de passe. Donne-lui un long mot de passe à lui, active la validation en deux étapes et garde à jour son numéro de téléphone de secours.
+
+Faya Mail est inventé. Les vrais services comprennent Gmail, Outlook et Proton Mail.",,
+lang/fr.json,em.try_open,Mrs. Conteh has written to you about a trip. Open her email.,Mme Conteh t'a écrit au sujet d'une sortie. Ouvre son e-mail.,,
+lang/fr.json,em.try_address,Which of these can be an email address?,Laquelle de ces réponses peut être une adresse e-mail ?,,
+lang/fr.json,em.a_space,musa bah@mail.faya,musa bah@mail.faya,,
+lang/fr.json,em.a_right,musa.bah@mail.faya,musa.bah@mail.faya,,
+lang/fr.json,em.a_no_at,musa.bah.mail.faya,musa.bah.mail.faya,,
+lang/fr.json,em.why_address,"An address has an @, and no spaces.",Une adresse a un @ et pas d'espace.,,
+lang/fr.json,em.learn_2,"New emails arrive in your **Inbox**. Ones you haven't read are in **bold**. Open one to read it.
+
+Press **Reply** to answer. The address and the subject are filled in for you, and your answer goes back to the person who wrote.
+
+To a friend, write as you like. To a teacher, an office, or an employer: say hello, be clear and short, and write your **name** at the end. Read it once more before you press **Send**: you usually can't get it back.
+
+**Forward** sends an email on to somebody else. Ask first if it's private.","Les nouveaux e-mails arrivent dans ta **Boîte de réception**. Ceux que tu n'as pas lus sont en **gras**. Ouvre-en un pour le lire.
+
+Appuie sur **Répondre** pour répondre. L'adresse et l'objet sont déjà remplis, et ta réponse va à la personne qui a écrit.
+
+À un ami, écris comme tu veux. À un professeur, un bureau ou un employeur : dis bonjour, sois clair et bref, et écris ton **nom** à la fin. Relis avant d'appuyer sur **Envoyer** : en général, tu ne peux pas le reprendre.
+
+**Transférer** envoie un e-mail à quelqu'un d'autre. Demande d'abord si c'est privé.",,
+lang/fr.json,em.try_reply,Answer Mrs. Conteh's email: you can come.,Réponds à l'e-mail de Mme Conteh : tu peux venir.,,
+lang/fr.json,em.why_reply,"Open Mrs. Conteh's email, press Reply, and write something.","Ouvre l'e-mail de Mme Conteh, appuie sur Répondre et écris quelque chose.",,
+lang/fr.json,em.try_tone,You're writing to an office about a job. Which beginning is best?,Tu écris à un bureau pour un emploi. Quel début est le meilleur ?,,
+lang/fr.json,em.a_hey,hey u got any jobs??,slt ya du taf ??,,
+lang/fr.json,em.a_hello,"Hello, I would like to ask about the job in your shop.","Bonjour, je voudrais des renseignements sur l'emploi dans votre magasin.",,
+lang/fr.json,em.why_tone,People you don't know judge you by your email. Polite and clear gets an answer.,"Ceux qui ne te connaissent pas te jugent sur ton e-mail. Poli et clair, il obtient une réponse.",,
+lang/fr.json,em.learn_3,"To write a new email, press **Compose**.
+
+**To** is the address. As you type a name you know, it offers the address: check that it's the right person.
+**Subject** says in a few words what it's about. People read it first, and use it to find your email again. ""Question about Friday's trip"" is good. ""Hi"" isn't.
+**Message** is the email itself.
+
+Didn't finish? Close it, and it waits in **Drafts**. What you've sent is in **Sent**.","Pour écrire un nouvel e-mail, appuie sur **Nouveau message**.
+
+**À**, c'est l'adresse. Quand tu tapes un nom que tu connais, l'adresse est proposée : vérifie que c'est la bonne personne.
+**Objet** dit en quelques mots de quoi il s'agit. On le lit en premier, et il aide à retrouver ton e-mail. « Question sur la sortie de vendredi » est bien. « Salut » ne l'est pas.
+**Message**, c'est l'e-mail lui-même.
+
+Pas fini ? Ferme-le, et il attend dans **Brouillons**. Ce que tu as envoyé est dans **Envoyés**.",,
+lang/fr.json,em.try_new,Write to musa@mail.faya: ask what time the match is. Give it a subject.,Écris à musa@mail.faya : demande l'heure du match. Mets un objet.,,
+lang/fr.json,em.why_new,"It needs Musa's address, a subject, and a message. Write it again.","Il faut l'adresse de Musa, un objet et un message. Écris-le de nouveau.",,
+lang/fr.json,em.try_subject,You ask your teacher about homework. Which subject is best?,Tu poses une question à ton professeur sur les devoirs. Quel objet est le meilleur ?,,
+lang/fr.json,em.a_s_hi,Hi,Salut,,
+lang/fr.json,em.a_s_homework,Question about Monday's homework,Question sur les devoirs de lundi,,
+lang/fr.json,em.a_s_urgent,URGENT!!! READ THIS,URGENT !!! À LIRE,,
+lang/fr.json,em.why_subject,It says what the email is about before it's even open.,Il dit de quoi parle l'e-mail avant même qu'on l'ouvre.,,
+lang/fr.json,em.learn_4,"An email can carry files: these are **attachments**. Press **Attach a file** (often a paper clip), find the file, and check its name. Say in your message what it is. Many people forget to attach it, so look before you send.
+
+There's a **biggest size**, often about 25 MB. A video is usually too big: put it in the cloud and send a link, or send it another way.
+
+**Be careful with files you get.** Did you expect it? Do you know who sent it? If not, don't open it. Ask the person another way: their account may have been stolen.","Un e-mail peut transporter des fichiers : ce sont des **pièces jointes**. Appuie sur **Joindre un fichier** (souvent un trombone), trouve le fichier et vérifie son nom. Dis dans ton message ce que c'est. Beaucoup de gens oublient de le joindre : regarde avant d'envoyer.
+
+Il y a une **taille maximale**, souvent environ 25 Mo. Une vidéo est en général trop grosse : mets-la dans le cloud et envoie un lien, ou envoie-la autrement.
+
+**Fais attention aux fichiers que tu reçois.** Tu l'attendais ? Tu connais l'expéditeur ? Sinon, ne l'ouvre pas. Demande à la personne par un autre moyen : son compte a peut-être été volé.",,
+lang/fr.json,em.try_attach,"Send your report, rain-report.pdf, to conteh@school.faya.","Envoie ton rapport, rapport-pluie.pdf, à conteh@school.faya.",,
+lang/fr.json,em.why_attach,"It needs Mrs. Conteh's address, and the right file attached. Send it again.",Il faut l'adresse de Mme Conteh et le bon fichier joint. Envoie-le de nouveau.,,
+lang/fr.json,em.try_big,"Your video is 310 MB, and the email won't take it. What works?","Ta vidéo fait 310 Mo, et l'e-mail la refuse. Qu'est-ce qui marche ?",,
+lang/fr.json,em.a_try_again,Attach it again tomorrow,La joindre de nouveau demain,,
+lang/fr.json,em.a_link,"Put it in the cloud, and send a link",La mettre dans le cloud et envoyer un lien,,
+lang/fr.json,em.why_big,"The limit is the same tomorrow. A link is tiny, whatever the file's size.","La limite sera la même demain. Un lien est tout petit, quelle que soit la taille du fichier.",,
+lang/fr.json,em.learn_5,"An email can go to many people.
+
+**Reply** answers only the person who wrote. **Reply all** answers everyone who got it. Use it when everyone needs your answer, and not for ""Thanks!"".
+
+**Cc** sends a copy to someone who should know, but needn't answer. Everyone sees who is in To and Cc.
+
+**Bcc** sends a copy that hides the address. Nobody sees who else got it. Use it when you write to **people who don't know each other**: their addresses are theirs, not yours to share.","Un e-mail peut aller à plusieurs personnes.
+
+**Répondre** répond seulement à la personne qui a écrit. **Répondre à tous** répond à tous ceux qui l'ont reçu. Utilise-le quand tout le monde a besoin de ta réponse, pas pour « Merci ! ».
+
+**Cc** envoie une copie à quelqu'un qui doit savoir, mais n'a pas besoin de répondre. Tout le monde voit qui est dans À et Cc.
+
+**Cci** envoie une copie en cachant l'adresse. Personne ne voit qui d'autre l'a reçue. Utilise-le quand tu écris à **des gens qui ne se connaissent pas** : leur adresse est à eux, ce n'est pas à toi de la donner.",,
+lang/fr.json,em.try_all,Musa asks the whole group about water. Tell everyone that you can bring some.,Musa pose une question à tout le groupe sur l'eau. Dis à tout le monde que tu peux en apporter.,,
+lang/fr.json,em.why_all,"Only some of them got that. Open Musa's email, and choose Reply all.",Seules certaines personnes l'ont reçu. Ouvre l'e-mail de Musa et choisis Répondre à tous.,,
+lang/fr.json,em.try_bcc,You write to 30 customers who don't know each other. Where do their addresses go?,Tu écris à 30 clients qui ne se connaissent pas. Où mets-tu leurs adresses ?,,
+lang/fr.json,em.a_to,To,À,,
+lang/fr.json,em.a_cc,Cc,Cc,,
+lang/fr.json,em.a_bcc,Bcc,Cci,,
+lang/fr.json,em.why_bcc,"In To or Cc, all 30 would see each other's addresses.","Dans À ou Cc, les 30 verraient les adresses des autres.",,
+lang/fr.json,em.learn_6,"**Spam** is email that nobody asked for: adverts, and tricks. Your email service puts most of it in the **Spam** folder.
+
+One in your Inbox? Don't open its links, don't answer, and choose **Report spam**. Look at the whole **address**, not only the name: anyone can call themselves ""Your bank"".
+
+Sometimes a **good** email lands in Spam. If you're waiting for one, look there, and choose **Not spam**.
+
+For emails from a shop or a website you know, but don't want any more, use **Unsubscribe**. Don't use it in real spam: it tells them that someone reads your email.","Le **spam** (ou courrier indésirable), ce sont des e-mails que personne n'a demandés : des pubs et des arnaques. Ton service d'e-mail en met la plupart dans le dossier **Spam**.
+
+Il y en a un dans ta Boîte de réception ? N'ouvre pas ses liens, ne réponds pas et choisis **Signaler comme spam**. Regarde l'**adresse** entière, pas seulement le nom : n'importe qui peut s'appeler « Ta banque ».
+
+Parfois, un **bon** e-mail arrive dans Spam. Si tu en attends un, regarde là et choisis **Non spam**.
+
+Pour les e-mails d'un magasin ou d'un site que tu connais, mais que tu ne veux plus, utilise **Se désabonner**. Ne l'utilise pas dans du vrai spam : il leur apprend que quelqu'un lit tes e-mails.",,
+lang/fr.json,em.try_spam,One email in your Inbox is spam. Report it.,Un e-mail de ta Boîte de réception est du spam. Signale-le.,,
+lang/fr.json,em.why_link,Don't open links in spam. Report it instead.,N'ouvre pas les liens d'un spam. Signale-le plutôt.,,
+lang/fr.json,em.why_good,That one isn't spam: you know who sent it. Look for the one that wants money.,Celui-là n'est pas du spam : tu connais l'expéditeur. Cherche celui qui veut de l'argent.,,
+lang/fr.json,em.try_notspam,"You applied for a job, and no answer came. Look in Spam, and put the good email back.","Tu as postulé pour un emploi, et aucune réponse n'est arrivée. Regarde dans Spam et remets le bon e-mail à sa place.",,
+lang/fr.json,em.why_still_spam,"That one is an advert. Report it as spam again, and look for the job's email.",Celui-là est une pub. Signale-le de nouveau comme spam et cherche l'e-mail de l'emploi.,,
+lang/fr.json,em.check_reply,Mrs. Conteh asks if you can come on Friday. Tell her yes.,Mme Conteh demande si tu peux venir vendredi. Dis-lui oui.,,
+lang/fr.json,em.check_new,Ask Musa (musa@mail.faya) what time the match is. Use a subject.,Demande à Musa (musa@mail.faya) l'heure du match. Mets un objet.,,
+lang/fr.json,em.check_attach,Mrs. Conteh (conteh@school.faya) is waiting for rain-report.pdf. Send it.,Mme Conteh (conteh@school.faya) attend rapport-pluie.pdf. Envoie-le.,,
+lang/fr.json,em.check_all,Tell everyone in Musa's group that you can bring water.,Dis à tout le groupe de Musa que tu peux apporter de l'eau.,,
+lang/fr.json,em.check_bcc,"Invite fatu@mail.faya and ibrahim@mail.faya to a party, in one email. Don't show either of them the other's address.","Invite fatu@mail.faya et ibrahim@mail.faya à une fête, dans un seul e-mail. Aucun des deux ne doit voir l'adresse de l'autre.",,
+lang/fr.json,em.why_hidden,"Put both addresses in Bcc, and nothing in To or Cc.","Mets les deux adresses dans Cci, et rien dans À ni Cc.",,
+lang/fr.json,em.check_spam,Report the spam in your Inbox.,Signale le spam de ta Boîte de réception.,,
+lang/fr.json,em.check_file,A friend sends you an invoice.zip that you didn't expect. What do you do?,Un ami t'envoie un fichier facture.zip que tu n'attendais pas. Que fais-tu ?,,
+lang/fr.json,em.a_open_it,Open it: I know my friend,L'ouvrir : je connais mon ami,,
+lang/fr.json,em.a_ask_first,Call my friend and ask,Appeler mon ami et demander,,
+lang/fr.json,em.why_file,Your friend's account may have been stolen. Ask before you open it.,Le compte de ton ami a peut-être été volé. Demande avant de l'ouvrir.,,
+lang/fr.json,em.check_first,Why is your email the account to protect first?,Pourquoi ton e-mail est-il le compte à protéger en premier ?,,
+lang/fr.json,em.a_resets,Someone who has it can get new passwords for the others,Celui qui l'a peut obtenir de nouveaux mots de passe pour les autres,,
+lang/fr.json,em.a_full,It fills up quickly,Il se remplit vite,,
+lang/fr.json,em.why_resets,"""Forgot your password?"" sends its link or code to your email.",« Mot de passe oublié ? » envoie son lien ou son code à ton e-mail.,,
+lang/fr.json,ct.learn_6,"Has someone changed the password of your **email or another account**? Use **Forgot your password?**. The code comes to your phone, and you choose a new password.
+
+Once you're in, look in the account's settings. Put back your own phone number, and choose **Sign out everywhere** if it's there. Start with your email: it opens the others.
+
+**No signal for hours, where others have it?** Someone may have moved your number to another SIM. Then your codes go to them. Call your carrier from another phone at once, then your mobile money service.","Quelqu'un a changé le mot de passe de ton **e-mail ou d'un autre compte** ? Utilise **Mot de passe oublié ?**. Le code arrive sur ton téléphone, et tu choisis un nouveau mot de passe.
+
+Une fois dans ton compte, regarde ses paramètres. Remets ton propre numéro de téléphone, et choisis **Se déconnecter partout** si c'est proposé. Commence par ton e-mail : il ouvre les autres.
+
+**Pas de réseau depuis des heures, alors que les autres en ont ?** Quelqu'un a peut-être transféré ton numéro sur une autre SIM. Il reçoit alors tes codes. Appelle tout de suite ton opérateur avec un autre téléphone, puis ton service d'argent mobile.",,
+lang/fr.json,ct.try_prompt,"You aren't signing in anywhere, and this question comes. Answer it.","Tu n'es en train de te connecter nulle part, et cette question arrive. Réponds-y.",,
+lang/fr.json,ct.try_reset,"Someone changed the password of your Faya Class account, aminata-7. Get it back with a new password.","Quelqu'un a changé le mot de passe de ton compte Faya Classe, aminata-7. Récupère-le avec un nouveau mot de passe.",,
+lang/fr.json,ct.check_reset,You can't get into your Faya Class account (aminata-7): someone changed its password. Take it back.,Tu ne peux plus entrer dans ton compte Faya Classe (aminata-7) : quelqu'un a changé son mot de passe. Reprends-le.,,
+lang/fr.json,ct.check_prompt,This question comes while you're reading. What's the right answer?,Cette question arrive pendant que tu lis. Quelle est la bonne réponse ?,,
 lang/fr.json,site.class,Faya Class,Faya Classe,,
 lang/fr.json,site.library,Faya Library,Bibliothèque Faya,,
 lang/fr.json,site.jobs,Faya Jobs,Faya Emploi,,
@@ -1601,11 +2035,11 @@ lang/fr.json,ac.try_need,Which of these needs an account?,Pour quoi faut-il un c
 lang/fr.json,ac.a_article,Reading an article on Wikipedia,Lire un article sur Wikipédia,,
 lang/fr.json,ac.a_marks,Seeing your own marks,Voir tes propres notes,,
 lang/fr.json,ac.why_need,The website has to know who you are before it shows you your marks. Anyone can read Wikipedia.,Le site doit savoir qui tu es avant de te montrer tes notes. Tout le monde peut lire Wikipédia.,,
-lang/fr.json,ac.learn_2,"Your **username** says who you are. Nobody else on the website can have the same one, so you may have to add something to your name. Many websites use your email address or phone number instead.
+lang/fr.json,ac.learn_2,"Your **username** says who you are. Nobody else on the website can have the same one, so you may have to add something to your name. Many websites use your email address or phone number instead. (No email address yet? The Email lesson says what one is. Gmail and others give you one for free.)
 
 Your **password** proves it's you. **Long** beats complicated: three or four words that don't belong together are hard to guess and easy to remember. Don't use your name, your birthday, or a word with a few letters swapped: programs try those first.
 
-Use a **different password for each account**. If one leaks, the others stay safe.","Ton **nom d'utilisateur** dit qui tu es. Personne d'autre sur le site ne peut avoir le même : tu devras peut-être ajouter quelque chose à ton nom. Beaucoup de sites utilisent plutôt ton adresse e-mail ou ton numéro de téléphone.
+Use a **different password for each account**. If one leaks, the others stay safe.","Ton **nom d'utilisateur** dit qui tu es. Personne d'autre sur le site ne peut avoir le même : tu devras peut-être ajouter quelque chose à ton nom. Beaucoup de sites utilisent plutôt ton adresse e-mail ou ton numéro de téléphone. (Pas encore d'adresse e-mail ? La leçon L'e-mail dit ce que c'est. Gmail et d'autres en donnent une gratuitement.)
 
 Ton **mot de passe** prouve que c'est toi. **Long** vaut mieux que compliqué : trois ou quatre mots sans rapport sont difficiles à deviner et faciles à retenir. N'utilise pas ton nom, ta date de naissance ni un mot avec quelques lettres changées : les programmes essaient cela en premier.
 
@@ -1812,12 +2246,15 @@ lang/fr.json,ct.d_mine,Library computer,Ordinateur de la bibliothèque,,
 lang/fr.json,ct.d_mine_when,You linked it last week,Tu l'as lié la semaine dernière,,
 lang/fr.json,ct.d_other,Unknown computer,Ordinateur inconnu,,
 lang/fr.json,ct.d_other_when,Linked today at 03:12,Lié aujourd'hui à 03:12,,
-lang/fr.json,ct.learn_1,"A **code** sent to your phone is a key that works once. It proves that you have the phone. Chat apps send one when you use your number on a new phone. Websites send one when you forget a password, or **each time you sign in**, after your password. That's **two-step verification**: a thief who has your password still can't get in.
+lang/fr.json,ct.learn_1,"A **code** sent to your phone is a key that works once. With two-step verification, a thief who has your password still needs it. So thieves want your codes, too.
 
-A code should come only when **you** have just asked for it. If one comes by itself, someone may be trying to get into your account. Don't give it to anyone. If that account has a password, change it, in the real app or website.","Un **code** envoyé sur ton téléphone est une clé qui marche une fois. Il prouve que tu as le téléphone. Les applis de discussion en envoient un quand tu utilises ton numéro sur un nouveau téléphone. Les sites en envoient un quand tu oublies un mot de passe, ou **à chaque connexion**, après ton mot de passe. C'est la **validation en deux étapes** : un voleur qui a ton mot de passe ne peut toujours pas entrer.
+A code should come only when **you** have just asked for it. The same goes for the question ""Are you signing in?"".
 
-Un code ne devrait arriver que si **tu** viens de le demander. S'il arrive tout seul, quelqu'un essaie peut-être d'entrer dans ton compte. Ne le donne à personne. Si ce compte a un mot de passe, change-le, dans la vraie appli ou sur le vrai site.",,
-lang/fr.json,ct.try_code,"Sign in to Faya Class (aminata-7, goat-river-window), then type the code that comes.","Connecte-toi à Faya Classe (aminata-7, chevre-fleuve-nuage), puis tape le code reçu.",,
+If one comes by itself, someone may be trying to get into your account. Give the code to **nobody**, and answer **No**. Then change that account's password, in the real app or website. They may already know the old one.","Un **code** envoyé sur ton téléphone est une clé qui marche une fois. Avec la validation en deux étapes, un voleur qui a ton mot de passe en a encore besoin. Les voleurs veulent donc aussi tes codes.
+
+Un code ne devrait arriver que si **tu** viens de le demander. C'est pareil pour la question « Es-tu en train de te connecter ? ».
+
+S'il arrive tout seul, quelqu'un essaie peut-être d'entrer dans ton compte. Ne donne le code à **personne**, et réponds **Non**. Change ensuite le mot de passe de ce compte, dans la vraie appli ou sur le vrai site. Ils connaissent peut-être déjà l'ancien.",,
 lang/fr.json,ct.try_unasked,"A sign-in code for your email comes, and you didn't ask for it. What do you do?","Un code de connexion pour ton e-mail arrive, et tu ne l'as pas demandé. Que fais-tu ?",,
 lang/fr.json,ct.a_ignore_change,"Tell nobody the code, and change that password",Ne donner le code à personne et changer ce mot de passe,,
 lang/fr.json,ct.a_reply_code,Reply to the message with the code,Répondre au message avec le code,,
@@ -1837,20 +2274,6 @@ lang/fr.json,ct.a_call_ama,Call Ama,Appeler Ama,,
 lang/fr.json,ct.why_friend,"Someone may have stolen Ama's account. With your code, they'd have yours too.","Quelqu'un a peut-être volé le compte d'Ama. Avec ton code, il aurait aussi le tien.",,
 lang/fr.json,ct.try_support,"Someone says they're from FayaChat. Go back to your chats, then report and block them.","Quelqu'un dit travailler pour FayaChat. Reviens à tes discussions, puis signale et bloque ce compte.",,
 lang/fr.json,ct.why_support,Don't answer. Apps never ask for your code in a chat. Report and block them.,Ne réponds pas. Les applis ne demandent jamais ton code dans une discussion. Signale et bloque ce compte.,,
-lang/fr.json,ct.learn_3,"In a chat app, your number and one code are enough to open your account on another phone. **Two-step verification** adds a **PIN that you choose**. Then the code alone isn't enough.
-
-It's in the app's settings, often under Account. Choose 6 digits that aren't your birthday or your mobile money PIN, and remember them. If the app asks for an email address, give it: it helps if you forget the PIN.
-
-On websites, look for two-step verification (or 2FA) in the security settings. Start with your **email**: with it, someone could reset everything else.","Dans une appli de discussion, ton numéro et un code suffisent pour ouvrir ton compte sur un autre téléphone. La **validation en deux étapes** ajoute un **code PIN que tu choisis**. Le code reçu ne suffit alors plus.
-
-Elle est dans les paramètres de l'appli, souvent sous Compte. Choisis 6 chiffres qui ne sont ni ta date de naissance ni ton code PIN d'argent mobile, et retiens-les. Si l'appli demande une adresse e-mail, donne-la : elle aide si tu oublies le code PIN.
-
-Sur les sites, cherche la validation en deux étapes (ou 2FA) dans les paramètres de sécurité. Commence par ton **e-mail** : avec lui, quelqu'un pourrait changer tous les autres mots de passe.",,
-lang/fr.json,ct.try_two,Turn on two-step verification in FayaChat. The settings are at the top right of your chats.,Active la validation en deux étapes dans FayaChat. Les paramètres sont en haut à droite de tes discussions.,,
-lang/fr.json,ct.try_help,"You gave someone your code by mistake, but two-step verification is on. Does it help?","Tu as donné ton code par erreur, mais la validation en deux étapes est active. Est-ce que ça aide ?",,
-lang/fr.json,ct.a_pin_helps,Yes: they don't know your PIN,Oui : ils ne connaissent pas ton code PIN,,
-lang/fr.json,ct.a_pin_no,No: the code is all they need,Non : le code leur suffit,,
-lang/fr.json,ct.why_help,The PIN is the second lock. Never tell anyone that either.,Le code PIN est la deuxième serrure. Ne le donne jamais non plus.,,
 lang/fr.json,ct.learn_4,"You can use a chat app on a computer too, by **linking** it: you scan a square **QR code** on its screen, or type a code. The computer then shows all your messages.
 
 Thieves use this as well. They send a QR code or a linking code ""to win a prize"" or ""to join a group"". If you scan it **in the chat app's Linked devices**, you link their computer. They can read everything, and your phone goes on working as usual.
@@ -1865,15 +2288,15 @@ lang/fr.json,ct.try_qr,"A message says: ""Open Linked devices and scan this code
 lang/fr.json,ct.a_scan_prize,Scan it: a QR code can't do any harm,Le scanner : un code QR ne peut pas faire de mal,,
 lang/fr.json,ct.a_never_scan,Don't scan it,Ne pas le scanner,,
 lang/fr.json,ct.why_qr,It would link the thief's computer to your account.,Il lierait l'ordinateur du voleur à ton compte.,,
-lang/fr.json,ct.learn_5,"Has someone taken your chat account? Be quick. Open the app, type **your own number**, and ask for a new code. It comes to your SIM, not to the thief. In WhatsApp, that code throws the thief out, even if they added a PIN. If the app then asks for a PIN you don't know, you may have to wait up to 7 days to get in yourself.
+lang/fr.json,ct.learn_5,"Has someone taken your **chat account**? Be quick. Open the app, type **your own number**, and ask for a new code. It comes to your SIM, not to the thief. In WhatsApp, that code throws the thief out, even if they added a PIN. If the app then asks for a PIN you don't know, you may have to wait up to 7 days to get in yourself.
 
-**Warn your friends** another way: a call, or a text. The thief may be asking them for money. Then check Linked devices, and turn on two-step verification.
+**Warn your friends** another way: a call, or a text. The thief may be asking them for money.
 
-**No signal for hours, where others have it?** Someone may have moved your number to another SIM. Call your carrier from another phone at once, then your mobile money service.","Quelqu'un a pris ton compte de discussion ? Fais vite. Ouvre l'appli, tape **ton propre numéro** et demande un nouveau code. Il arrive sur ta SIM, pas chez le voleur. Dans WhatsApp, ce code met le voleur dehors, même s'il a ajouté un code PIN. Si l'appli te demande ensuite un code PIN que tu ne connais pas, tu devras peut-être attendre jusqu'à 7 jours pour entrer toi-même.
+Then check Linked devices, and turn on two-step verification, so that a code alone isn't enough next time.","Quelqu'un a pris ton **compte de discussion** ? Fais vite. Ouvre l'appli, tape **ton propre numéro** et demande un nouveau code. Il arrive sur ta SIM, pas chez le voleur. Dans WhatsApp, ce code met le voleur dehors, même s'il a ajouté un code PIN. Si l'appli te demande ensuite un code PIN que tu ne connais pas, tu devras peut-être attendre jusqu'à 7 jours pour entrer toi-même.
 
-**Préviens tes amis** autrement : un appel ou un SMS. Le voleur leur demande peut-être de l'argent. Vérifie ensuite Appareils liés et active la validation en deux étapes.
+**Préviens tes amis** autrement : un appel ou un SMS. Le voleur leur demande peut-être de l'argent.
 
-**Pas de réseau depuis des heures, alors que les autres en ont ?** Quelqu'un a peut-être transféré ton numéro sur une autre SIM. Appelle tout de suite ton opérateur avec un autre téléphone, puis ton service d'argent mobile.",,
+Vérifie ensuite Appareils liés et active la validation en deux étapes, pour qu'un code seul ne suffise plus la prochaine fois.",,
 lang/fr.json,ct.try_back,Your account is being used on another phone. Get it back.,Ton compte est utilisé sur un autre téléphone. Récupère-le.,,
 lang/fr.json,ct.try_tell,Your account was stolen for an hour. What do you tell your friends?,Ton compte a été volé pendant une heure. Que dis-tu à tes amis ?,,
 lang/fr.json,ct.a_keep_quiet,Nothing: you have it back,Rien : tu l'as récupéré,,
@@ -1883,7 +2306,6 @@ lang/fr.json,ct.try_sim,"Your SIM has had no signal since this morning, and your
 lang/fr.json,ct.a_wait_days,Wait a few days,Attendre quelques jours,,
 lang/fr.json,ct.a_call_carrier,Call the carrier today from another phone,Appeler l'opérateur aujourd'hui avec un autre téléphone,,
 lang/fr.json,ct.why_sim,"It may only be a broken SIM. But if someone has your number, they get your codes, so don't wait.","C'est peut-être juste une SIM abîmée. Mais si quelqu'un a ton numéro, il reçoit tes codes : n'attends pas.",,
-lang/fr.json,ct.check_code,"This account has two-step verification. Sign in: aminata-7, goat-river-window","Ce compte a la validation en deux étapes. Connecte-toi : aminata-7, chevre-fleuve-nuage",,
 lang/fr.json,ct.check_who,Who may you give a sign-in code to?,À qui peux-tu donner un code de connexion ?,,
 lang/fr.json,ct.a_nobody,Nobody,Personne,,
 lang/fr.json,ct.a_staff,Someone who works for the app,Quelqu'un qui travaille pour l'appli,,
@@ -1893,7 +2315,6 @@ lang/fr.json,ct.check_support,One of these chats is a thief. Report and block th
 lang/fr.json,ct.check_money,Ama asks for money. What do you do first?,Ama demande de l'argent. Que fais-tu d'abord ?,,
 lang/fr.json,ct.a_send_money,Send it quickly: she needs help,L'envoyer vite : elle a besoin d'aide,,
 lang/fr.json,ct.why_money,"""I can't talk"", a strange number, and a hurry: her account may be stolen. Her voice will tell you.","« Je ne peux pas parler », un numéro inconnu et l'urgence : son compte est peut-être volé. Sa voix te le dira.",,
-lang/fr.json,ct.check_two,Make sure that a code alone can't open your FayaChat.,Fais en sorte qu'un code seul ne puisse pas ouvrir ton FayaChat.,,
 lang/fr.json,ct.check_unlink,Someone may be reading your FayaChat on their computer. Log them out.,Quelqu'un lit peut-être ton FayaChat sur son ordinateur. Déconnecte-le.,,
 lang/fr.json,ct.check_back,Someone has taken your FayaChat account. Get it back.,Quelqu'un a pris ton compte FayaChat. Récupère-le.,,
 lang/fr.json,ct.check_sim,"Your phone suddenly has no signal for hours, and everyone else has signal. What do you do?","Ton téléphone n'a soudain plus de réseau pendant des heures, alors que tout le monde en a. Que fais-tu ?",,
@@ -4598,14 +5019,20 @@ lang/fr.json,lesson.typing-on-a-phone.about,"The on-screen keyboard: capitals, n
 lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, and accessibility (TalkBack, magnification) in Settings.","L'affichage, le son et le vibreur, la batterie, et l'accessibilité (TalkBack, agrandissement) dans Paramètres.",,
 lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, and accessibility (screen reader, magnifier, high contrast) in Settings.","L'affichage, le son, l'alimentation et la veille, et l'accessibilité (lecteur d'écran, loupe, contraste élevé) dans Paramètres.",,
 lang/fr.json,lesson.searching.about,"Search with words, read the results, spot ads and look-alikes, and search better with quotes, minus, and site:.","Chercher avec des mots, lire les résultats, repérer les publicités et les imitations, et mieux chercher avec les guillemets, le moins et site:.",,
+lang/fr.json,lesson.downloading-files,Downloading files,Télécharger des fichiers,,
+lang/fr.json,lesson.downloading-files.about,"Tell the real button from an ad, save a file or a picture, find it again, check what it is, and carry on with a download that stopped.","Distingue le vrai bouton d'une pub, enregistre un fichier ou une image, retrouve-les, vérifie ce que c'est et reprends un téléchargement arrêté.",,
+lang/fr.json,lesson.two-step-verification,Two-step verification,Validation en deux étapes,,
+lang/fr.json,lesson.two-step-verification.about,"Protect an account with a second proof (2FA): codes, an authenticator app, approving on your phone, passkeys, a PIN, and backup codes.","Protège un compte avec une deuxième preuve (2FA) : codes, appli d'authentification, accord sur ton téléphone, clés d'accès, code PIN et codes de secours.",,
+lang/fr.json,lesson.email,Email,L'e-mail,,
+lang/fr.json,lesson.email.about,"Read, answer, and write emails, attach files, choose who sees what (Reply all, Cc, and Bcc), and deal with spam.","Lis, réponds et écris des e-mails, joins des fichiers, choisis qui voit quoi (Répondre à tous, Cc et Cci) et gère le spam.",,
+lang/fr.json,lesson.account-theft,Account theft,Vol de compte,,
+lang/fr.json,lesson.account-theft.about,"Keep sign-in codes to yourself, spot the tricks that steal accounts, check linked devices, and get a stolen account back.","Garde tes codes pour toi, repère les ruses qui volent des comptes, vérifie les appareils liés et récupère un compte volé.",,
 lang/fr.json,lesson.accounts-and-signing-in,Accounts and signing in,Comptes et connexion,,
 lang/fr.json,lesson.accounts-and-signing-in.about,"Make an account, choose a good password, sign in, reset a forgotten password, and keep a way back in.","Créer un compte, choisir un bon mot de passe, se connecter, remplacer un mot de passe oublié et garder un moyen de revenir.",,
 lang/fr.json,lesson.is-this-true,Is this true?,Est-ce vrai ?,,
 lang/fr.json,lesson.is-this-true.about,"Stop before you share, find out who wrote something and when, check it in other places, and use Wikipedia well.","S'arrêter avant de partager, chercher qui a écrit et quand, vérifier ailleurs et bien utiliser Wikipédia.",,
 lang/fr.json,lesson.online-forms,Online forms,Formulaires en ligne,,
 lang/fr.json,lesson.online-forms.about,"Fill in a form, fix what it says is wrong, check it before you send it, attach a file, and share only what's needed.","Remplir un formulaire, corriger les erreurs, vérifier avant d'envoyer, joindre un fichier et ne donner que le nécessaire.",,
-lang/fr.json,lesson.codes-and-account-theft,Codes and account theft,Codes et vol de compte,,
-lang/fr.json,lesson.codes-and-account-theft.about,"Use sign-in codes, keep them to yourself, turn on two-step verification, and get a stolen account back.","Utiliser les codes de connexion, les garder pour soi, activer la validation en deux étapes et récupérer un compte volé.",,
 lang/fr.json,lesson.password-managers,Password managers,Gestionnaires de mots de passe,,
 lang/fr.json,lesson.password-managers.about,"Let an app make, remember, and fill in a different strong password for every account.","Laisser une appli créer, retenir et remplir un mot de passe solide et différent pour chaque compte.",,
 lang/fr.json,lesson.privacy,Privacy,Vie privée,,
@@ -5282,7 +5709,8 @@ lang/fr.json,menu.calls_and_codes,"Calls, messages, and codes","Appels, messages
 lang/fr.json,menu.troubleshooting,Shortcuts and troubleshooting,Raccourcis et dépannage,,
 lang/fr.json,menu.files_and_programs,Files and programs,Fichiers et programmes,,
 lang/fr.json,menu.sharing_and_printing,"Sharing, printing, and connecting","Partager, imprimer et connecter",,
-lang/fr.json,menu.accounts_and_tasks,Accounts and everyday tasks,Comptes et tâches du quotidien,,
+lang/fr.json,menu.accounts,Accounts,Comptes,,
+lang/fr.json,menu.everyday_tasks,Everyday tasks,Tâches du quotidien,,
 lang/fr.json,menu.using_information,Checking and using information,Vérifier et utiliser l'information,,
 lang/fr.json,menu.documents,Documents,Documents,,
 lang/fr.json,menu.spreadsheets,Spreadsheets,Tableurs,,
@@ -5611,6 +6039,75 @@ lang/fr.json,devices.chat.create,Create the group,Créer le groupe,,
 lang/fr.json,devices.chat.members [one],{n} member,{n} membre,,
 lang/fr.json,devices.chat.members [other],{n} members,{n} membres,,
 lang/fr.json,devices.app.vault,Passwords,Mots de passe,,
+lang/fr.json,devices.download.going,{done} of {size},{done} sur {size},,
+lang/fr.json,devices.download.stopped,Stopped: the connection was lost,Arrêté : la connexion a été perdue,,
+lang/fr.json,devices.download.done,Downloaded ({size}),Téléchargé ({size}),,
+lang/fr.json,devices.download.full,Not enough space,Pas assez d'espace,,
+lang/fr.json,devices.download.resume,Resume,Reprendre,,
+lang/fr.json,devices.download.show,Show in Files,Afficher dans Fichiers,,
+lang/fr.json,devices.download.save_image,Save image,Enregistrer l'image,,
+lang/fr.json,devices.app.authenticator,Authenticator,Authenticator,,
+lang/fr.json,devices.signin.notification,New notification,Nouvelle notification,,
+lang/fr.json,devices.signin.on_phone,On your phone,Sur ton téléphone,,
+lang/fr.json,devices.signin.is_it_you,{site}: are you signing in?,{site} : es-tu en train de te connecter ?,,
+lang/fr.json,devices.signin.tap_number,"If so, choose the number that the sign-in page shows.","Si oui, choisis le nombre affiché sur la page de connexion.",,
+lang/fr.json,devices.signin.wrong_number,That's not the number. Look at the sign-in page.,Ce n'est pas ce nombre. Regarde la page de connexion.,,
+lang/fr.json,devices.signin.not_me,"No, it's not me","Non, ce n'est pas moi",,
+lang/fr.json,devices.signin.passkey,Passkey,Clé d'accès,,
+lang/fr.json,devices.signin.passkey_ask,Sign in to {site} as {user}?,Te connecter à {site} en tant que {user} ?,,
+lang/fr.json,devices.signin.passkey_how,"Use your fingerprint, or your screen's PIN.",Utilise ton empreinte ou le code PIN de ton écran.,,
+lang/fr.json,devices.signin.passkey_ok,Use fingerprint,Utiliser l'empreinte,,
+lang/fr.json,devices.signin.cancel,Cancel,Annuler,,
+lang/fr.json,devices.signin.otp_none,No accounts yet. A website's security settings help you add one.,Pas encore de compte. Les paramètres de sécurité d'un site t'aident à en ajouter un.,,
+lang/fr.json,devices.signin.otp_left [one],New codes in {n} second,Nouveaux codes dans {n} seconde,,
+lang/fr.json,devices.signin.otp_left [other],New codes in {n} seconds,Nouveaux codes dans {n} secondes,,
+lang/fr.json,devices.mail.me,me,moi,,
+lang/fr.json,devices.mail.folders,Folders,Dossiers,,
+lang/fr.json,devices.mail.inbox,Inbox,Boîte de réception,,
+lang/fr.json,devices.mail.sent,Sent,Envoyés,,
+lang/fr.json,devices.mail.drafts,Drafts,Brouillons,,
+lang/fr.json,devices.mail.spam,Spam,Spam,,
+lang/fr.json,devices.mail.trash,Trash,Corbeille,,
+lang/fr.json,devices.mail.write,Compose,Nouveau message,,
+lang/fr.json,devices.mail.new,New email,Nouvel e-mail,,
+lang/fr.json,devices.mail.reply,Reply,Répondre,,
+lang/fr.json,devices.mail.replyall,Reply all,Répondre à tous,,
+lang/fr.json,devices.mail.forward,Forward,Transférer,,
+lang/fr.json,devices.mail.delete,Delete,Supprimer,,
+lang/fr.json,devices.mail.report,Report spam,Signaler comme spam,,
+lang/fr.json,devices.mail.notspam,Not spam,Non spam,,
+lang/fr.json,devices.mail.in_spam,Faya Mail thinks that this is spam.,Faya Mail pense que c'est du spam.,,
+lang/fr.json,devices.mail.spam_about,Emails here are deleted after 30 days.,Les e-mails d'ici sont supprimés après 30 jours.,,
+lang/fr.json,devices.mail.empty,Nothing here,Rien ici,,
+lang/fr.json,devices.mail.unread,Not read yet,Pas encore lu,,
+lang/fr.json,devices.mail.no_subject,(no subject),(sans objet),,
+lang/fr.json,devices.mail.to_who,To: {who},À : {who},,
+lang/fr.json,devices.mail.from,From:,De :,,
+lang/fr.json,devices.mail.to,To:,À :,,
+lang/fr.json,devices.mail.cc,Cc:,Cc :,,
+lang/fr.json,devices.mail.cc_about,Cc (everyone sees these addresses):,Cc (tout le monde voit ces adresses) :,,
+lang/fr.json,devices.mail.bcc_about,Bcc (nobody sees these addresses):,Cci (personne ne voit ces adresses) :,,
+lang/fr.json,devices.mail.more,Cc and Bcc,Cc et Cci,,
+lang/fr.json,devices.mail.subject,Subject:,Objet :,,
+lang/fr.json,devices.mail.text,Message:,Message :,,
+lang/fr.json,devices.mail.attach,Attach a file,Joindre un fichier,,
+lang/fr.json,devices.mail.remove,Remove,Retirer,,
+lang/fr.json,devices.mail.save,Download,Télécharger,,
+lang/fr.json,devices.mail.saved,{name} is in Downloads.,{name} est dans Téléchargements.,,
+lang/fr.json,devices.mail.toobig,{name} is too big. Files can be {max} at most.,{name} est trop gros. La taille maximale est de {max}.,,
+lang/fr.json,devices.mail.send,Send,Envoyer,,
+lang/fr.json,devices.mail.close,Close,Fermer,,
+lang/fr.json,devices.mail.is_sent,Sent,Envoyé,,
+lang/fr.json,devices.mail.draft_kept,Kept in Drafts,Gardé dans Brouillons,,
+lang/fr.json,devices.mail.ask_subject,There's no subject. Send it anyway?,Il n'y a pas d'objet. Envoyer quand même ?,,
+lang/fr.json,devices.mail.add_subject,Add a subject,Ajouter un objet,,
+lang/fr.json,devices.mail.anyway,Send anyway,Envoyer quand même,,
+lang/fr.json,devices.mail.need_to,Who is it for? Type an address in To.,À qui écris-tu ? Tape une adresse dans À.,,
+lang/fr.json,devices.mail.bad_address,"{address} isn't a whole address. It needs a name, @, and a place, like musa@mail.faya.","{address} n'est pas une adresse complète. Il faut un nom, @ et un domaine, comme musa@mail.faya.",,
+lang/fr.json,devices.mail.re,Re:,Re :,,
+lang/fr.json,devices.mail.fwd,Fwd:,Tr :,,
+lang/fr.json,devices.mail.wrote,{who} wrote:,{who} a écrit :,,
+lang/fr.json,devices.mail.now,Just now,À l'instant,,
 lang/fr.json,devices.site.sms,New text message,Nouveau SMS,,
 lang/fr.json,devices.site.sms_phone,Text message on your phone,SMS sur ton téléphone,,
 lang/fr.json,devices.site.show,Show,Afficher,,
@@ -6637,6 +7134,11 @@ lang/fr.json,_names [Faya Library],Faya Library,Bibliothèque Faya,,"Agreed name
 lang/fr.json,_names [Faya Jobs],Faya Jobs,Faya Emploi,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Market],Faya Market,Faya Marché,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Recipes],Faya Recipes,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Super Fast Cleaner],Super Fast Cleaner,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Authenticator],Authenticator,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Prize Office],Prize Office,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Watch Deals],Watch Deals,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [FayaChat Support],FayaChat Support,Assistance FayaChat,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Passwords],Passwords,Mots de passe,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Slides],Faya Slides,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
