@@ -267,7 +267,7 @@
       if (st.settings.dark) root.setAttribute("data-dark", ""); else root.removeAttribute("data-dark");
       // Display settings reach the whole phone: text size, and brightness.
       root.setAttribute("data-font", st.settings.font || "default");
-      screen.style.filter = st.settings.brightness >= 100 ? "" : "brightness(" + (0.45 + 0.55 * st.settings.brightness / 100).toFixed(2) + ")";
+      screen.style.filter = (st.settings.bedtime ? "grayscale(1) " : "") + (st.settings.brightness >= 100 ? "" : "brightness(" + (0.45 + 0.55 * st.settings.brightness / 100).toFixed(2) + ")");
       renderStatus();
       renderNav();
       renderSide();
@@ -360,8 +360,20 @@
       st.shade = false;
       render();
       emit("power.menu");
-      showDialog("", [{ label: t("devices.phone.restart"), target: "power:restart", run: restart }, { label: t("devices.phone.power_off"), target: "power:off", run: function () { emit("phone.off"); restart(); } },
-        { label: t("devices.phone.cancel"), target: "dialog:cancel" }], { title: t("devices.phone.power"), kind: "power", stack: true });
+      showDialog("", (sc.screenshots ? [{ label: t("devices.phone.screenshot"), target: "power:screenshot", run: screenshot }] : []).concat([{ label: t("devices.phone.restart"), target: "power:restart", run: restart }, { label: t("devices.phone.power_off"), target: "power:off", run: function () { emit("phone.off"); restart(); } },
+        { label: t("devices.phone.cancel"), target: "dialog:cancel" }]), { title: t("devices.phone.power"), kind: "power", stack: true });
+    }
+    // A picture of what's on the screen (scenario.screenshots puts it in the power menu, as on many phones); in the
+    // phone's files, when it has some. screenshot { view, in: the app on the screen, name }.
+    var shots = 0;
+    function screenshot() {
+      var name = "Screenshot_" + String(sc.time || "09:41").replace(":", "") + (shots++ ? "_" + shots : "") + ".png";
+      if (storage && storage.isFolder("internal/Pictures/Screenshots")) storage.add("internal/Pictures/Screenshots", name, { type: "image", size: 0.9 });
+      say(t("devices.phone.screenshot_saved"));
+      var saved = h("div", { "class": "egd-toast egd-shot", "aria-hidden": "true", text: t("devices.phone.screenshot_saved") });
+      screen.appendChild(saved);
+      setTimeout(function () { if (saved.parentNode) saved.parentNode.removeChild(saved); }, 2000);
+      emit("screenshot", { view: st.view, "in": st.view === "app" ? st.app : null, name: name });
     }
     // Restarting closes every app, and a frozen one works again. (Power off does the same here: it starts again by itself.)
     function restart() {

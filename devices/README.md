@@ -556,6 +556,10 @@ headings, paragraphs, lists, tables, links, pictures, and form fields (no script
 a lesson sees every link and button. `EdugameDevices.web.fileFor(url)` is where a page is kept: its host and path
 (`simple.wikipedia.org/wiki/Cassava`), with `: * ? " < > | \` as `~`. A page the game doesn't have says so.
 
+The phone's Settings also have **Notifications** (`scenario.notifyApps`; `notify.set` `{id, value, on}`) and **Screen
+time** (`scenario.wellbeing`; `timer.set` `{id, minutes}`, and the setting `bedtime`): the top of `apps/settings.js` says
+what goes in them. `scenario.screenshots: true` puts Screenshot in the power menu: `screenshot` `{view, in, name}`.
+
 **Security** (`devices/apps/protect.js`, with site.css; load it after both devices' apps) is a check for harmful apps and
 files on both devices: `scenario.protect = { last, threats: [{ id, name, about, app | program | path }] }`. It finds only
 what's really there. Events `protect.scan` `{found}` and `protect.remove` `{id, left}`; the top of the file has the rest.

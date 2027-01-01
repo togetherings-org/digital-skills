@@ -210,6 +210,8 @@
   border-radius: 1.2rem 1.2rem 0 0; background: var(--egd-surface); color: var(--egd-text); }
 .egd-phone .egd-sheet-title { padding: 0.3rem 1rem 0.6rem; font-size: 0.8rem; color: var(--egd-muted); overflow-wrap: anywhere; border-bottom: 1px solid var(--egd-line); }
 .egd-phone .egd-toast { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; z-index: 3; padding: 0.6rem 0.9rem; border-radius: 0.6rem; background: #303033; color: #fff; font-size: 0.85rem; }
+.egd-phone .egd-toast.egd-shot { bottom: 4rem; z-index: 6; }
+.egd-phone [data-target^="notify:"] .egd-row-text span, .egd-phone [data-target="toggle:bedtime"] .egd-row-text span { white-space: normal; overflow: visible; }
 .egd-phone .egd-tabs-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.8rem; }
 .egd-phone .egd-tabs-head h2 { font-size: 1.1rem; font-weight: 600; }
 .egd-phone .egd-tabs-new { display: flex; align-items: center; gap: 0.3rem; padding: 0.45rem 0.8rem !important; border-radius: 1.2rem; background: var(--egd-accent) !important; color: var(--egd-on-accent) !important; font-weight: 600; font-size: 0.9rem; }

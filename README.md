@@ -64,6 +64,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Data: sizes and speeds | Internet | On a phone or a computer: KB, MB, and GB, what uses data, Data usage, saving data (Data saver, Metered connection), 2G to 5G, and Mbps |
 | Searching | Internet | On a phone or a computer: Faya Search, key words, reading results, Did you mean, ads and look-alikes, quotes, minus, and site: |
 | Accounts and signing in | Internet | On a phone or a computer: creating an account, long passwords, signing in, a forgotten password, the number codes go to, and signing out |
+| Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | Online forms | Internet | On a phone or a computer: boxes, lists, and stars, fixing what a form says is wrong, checking before sending, attaching a file, and sharing only what's needed |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
 | Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
@@ -90,7 +91,9 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Fake apps | Safety and security | Telling the real app from copies in the store, refusing dangerous permissions, strange install files, empty promises, and removing a fake app |
 | Codes and account theft | Safety and security | Sign-in codes, never giving one away, two-step verification, linked devices, and getting a stolen chat account back |
 | Password managers | Safety and security | On a phone or a computer: unlocking one, strong passwords it makes and fills in, why it offers nothing on a fake page, passwords used twice, and the master password |
+| Privacy | Safety and security | On a phone or a computer: who sees a post, a profile, and a photo, saying no to cookies, what a private window hides, and closing old accounts |
 | Viruses and malware | Safety and security | On a phone or a computer: what malware does and how it gets in, scanning and removing it, false virus warnings, and what to do if something got in |
+| Digital wellbeing | Safety and security | Screen time, notifications, sleep, keeping proof of bullying and blocking it, and what to do about threats |
 
 **Mouse and touchpad** asks first what the learner points with (a mouse, a touchpad, or both) and explains
 each level for that. It counts what was done, never how: a tap on a touchpad is a click, a double-click is as quick

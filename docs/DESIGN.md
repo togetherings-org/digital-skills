@@ -204,8 +204,11 @@ says what needs a SIM card (calls, text messages, short codes).
    the old SIM goes; signing out (Shared computers has more). Two-step verification and the attacks are in Codes and
    account theft. Passwords follow NIST SP 800-63B-4 (2025): length, not mixed characters, and no changing them every
    few months. The websites (Faya Class, Faya Library, Faya Jobs) are made up (`devices/site.js`).
-6. **Is this true?** (planned, either): who wrote it, when, and do others say the same; how Wikipedia works;
-   misinformation and edited photos.
+6. **Is this true?** (done, `is-this-true`, either): stopping before sharing; who wrote it, why, and when; checking in
+   other places (a false claim about malaria, answered by the real Wikipedia or Vikidia page, found with Faya Search);
+   how Wikipedia works, and its sources; old or made-up photos, copied voices, and putting a mistake right. It follows
+   the SIFT moves (Mike Caulfield: stop, investigate the source, find better coverage, trace claims). The false claims
+   are harmless ones, and never about politics or real people.
 7. **Online forms** (done, `online-forms`, either): boxes, lists, round buttons, tick boxes, and stars; what a form says
    when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
    and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
@@ -245,13 +248,18 @@ the skill and point here.
    the rest, with the master password on paper, kept safe. It fills in only on the right address, so nothing offered is
    a warning; passwords used twice, and which to change first; passkeys in a few words. KeePassDX and KeePassXC
    (offline), Bitwarden, and the phone's or browser's own are named; the one in the lesson, Passwords, is made up.
-6. **Privacy** (planned): what to share and what not to.
+6. **Privacy** (done, `privacy`, either): personal information, and what small pieces say together; who can see a post
+   and a profile; photos (the background, the place, and asking the people in them); cookies, permissions, and what a
+   private window does and doesn't hide; closing old accounts, lending a phone, other people's information, and someone
+   who demands your passwords. Faya Friends, a made-up website, is where learners post.
 7. **Viruses and malware** (done, `viruses-and-malware`, either): kinds of malware and real signs (being slow isn't one);
    how it gets in (strange apps, cracked programs, attachments, USB drives, old software); the protection that's built
    in, scanning, and removing, in Security, a made-up app; false warnings with a number to call; what to do, in order,
    and ransomware (backups on a drive that's unplugged, and not paying). Backups have more in The cloud and backups.
-8. **Digital wellbeing** (planned): screen time, notifications, bullying and harassment online, blocking and
-   reporting.
+8. **Digital wellbeing** (done, `digital-wellbeing`, phone): screen time and daily timers (time on a screen isn't bad in
+   itself); notifications, and streaks; sleep, and bedtime mode; bullying (don't answer, keep a screenshot, block and
+   report, tell someone), and standing by others; threats to share private photos (never pay, tell someone today; Take
+   It Down and StopNCII), and strangers who want secrets or to meet. No helpline numbers: they differ by country.
 
 ### 5. Software
 

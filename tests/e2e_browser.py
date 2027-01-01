@@ -1944,8 +1944,8 @@ def accounts_lessons(page, server_for, shots):
     """Accounts and signing in, Online forms, Codes and account theft, and Password managers, done right on each
     device they're for, in English and French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Online forms"), ("online-forms", both, "Scam or not?"),
-                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "Viruses and malware")):
+    for lesson, kinds, nxt in (("accounts-and-signing-in", both, "Is this true?"), ("online-forms", both, "Scam or not?"),
+                               ("codes-and-account-theft", ("phone",), "Password managers"), ("password-managers", both, "Privacy")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
@@ -2271,7 +2271,7 @@ def tricks_lessons(page, server_for, shots):
     French."""
     both = ("phone", "desktop")
     for lesson, kinds, nxt in (("is-this-site-real", both, "Fake apps"), ("fake-apps", ("phone",), "Codes and account theft"),
-                               ("viruses-and-malware", both, "What software is")):
+                               ("viruses-and-malware", both, "Digital wellbeing")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
@@ -2381,6 +2381,114 @@ def tricks_by_hand(page, server_for, shots):
     game = at("fake-apps", "phone", 4)
     bad += themes_contrast(game, "Free data")
     shot(page, shots, "fake-data")
+    assert not bad, "hard to read: %s" % bad
+
+
+def judgement_lessons(page, server_for, shots):
+    """Is this true?, Privacy, and Digital wellbeing, done right on each device they're for, in English and French."""
+    both = ("phone", "desktop")
+    for lesson, kinds, nxt in (("is-this-true", both, "Online forms"), ("privacy", both, "Viruses and malware"),
+                               ("digital-wellbeing", ("phone",), "What software is")):
+        for kind in kinds:
+            play_through(page, server_for, lesson, kind, nxt, pages=5)
+            play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
+
+
+def judgement_by_hand(page, server_for, shots):
+    """The mistakes those lessons watch for: sharing the rumour, posting to everyone, sharing the wrong photo or its
+    place, accepting every cookie, turning off a person's messages, answering a bully, and blocking before keeping proof.
+    The false claim and the real page are both there to read, and everything stands out in both themes."""
+    state, bad = "emberGame.device().state()", []
+
+    def at(lesson, kind, n):
+        """A lesson's page n, on a device."""
+        game = open_lesson(page, server_for, lesson)
+        if game.js("emberGame.kind()") != kind:
+            game.click("#use-" + kind)
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(200)
+        return game
+
+    for kind, box in (("phone", "#phone "), ("desktop", "#pc ")):
+        def press(target):
+            game.frame.locator(box + '[data-target="%s"]' % target).first.click()
+            page.wait_for_timeout(100)
+
+        def why(words):
+            assert words in game.text("#try-why"), game.text("#try-why")
+
+        game = at("is-this-true", kind, 1)
+        assert game.frame.locator(box + ".egd-glow").count() == 0, "no ring gives the answer away"
+        bad += themes_contrast(game, "A rumour, " + kind)
+        shot(page, shots, "true-rumour-" + kind)
+        press("page:share")
+        why("214 people")
+        game = at("is-this-true", kind, 2)
+        shot(page, shots, "true-tea-" + kind)
+        game = at("is-this-true", kind, 3)
+        kolibri_play.do_task(game)
+        assert "mosquito" in game.frame.locator(box + ".egd-web-page").inner_text()
+        shot(page, shots, "true-malaria-" + kind)
+
+        game = at("privacy", kind, 1)
+        game.click("#try-answers button")
+        game.click("#try-next")
+        bad += themes_contrast(game, "A post, " + kind)
+        shot(page, shots, "privacy-post-" + kind)
+        press("page:post")
+        why("public")
+        game = at("privacy", kind, 2)
+        bad += themes_contrast(game, "A profile, " + kind)
+        shot(page, shots, "privacy-profile-" + kind)
+        press("page:who:friends")
+        press("page:save")
+        why("still open")
+        game = at("privacy", kind, 3)
+        press("page:file:photo")
+        press("file-pick:0")
+        press("page:share")
+        why("who you are")
+        game = at("privacy", kind, 3)
+        press("page:file:photo")
+        press("file-pick:2")
+        shot(page, shots, "privacy-photo-" + kind)
+        press("page:share")
+        why("the place went")
+        game = at("privacy", kind, 4)
+        bad += themes_contrast(game, "Cookies, " + kind)
+        shot(page, shots, "privacy-cookies-" + kind)
+        press("page:all")
+        why("312")
+
+    # On the phone: screen time, notifications, and a bully.
+    game = at("digital-wellbeing", "phone", 1)
+    game.tap("app:settings")
+    game.tap("settings:wellbeing")
+    game.click("#try-next")
+    game.tap("time-app:video")
+    bad += themes_contrast(game, "Screen time")
+    shot(page, shots, "wellbeing-time")
+    game.tap("timer:video:60")
+    assert game.js(state + ".appState.timers.video") == 60 and "Well done" not in game.text("#try-feedback")
+    game = at("digital-wellbeing", "phone", 2)
+    game.tap("app:settings")
+    game.tap("settings:notifications")
+    bad += themes_contrast(game, "Notifications")
+    shot(page, shots, "wellbeing-notifications")
+    game.tap("notify:chat")
+    assert "Keep that one" in game.text("#try-why"), game.text("#try-why")
+    game = at("digital-wellbeing", "phone", 4)
+    bad += themes_contrast(game, "Cruel messages")
+    shot(page, shots, "wellbeing-mean")
+    game.tap("chat-report")
+    game.tap("dialog:block")
+    assert "keep proof first" in game.text("#try-why"), game.text("#try-why")
+    game = at("digital-wellbeing", "phone", 4)
+    kolibri_play.do_task(game)
+    assert "Screenshot saved" in game.text("#phone .egd-toast"), "the learner sees that it worked"
+    shot(page, shots, "wellbeing-screenshot")
     assert not bad, "hard to read: %s" % bad
 
 
@@ -2632,6 +2740,8 @@ def main():
                 ("accounts", 75, lambda: accounts_lessons(page, server_for, shots)),
                 ("tricks", 70, lambda: tricks_lessons(page, server_for, shots)),
                 ("tricks-by-hand", 30, lambda: tricks_by_hand(page, server_for, shots)),
+                ("judgement", 70, lambda: judgement_lessons(page, server_for, shots)),
+                ("judgement-by-hand", 35, lambda: judgement_by_hand(page, server_for, shots)),
                 ("made-websites", 40, lambda: made_websites(page, server_for, shots)),
                 ("practice", 10, lambda: practice_levels(page, server_for, shots)),
                 ("practice-mistakes", 13, lambda: practice_mistakes(page, server_for, shots)),

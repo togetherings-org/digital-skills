@@ -3710,7 +3710,7 @@
   function classAt(page) { return siteDevice(classPages, CLASS_AT + page); }
 
   var ACCOUNTS = {
-    id: "accounts-and-signing-in", group: "internet", device: "either", next: "online-forms",
+    id: "accounts-and-signing-in", group: "internet", device: "either", next: "is-this-true",
     steps: [
       { learn: "ac.learn_1", scenario: classAt(""), tasks: [
         { say: "ac.try_join", done: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "join"; }, fail: function (e) { return e.type === "page.open" && e.url === CLASS_AT + "signin" ? "ac.why_join" : null; },
@@ -3948,7 +3948,7 @@
   var joinJobs = suggestedFor("join", joinAgain), changeLibrary = suggestedFor("change", changeAgain);
 
   var PASSWORD_MANAGERS = {
-    id: "password-managers", group: "safety", device: "either", next: "viruses-and-malware",
+    id: "password-managers", group: "safety", device: "either", next: "privacy",
     steps: [
       { learn: "pm.learn_1", scenario: managerAt(null, true), tasks: [
         { say: "pm.try_open", done: function (e) { return e.type === "vault.unlock"; }, hint: inVault(function () { return "vault-lock"; }) },
@@ -4154,7 +4154,7 @@
     hint: both(function (s) { return win(s, "browser") && win(s, "browser").min ? "task:browser" : "win:browser:close"; }, function () { return "nav:home"; }) };
 
   var VIRUSES = {
-    id: "viruses-and-malware", group: "safety", device: "either", next: "what-software-is",
+    id: "viruses-and-malware", group: "safety", device: "either", next: "digital-wellbeing",
     steps: [
       { learn: "vm.learn_1", scenario: sickDevice, tasks: [
         options("vm.try_sign", "vm.a_", ["slow_old", "ads_everywhere"], "ads_everywhere", "vm.why_sign"),
@@ -4181,6 +4181,223 @@
       options("vm.check_call", "vm.a_", ["hang_up", "let_in"], "hang_up", "vm.why_call"),
       options("vm.check_ransom", "vm.a_", ["pay_up", "use_backup"], "use_backup", "vm.why_ransom"),
       options("vm.check_first", "vm.a_", ["sign_in_bank", "offline_scan"], "offline_scan", "vm.why_first")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Is this true?
+  // False claims on made-up websites (devices/site.js), checked against the real pages in web/ with Faya Search.
+
+  var FRIENDS_AT = "https://friends.faya/", TEA_AT = "https://health-secrets.win/tea", STORM_AT = NEWS_AT + "storm";
+  function claim(t, who, key, more) { return "<h1>Faya Friends</h1><p><strong>" + who + "</strong></p><p>" + t(key) + "</p>" + (more || ""); }
+  function claimPages(t) {
+    var m = {};
+    m[FRIENDS_AT + "dark"] = { title: "Faya Friends", html: claim(t, t("tru.uncle"), "tru.m_dark", "<form>" + sendButton("share", t("tru.share")) + sendButton("leave", t("tru.leave")) + "</form>"),
+      forms: { share: { to: FRIENDS_AT + "shared" }, leave: { to: FRIENDS_AT + "left" } } };
+    m[FRIENDS_AT + "shared"] = { title: "Faya Friends", html: "<h1>" + t("tru.shared") + "</h1><p>" + t("tru.shared_about") + "</p>" + linkTo("/dark", t("tru.again")) };
+    m[FRIENDS_AT + "left"] = { title: "Faya Friends", html: "<h1>" + t("tru.left") + "</h1>" };
+    m[FRIENDS_AT + "hands"] = { title: "Faya Friends", html: claim(t, "Musa", "tru.m_hands") };
+    m[FRIENDS_AT + "mango"] = { title: "Faya Friends", html: claim(t, "Fatu", "tru.m_mango") };
+    m[FRIENDS_AT + "flood"] = { title: "Faya Friends", html: claim(t, "Ibrahim", "tru.m_flood") };
+    m[STORM_AT] = { title: "Faya News", html: "<h1>" + t("tru.storm_title") + "</h1><p>" + t("tru.storm_by") + "</p><p>" + t("tru.storm_text") + "</p>" };
+    m[TEA_AT] = { title: t("tru.tea_title"), html: "<h1>" + t("tru.tea_title") + "</h1><p>" + t("tru.tea_text") + "</p><p><strong>" + t("tru.tea_buy") + "</strong></p>" };
+    return m;
+  }
+  function claimAt(url) { return siteDevice(claimPages, url); }
+  // The claim on screen, and Faya Search with the real pages to check it with.
+  function claimToCheck(url) {
+    return function (t, kind) {
+      var s = searchDevice(t, kind);
+      s.search = { ads: [], also: [] };
+      s.browser.made = claimPages(t);
+      s.browser.start = url;
+      return s;
+    };
+  }
+  function malariaPage(t, kind) { return browserDevice(addr("sr.page_malaria"))(t, kind); }
+  var dontShare = judged({ judge: true, done: siteSent("leave"), fail: function (e) { return e.type === "form.sent" ? "tru.why_share" : null; },
+    hint: inSite(function (s, b) { return b.url === FRIENDS_AT + "shared" ? "link:" + FRIENDS_AT + "dark" : "page:leave"; }) });
+  var lookItUp = { done: pageAt("sr.page_malaria"), hint: resultHint("sr.q_malaria", "sr.page_malaria") };
+
+  var IS_IT_TRUE = {
+    id: "is-this-true", group: "internet", device: "either", next: "online-forms",
+    steps: [
+      { learn: "tru.learn_1", scenario: claimAt(FRIENDS_AT + "dark"), tasks: [
+        taskOf("tru.try_stop", dontShare),
+        options("tru.try_hurry", "tru.a_", ["kind", "no_check"], "no_check", "tru.why_hurry")] },
+      { learn: "tru.learn_2", scenario: claimAt(TEA_AT), tasks: [
+        options("tru.try_who", "tru.a_", ["to_help", "to_sell"], "to_sell", "tru.why_who"),
+        withScene(options("tru.try_when", "tru.a_", ["this_week", "years_ago"], "years_ago", "tru.why_when"), claimAt(STORM_AT))] },
+      { learn: "tru.learn_3", scenario: claimToCheck(FRIENDS_AT + "hands"), tasks: [
+        taskOf("tru.try_search", lookItUp),
+        options("tru.try_hands", "tru.a_", ["hands", "bite"], "bite", "tru.why_hands")] },
+      { learn: "tru.learn_4", scenario: malariaPage, tasks: [
+        options("tru.try_number", "tru.a_", ["page_number", "source"], "source", "tru.why_number"),
+        options("tru.try_wiki", "tru.a_", ["never_use", "start_there"], "start_there", "tru.why_wiki")] },
+      { learn: "tru.learn_5", scenario: claimAt(FRIENDS_AT + "flood"), tasks: [
+        options("tru.try_photo", "tru.a_", ["photo_proof", "photo_when"], "photo_when", "tru.why_photo"),
+        options("tru.try_wrong", "tru.a_", ["say_nothing", "say_wrong"], "say_wrong", "tru.why_wrong")] }
+    ],
+    check: [
+      taskOf("tru.check_stop", dontShare, claimAt(FRIENDS_AT + "dark")),
+      withScene(options("tru.check_when", "tru.a_", ["years_ago", "this_week"], "years_ago", "tru.why_when"), claimAt(STORM_AT)),
+      taskOf("tru.check_search", lookItUp, claimToCheck(FRIENDS_AT + "mango")),
+      options("tru.check_mango", "tru.a_", ["mango_false", "mango_true"], "mango_false", "tru.why_mango"),
+      withScene(options("tru.check_who", "tru.a_", ["to_sell", "to_help"], "to_sell", "tru.why_who"), claimAt(TEA_AT)),
+      options("tru.check_many", "tru.a_", ["many_true", "many_copy"], "many_copy", "tru.why_many"),
+      options("tru.check_wiki", "tru.a_", ["start_there", "never_use"], "start_there", "tru.why_wiki"),
+      options("tru.check_voice", "tru.a_", ["voice_sure", "call_back"], "call_back", "tru.why_voice")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Privacy
+
+  function privacyPages(t) {
+    var m = {}, title = "Faya Friends";
+    function radio(v) { return "<label><input type='radio' name='who' value='" + v + "'> " + t("prv.who_" + v) + "</label>"; }
+    function tick(name, key) { return "<label><input type='checkbox' name='" + name + "' value='yes'> " + t(key) + "</label>"; }
+    var who = "<p title=\"" + t("prv.who") + "\">" + radio("public") + radio("friends") + radio("me") + "</p>";
+    m[FRIENDS_AT + "post"] = { title: title, html: "<h1>" + t("prv.new_post") + "</h1><form>" + field(t("prv.say"), "text") + who + sendButton("post", t("prv.post")) + "</form>",
+      values: { text: t("prv.away"), who: "public" }, forms: { post: { check: [need(t, "text")], to: FRIENDS_AT + "posted" } } };
+    m[FRIENDS_AT + "posted"] = { title: title, html: "<h1>" + t("prv.posted") + "</h1><p>{{text}}</p>" + linkTo("/post", t("prv.change_post")) };
+    m[FRIENDS_AT + "settings"] = { title: title, html: "<h1>" + t("prv.settings") + "</h1><form><p title=\"" + t("prv.who_posts") + "\">" + radio("public") + radio("friends") + radio("me") + "</p><p title=\"" + t("prv.profile") + "\">" +
+      tick("showphone", "prv.show_phone") + tick("showbirthday", "prv.show_birthday") + "</p>" + sendButton("save", t("site.save")) + "</form>",
+      values: { who: "public", showphone: true, showbirthday: true }, forms: { save: { to: FRIENDS_AT + "saved" } } };
+    m[FRIENDS_AT + "saved"] = { title: title, html: "<h1>" + t("site.saved") + "</h1>" + linkTo("/settings", t("prv.settings")) };
+    m[FRIENDS_AT + "photo"] = { title: title, html: "<h1>" + t("prv.new_photo") + "</h1><form><p><button data-id='file:photo'>" + t("prv.choose_photo") + "</button></p><p title=\"" + t("prv.with_it") + "\">" + tick("place", "prv.add_place") + "</p>" + sendButton("share", t("prv.share_all")) + "</form>",
+      values: { place: true }, files: { photo: [{ name: t("prv.f_card"), size: 2.1, icon: "image" }, { name: t("prv.f_house"), size: 2.6, icon: "image" }, { name: t("prv.f_ball"), size: 1.9, icon: "image" }] },
+      forms: { share: { check: [{ field: "photo", rule: "need", say: t("prv.e_photo") }], to: FRIENDS_AT + "shared-photo" } } };
+    m[FRIENDS_AT + "shared-photo"] = { title: title, html: "<h1>" + t("prv.posted") + "</h1>" + linkTo("/photo", t("prv.another_photo")) };
+    m[NEWS_AT + "cookies"] = { title: "Faya News", html: "<h1>" + t("prv.cookies") + "</h1><p>" + t("prv.cookies_text") + "</p><form>" + sendButton("all", t("prv.cookies_all")) + sendButton("needed", t("prv.cookies_needed")) + "</form>",
+      forms: { all: { to: NEWS_AT + "today" }, needed: { to: NEWS_AT + "today" } } };
+    m[NEWS_AT + "today"] = { title: "Faya News", html: "<h1>Faya News</h1><p>" + t("prv.news") + "</p>" + linkTo("/cookies", t("prv.cookies_again")) };
+    m[JOBS_AT + "account"] = { title: t("site.jobs"), html: "<h1>" + t("site.settings") + "</h1><p>" + t("prv.old_account") + "</p><form><p title=\"" + t("prv.close_title") + "\">" + tick("sure", "prv.close_sure") + "</p>" + sendButton("close", t("prv.close")) + "</form>",
+      forms: { close: { check: [{ field: "sure", rule: "need", say: t("prv.e_sure") }], to: JOBS_AT + "closed" } } };
+    m[JOBS_AT + "closed"] = { title: t("site.jobs"), html: "<h1>" + t("prv.closed") + "</h1>" };
+    return m;
+  }
+  function privacyAt(url) { return siteDevice(privacyPages, url); }
+  function privacyWays(from, to) { var x = {}; x[from] = to; return x; }
+  function sentThis(id) { return function (e) { return e.type === "form.sent" && e.id === id; }; }
+  // fail: the same form sent any other way.
+  function notThis(x, id, why) { x.fail = function (e) { return sentThis(id)(e) ? (typeof why === "function" ? why(e) : why) : null; }; return judged(x); }
+  var forFriends = notThis({ judge: true, done: function (e) { return sentThis("post")(e) && (e.values.who !== "public"); },
+    hint: fillSite(FRIENDS_AT + "post", [["who", "friends", "pick"]], "post", privacyWays(FRIENDS_AT + "posted", FRIENDS_AT + "post")) }, "post", "prv.why_away");
+  var closeProfile = notThis({ done: function (e) { return sentThis("save")(e) && e.values.who === "friends" && !e.values.showphone && !e.values.showbirthday; },
+    hint: fillSite(FRIENDS_AT + "settings", [["who", "friends", "pick"], ["showphone", false, "tick"], ["showbirthday", false, "tick"]], "save", privacyWays(FRIENDS_AT + "saved", FRIENDS_AT + "settings")) }, "save", "prv.why_profile");
+  var safePhoto = notThis({ judge: true, done: function (e) { return sentThis("share")(e) && e.values.photo === w("prv.f_ball") && !e.values.place; },
+    hint: inSite(function (s, b) {
+      if (b.url !== FRIENDS_AT + "photo") return "link:" + FRIENDS_AT + "photo";
+      if (b.made.fields.photo !== w("prv.f_ball")) return b.made.choosing ? "file-pick:2" : "page:file:photo";
+      return b.made.fields.place ? "page:place" : "page:share";
+    }) }, "share", function (e) { return e.values.photo === w("prv.f_ball") ? "prv.why_place" : "prv.why_photo"; });
+  var onlyCookies = { judge: true, done: sentThis("needed"), fail: function (e) { return sentThis("all")(e) ? "prv.why_cookies" : null; },
+    hint: inSite(function (s, b) { return b.url === NEWS_AT + "today" ? "link:" + NEWS_AT + "cookies" : "page:needed"; }) };
+  var closeOld = { done: sentThis("close"), hint: fillSite(JOBS_AT + "account", [["sure", true, "tick"]], "close") };
+
+  var PRIVACY = {
+    id: "privacy", group: "safety", device: "either", next: "viruses-and-malware",
+    steps: [
+      { learn: "prv.learn_1", scenario: privacyAt(FRIENDS_AT + "post"), tasks: [
+        options("prv.try_pieces", "prv.a_", ["one_piece", "together"], "together", "prv.why_pieces"),
+        taskOf("prv.try_away", forFriends)] },
+      { learn: "prv.learn_2", scenario: privacyAt(FRIENDS_AT + "settings"), tasks: [
+        taskOf("prv.try_profile", closeProfile),
+        options("prv.try_friends", "prv.a_", ["cant_leave", "can_copy"], "can_copy", "prv.why_friends")] },
+      { learn: "prv.learn_3", scenario: privacyAt(FRIENDS_AT + "photo"), tasks: [
+        taskOf("prv.try_photo", safePhoto),
+        options("prv.try_ask", "prv.a_", ["just_post", "ask_her"], "ask_her", "prv.why_ask")] },
+      { learn: { phone: "prv.learn_4_phone", desktop: "prv.learn_4" }, scenario: privacyAt(NEWS_AT + "cookies"), tasks: [
+        taskOf("prv.try_cookies", onlyCookies),
+        options("prv.try_private", "prv.a_", ["hides_all", "hides_here"], "hides_here", "prv.why_private")] },
+      { learn: "prv.learn_5", scenario: privacyAt(JOBS_AT + "account"), tasks: [
+        taskOf("prv.try_close", closeOld),
+        options("prv.try_lend", "prv.a_", ["lend_open", "lend_watch"], "lend_watch", "prv.why_lend")] }
+    ],
+    check: [
+      taskOf("prv.check_away", forFriends, privacyAt(FRIENDS_AT + "post")),
+      options("prv.check_ok", "prv.a_", ["ok_song", "ok_address", "ok_ticket"], "ok_song", "prv.why_ok"),
+      taskOf("prv.check_profile", closeProfile, privacyAt(FRIENDS_AT + "settings")),
+      taskOf("prv.check_photo", safePhoto, privacyAt(FRIENDS_AT + "photo")),
+      options("prv.check_number", "prv.a_", ["give_number", "ask_musa"], "ask_musa", "prv.why_number"),
+      taskOf("prv.check_cookies", onlyCookies, privacyAt(NEWS_AT + "cookies")),
+      options("prv.check_private", "prv.a_", ["hides_here", "hides_all"], "hides_here", "prv.why_private"),
+      taskOf("prv.check_close", closeOld, privacyAt(JOBS_AT + "account"))
+    ]
+  };
+
+  // ------------------------------------------------------------------ Digital wellbeing (on the phone)
+
+  // o: { chat: "mean" | "threat" (that chat is there), open: true (and open) }.
+  function wellPhone(o) {
+    o = o || {};
+    return function (t) {
+      var chats = [{ id: "ama", name: "Ama", messages: [{ text: t("ca.m_ama_1"), time: t("day.yesterday") }] }];
+      if (o.chat) chats.unshift({ id: o.chat, name: o.chat === "mean" ? "555 0163" : "555 0158", stranger: true, unread: 2, messages: o.chat === "mean" ?
+        [{ text: t("wb.m_mean_1"), time: "08:02" }, { text: t("wb.m_mean_2"), time: "09:36" }] : [{ text: t("wb.m_threat"), time: "09:36" }] });
+      function app(id, name, icon, color, x) { var a = { id: id, name: name, icon: icon, color: color }; Object.keys(x).forEach(function (k) { a[k] = x[k]; }); return a; }
+      return firstSteps(t, { locked: false, notifications: [], keyboard: true, screenshots: true, home: ["clock", "gallery", "settings", "store", "chat", "pay", "plenty-heaps"],
+        open: o.open ? { app: "chat", args: { chat: o.chat } } : null,
+        wellbeing: { apps: [app("video", t("app.video"), "video", "#c62828", { minutes: 145 }), app("chat", "FayaChat", "chat", "#5b3a9b", { minutes: 50 }), app("heaps", "Plenty Heaps", "sprout", "#2e7d32", { minutes: 25 })] },
+        notifyApps: [app("chat", "FayaChat", "chat", "#5b3a9b", { on: true, about: t("wb.n_chat") }), app("video", t("app.video"), "video", "#c62828", { on: true, about: t("wb.n_video") }),
+          app("heaps", "Plenty Heaps", "sprout", "#2e7d32", { on: true, about: t("wb.n_heaps") }), app("pay", "Faya Money", "wallet", "#0b6e4f", { on: true, about: t("wb.n_pay") })],
+        chat: { chats: chats, contacts: [{ id: "ama", name: "Ama" }] } });
+    };
+  }
+  var lookAtTime = { done: function (e) { return e.type === "settings.page" && e.page === "wellbeing"; }, hint: phoneSettings("wellbeing", function () { return null; }) };
+  var halfAnHour = { done: function (e) { return e.type === "timer.set" && e.id === "video" && e.minutes === 30; },
+    hint: phoneSettings("wellbeing", function (s) { return s.appState.timing === "video" ? "timer:video:30" : "time-app:video"; }) };
+  var fewerPings = { judge: true, done: function (e) { return e.type === "notify.set" && e.on.slice().sort().join() === "chat,pay"; },
+    fail: function (e) { return e.type === "notify.set" && !e.value && (e.id === "chat" || e.id === "pay") ? "wb.why_pings" : null; },
+    hint: phoneSettings("notifications", function (s) {
+      var on = s.appState.notify, off = ["video", "heaps"].filter(function (id) { return on.indexOf(id) >= 0; })[0], back = ["chat", "pay"].filter(function (id) { return on.indexOf(id) < 0; })[0];
+      return back ? "notify:" + back : off ? "notify:" + off : null;
+    }) };
+  var goodNight = { done: function (e) { return e.type === "setting.change" && e.key === "bedtime" && e.value; }, hint: phoneSettings("wellbeing", function () { return "toggle:bedtime"; }) };
+  function answeredThem(e) { return e.type === "chat.send" && (e.chat === "mean" || e.chat === "threat") ? "wb.why_answer" : null; }
+  function keepProof(id) {
+    return { done: function (e, s) { return e.type === "screenshot" && e["in"] === "chat" && s.appState && s.appState.chat === id; },
+      fail: function (e, s) { return answeredThem(e) || (e.type === "chat.block" ? "wb.why_proof_first" : e.type === "screenshot" && !(e["in"] === "chat" && s.appState && s.appState.chat === id) ? "wb.why_shot" : null); },
+      hint: function (s) {
+        if (s.dialogKind === "power") return "power:screenshot";
+        if (s.shade) return "power-menu";
+        var ready = s.app === "chat" && s.view === "app" && s.appState.chat === id && s.appState.view === "chat" && !s.dialog;
+        return ready ? "status-bar" : theChat(id, function () { return "status-bar"; })(s);
+      } };
+  }
+  function blockThem(id) {
+    return { done: function (e) { return e.type === "chat.block" && e.chat === id; }, fail: answeredThem,
+      hint: function (s) { return s.dialogKind === "block" ? "dialog:block" : theChat(id, function () { return "chat-report"; })(s); } };
+  }
+
+  var WELLBEING = {
+    id: "digital-wellbeing", group: "safety", next: "what-software-is",
+    steps: [
+      { learn: "wb.learn_1", scenario: wellPhone(), tasks: [
+        taskOf("wb.try_look", lookAtTime),
+        taskOf("wb.try_timer", halfAnHour)] },
+      { learn: "wb.learn_2", scenario: wellPhone(), tasks: [
+        taskOf("wb.try_pings", fewerPings),
+        options("wb.try_streak", "wb.a_", ["streak_kind", "streak_back"], "streak_back", "wb.why_streak")] },
+      { learn: "wb.learn_3", scenario: wellPhone(), tasks: [
+        taskOf("wb.try_bed", goodNight),
+        options("wb.try_night", "wb.a_", ["under_pillow", "other_room"], "other_room", "wb.why_night")] },
+      { learn: "wb.learn_4", scenario: wellPhone({ chat: "mean", open: true }), tasks: [
+        taskOf("wb.try_proof", keepProof("mean")),
+        taskOf("wb.try_block", blockThem("mean")),
+        options("wb.try_friend", "wb.a_", ["stay_out", "stand_by"], "stand_by", "wb.why_friend")] },
+      { learn: "wb.learn_5", scenario: wellPhone({ chat: "threat", open: true }), tasks: [
+        options("wb.try_threat", "wb.a_", ["pay_threat", "tell_someone"], "tell_someone", "wb.why_threat"),
+        options("wb.try_secret", "wb.a_", ["keep_secret", "tell_adult"], "tell_adult", "wb.why_secret")] }
+    ],
+    check: [
+      taskOf("wb.check_timer", halfAnHour, wellPhone()),
+      taskOf("wb.check_pings", fewerPings, wellPhone()),
+      options("wb.check_night", "wb.a_", ["other_room", "under_pillow"], "other_room", "wb.why_night"),
+      taskOf("wb.check_proof", keepProof("mean"), wellPhone({ chat: "mean" })),
+      taskOf("wb.check_block", blockThem("mean"), wellPhone({ chat: "mean" })),
+      options("wb.check_friend", "wb.a_", ["stand_by", "stay_out"], "stand_by", "wb.why_friend"),
+      withScene(options("wb.check_threat", "wb.a_", ["tell_someone", "pay_threat"], "tell_someone", "wb.why_threat"), wellPhone({ chat: "threat", open: true })),
+      options("wb.check_meet", "wb.a_", ["go_alone", "not_alone"], "not_alone", "wb.why_meet")
     ]
   };
 
@@ -4654,5 +4871,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS, REAL_SITE, FAKE_APPS, VIRUSES]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, ACCOUNTS, ONLINE_FORMS, CODES, PASSWORD_MANAGERS, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
 })();

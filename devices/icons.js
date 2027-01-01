@@ -47,6 +47,7 @@
     volume: '<path ' + F + ' d="M4 9h4l5-4v14l-5-4H4z"/><path ' + S + ' d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
     mute: '<path ' + F + ' d="M4 9h4l5-4v14l-5-4H4z"/><path ' + S + ' d="M16 9l5 6M21 9l-5 6"/>',
     vibrate: '<rect ' + S + ' x="8" y="4" width="8" height="16" rx="2"/><path ' + S + ' d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4"/>',
+    bell: '<path ' + S + ' d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
     dnd: '<circle ' + S + ' cx="12" cy="12" r="9"/><path ' + S + ' d="M7 12h10"/>',
     battery_saver: '<rect ' + S + ' x="3" y="7" width="16" height="10" rx="2"/><path ' + F + ' d="M20 10h2v4h-2z"/><path ' + S + ' d="M11 9v6M8 12h6"/>',
     accessibility: '<circle ' + F + ' cx="12" cy="4.5" r="2"/><path ' + S + ' d="M4 8l8 1.5L20 8M12 9.5V14M12 14l-4 7M12 14l4 7"/>',
