@@ -84,6 +84,10 @@ says what needs a SIM card (calls, text messages, short codes).
    caption, mono audio, the touch and hold delay, the keyboard's microphone). Wi-Fi and mobile data are in Networks and
    Data. Accessibility has no lesson of its own (owner, 2027-01-02): each setting is taught where it's used. Captions come
    back in Media players, and describing a picture is in Pictures and tables.
+   To add: a short page on permissions, because Settings is where people first meet the word (owner, 2027-01-02): what a
+   permission is, where the list is (often under Privacy; each maker names it differently), and turning one off. Permissions
+   then grow over three lessons: this page; Camera and sensors (who is using the camera, microphone, and location); and
+   Installing apps (what a new app asks for, and whether it needs it).
 
    Then **Camera and sensors** (planned, last in The basics; the numbers after it move up when it's made): one part of the
    phone does different jobs in different apps. Six pages: what's in a phone (camera, microphone, motion, light, location,
@@ -91,8 +95,8 @@ says what needs a SIM card (calls, text messages, short codes).
    scanning papers, translating signs, QR codes); QR codes (scanning one, reading the address before opening it, joining
    Wi-Fi, linking a device); movement and place (turning the screen, the compass, and GPS, which works without the
    internet even when the map doesn't); fingerprint and face (setting them up, why a PIN is still needed, where the
-   fingerprint is kept); and who's using them (the dot on newer phones, and permissions in short, because Installing apps
-   comes later and teaches them in full). Taking good photos is in Creative programs, and scanning in PDFs and scanning.
+   fingerprint is kept); and who's using them (the dot on newer phones, and the permissions for these parts, building on
+   Phone settings). Taking good photos is in Creative programs, and scanning in PDFs and scanning.
 
 #### Files and apps
 
