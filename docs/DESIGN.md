@@ -85,6 +85,15 @@ says what needs a SIM card (calls, text messages, short codes).
    Data. Accessibility has no lesson of its own (owner, 2027-01-02): each setting is taught where it's used. Captions come
    back in Media players, and describing a picture is in Pictures and tables.
 
+   Then **Camera and sensors** (planned, last in The basics; the numbers after it move up when it's made): one part of the
+   phone does different jobs in different apps. Six pages: what's in a phone (camera, microphone, motion, light, location,
+   and fingerprint sensors, and vibration; cheaper phones leave some out); one camera, many jobs (photos, video calls,
+   scanning papers, translating signs, QR codes); QR codes (scanning one, reading the address before opening it, joining
+   Wi-Fi, linking a device); movement and place (turning the screen, the compass, and GPS, which works without the
+   internet even when the map doesn't); fingerprint and face (setting them up, why a PIN is still needed, where the
+   fingerprint is kept); and who's using them (the dot on newer phones, and permissions in short, because Installing apps
+   comes later and teaches them in full). Taking good photos is in Creative programs, and scanning in PDFs and scanning.
+
 #### Files and apps
 
 6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
@@ -105,10 +114,6 @@ says what needs a SIM card (calls, text messages, short codes).
    from the store), Android's developer verification (a few countries from September 2026, others from 2027:
    unregistered apps need a setting, a restart, and a day's wait), and open alternatives (LocalSend, F-Droid's Nearby, a
    library of apps on an Internet-in-a-Box).
-
-   Then **Scanning papers** (planned; the numbers after it move up when it's made): a clear picture of a paper with the
-   phone's camera, its edges and its turn, several pages in one PDF, a good name, and sending it. FairScan (open source, no
-   ads) is named.
 
 #### Calls, messages, and codes
 
@@ -175,6 +180,8 @@ says what needs a SIM card (calls, text messages, short codes).
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
    screen; the magnifier; high contrast; a browser's page size and reader view) on a page about seeing, then a page about
    hearing and the keyboard (live captions, sticky keys, the on-screen keyboard, voice typing). Wi-Fi is in Networks.
+   To add: a page on the camera, microphone, and fingerprint reader, which many computers don't have: choosing which
+   microphone to use, covering or switching off the camera, and plugging in a webcam. No lesson of its own.
 
 #### Files and programs
 
@@ -429,10 +436,12 @@ Each on a phone or a computer. Apps that most devices have, or that most people 
 10. **Notes, documents, and ebooks** (planned): the right kind of file for the job. Notes and lists in plain text (.txt);
     Markdown (.md): plain text with simple marks; .docx and .odt in short (Office programs teaches them); ebooks
     (.epub): text that fits the screen, text size, and bookmarks; PDFs in one paragraph, leading to the next lesson.
-11. **PDFs** (planned): what they are, searching, filling in, signing, joining, and taking out pages, and hiding private
+11. **PDFs and scanning** (planned): what PDFs are, and searching them; scanning papers (flat, in good light, the edges and
+    the turn, several pages in one PDF, a clear name; on a computer, a printer with a scanner, or a phone's scan sent over;
+    FairScan, open source with no ads, is named); filling in and signing; joining, and taking out pages; hiding private
     details properly; why changing a PDF's words is hard, and changing the original and exporting again is better.
     LibreOffice Draw, Acrobat, and BentoPDF (open source; files stay in the browser) are named. Printing and PDFs keeps
-    its page on what a PDF is. A page from Scanning papers can be used here.
+    its page on what a PDF is. Scanning was going to be a lesson in Phones, but it's one use among many (owner, 2027-01-02).
 12. **Media players** (planned): music, podcasts, audiobooks, and video. Kinds of file (.mp3, .m4a, .ogg, .wav, .flac; .mp4, .mkv,
     .webm), their size and quality, and why one sometimes won't play; streaming or downloading, and the data each uses;
     speed, subtitles, a sleep timer, and bookmarks. VLC first, and AntennaPod for podcasts (both open source).
