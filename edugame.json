@@ -128,7 +128,11 @@
         "sorting-and-formatting": "lesson.sorting-and-formatting",
         "making-slides": "lesson.making-slides",
         "designing-slides": "lesson.designing-slides",
-        "giving-a-presentation": "lesson.giving-a-presentation"
+        "giving-a-presentation": "lesson.giving-a-presentation",
+        "calculator": "lesson.calculator",
+        "calendar-clock-and-weather": "lesson.calendar-clock-and-weather",
+        "maps-and-directions": "lesson.maps-and-directions",
+        "translation": "lesson.translation"
       },
       "total": {
         "label": "all_lessons_board",
@@ -1013,7 +1017,8 @@
       "config": {
         "lesson": "what-software-is",
         "menu": {
-          "group": "software"
+          "group": "software",
+          "heading": "menu.how_software_works"
         }
       },
       "exclude": [
@@ -1027,7 +1032,8 @@
       "config": {
         "lesson": "open-source-software",
         "menu": {
-          "group": "software"
+          "group": "software",
+          "heading": "menu.how_software_works"
         }
       },
       "exclude": [
@@ -1041,7 +1047,8 @@
       "config": {
         "lesson": "choosing-apps",
         "menu": {
-          "group": "software"
+          "group": "software",
+          "heading": "menu.how_software_works"
         }
       },
       "exclude": [
@@ -1055,7 +1062,8 @@
       "config": {
         "lesson": "file-types-and-default-apps",
         "menu": {
-          "group": "software"
+          "group": "software",
+          "heading": "menu.how_software_works"
         }
       },
       "exclude": [
@@ -1069,7 +1077,68 @@
       "config": {
         "lesson": "updates",
         "menu": {
-          "group": "software"
+          "group": "software",
+          "heading": "menu.how_software_works"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "calculator",
+      "title": "lesson.calculator",
+      "description": "lesson.calculator.about",
+      "config": {
+        "lesson": "calculator",
+        "menu": {
+          "group": "software",
+          "heading": "menu.everyday_apps"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "calendar-clock-and-weather",
+      "title": "lesson.calendar-clock-and-weather",
+      "description": "lesson.calendar-clock-and-weather.about",
+      "config": {
+        "lesson": "calendar-clock-and-weather",
+        "menu": {
+          "group": "software",
+          "heading": "menu.everyday_apps"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "maps-and-directions",
+      "title": "lesson.maps-and-directions",
+      "description": "lesson.maps-and-directions.about",
+      "config": {
+        "lesson": "maps-and-directions",
+        "menu": {
+          "group": "software",
+          "heading": "menu.everyday_apps"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "translation",
+      "title": "lesson.translation",
+      "description": "lesson.translation.about",
+      "config": {
+        "lesson": "translation",
+        "menu": {
+          "group": "software",
+          "heading": "menu.everyday_apps"
         }
       },
       "exclude": [

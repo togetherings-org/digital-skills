@@ -15,7 +15,7 @@ yet agreed).
 - **Units are menu groups.** Each lesson's `config.menu.group` in `edugame.json`; the heading is
   `menu.<group>_heading` in `lang/`. A lesson's place in its unit is the order learners should meet it, but any
   lesson can be taken on its own.
-- **The longest units have headings** (Phones, Computers, Internet, and Office programs; Software once it has everyday apps): `config.menu.heading` in
+- **The longest units have headings** (Phones, Computers, Internet, Software, and Office programs): `config.menu.heading` in
   `edugame.json`, a word in `lang/`. Numbers run on through the unit. Keep lessons with the same heading together, and
   add a heading when its first lesson is made. Shorter units don't need them.
 - **Which unit a lesson goes in:** setting up and using something normally goes in that thing's unit; someone trying to
@@ -394,8 +394,8 @@ drawings, no makers' names. Each lesson starts with what keeps you and the devic
 ### 6. Software
 
 On a phone or a computer (the learner chooses), with tasks for each where they differ. The first of three units about
-programs, from general to specific: then Office programs, and Creative programs. Two headings, once the first everyday
-app is made.
+programs, from general to specific: then Office programs, and Creative programs. Two headings: How software works, and Everyday
+apps.
 
 #### How software works
 
@@ -427,16 +427,19 @@ app is made.
 
 Each on a phone or a computer. Apps that most devices have, or that most people need.
 
-6. **Calculator** (planned): percentages and discounts, sharing a cost, and brackets; why a basic calculator can say 20 and a
-   scientific one 14 for 2 + 3 × 4; and whether an answer makes sense.
-7. **Calendar, clock, and weather** (planned): planning a day. Events, things that repeat, and sharing a calendar; reminders;
+6. **Calculator** (done, `calculator`): percentages and discounts, sharing a cost, and brackets; why a basic calculator can say 20 and a
+   scientific one 14 for 2 + 3 × 4; and whether an answer makes sense. The pretend calculator has both kinds. OpenCalc and
+   Qalculate! are named.
+7. **Calendar, clock, and weather** (done, `calendar-clock-and-weather`): planning a day. Events, things that repeat, and sharing a calendar; reminders;
    alarms and timers; reading a forecast (what a 60% chance of rain means), and why a weather app asks where you are
-   (you can type your town instead).
-8. **Maps and directions** (planned): finding a place, directions, a map saved for offline, and who sees where you are. Say
+   (you can type your town instead). Most phones don't ring an alarm when they're switched off. Etar and Thunderbird are named.
+8. **Maps and directions** (done, `maps-and-directions`): finding a place, directions, a map saved for offline, and who sees where you are. Say
    plainly that **OpenStreetMap** is a map of the world that anyone can add to, and that many apps use its data (Organic
-   Maps, CoMaps, OsmAnd): a village or a school added once can appear in all of them. Google Maps is named too.
-9. **Translation** (planned): typing, speaking, and the camera; languages saved for offline; when not to trust it (a
-   medicine, a contract).
+   Maps, CoMaps, OsmAnd): a village or a school added once can appear in all of them. Google Maps is named too. The learner
+   adds a school in Faya Maps, and finds it in Faya Walks, which has the same map.
+9. **Translation** (done, `translation`): typing, speaking, and the camera; languages saved for offline; when not to trust it (a
+   medicine, a contract). The learner translates a sentence back to find a word with two meanings. Between this language and
+   French (English for French speakers). Offline Translator and Firefox are named.
 10. **Notes, documents, and ebooks** (planned): the right kind of file for the job. Notes and lists in plain text (.txt);
     Markdown (.md): plain text with simple marks; .docx and .odt in short (Office programs teaches them); ebooks
     (.epub): text that fits the screen, text size, and bookmarks; PDFs in one paragraph, leading to the next lesson.

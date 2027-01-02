@@ -87,6 +87,10 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
 | File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
 | Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
+| Calculator | Software | On a phone or a computer: percentages and discounts, sharing a cost, brackets, why two calculators can give different answers, and whether an answer makes sense |
+| Calendar, clock, and weather | Software | On a phone or a computer: events, reminders, and things that repeat, sharing a calendar, alarms and timers, and what a 60% chance of rain means |
+| Maps and directions | Software | On a phone or a computer, with Faya Maps (a made-up town): finding a place, directions, a map that works offline, OpenStreetMap, and who sees where you are |
+| Translation | Software | On a phone or a computer, with Faya Translate (a few sentences we wrote): typing, speaking, and the camera, offline languages, checking a translation, and when not to trust one |
 | Office basics | Office programs | On a computer: which program for which job, opening and saving, file types and PDFs, and copying from one program to another |
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |

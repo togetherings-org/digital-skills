@@ -173,6 +173,11 @@
 - **Updates** (`scenario.updates`) in both Settings: checking, downloading (saying when it would use mobile data or a
   metered connection), restarting to install, drivers on the computer, and a device that no longer gets any.
 - **Notice** (`scenario.notice`): a pop-up window on the computer, like the ones that try to frighten people.
+- **Everyday apps** on both devices (devices/apps/everyday.js, what they share, and devices/everyday.css): **Calculator**
+  (`scenario.calculator`; basic and scientific), **Calendar** (`scenario.calendar`), **Clock** (`scenario.clock`; alarms and
+  timers, and now a working app on every phone), **Weather** (`scenario.weather`), **Faya Maps** and **Faya Walks**
+  (`scenario.maps`; directions worked out from the map's roads), and **Faya Translate** (`scenario.translate`).
+- Icons: calendar, pin, route, translate, swap, sun, rain, storm, drop, basket, clinic, school, search, and bus.
 
 ## 0.5.0
 

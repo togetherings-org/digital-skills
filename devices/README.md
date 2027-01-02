@@ -587,6 +587,14 @@ social.js, whose drawings it shares) is a library of pictures and music with lic
 `scenario.library`. **Faya AI** (`devices/apps/assistant.js`, `scenario.assistant`) is a chatbot app on both devices: the game gives it its
 answers, and what words each one answers. The top of each file has its scenario, events, and targets.
 
+**Everyday apps** work on both devices, with the same scenario, events, and targets on each. Load `devices/everyday.css` after
+site.css, and `devices/apps/everyday.js` after both devices' apps, then the ones you need: `calculator.js` (basic, from left to right, and
+scientific), `calendar.js` (one month), `clock.js` (alarms and timers), `weather.js` (the scenario's forecasts), `maps.js` (a map
+drawn from the scenario's roads and places, which finds the way on foot or by car; Faya Walks shows the same map), and `translate.js`
+(the scenario's sentences). Each is on a device when its scenario is there (`scenario.calculator`, `calendar`, `clock`, `weather`,
+`maps`, `translate`); the clock is on every phone. `EdugameDevices.everyday({ id, icon, color, make })` adds another app to both devices at once. The top
+of each file has its scenario, events, and targets.
+
 `scenario.browser = { home, insecure: [hosts that are http], start, shortcuts: [{ title, url }] }` (shortcuts are
 on a new tab). `state().apps.browser` is `{ tabs: [{ url, title }], active, url, canBack, canForward, links }`,
 `links` being the page's links to other pages the game has.

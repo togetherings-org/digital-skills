@@ -1,0 +1,109 @@
+/*
+  Edugame Devices: the looks of the everyday apps (devices/apps/everyday.js and the apps that use it), on both devices, in each
+  one's own colours (the --st- names come from devices/site.css). Sizes are in rem.
+*/
+.egd-ev > * { flex: none; }
+.egd-ev p, .egd-ev h2, .egd-ev h3, .egd-ev ol, .egd-ev ul { margin: 0; }
+.egd-ev h3 { font-size: 1rem; }
+.egd-ev-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.egd-ev-quiet { color: var(--st-muted); }
+.egd-ev-icon { flex: none; display: inline-flex; }
+.egd-ev-icon svg { display: block; width: 1.25rem; height: 1.25rem; }
+.egd-ev-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: 100%; }
+.egd-ev-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.egd-phone .egd-ev button, .egd-pc .egd-ev button { min-width: 0; font: inherit; }
+.egd-phone .egd-ev button.egd-ev-btn, .egd-pc .egd-ev button.egd-ev-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.3rem; padding: 0.35rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 1.2rem; background: var(--st-surface); color: var(--st-accent); font-weight: 600; }
+.egd-phone .egd-ev button.egd-ev-btn.egd-ev-main, .egd-pc .egd-ev button.egd-ev-btn.egd-ev-main { background: var(--st-accent); color: var(--st-on-accent); }
+.egd-phone .egd-ev button.egd-ev-chip, .egd-pc .egd-ev button.egd-ev-chip { min-height: 2.2rem; padding: 0.3rem 0.65rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); }
+.egd-phone .egd-ev button.egd-ev-chip[aria-pressed="true"], .egd-pc .egd-ev button.egd-ev-chip[aria-pressed="true"] { border: 2px solid var(--st-accent); color: var(--st-accent); font-weight: 700; }
+.egd-ev-choose { width: 100%; }
+.egd-ev-choose > strong { display: block; margin-bottom: 0.2rem; }
+.egd-ev-field textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 0.2rem; padding: 0.45rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); font: inherit; resize: none; user-select: text; -webkit-user-select: text; }
+.egd-ev-field span { font-weight: 600; }
+.egd-ev-list { width: 100%; }
+.egd-ev .egd-vault-list button { margin-bottom: 0.3rem; padding: 0.45rem 0.7rem; }
+.egd-ev .egd-protect-item { box-sizing: border-box; width: 100%; margin: 0; }
+.egd-ev-list .egd-protect-item { margin-bottom: 0.3rem; }
+.egd-ev-note { display: flex; align-items: center; gap: 0.4rem; }
+.egd-ev-note .egd-ev-icon { color: var(--st-accent); }
+.egd-ev-tabs { display: flex; gap: 0.3rem; width: 100%; }
+.egd-phone .egd-ev-tabs button, .egd-pc .egd-ev-tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.35rem 0.2rem; border-bottom: 3px solid transparent; color: var(--st-text); background: transparent; font-size: 0.85rem; text-align: center; }
+.egd-phone .egd-ev-tabs button[aria-current], .egd-pc .egd-ev-tabs button[aria-current] { border-color: var(--st-accent); color: var(--st-accent); font-weight: 700; }
+
+/* Calculator */
+.egd-calc-screen { box-sizing: border-box; width: 100%; padding: 0.4rem 0.7rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; background: var(--st-surface); text-align: right; }
+.egd-calc-line { min-height: 1.4em; color: var(--st-muted); overflow-wrap: anywhere; }
+.egd-calc-shown { display: block; min-height: 1.3em; font-size: 1.8rem; font-weight: 600; overflow-wrap: anywhere; }
+.egd-calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; width: 100%; }
+.egd-phone .egd-ev button.egd-calc-key, .egd-pc .egd-ev button.egd-calc-key { min-height: 2.5rem; padding: 0; border: 1px solid var(--st-edge); border-radius: 0.5rem; background: var(--st-surface); color: var(--st-text); font-size: 1.2rem; text-align: center; }
+.egd-phone .egd-ev button.egd-calc-key.egd-calc-op, .egd-pc .egd-ev button.egd-calc-key.egd-calc-op { color: var(--st-accent); font-weight: 700; }
+.egd-phone .egd-ev button.egd-calc-key.egd-calc-equals, .egd-pc .egd-ev button.egd-calc-key.egd-calc-equals { border-color: var(--st-accent); background: var(--st-accent); color: var(--st-on-accent); font-weight: 700; }
+.egd-phone .egd-ev .egd-calc-more button.egd-calc-key, .egd-pc .egd-ev .egd-calc-more button.egd-calc-key { min-height: 2.05rem; }
+.egd-ev button.egd-calc-wide { grid-column: span 2; }
+
+/* Calendar and clock */
+.egd-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; width: 100%; }
+.egd-cal-dow { color: var(--st-muted); font-size: 0.8rem; text-align: center; }
+.egd-phone .egd-ev button.egd-cal-day, .egd-pc .egd-ev button.egd-cal-day { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 2.3rem; padding: 0.1rem; border: 1px solid transparent; border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); }
+.egd-phone .egd-ev button.egd-cal-day.egd-cal-today, .egd-pc .egd-ev button.egd-cal-day.egd-cal-today { border-color: var(--st-accent); color: var(--st-accent); font-weight: 700; }
+.egd-phone .egd-ev button.egd-cal-day[aria-pressed="true"], .egd-pc .egd-ev button.egd-cal-day[aria-pressed="true"] { background: var(--st-accent); color: var(--st-on-accent); font-weight: 700; }
+.egd-cal-dots { display: flex; gap: 2px; height: 5px; }
+.egd-cal-dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.egd-ev-day { flex: 1; min-width: 7rem; text-align: center; font-weight: 600; }
+.egd-clock-days .egd-ev-chip { padding: 0.3rem 0.45rem !important; }
+.egd-clock-time { font-size: 1.5rem; }
+.egd-clock-off .egd-clock-time { color: var(--st-muted); font-weight: 400; }
+.egd-clock-left { align-self: center; font-size: 3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Weather */
+.egd-weather-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 0.3rem; width: 100%; }
+.egd-phone .egd-weather-days button, .egd-pc .egd-weather-days button { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.4rem 0.2rem; border: 1px solid var(--st-line); border-radius: 0.5rem; background: var(--st-surface); color: var(--st-text); font-size: 0.85rem; }
+.egd-phone .egd-weather-days button[aria-pressed="true"], .egd-pc .egd-weather-days button[aria-pressed="true"] { border: 2px solid var(--st-accent); }
+.egd-weather-days .egd-ev-icon svg { width: 1.8rem; height: 1.8rem; }
+.egd-weather-rain { display: inline-flex; align-items: center; gap: 0.15rem; }
+.egd-weather-rain svg { width: 0.95rem !important; height: 0.95rem !important; color: var(--st-accent); }
+.egd-weather-hours { width: 100%; padding: 0; list-style: none; }
+.egd-weather-hours li { display: grid; grid-template-columns: 3.5rem 2rem 3rem 1fr; align-items: center; padding: 0.2rem 0; border-top: 1px solid var(--st-line); }
+
+/* Maps: the map keeps its light colours in both themes, as paper does */
+.egd-map { position: relative; align-self: center; width: 100%; max-width: 17rem; aspect-ratio: 1; border: 1px solid var(--st-edge); border-radius: 0.5rem; overflow: hidden; background: #eef3e6; }
+.egd-map-art svg { display: block !important; width: 100% !important; height: 100% !important; }
+.egd-map-art, .egd-map-art > svg { position: absolute; inset: 0; }
+.egd-map polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.egd-map.egd-map-small { max-width: 12.5rem; }
+.egd-map-small .egd-ev-icon svg { width: 1rem; height: 1rem; }
+.egd-phone .egd-ev .egd-map-small button.egd-map-pin, .egd-pc .egd-ev .egd-map-small button.egd-map-pin { width: 1.7rem; height: 1.7rem; }
+.egd-map-river { fill: none; stroke: #9cc9e8; stroke-width: 20; }
+.egd-map-edge { stroke: #8a8f98; stroke-width: 15; }
+.egd-map-road { stroke: #ffffff; stroke-width: 12.5; }
+.egd-map-foot { stroke: #7a4a1e; stroke-width: 3; stroke-dasharray: 2 6; }
+.egd-map-route { stroke: #0b57d0; stroke-width: 7; opacity: 0.85; }
+.egd-map text { fill: #1b1c1f; font-size: 9px; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 3px; }
+.egd-phone .egd-ev button.egd-map-pin, .egd-pc .egd-ev button.egd-map-pin { position: absolute; display: flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; padding: 0; transform: translate(-50%, -50%); border: 2px solid #ffffff; border-radius: 50%; background: #1f5b8f; color: #ffffff; }
+.egd-phone .egd-ev button.egd-map-pin.egd-on, .egd-pc .egd-ev button.egd-map-pin.egd-on { background: #b3261e; }
+.egd-map-me { position: absolute; width: 1.05rem; height: 1.05rem; transform: translate(-50%, 65%); border: 3px solid #ffffff; border-radius: 50%; background: #0b57d0; box-shadow: 0 0 0 2px #0b57d0; }
+.egd-map-blank { background: #e3e5e9; }
+.egd-map-none { position: absolute; left: 10%; right: 10%; top: 20%; color: #1b1c1f; text-align: center; }
+.egd-map-walks { background: #f6ecd6; }
+.egd-map-walks .egd-map-foot { stroke: #a8330f; stroke-width: 4.5; }
+.egd-phone .egd-ev .egd-map-walks button.egd-map-pin, .egd-pc .egd-ev .egd-map-walks button.egd-map-pin { border-radius: 0.3rem; background: #6b3a0c; }
+.egd-map-search { display: flex; align-items: flex-end; gap: 0.4rem; width: 100%; }
+.egd-map-search label { flex: 1; }
+.egd-map-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; width: 100%; }
+.egd-map-sum { font-size: 1.15rem; font-weight: 700; }
+.egd-map-steps { padding-left: 1.3rem; }
+.egd-map-steps li { padding: 0.1rem 0; }
+
+/* Translate */
+.egd-tr-pair { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; width: 100%; }
+.egd-tr-pair > :first-child, .egd-tr-pair > :last-child { flex: 1; }
+.egd-tr-out { box-sizing: border-box; width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 0.6rem; background: var(--st-surface); }
+.egd-tr-out p { margin: 0.2rem 0 0.5rem; font-size: 1.15rem; font-weight: 600; }
+.egd-phone .egd-ev button.egd-tr-mic, .egd-pc .egd-ev button.egd-tr-mic { align-self: center; display: flex; align-items: center; justify-content: center; width: 5rem; height: 5rem; border: 2px solid var(--st-accent); border-radius: 50%; background: var(--st-accent); color: var(--st-on-accent); }
+.egd-phone .egd-ev button.egd-tr-mic.egd-on, .egd-pc .egd-ev button.egd-tr-mic.egd-on { background: var(--st-surface); color: var(--st-accent); }
+.egd-tr-mic svg { width: 2.4rem !important; height: 2.4rem !important; }
+.egd-tr-says { align-self: center; }
+.egd-tr-view { position: relative; box-sizing: border-box; width: 100%; padding: 1.2rem 1rem 2.6rem; border: 2px solid var(--st-edge); border-radius: 0.5rem; background: linear-gradient(#a9d6ef 62%, #5d8f4a 62%); }
+.egd-tr-sign { position: relative; z-index: 1; max-width: 15rem; margin: 0 auto; padding: 0.7rem; border: 3px solid #1b1c1f; border-radius: 0.3rem; background: #ffd23f; color: #1b1c1f; text-align: center; font-weight: 700; }
+.egd-tr-view.egd-on .egd-tr-sign { background: #ffffff; }
+.egd-tr-pole { position: absolute; left: calc(50% - 0.25rem); bottom: 0.6rem; width: 0.5rem; height: 3rem; background: #5b4632; }

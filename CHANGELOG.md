@@ -147,6 +147,12 @@
   restarting, devices that no longer get them, drivers, and false warnings).
 - **Choosing apps**, in Software: comparing apps for the same job in Faya Store, ratings and ads, open source apps,
   permissions, and Lite versions. Open source software now leads to it.
+- **Everyday apps**, a new heading in Software (the lessons before it are under How software works), with its first four
+  lessons, each on a phone or a computer: **Calculator** (percentages, sharing a cost, brackets, and whether an answer
+  makes sense), **Calendar, clock, and weather** (events that repeat, reminders, sharing, alarms and timers, and
+  reading a forecast), **Maps and directions** (the right place, directions, a map for offline, OpenStreetMap, and who sees
+  where you are), and **Translation** (typing, speaking, and the camera, offline languages, and when not to trust it).
+  Updates now leads to Calculator, and Translation to Office basics.
 - An "either" lesson's tasks, and its check, can be a list for each device (`{ phone: [...], desktop: [...] }`).
 - Facts in the new lessons, checked against their sources: `*#21#` doesn't show every kind of call forwarding, so
   Useful codes says to dial `##002#` when unsure; Calls and messages says not to call back unknown numbers; a wet
