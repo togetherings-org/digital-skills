@@ -3144,7 +3144,7 @@ def check_menu(page, shots):
         for name in ("Using a browser", "Networks", "Data: sizes and speeds", "Searching"):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
-            assert name in lessons[5], lessons[5]
+            assert name in lessons[cards.index("Software")], name
         for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates"):
             assert name in lessons[4], lessons[4]
         for name in ("Office basics", "Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
