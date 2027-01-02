@@ -265,15 +265,23 @@ says what needs a SIM card (calls, text messages, short codes).
     when something is wrong (a phone number, a date as DD/MM/YYYY); checking the answers before sending, sending once,
     and keeping the number it gives; choosing a file, and the biggest size; giving only what's needed (a box ticked
     already, never a PIN or another account's password).
-11. **Shopping online** (planned, either): the whole cost, with delivery; ways to pay; receipts; returns; buying from a
-    person rather than a shop. Fake shops are also in Is this site real?, and Scam or not?.
-12. **The cloud and backups** (planned, either): what "the cloud" means, keeping a second copy of your photos; picks
-    up from Storage and SD cards.
+11. **Shopping online** (done, `shopping-online`, either): Faya Market (made up, `devices/shop.js`): the whole cost with
+    delivery, ratings, and the description; the basket, and a box that's ticked already; cash, mobile money (the PIN only in
+    the phone's own question, with its amount and name), and cards; the order number, looking before paying, and returns;
+    buying from a person (see it first, a busy place by day, no deposits), as police and consumer advice says. Fake shops
+    are also in Is this site real?, and Scam or not?.
+12. **The cloud and backups** (done, `the-cloud-and-backups`, either): Faya Cloud (made up, `devices/apps/cloud.js`): what the
+    cloud is, and uploading; sharing with people or by link, to look or to change; a backup is a second copy somewhere else,
+    and one that happens by itself on Wi-Fi; a copy on a USB drive (computer) or an SD card (phone), and where to keep it;
+    the Trash, folders that are the same everywhere, and restoring on a new device. Nextcloud (open source) is named.
+    Copying to a card and a drive are also in Storage and SD cards, and Drives and file paths.
 
 #### Talking and sharing
 
-13. **Video calls** (planned, either): joining a call, mute, the camera, sharing a screen, how much data it uses;
-    Jitsi (open source).
+13. **Video calls** (done, `video-calls`, either): Faya Meet (made up, `devices/apps/meet.js`; drawings of people, never the real
+    camera or microphone): joining with a code, muted; unmuting to answer, Raise hand, chat, and echo; the camera, light, and
+    what's behind you; sharing one window, and stopping; data (about 800 MB to more than 2 GB an hour with a group, about
+    30 MB with sound only: Zoom's published figures), and leaving. Jitsi Meet (open source) is named.
 14. **Social media** (planned, either): how a feed chooses what you see; paid posts and influencers; following people and
     pages; using it for a business or a community. Who sees your posts is also in Privacy, and bullying and blocking in
     Digital wellbeing.

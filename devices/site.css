@@ -128,3 +128,70 @@
 .egd-phone .egd-web-page .egd-mail-names button, .egd-pc .egd-web-page .egd-mail-names button { display: block; width: 100%; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-top: 0; }
 .egd-mail-names span { color: var(--st-muted); }
 .egd-mail-ask { padding: 0.6rem; border: 2px solid var(--st-accent); border-radius: 0.5rem; }
+
+/* The shop (devices/shop.js), which shares Faya Mail's looks, as Faya Cloud and Faya Meet do in their apps */
+.egd-phone .egd-web-page .egd-mail-list button.egd-shop-item, .egd-pc .egd-web-page .egd-mail-list button.egd-shop-item { display: flex; align-items: center; gap: 0.7rem; }
+.egd-shop-pic { flex: none; display: block; width: 5rem; }
+.egd-shop-big .egd-shop-pic { width: 9rem; margin-bottom: 0.4rem; }
+.egd-mail .egd-shop-pic svg { display: block; width: 100%; height: auto; border-radius: 0.3rem; }
+.egd-shop-words { flex: 1; min-width: 0; }
+.egd-shop-words > * { display: block; }
+.egd-shop-price { font-size: 1.1rem; font-weight: 700; }
+.egd-shop ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+.egd-shop-step { border: 1px solid var(--st-edge) !important; border-radius: 0.4rem; }
+.egd-shop-n { min-width: 1.4rem; text-align: center; font-weight: 700; }
+.egd-mail .egd-shop-tick { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.3rem 0; font-weight: 400; }
+.egd-shop-tick input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.1rem 0 0; accent-color: var(--st-accent); }
+.egd-shop-choose { width: 100%; margin: 0.4rem 0; }
+.egd-shop-sums { max-width: 22rem; margin: 0.6rem 0; }
+.egd-shop-sums > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0; }
+.egd-shop-sums dt, .egd-shop-sums dd { margin: 0; color: var(--st-text); font-size: 1rem; }
+.egd-shop-sums .egd-shop-total { margin-top: 0.2rem; padding-top: 0.35rem; border-top: 1px solid var(--st-edge); }
+.egd-shop-total dt, .egd-shop-total dd { font-weight: 700; }
+.egd-shop-pin { margin-top: 0.4rem; font-weight: 600; }
+.egd-shop-pin input { display: block; box-sizing: border-box; width: 8rem; margin-top: 0.15rem; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; }
+
+/* Faya Cloud (devices/apps/cloud.js) */
+.egd-cloud { gap: 0.4rem; }
+.egd-cloud p, .egd-meet p { margin: 0; }
+.egd-cloud > *, .egd-meet > * { flex: none; }
+.egd-cloud .egd-mail-list, .egd-cloud .egd-mail-file, .egd-cloud .egd-made-files, .egd-meet .egd-made-files { box-sizing: border-box; width: 100%; margin-bottom: 0; }
+.egd-phone .egd-cloud button, .egd-pc .egd-cloud button { min-width: 0; color: var(--st-text); background: var(--st-surface); text-align: left; }
+.egd-phone .egd-cloud button.egd-mail-btn, .egd-pc .egd-cloud button.egd-mail-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; border: 1px solid var(--st-accent); border-radius: 1.2rem; color: var(--st-accent); font-weight: 600; }
+.egd-phone .egd-cloud button.egd-mail-main, .egd-pc .egd-cloud button.egd-mail-main { background: var(--st-accent); color: var(--st-on-accent); }
+.egd-phone .egd-cloud button.egd-mail-quiet, .egd-pc .egd-cloud button.egd-mail-quiet { padding: 0.3rem 0.4rem; border-color: transparent; background: transparent; }
+.egd-phone .egd-cloud button.egd-mail-small, .egd-pc .egd-cloud button.egd-mail-small { padding: 0.35rem; color: var(--st-accent); }
+.egd-cloud .egd-mail-folders { margin: 0; }
+.egd-phone .egd-cloud .egd-mail-folders button, .egd-pc .egd-cloud .egd-mail-folders button { padding: 0.35rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; }
+.egd-phone .egd-cloud .egd-mail-folders button[aria-current], .egd-pc .egd-cloud .egd-mail-folders button[aria-current] { border: 2px solid var(--st-accent); color: var(--st-accent); font-weight: 700; }
+.egd-phone .egd-cloud .egd-mail-list button, .egd-pc .egd-cloud .egd-mail-list button { display: block; width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--st-line); border-radius: 0.5rem; margin-bottom: 0.3rem; }
+.egd-cloud-name { align-items: center; }
+.egd-cloud-name strong { font-weight: 600; }
+.egd-phone .egd-cloud .egd-made-files button, .egd-pc .egd-cloud .egd-made-files button, .egd-phone .egd-meet .egd-made-files button, .egd-pc .egd-meet .egd-made-files button { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0.4rem 0.5rem; border-radius: 0.4rem; background: var(--st-surface); color: var(--st-text); text-align: left; }
+
+/* Faya Meet (devices/apps/meet.js) */
+.egd-meet { gap: 0.5rem; padding: 0.6rem; }
+.egd-meet h2 { font-size: 1.1rem; }
+.egd-meet-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; width: 100%; }
+.egd-meet-me { width: 12rem; max-width: 100%; }
+.egd-meet-tile { position: relative; overflow: hidden; box-sizing: border-box; height: 6.2rem; border: 2px solid transparent; border-radius: 0.5rem; background: #2b343d; }
+.egd-meet-hand { border-color: var(--st-accent); }
+.egd-meet-face, .egd-meet-face svg { display: block; width: 100%; height: 100%; }
+.egd-meet-weak .egd-meet-face { filter: blur(5px); }
+.egd-meet-letter { display: flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; margin: 1rem auto 0; border-radius: 50%; background: #e8edf2; color: #1d252c; font-size: 1.5rem; font-weight: 700; }
+.egd-meet-name { position: absolute; left: 0.25rem; bottom: 0.25rem; display: flex; align-items: center; gap: 0.25rem; max-width: calc(100% - 0.5rem); padding: 0.1rem 0.4rem; border-radius: 0.3rem; background: #11181e; color: #fff; font-size: 0.85rem; }
+.egd-meet-name svg { display: block; width: 1rem; height: 1rem; }
+.egd-meet-says { box-sizing: border-box; width: 100%; padding: 0.45rem 0.7rem; border: 1px solid var(--st-edge); border-radius: 0.6rem; background: var(--st-surface); }
+.egd-meet-sharing { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; box-sizing: border-box; width: 100%; padding: 0.4rem 0.6rem; border: 2px solid var(--st-accent); border-radius: 0.5rem; }
+.egd-meet-sharing svg { display: block; width: 1.3rem; height: 1.3rem; }
+.egd-meet-sharing > span:nth-child(2) { flex: 1 1 7rem; }
+.egd-meet-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; width: 100%; }
+.egd-meet-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 16rem; }
+.egd-phone button.egd-meet-tool, .egd-pc button.egd-meet-tool { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 0; padding: 0.35rem 0.15rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; background: var(--st-surface); color: var(--st-text); font-size: 0.8rem; text-align: center; overflow-wrap: anywhere; }
+.egd-meet-tool svg { display: block; width: 1.4rem; height: 1.4rem; }
+.egd-phone button.egd-meet-tool.egd-meet-off, .egd-pc button.egd-meet-tool.egd-meet-off { border: 2px solid var(--st-warn); color: var(--st-warn); }
+.egd-phone button.egd-meet-tool[aria-pressed="true"], .egd-pc button.egd-meet-tool[aria-pressed="true"] { border: 2px solid var(--st-accent); color: var(--st-accent); font-weight: 700; }
+.egd-phone button.egd-meet-tool.egd-meet-leave, .egd-pc button.egd-meet-tool.egd-meet-leave { border-color: #b3261e; background: #b3261e; color: #fff; }
+.egd-meet-chat { box-sizing: border-box; width: 100%; padding: 0.5rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; }
+.egd-meet-write { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.egd-meet-write input { flex: 1 1 8rem; min-width: 0; box-sizing: border-box; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; }

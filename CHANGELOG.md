@@ -9,6 +9,9 @@
 - **The repository is now `ember`,** so the lessons are at faya.games/ember.
 - **Edugame Kit 0.11.2** (was 0.8.1): a tidier About panel, with its credits folded. A spreadsheet for people who check the
   French: docs/translations/fr.csv.
+- **Shopping online**, in a made-up shop (Faya Market), **The cloud and backups**, in made-up cloud storage (Faya Cloud), and
+  **Video calls**, in a made-up app (Faya Meet) that never uses the real camera or microphone. Video calls starts a new
+  heading in Internet, Talking and sharing.
 - **Email**, in a made-up webmail (Faya Mail) that learners can read, write, reply, attach files, and report spam in;
   **Downloading files**, which land in the device's own Downloads; and **Two-step verification**, with codes by text
   message, an authenticator app, approving a sign-in on the phone, passkeys, a chat app's PIN, and backup codes.
@@ -20,8 +23,8 @@
   websites and apps, and a made-up Security app that scans a device and removes what's harmful. Scam or not? now leads
   to Is this site real?.
 - **Privacy** and **Digital wellbeing**, which complete Safety and security, and **Is this true?** in Internet, where
-  learners check a rumour on real Wikipedia or Vikidia pages. Online forms now leads to Is this true?, and Viruses
-  and malware to Digital wellbeing.
+  learners check a rumour on real Wikipedia or Vikidia pages. Viruses and malware now leads to Digital
+  wellbeing.
 - **The menu's longest units have headings:** Phones, Computers, Internet, and Office programs, so that a lesson is
   easier to find.
 - Numbered steps on Learn pages each start on their own line.
