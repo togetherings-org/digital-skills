@@ -2246,6 +2246,386 @@ lang/fr.json,ct.d_mine,Library computer,Ordinateur de la bibliothèque,,
 lang/fr.json,ct.d_mine_when,You linked it last week,Tu l'as lié la semaine dernière,,
 lang/fr.json,ct.d_other,Unknown computer,Ordinateur inconnu,,
 lang/fr.json,ct.d_other_when,Linked today at 03:12,Lié aujourd'hui à 03:12,,
+lang/fr.json,shp.market,Faya Market,Faya Marché,,
+lang/fr.json,shp.bright,Bright solar lamp,Lampe solaire Claire,,
+lang/fr.json,shp.sunny,Sunny solar lamp,Lampe solaire Soleil,,
+lang/fr.json,shp.star,Star solar lamp,Lampe solaire Étoile,,
+lang/fr.json,shp.s_light,Light House,Maison Lumière,,
+lang/fr.json,shp.s_home,Home and More,Maison et Plus,,
+lang/fr.json,shp.s_power,Green Power,Énergie Verte,,
+lang/fr.json,shp.lamp_about,A solar lamp with a handle. Charges in the sun in 6 hours.,Une lampe solaire avec une poignée. Se charge au soleil en 6 heures.,,
+lang/fr.json,shp.lamp_size,Height: 18 cm,Hauteur : 18 cm,,
+lang/fr.json,shp.lamp_light,Light: 8 hours on low,Lumière : 8 heures au minimum,,
+lang/fr.json,shp.kettle,Red kettle,Bouilloire rouge,,
+lang/fr.json,shp.red_bag,"School bag, 2 pockets","Sac d'école, 2 poches",,
+lang/fr.json,shp.big_bag,"School bag, 3 pockets","Sac d'école, 3 poches",,
+lang/fr.json,shp.bag_about,A strong school bag.,Un sac d'école solide.,,
+lang/fr.json,shp.bag_size,Size: 40 × 30 × 15 cm,Taille : 40 × 30 × 15 cm,,
+lang/fr.json,shp.extra,Protection for 1 year,Protection pendant 1 an,,
+lang/fr.json,shp.address,"Blue gate, behind the school","Portail bleu, derrière l'école",,
+lang/fr.json,shp.arrived,Arrived yesterday,Arrivée hier,,
+lang/fr.json,shp.people,Faya Market: from people near you,Faya Marché : près de chez toi,,
+lang/fr.json,shp.radio,"Radio, used",Radio d'occasion,,
+lang/fr.json,shp.radio_2,"Radio, used once","Radio, utilisée une fois",,
+lang/fr.json,shp.kadi_about,"I'm travelling. Send half the money today, and I'll keep it for you. Many people want it!","Je suis en voyage. Envoie la moitié de l'argent aujourd'hui, et je te la garde. Beaucoup de gens la veulent !",,
+lang/fr.json,shp.sorie_about,"Works well, with a scratch on the side. Come and try it at the market, any morning.","Marche bien, avec une rayure sur le côté. Viens l'essayer au marché, n'importe quel matin.",,
+lang/fr.json,shp.learn_1,"An online **shop** shows you things to buy, and brings them to you or keeps them for you to collect.
+
+Look at more than the price:
+**The whole cost:** the price and the **delivery** together. A cheap thing can cost more once it's at your door.
+**The seller, and the ratings:** 4.6 from 200 buyers says more than 5 from 2.
+**The description:** a photo doesn't show the size. Read how big it is, what it's made of, and what comes with it.
+
+Is the shop real? Is this site real? and Scam or not? say how to tell.","Une **boutique** en ligne te montre des choses à acheter, et te les livre ou te les garde à retirer.
+
+Regarde plus que le prix :
+**Le coût total :** le prix et la **livraison** ensemble. Une chose pas chère peut coûter plus une fois à ta porte.
+**Le vendeur et les avis :** 4,6 par 200 acheteurs en dit plus que 5 par 2.
+**La description :** une photo ne montre pas la taille. Lis les dimensions, la matière et ce qui est fourni.
+
+La boutique est-elle vraie ? Les leçons Ce site est-il vrai ? et Arnaque ou pas ? disent comment le savoir.",,
+lang/fr.json,shp.try_lamp,"Put the lamp that costs least, with its delivery, in your basket.","Mets dans ton panier la lampe qui coûte le moins, livraison comprise.",,
+lang/fr.json,shp.why_lamp,Another one costs less at your door. Add the price and the delivery of each.,Une autre coûte moins à ta porte. Additionne le prix et la livraison de chacune.,,
+lang/fr.json,shp.try_reviews,Which rating can you trust more?,À quelle note peux-tu faire le plus confiance ?,,
+lang/fr.json,shp.a_five_two,"5 out of 5, from 2 buyers","5 sur 5, par 2 acheteurs",,
+lang/fr.json,shp.a_many,"4.6 out of 5, from 212 buyers","4,6 sur 5, par 212 acheteurs",,
+lang/fr.json,shp.why_reviews,Two people can be the seller's friends. Hundreds are harder to fake. Read a few of the bad ones too.,"Deux personnes peuvent être des amis du vendeur. Des centaines, c'est plus dur à truquer. Lis aussi quelques mauvais avis.",,
+lang/fr.json,shp.learn_2,"What you choose goes in your **basket** (or cart). Nothing is bought yet, so look at it well:
+
+**How many** of each? One press too many, and you pay for two.
+**Anything you didn't choose?** Some shops add things, like insurance, with a box that's **ticked already**. Untick it.
+**The total:** it should be the price, plus the delivery, and nothing you don't know.
+
+The shop may say ""Only 2 left!"" or show a clock. You can still take your time, and compare.","Ce que tu choisis va dans ton **panier**. Rien n'est encore acheté, alors regarde-le bien :
+
+**Combien** de chaque ? Un appui de trop, et tu en paies deux.
+**Quelque chose que tu n'as pas choisi ?** Certaines boutiques ajoutent des choses, comme une assurance, avec une case **déjà cochée**. Décoche-la.
+**Le total :** ce devrait être le prix, plus la livraison, et rien d'inconnu.
+
+La boutique dit parfois « Plus que 2 ! » ou affiche un compte à rebours. Tu peux quand même prendre ton temps et comparer.",,
+lang/fr.json,shp.try_basket,"You want one lamp, and nothing else. Put the basket right, then go to the checkout.","Tu veux une seule lampe, et rien d'autre. Corrige le panier, puis passe la commande.",,
+lang/fr.json,shp.why_basket,"Look at the basket again: one lamp, and the protection unticked.","Regarde de nouveau le panier : une seule lampe, et la protection décochée.",,
+lang/fr.json,shp.try_total,"A shirt is KL 50, its delivery is KL 25, and there's a payment fee of KL 5. What do you pay?","Une chemise coûte 50 KL, sa livraison 25 KL, et il y a 5 KL de frais de paiement. Combien paies-tu ?",,
+lang/fr.json,shp.a_t50,KL 50,50 KL,,
+lang/fr.json,shp.a_t75,KL 75,75 KL,,
+lang/fr.json,shp.a_t80,KL 80,80 KL,,
+lang/fr.json,shp.why_total,50 + 25 + 5 = 80. Compare shops by the last number.,50 + 25 + 5 = 80. Compare les boutiques avec le dernier nombre.,,
+lang/fr.json,shp.learn_3,"There are a few ways to pay:
+
+**Cash, when you get it:** good for a shop you don't know yet.
+**Mobile money:** you give the shop your number, and the question comes **on your phone**. Check the **amount** and the **name**, then type your PIN there.
+**A bank card:** its number, its date, and the 3 digits on the back. Only on a shop you trust.
+
+Never type your mobile money PIN, or your card's PIN, **on a web page**. And pay through the shop: if a seller wants the money sent to them another way, the shop can't help you get it back.","Il y a plusieurs façons de payer :
+
+**En espèces, à la réception :** bien pour une boutique que tu ne connais pas encore.
+**Argent mobile :** tu donnes ton numéro à la boutique, et la question arrive **sur ton téléphone**. Vérifie le **montant** et le **nom**, puis tape ton code PIN là.
+**Une carte bancaire :** son numéro, sa date et les 3 chiffres au dos. Seulement dans une boutique de confiance.
+
+Ne tape jamais ton code PIN d'argent mobile, ni celui de ta carte, **sur une page web**. Et paie par la boutique : si un vendeur veut l'argent autrement, elle ne pourra pas t'aider à le récupérer.",,
+lang/fr.json,shp.try_mobile,"Buy the lamp with mobile money. Check what Faya Money asks, then type your PIN: 2580.","Achète la lampe avec l'argent mobile. Vérifie ce que Faya Money demande, puis tape ton code PIN : 2580.",,
+lang/fr.json,shp.try_pin_page,"A shop's page has a box: ""Type your mobile money PIN"". What do you do?",La page d'une boutique a une case : « Tape ton code PIN d'argent mobile ». Que fais-tu ?,,
+lang/fr.json,shp.a_type_it,"Type it, to pay quickly","Le taper, pour payer vite",,
+lang/fr.json,shp.a_leave_shop,Leave. My PIN only goes in my phone's own question,Partir. Mon code PIN ne va que dans la question de mon téléphone,,
+lang/fr.json,shp.why_pin_page,Whoever gets your PIN can take all your money. A real shop never needs it.,Celui qui a ton code PIN peut prendre tout ton argent. Une vraie boutique n'en a jamais besoin.,,
+lang/fr.json,shp.learn_4,"After you pay, you get an **order number**, and often a receipt by email or text message. Keep them: take a screenshot.
+
+**When it comes,** look at it before the delivery person goes. Is it what you ordered? Is it whole? If you pay in cash, look first, if they let you.
+
+**Something wrong?** Take photos, and ask the shop for a **return** or your money back. Do it soon: shops give you a number of days. Read those rules **before** you buy. Some shops take nothing back, or make you pay to send it.","Après avoir payé, tu reçois un **numéro de commande**, et souvent un reçu par e-mail ou par SMS. Garde-les : fais une capture d'écran.
+
+**À la livraison,** regarde l'article avant que le livreur parte. Est-ce ce que tu as commandé ? Est-il entier ? Si tu paies en espèces, regarde d'abord, si on te laisse faire.
+
+**Un problème ?** Prends des photos et demande à la boutique un **retour** ou un remboursement. Fais-le vite : les boutiques fixent un nombre de jours. Lis ces règles **avant** d'acheter. Certaines ne reprennent rien ou te font payer l'envoi.",,
+lang/fr.json,shp.try_return,"Your kettle came yesterday, and it's broken. Find the order, and ask to return it.","Ta bouilloire est arrivée hier, et elle est cassée. Trouve la commande et demande le retour.",,
+lang/fr.json,shp.why_mind,"Say that it's broken. Then the shop should pay for the return, and not you.","Dis qu'elle est cassée. C'est alors à la boutique de payer le retour, pas à toi.",,
+lang/fr.json,shp.try_parcel,"The delivery person is at the door, and you pay in cash. What do you do first?","Le livreur est à la porte, et tu paies en espèces. Que fais-tu d'abord ?",,
+lang/fr.json,shp.a_pay_first,"Pay, then open it later","Payer, puis l'ouvrir plus tard",,
+lang/fr.json,shp.a_look_first,"Ask to look inside, then pay","Demander à regarder dedans, puis payer",,
+lang/fr.json,shp.why_parcel,It's much easier to say no before you've paid.,C'est bien plus facile de dire non avant d'avoir payé.,,
+lang/fr.json,shp.learn_5,"On some websites you buy from a **person**, not a shop: Facebook Marketplace, or a chat group. It can be a good price, but nobody protects you, so:
+
+**See it and try it first.** Never send money, not even a deposit, for something you haven't seen.
+**Meet in a busy place, by day,** and take someone with you. Not at your home, and not alone.
+**Pay when it's in your hands.** Ask for the box or the receipt, if it's a phone.
+
+""I'm travelling"", ""many people want it"", and a price that's far too low are signs of a trick.
+
+Are **you** selling? Check your own balance, not a message, before you hand it over.","Sur certains sites, tu achètes à une **personne**, pas à une boutique : Facebook Marketplace ou un groupe de discussion. Le prix peut être bon, mais personne ne te protège, alors :
+
+**Vois-le et essaie-le d'abord.** N'envoie jamais d'argent, même un acompte, pour une chose que tu n'as pas vue.
+**Rencontrez-vous de jour, dans un endroit fréquenté,** et viens avec quelqu'un. Pas chez toi, et pas seul.
+**Paie quand tu l'as en main.** Demande la boîte ou le reçu, si c'est un téléphone.
+
+« Je suis en voyage », « beaucoup de gens la veulent » et un prix bien trop bas sont des signes d'arnaque.
+
+C'est **toi** qui vends ? Vérifie ton propre solde, pas un message, avant de donner l'article.",,
+lang/fr.json,shp.try_person,You want a radio. Write to the seller who's safer to buy from.,Tu veux une radio. Écris au vendeur le plus sûr.,,
+lang/fr.json,shp.why_person,That one wants money before you've seen the radio. Look for a seller who lets you try it.,Ce vendeur veut de l'argent avant que tu aies vu la radio. Cherche celui qui te laisse l'essayer.,,
+lang/fr.json,shp.try_meet,Where do you meet a seller you don't know?,Où rencontres-tu un vendeur que tu ne connais pas ?,,
+lang/fr.json,shp.a_his_house,"At his house, in the evening","Chez lui, le soir",,
+lang/fr.json,shp.a_market,"At the market, by day, with a friend","Au marché, de jour, avec un ami",,
+lang/fr.json,shp.a_my_house,"At my house, alone","Chez moi, seul",,
+lang/fr.json,shp.why_meet,"Other people around you keep you safe, and the seller too.","Les gens autour de toi te protègent, et le vendeur aussi.",,
+lang/fr.json,shp.check_bag,"Put the bag that costs least, with its delivery, in your basket.","Mets dans ton panier le sac qui coûte le moins, livraison comprise.",,
+lang/fr.json,shp.check_basket,"You only want one lamp. Check the basket, then go to the checkout.","Tu veux seulement une lampe. Vérifie le panier, puis passe la commande.",,
+lang/fr.json,shp.check_cash,"Order the lamp: delivered to your address, and paid in cash when it comes.",Commande la lampe : livrée à ton adresse et payée en espèces à la réception.,,
+lang/fr.json,shp.why_cash,"This time it was delivered to your address, and cash. Order it again.",Il fallait la faire livrer à ton adresse et payer en espèces. Commande-la de nouveau.,,
+lang/fr.json,shp.check_amount,"Pay for the lamp with mobile money, if what Faya Money asks is right. Your PIN is 2580.","Paie la lampe avec l'argent mobile, si ce que Faya Money demande est juste. Ton code PIN est 2580.",,
+lang/fr.json,shp.why_amount,"The lamp is KL 120, and it asked for KL 1,200. Read the amount, and cancel.","La lampe coûte 120 KL, et la question demandait 1 200 KL. Lis le montant et annule.",,
+lang/fr.json,shp.check_return,The kettle you ordered came broken. Ask to return it.,La bouilloire que tu as commandée est arrivée cassée. Demande le retour.,,
+lang/fr.json,shp.check_size,How do you find out how big a bag is?,Comment savoir quelle taille fait un sac ?,,
+lang/fr.json,shp.a_photo,From its photo,Sur sa photo,,
+lang/fr.json,shp.a_describe,From its description,Dans sa description,,
+lang/fr.json,shp.why_size,A photo can make a small bag look big. The description gives the size in centimetres.,Une photo peut faire paraître grand un petit sac. La description donne la taille en centimètres.,,
+lang/fr.json,shp.check_deposit,"A person sells a phone at a good price, and wants half the money before you see it. What do you do?",Une personne vend un téléphone à un bon prix et veut la moitié de l'argent avant que tu le voies. Que fais-tu ?,,
+lang/fr.json,shp.a_half,"Send half, so nobody else gets it","Envoyer la moitié, pour que personne d'autre ne l'ait",,
+lang/fr.json,shp.a_see_it,Say no: I pay when I've seen it,Dire non : je paie quand je l'ai vu,,
+lang/fr.json,shp.why_deposit,"If the phone isn't real, the money is gone. An honest seller will let you look first.","Si le téléphone n'existe pas, l'argent est perdu. Un vendeur honnête te laissera regarder d'abord.",,
+lang/fr.json,cld.f_report,rain-report.pdf,rapport-pluie.pdf,,
+lang/fr.json,cld.f_photo,grandma.jpg,grand-mere.jpg,,
+lang/fr.json,cld.f_list,class-list.pdf,liste-classe.pdf,,
+lang/fr.json,cld.f_album,garden-photos.zip,photos-jardin.zip,,
+lang/fr.json,cld.f_cv,aminata-cv.pdf,cv-aminata.pdf,,
+lang/fr.json,cld.f_old,old-timetable.pdf,ancien-emploi-du-temps.pdf,,
+lang/fr.json,cld.when,last week,la semaine dernière,,
+lang/fr.json,cld.learn_1,"**The cloud** is somebody else's computers, far away, that keep your files. You reach them over the internet, with your account.
+
+**Good:** your files open on any device, and they're still there if your phone is lost.
+**Less good:** you need the internet, and a company holds your files. So use a long password, and two-step verification.
+
+Faya Cloud is made up. Real ones are Google Drive, OneDrive, iCloud, and Dropbox. **Nextcloud** is open source, and a school can run its own. Free space is often 5 to 15 GB, then you pay.
+
+To **upload** is to copy a file from your device to the cloud.","**Le cloud**, ce sont les ordinateurs de quelqu'un d'autre, loin d'ici, qui gardent tes fichiers. Tu y accèdes par internet, avec ton compte.
+
+**Le bon côté :** tes fichiers s'ouvrent sur n'importe quel appareil, et ils sont toujours là si tu perds ton téléphone.
+**Le moins bon :** il faut internet, et une entreprise garde tes fichiers. Utilise donc un long mot de passe et la validation en deux étapes.
+
+Faya Cloud est inventé. Les vrais services sont Google Drive, OneDrive, iCloud et Dropbox. **Nextcloud** est un logiciel libre, et une école peut avoir le sien. L'espace gratuit est souvent de 5 à 15 Go, puis c'est payant.
+
+**Importer** (upload), c'est copier un fichier de ton appareil vers le cloud.",,
+lang/fr.json,cld.try_upload,Upload rain-report.pdf to Faya Cloud.,Importe rapport-pluie.pdf dans Faya Cloud.,,
+lang/fr.json,cld.try_lost,Your phone falls in a river. Which photos do you still have?,Ton téléphone tombe dans une rivière. Quelles photos as-tu encore ?,,
+lang/fr.json,cld.a_on_phone,The ones that were only on the phone,Celles qui étaient seulement sur le téléphone,,
+lang/fr.json,cld.a_in_cloud,The ones in the cloud,Celles qui sont dans le cloud,,
+lang/fr.json,cld.why_lost,"Sign in from another phone or a computer, and they're there.",Connecte-toi depuis un autre téléphone ou un ordinateur : elles sont là.,,
+lang/fr.json,cld.learn_2,"A file in the cloud can be **shared**. That's better than an email for a big file, or when several people need it.
+
+**With people:** only the ones you choose can open it.
+**By link:** anyone who gets the link can open it, and can pass it on. Fine for a poster, but not for your ID or your photos.
+
+Choose what they can do, too: **only look**, or **change it**. If they can change it, they can also spoil it.
+
+You can **stop sharing** at any time. Look now and then at what you share, and with whom.","Un fichier dans le cloud peut être **partagé**. C'est mieux qu'un e-mail pour un gros fichier, ou quand plusieurs personnes en ont besoin.
+
+**Avec des personnes :** seules celles que tu choisis peuvent l'ouvrir.
+**Par lien :** toute personne qui reçoit le lien peut l'ouvrir, et le faire passer. Bien pour une affiche, mais pas pour ta pièce d'identité ni tes photos.
+
+Choisis aussi ce qu'elles peuvent faire : **seulement voir**, ou **modifier**. Si elles peuvent modifier, elles peuvent aussi abîmer.
+
+Tu peux **arrêter le partage** à tout moment. Regarde de temps en temps ce que tu partages, et avec qui.",,
+lang/fr.json,cld.try_share,"Share garden-photos.zip with Musa, so that he can only look.","Partage photos-jardin.zip avec Musa, pour qu'il puisse seulement voir.",,
+lang/fr.json,cld.why_share,"Choose Musa, and ""Can only look"". You can take away the others with the X.",Choisis Musa et « Peut seulement voir ». Tu peux retirer les autres avec le X.,,
+lang/fr.json,cld.try_link,"You share a photo with ""anyone with the link"", and send the link to Ama. Who can open it?",Tu partages une photo avec « toute personne qui a le lien » et tu envoies le lien à Ama. Qui peut l'ouvrir ?,,
+lang/fr.json,cld.a_only_ama,Only Ama,Ama seulement,,
+lang/fr.json,cld.a_anyone,"Ama, and anyone she sends it to","Ama, et tous ceux à qui elle l'envoie",,
+lang/fr.json,cld.why_link,"The link itself is the key. For something private, share it with people by name.","Le lien est lui-même la clé. Pour une chose privée, partage avec des personnes, par leur nom.",,
+lang/fr.json,cld.learn_3,"A **backup** is a second copy, kept **somewhere else**. Phones get lost, stolen, and wet, and drives stop working. Ask yourself: what would I cry over? Photos, schoolwork, your business's records, your contacts.
+
+A copy on the **same device** isn't a backup: you'd lose both.
+
+The easiest backup is one that **happens by itself**. Turn it on in your phone's settings, or in your cloud app, and choose **only on Wi-Fi**, so it doesn't use up your data. Look now and then that the last backup is recent.
+
+Chat apps often have a backup of their own, in their settings.","Une **sauvegarde** est une deuxième copie, gardée **ailleurs**. Les téléphones se perdent, se volent et se mouillent, et les disques tombent en panne. Demande-toi : qu'est-ce qui me ferait pleurer ? Les photos, le travail d'école, les comptes de ton commerce, tes contacts.
+
+Une copie sur le **même appareil** n'est pas une sauvegarde : tu perdrais les deux.
+
+La sauvegarde la plus facile est celle qui **se fait toute seule**. Active-la dans les paramètres de ton téléphone ou dans ton appli de cloud, et choisis **seulement en Wi-Fi**, pour ne pas dépenser tes données. Vérifie de temps en temps que la dernière est récente.
+
+Les applis de discussion ont souvent leur propre sauvegarde, dans leurs paramètres.",,
+lang/fr.json,cld.learn_3_pc,"A **backup** is a second copy, kept **somewhere else**. Computers get stolen and broken, and drives stop working. Ask yourself: what would I cry over? Photos, schoolwork, your business's records.
+
+A copy on the **same computer** isn't a backup: you'd lose both.
+
+The easiest backup is one that **happens by itself**. Turn it on in your cloud program, and keep it off a phone's hotspot, so it doesn't use up your data. Look now and then that the last backup is recent.","Une **sauvegarde** est une deuxième copie, gardée **ailleurs**. Les ordinateurs se volent et se cassent, et les disques tombent en panne. Demande-toi : qu'est-ce qui me ferait pleurer ? Les photos, le travail d'école, les comptes de ton commerce.
+
+Une copie sur le **même ordinateur** n'est pas une sauvegarde : tu perdrais les deux.
+
+La sauvegarde la plus facile est celle qui **se fait toute seule**. Active-la dans ton programme de cloud, mais pas sur le partage de connexion d'un téléphone, pour ne pas dépenser tes données. Vérifie de temps en temps que la dernière est récente.",,
+lang/fr.json,cld.try_backup,"Turn on the backup of your photos and videos, only on Wi-Fi. It's under Backup.","Active la sauvegarde de tes photos et vidéos, seulement en Wi-Fi. C'est dans Sauvegarde.",,
+lang/fr.json,cld.try_backup_pc,"Turn on the backup of Documents and Pictures, but not on a phone's hotspot. It's under Backup.","Active la sauvegarde de Documents et Images, mais pas sur le partage de connexion d'un téléphone. C'est dans Sauvegarde.",,
+lang/fr.json,cld.try_which,Which one is really a backup of your photos?,Laquelle est vraiment une sauvegarde de tes photos ?,,
+lang/fr.json,cld.a_same_place,A second folder on the same device,Un deuxième dossier sur le même appareil,,
+lang/fr.json,cld.a_usb_home,A copy on a USB drive at home,Une copie sur une clé USB à la maison,,
+lang/fr.json,cld.why_which,"If the device is lost, both folders go with it.","Si l'appareil est perdu, les deux dossiers partent avec lui.",,
+lang/fr.json,cld.learn_4,"No internet, or not much data? Back up to a **USB drive** or an outside hard drive. Copy the files to it, eject it, and keep it **somewhere else**: another room, or a relative's house.
+
+**Don't leave it plugged in.** Lightning, a thief, or ransomware would take the copy too.
+
+**Do it often**, on a day you'll remember, like the first of the month. A backup from last year doesn't have this year's photos.
+
+For things you can't replace, keep **two** backups, of two kinds: one in the cloud, and one on a drive.","Pas d'internet, ou peu de données ? Sauvegarde sur une **clé USB** ou un disque dur externe. Copie les fichiers, éjecte-le et garde-le **ailleurs** : dans une autre pièce ou chez un parent.
+
+**Ne le laisse pas branché.** La foudre, un voleur ou un rançongiciel prendrait aussi la copie.
+
+**Fais-le souvent**, un jour facile à retenir, comme le premier du mois. Une sauvegarde de l'an dernier n'a pas les photos de cette année.
+
+Pour ce qui ne se remplace pas, garde **deux** sauvegardes, de deux sortes : une dans le cloud et une sur un disque.",,
+lang/fr.json,cld.learn_4_phone,"No internet, or not much data? Copy your photos to a **computer**, or to an **SD card**. But a card that stays in the phone is lost with it, so take it out and keep it **somewhere else**, or copy it to a computer.
+
+**Do it often**, on a day you'll remember, like the first of the month. A backup from last year doesn't have this year's photos.
+
+For things you can't replace, keep **two** backups, of two kinds: one in the cloud, and one on a card, a USB drive, or a computer.","Pas d'internet, ou peu de données ? Copie tes photos sur un **ordinateur** ou sur une **carte SD**. Mais une carte qui reste dans le téléphone se perd avec lui : retire-la et garde-la **ailleurs**, ou copie-la sur un ordinateur.
+
+**Fais-le souvent**, un jour facile à retenir, comme le premier du mois. Une sauvegarde de l'an dernier n'a pas les photos de cette année.
+
+Pour ce qui ne se remplace pas, garde **deux** sauvegardes, de deux sortes : une dans le cloud et une sur une carte, une clé USB ou un ordinateur.",,
+lang/fr.json,cld.try_usb,Copy the beach picture from Pictures to the USB drive.,Copie la photo de la plage d'Images vers la clé USB.,,
+lang/fr.json,cld.try_sd,Copy VID_0511.mp4 from the Camera folder (in DCIM) to Movies on the SD card. Keep the one on the phone.,Copie VID_0511.mp4 du dossier Camera (dans DCIM) vers Movies sur la carte SD. Garde celle du téléphone.,,
+lang/fr.json,cld.try_after,The copy is finished. What do you do with the drive or the card?,La copie est finie. Que fais-tu de la clé ou de la carte ?,,
+lang/fr.json,cld.a_leave_in,"Leave it in, ready for next time","La laisser en place, prête pour la prochaine fois",,
+lang/fr.json,cld.a_take_out,"Eject it, and keep it somewhere else",L'éjecter et la garder ailleurs,,
+lang/fr.json,cld.why_after,"If it stays with the device, one thief or one accident takes both.","Si elle reste avec l'appareil, un seul voleur ou un seul accident emporte les deux.",,
+lang/fr.json,cld.learn_5,"**Deleted something by mistake?** It usually waits in the cloud's **Trash** (or Bin), often for 30 days. Put it back from there.
+
+Be careful: many cloud folders are the **same** on all your devices. Delete a photo on one, and it goes from the others too. So before you delete to make space, check that a copy is somewhere that won't change.
+
+**New phone or computer?** Sign in with the same account, and **restore** the backup.
+
+Try it once, before you need it: open a file from your backup. A backup that doesn't open isn't one.","**Tu as supprimé quelque chose par erreur ?** En général, il attend dans la **Corbeille** du cloud, souvent 30 jours. Remets-le depuis là.
+
+Attention : beaucoup de dossiers du cloud sont les **mêmes** sur tous tes appareils. Supprime une photo sur l'un, et elle disparaît aussi des autres. Avant de supprimer pour faire de la place, vérifie donc qu'une copie est à un endroit qui ne changera pas.
+
+**Nouveau téléphone ou ordinateur ?** Connecte-toi avec le même compte et **restaure** la sauvegarde.
+
+Essaie une fois, avant d'en avoir besoin : ouvre un fichier de ta sauvegarde. Une sauvegarde qui ne s'ouvre pas n'en est pas une.",,
+lang/fr.json,cld.try_undelete,You deleted aminata-cv.pdf by mistake. Get it back.,Tu as supprimé cv-aminata.pdf par erreur. Récupère-le.,,
+lang/fr.json,cld.why_other,That's an old file you didn't need. Look for aminata-cv.pdf.,C'est un vieux fichier dont tu n'avais pas besoin. Cherche cv-aminata.pdf.,,
+lang/fr.json,cld.try_restore,"This is your new device, and you've signed in. Restore what was on the old one.","Voici ton nouvel appareil, et tu t'es connecté. Restaure ce qu'il y avait sur l'ancien.",,
+lang/fr.json,cld.check_upload,Keep a copy of rain-report.pdf in Faya Cloud.,Garde une copie de rapport-pluie.pdf dans Faya Cloud.,,
+lang/fr.json,cld.check_link,"Ama's whole class needs class-list.pdf. Make a link that lets anyone look, but not change it.","Toute la classe d'Ama a besoin de liste-classe.pdf. Crée un lien qui permet à tout le monde de voir, mais pas de modifier.",,
+lang/fr.json,cld.why_check_link,"With that link, anyone could change the list. Choose the one that only lets them look.","Avec ce lien, n'importe qui pourrait modifier la liste. Choisis celui qui permet seulement de voir.",,
+lang/fr.json,cld.check_stop,Musa doesn't need garden-photos.zip any more. Stop sharing it with him.,Musa n'a plus besoin de photos-jardin.zip. Arrête de le partager avec lui.,,
+lang/fr.json,cld.check_backup,"Make your photos and videos back up by themselves, without using mobile data.","Fais que tes photos et vidéos se sauvegardent toutes seules, sans utiliser les données mobiles.",,
+lang/fr.json,cld.check_backup_pc,"Make Documents and Pictures back up by themselves, but not on a phone's hotspot.","Fais que Documents et Images se sauvegardent tout seuls, mais pas sur le partage de connexion d'un téléphone.",,
+lang/fr.json,cld.check_space,"Your phone is full. Your photos are also in the cloud, in a folder that's the same on all devices. You delete them from the phone's folder. What happens?","Ton téléphone est plein. Tes photos sont aussi dans le cloud, dans un dossier identique sur tous tes appareils. Tu les supprimes du dossier du téléphone. Que se passe-t-il ?",,
+lang/fr.json,cld.a_stay,They always stay in the cloud,Elles restent toujours dans le cloud,,
+lang/fr.json,cld.a_go_too,They may go from the cloud too,Elles peuvent disparaître aussi du cloud,,
+lang/fr.json,cld.why_space,"The same folder everywhere means the same delete everywhere. Use the app's own ""Free up space"", or make another copy first.","Le même dossier partout, c'est la même suppression partout. Utilise « Libérer de l'espace » dans l'appli, ou fais d'abord une autre copie.",,
+lang/fr.json,cld.check_undelete,aminata-cv.pdf isn't in your files any more. Put it back.,cv-aminata.pdf n'est plus dans tes fichiers. Remets-le.,,
+lang/fr.json,cld.check_restore,You have a new device. Bring back what was on the old one.,Tu as un nouvel appareil. Récupère ce qu'il y avait sur l'ancien.,,
+lang/fr.json,cld.check_two,"Your only copy of your photos is in the cloud, and you've deleted them from your phone. Is that a backup?","Ta seule copie de tes photos est dans le cloud, et tu les as supprimées de ton téléphone. Est-ce une sauvegarde ?",,
+lang/fr.json,cld.a_yes_cloud,Yes: the cloud never loses anything,Oui : le cloud ne perd jamais rien,,
+lang/fr.json,cld.a_no_one,No: one copy is still only one copy,Non : une seule copie reste une seule copie,,
+lang/fr.json,cld.why_two,"If you lose the account, you lose them all. A backup is a second copy.","Si tu perds le compte, tu les perds toutes. Une sauvegarde est une deuxième copie.",,
+lang/fr.json,vc.title,Science lesson,Leçon de sciences,,
+lang/fr.json,vc.slides,Rain slides,Diapos sur la pluie,,
+lang/fr.json,vc.screen,Your whole screen,Tout ton écran,,
+lang/fr.json,vc.chats,FayaChat,FayaChat,,
+lang/fr.json,vc.ask,"Aminata, what happens when water gets hot?","Aminata, que se passe-t-il quand l'eau chauffe ?",,
+lang/fr.json,vc.thanks,"Thank you, Aminata. Very good!","Merci, Aminata. Très bien !",,
+lang/fr.json,vc.m_chat,Write your questions here.,Écrivez vos questions ici.,,
+lang/fr.json,vc.learn_1,"In a **video call**, people see and hear each other over the internet: one friend, a class, or a job interview.
+
+Faya Meet is made up. Real ones are WhatsApp, Google Meet, and Zoom. **Jitsi Meet** is free and open source, and you can join with no account.
+
+You join with a **link**, or with a **code**. Before you go in, you see yourself: check your **microphone** and your **camera**. Coming in late, or to a big meeting? Turn the microphone **off** first.
+
+""Waiting to be let in"" is normal: the person who runs the meeting opens the door.","Dans un **appel vidéo**, on se voit et on s'entend par internet : un ami, une classe ou un entretien d'embauche.
+
+Faya Meet est inventé. Les vrais services sont WhatsApp, Google Meet et Zoom. **Jitsi Meet** est gratuit et libre, et on peut le rejoindre sans compte.
+
+Tu rejoins avec un **lien** ou avec un **code**. Avant d'entrer, tu te vois : vérifie ton **micro** et ta **caméra**. Tu arrives en retard, ou la réunion est grande ? Coupe d'abord ton micro.
+
+« En attente d'être admis » est normal : la personne qui dirige la réunion ouvre la porte.",,
+lang/fr.json,vc.try_join,Mrs. Conteh's lesson has the code river-42. Join it with your microphone off.,La leçon de Mme Conteh a le code river-42. Rejoins-la avec le micro coupé.,,
+lang/fr.json,vc.why_mic,"You came in with your microphone on, so everyone hears your room. Leave, turn it off, and join again.","Tu es entré avec le micro allumé : tout le monde entend ta pièce. Quitte, coupe-le et rejoins de nouveau.",,
+lang/fr.json,vc.try_wait,"You joined, and it says ""Waiting to be let in"". What do you do?","Tu as rejoint, et l'écran dit « En attente d'être admis ». Que fais-tu ?",,
+lang/fr.json,vc.a_wait,Wait a few minutes,Attendre quelques minutes,,
+lang/fr.json,vc.a_call_again,"Leave and join again, many times","Quitter et rejoindre encore, plusieurs fois",,
+lang/fr.json,vc.why_wait,"The person who runs the meeting sees your name, and lets you in. If it's long, send them a message.","La personne qui dirige la réunion voit ton nom et te laisse entrer. Si c'est long, envoie-lui un message.",,
+lang/fr.json,vc.learn_2,"Every microphone that's on adds noise: a generator, children, a radio. So keep yours **off** (**muted**), and turn it **on** to speak. The button shows a line through the microphone when it's off.
+
+**Speaking, and nobody answers?** You're probably muted. It happens to everyone.
+
+To ask something without stopping the person who's talking, use **Raise hand**, or write in the **Chat**.
+
+Do people hear themselves twice? That's an echo, from your loudspeaker going back into your microphone. Use **earphones**, or turn the sound down.","Chaque micro allumé ajoute du bruit : un groupe électrogène, des enfants, une radio. Garde donc le tien **coupé**, et **active-le** pour parler. Le bouton montre un micro barré quand il est coupé.
+
+**Tu parles, et personne ne répond ?** Ton micro est sans doute coupé. Ça arrive à tout le monde.
+
+Pour demander quelque chose sans interrompre la personne qui parle, utilise **Lever la main** ou écris dans la **Discussion**.
+
+Les gens s'entendent deux fois ? C'est un écho : ton haut-parleur revient dans ton micro. Utilise des **écouteurs** ou baisse le son.",,
+lang/fr.json,vc.try_answer,"Mrs. Conteh asks you something. Turn your microphone on, wait until she has heard you, then turn it off again.","Mme Conteh te pose une question. Active ton micro, attends qu'elle t'ait entendu, puis coupe-le de nouveau.",,
+lang/fr.json,vc.try_nobody,"You're talking, and someone says, ""We can't hear you."" What do you check first?","Tu parles, et quelqu'un dit : « On ne t'entend pas. » Que vérifies-tu d'abord ?",,
+lang/fr.json,vc.a_is_muted,If my microphone is off,Si mon micro est coupé,,
+lang/fr.json,vc.a_restart_all,Nothing: I restart the device,Rien : je redémarre l'appareil,,
+lang/fr.json,vc.why_nobody,It's nearly always that. Look for the line through the microphone.,C'est presque toujours ça. Cherche le micro barré.,,
+lang/fr.json,vc.learn_3,"You don't always need your **camera**. It's good for an interview or a small group. In a big class, or on a weak connection, turn it **off**: the sound gets better.
+
+When it's on:
+**Light in front of you.** With a window behind you, you're only a shadow.
+**The camera at eye level:** put the phone or the laptop on some books.
+**Look behind you.** Everyone sees your room, and the people who walk past.
+
+Anyone can record a call, or take a picture of the screen. Show and say only what you'd be happy to see again.","Tu n'as pas toujours besoin de ta **caméra**. Elle est utile pour un entretien ou un petit groupe. Dans une grande classe, ou avec une connexion faible, **coupe-la** : le son devient meilleur.
+
+Quand elle est allumée :
+**La lumière devant toi.** Avec une fenêtre derrière toi, tu n'es qu'une ombre.
+**La caméra à hauteur des yeux :** pose le téléphone ou l'ordinateur sur des livres.
+**Regarde derrière toi.** Tout le monde voit ta pièce et les gens qui passent.
+
+N'importe qui peut enregistrer un appel ou prendre une photo de l'écran. Ne montre et ne dis que ce que tu accepterais de revoir.",,
+lang/fr.json,vc.try_cam,"Your connection is weak, and the pictures break up. Turn your camera off.","Ta connexion est faible, et les images se brouillent. Coupe ta caméra.",,
+lang/fr.json,vc.try_light,You have an interview by video call. Where do you sit?,Tu as un entretien par appel vidéo. Où t'assieds-tu ?,,
+lang/fr.json,vc.a_back_window,With my back to the window,Dos à la fenêtre,,
+lang/fr.json,vc.a_face_window,"Facing the window, with a plain wall behind me","Face à la fenêtre, avec un mur uni derrière moi",,
+lang/fr.json,vc.why_light,Light on your face lets people see you. A plain wall keeps their eyes on you.,La lumière sur ton visage permet de te voir. Un mur uni garde les regards sur toi.,,
+lang/fr.json,vc.learn_4,"**Share screen** shows everyone what's on your screen: slides, a document, or how to do something.
+
+If you can choose, show **one window**, and not your whole screen. With the whole screen, everyone also sees your messages as they come in, and anything else you open.
+
+Before you share: open what you want to show, close what's private, and turn on **Do not disturb**.
+
+When you've finished, choose **Stop sharing**. People forget! A bar tells you while you're still sharing.","**Partager l'écran** montre à tout le monde ce qu'il y a sur ton écran : des diapos, un document ou comment faire quelque chose.
+
+Si tu peux choisir, montre **une seule fenêtre**, pas tout ton écran. Avec tout l'écran, on voit aussi tes messages quand ils arrivent, et tout ce que tu ouvres.
+
+Avant de partager : ouvre ce que tu veux montrer, ferme ce qui est privé et active **Ne pas déranger**.
+
+Quand tu as fini, choisis **Arrêter le partage**. On oublie souvent ! Une barre te le rappelle tant que tu partages.",,
+lang/fr.json,vc.try_share,"Show the class your rain slides, and nothing else.","Montre à la classe tes diapos sur la pluie, et rien d'autre.",,
+lang/fr.json,vc.why_screen,"Now everyone sees your messages too. Stop sharing, and choose the slides.",Tout le monde voit aussi tes messages maintenant. Arrête le partage et choisis les diapos.,,
+lang/fr.json,vc.why_chats,"Everyone can read your chats! Stop sharing, and choose the slides.",Tout le monde peut lire tes discussions ! Arrête le partage et choisis les diapos.,,
+lang/fr.json,vc.try_stop,You've finished with your slides. Stop showing them.,Tu as fini avec tes diapos. Arrête de les montrer.,,
+lang/fr.json,vc.learn_5,"Video uses a **lot of data**. An hour with a group can take from about 800 MB to more than 2 GB. An hour of **sound only** takes about 30 MB.
+
+So on mobile data, turn off your camera, and the other people's pictures too: look for **Audio only**, or Data saver. On Wi-Fi, sit near the router, and stop other downloads.
+
+**When it's over, choose Leave.** Until you do, people may still hear and see you. Check that the call is really closed before you say anything private.","La vidéo utilise **beaucoup de données**. Une heure en groupe peut prendre d'environ 800 Mo à plus de 2 Go. Une heure avec **le son seul** prend environ 30 Mo.
+
+Avec les données mobiles, coupe donc ta caméra, et aussi l'image des autres : cherche **Audio seul** ou Économiseur de données. En Wi-Fi, mets-toi près du routeur et arrête les autres téléchargements.
+
+**Quand c'est fini, choisis Quitter.** Sinon, on peut encore t'entendre et te voir. Vérifie que l'appel est vraiment fermé avant de dire quelque chose de privé.",,
+lang/fr.json,vc.try_audio,"You have 200 MB of data left, and the lesson lasts an hour. Keep listening, with no pictures at all.","Il te reste 200 Mo de données, et la leçon dure une heure. Continue d'écouter, sans aucune image.",,
+lang/fr.json,vc.try_leave,The lesson is over. Leave the call.,La leçon est finie. Quitte l'appel.,,
+lang/fr.json,vc.check_join,"Go into the lesson with the code river-42, without anyone hearing your room.","Entre dans la leçon avec le code river-42, sans que personne entende ta pièce.",,
+lang/fr.json,vc.check_answer,"Answer Mrs. Conteh's question out loud, then mute yourself again.","Réponds à voix haute à la question de Mme Conteh, puis coupe de nouveau ton micro.",,
+lang/fr.json,vc.check_cam,"The pictures break up. Do something about it, and stay in the lesson.","Les images se brouillent. Fais quelque chose, et reste dans la leçon.",,
+lang/fr.json,vc.check_hand,"Someone else is talking, and you have a question. Show it without speaking.","Quelqu'un d'autre parle, et tu as une question. Montre-le sans parler.",,
+lang/fr.json,vc.check_share,"Show everyone your slides, but not your messages.","Montre à tout le monde tes diapos, mais pas tes messages.",,
+lang/fr.json,vc.check_stop,"You're still showing your slides. Stop, but stay in the lesson.","Tu montres encore tes diapos. Arrête, mais reste dans la leçon.",,
+lang/fr.json,vc.why_left,"You left the lesson. Join again, then use Stop sharing.","Tu as quitté la leçon. Rejoins-la, puis utilise Arrêter le partage.",,
+lang/fr.json,vc.check_echo,The others hear their own voices come back from you. What helps?,Les autres entendent leur propre voix revenir de chez toi. Qu'est-ce qui aide ?,,
+lang/fr.json,vc.a_louder,Turn the sound up,Monter le son,,
+lang/fr.json,vc.a_earphones,Use earphones,Utiliser des écouteurs,,
+lang/fr.json,vc.why_echo,"The sound then goes to your ears, and not back into your microphone.","Le son va alors dans tes oreilles, et ne revient pas dans ton micro.",,
+lang/fr.json,vc.check_data,You're on mobile data with little left. What uses the least?,Tu es en données mobiles et il t'en reste peu. Qu'est-ce qui en utilise le moins ?,,
+lang/fr.json,vc.a_all_video,Everyone's pictures,L'image de tout le monde,,
+lang/fr.json,vc.a_only_mine,Only my camera off,Seulement ma caméra coupée,,
+lang/fr.json,vc.a_sound_only,Sound only,Le son seul,,
+lang/fr.json,vc.why_data,The pictures you receive use data too. Sound needs very little.,Les images que tu reçois utilisent aussi des données. Le son en demande très peu.,,
 lang/fr.json,ct.learn_1,"A **code** sent to your phone is a key that works once. With two-step verification, a thief who has your password still needs it. So thieves want your codes, too.
 
 A code should come only when **you** have just asked for it. The same goes for the question ""Are you signing in?"".
@@ -5029,6 +5409,12 @@ lang/fr.json,lesson.account-theft,Account theft,Vol de compte,,
 lang/fr.json,lesson.account-theft.about,"Keep sign-in codes to yourself, spot the tricks that steal accounts, check linked devices, and get a stolen account back.","Garde tes codes pour toi, repère les ruses qui volent des comptes, vérifie les appareils liés et récupère un compte volé.",,
 lang/fr.json,lesson.accounts-and-signing-in,Accounts and signing in,Comptes et connexion,,
 lang/fr.json,lesson.accounts-and-signing-in.about,"Make an account, choose a good password, sign in, reset a forgotten password, and keep a way back in.","Créer un compte, choisir un bon mot de passe, se connecter, remplacer un mot de passe oublié et garder un moyen de revenir.",,
+lang/fr.json,lesson.shopping-online,Shopping online,Acheter en ligne,,
+lang/fr.json,lesson.shopping-online.about,"Compare the whole cost, check your basket, choose how to pay, return something, and buy safely from a person.","Compare le coût total, vérifie ton panier, choisis comment payer, renvoie un article et achète sans risque à une personne.",,
+lang/fr.json,lesson.the-cloud-and-backups,The cloud and backups,Le cloud et les sauvegardes,,
+lang/fr.json,lesson.the-cloud-and-backups.about,"Keep files in the cloud, choose who can open them, back up what matters, and get it back.","Garde des fichiers dans le cloud, choisis qui peut les ouvrir, sauvegarde ce qui compte et récupère-le.",,
+lang/fr.json,lesson.video-calls,Video calls,Les appels vidéo,,
+lang/fr.json,lesson.video-calls.about,"Join a call, mute and unmute, use the camera, show one window, save data, and leave.","Rejoins un appel, coupe et active ton micro, utilise la caméra, montre une seule fenêtre, économise tes données et quitte.",,
 lang/fr.json,lesson.is-this-true,Is this true?,Est-ce vrai ?,,
 lang/fr.json,lesson.is-this-true.about,"Stop before you share, find out who wrote something and when, check it in other places, and use Wikipedia well.","S'arrêter avant de partager, chercher qui a écrit et quand, vérifier ailleurs et bien utiliser Wikipédia.",,
 lang/fr.json,lesson.online-forms,Online forms,Formulaires en ligne,,
@@ -5711,6 +6097,7 @@ lang/fr.json,menu.files_and_programs,Files and programs,Fichiers et programmes,,
 lang/fr.json,menu.sharing_and_printing,"Sharing, printing, and connecting","Partager, imprimer et connecter",,
 lang/fr.json,menu.accounts,Accounts,Comptes,,
 lang/fr.json,menu.everyday_tasks,Everyday tasks,Tâches du quotidien,,
+lang/fr.json,menu.talking_and_sharing,Talking and sharing,Parler et partager,,
 lang/fr.json,menu.using_information,Checking and using information,Vérifier et utiliser l'information,,
 lang/fr.json,menu.documents,Documents,Documents,,
 lang/fr.json,menu.spreadsheets,Spreadsheets,Tableurs,,
@@ -6108,6 +6495,120 @@ lang/fr.json,devices.mail.re,Re:,Re :,,
 lang/fr.json,devices.mail.fwd,Fwd:,Tr :,,
 lang/fr.json,devices.mail.wrote,{who} wrote:,{who} a écrit :,,
 lang/fr.json,devices.mail.now,Just now,À l'instant,,
+lang/fr.json,devices.shop.money,KL {n},{n} KL,,
+lang/fr.json,devices.shop.shop,Shop,Boutique,,
+lang/fr.json,devices.shop.basket,Basket,Panier,,
+lang/fr.json,devices.shop.orders,Your orders,Tes commandes,,
+lang/fr.json,devices.shop.plus_delivery,+ {price} delivery,+ {price} de livraison,,
+lang/fr.json,devices.shop.free_delivery,Free delivery,Livraison gratuite,,
+lang/fr.json,devices.shop.rated,"{stars} out of 5, from {n} buyers","{stars} sur 5, par {n} acheteurs",,
+lang/fr.json,devices.shop.sold_by,Sold by {who},Vendu par {who},,
+lang/fr.json,devices.shop.add,Add to basket,Ajouter au panier,,
+lang/fr.json,devices.shop.message,Message the seller,Écrire au vendeur,,
+lang/fr.json,devices.shop.messaged,Your message went to {who}.,Ton message est parti à {who}.,,
+lang/fr.json,devices.shop.goods,Things you buy,Articles,,
+lang/fr.json,devices.shop.delivery,Delivery,Livraison,,
+lang/fr.json,devices.shop.total,Total to pay,Total à payer,,
+lang/fr.json,devices.shop.empty,Your basket is empty.,Ton panier est vide.,,
+lang/fr.json,devices.shop.less,One less,Un de moins,,
+lang/fr.json,devices.shop.one_more,One more,Un de plus,,
+lang/fr.json,devices.shop.how_many [one],{n} in your basket,{n} dans ton panier,,
+lang/fr.json,devices.shop.how_many [other],{n} in your basket,{n} dans ton panier,,
+lang/fr.json,devices.shop.extra,{name} (+ {price}),{name} (+ {price}),,
+lang/fr.json,devices.shop.checkout,Checkout,Passer la commande,,
+lang/fr.json,devices.shop.how_deliver,How do you want to get it?,Comment veux-tu le recevoir ?,,
+lang/fr.json,devices.shop.to_home,Delivered to your address,Livré à ton adresse,,
+lang/fr.json,devices.shop.collect,Collect it at the shop (free),À retirer au magasin (gratuit),,
+lang/fr.json,devices.shop.name,Name,Nom,,
+lang/fr.json,devices.shop.address,"Address, or how to find you","Adresse, ou comment te trouver",,
+lang/fr.json,devices.shop.phone,Phone number,Numéro de téléphone,,
+lang/fr.json,devices.shop.how_pay,How do you want to pay?,Comment veux-tu payer ?,,
+lang/fr.json,devices.shop.cash,"Cash, when you get it","En espèces, à la réception",,
+lang/fr.json,devices.shop.mobile,"Mobile money (Faya Money), now","Argent mobile (Faya Money), maintenant",,
+lang/fr.json,devices.shop.place,Place order,Commander,,
+lang/fr.json,devices.shop.need_pay,Choose how you want to pay.,Choisis comment tu veux payer.,,
+lang/fr.json,devices.shop.need_fields,"Fill in your name, your address, and your phone number.","Remplis ton nom, ton adresse et ton numéro de téléphone.",,
+lang/fr.json,devices.shop.pay_ask,Pay {price} to {who}?,Payer {price} à {who} ?,,
+lang/fr.json,devices.shop.pin,Your PIN,Ton code PIN,,
+lang/fr.json,devices.shop.pay_ok,Pay,Payer,,
+lang/fr.json,devices.shop.wrong_pin,That PIN isn't right.,Ce code PIN n'est pas bon.,,
+lang/fr.json,devices.shop.thanks,Order {number} is placed.,La commande {number} est passée.,,
+lang/fr.json,devices.shop.thanks_title,Thank you! Your order is placed,Merci ! Ta commande est passée,,
+lang/fr.json,devices.shop.number,Order number: {number},Numéro de commande : {number},,
+lang/fr.json,devices.shop.keep,Keep this number. We've sent it by text message too.,Garde ce numéro. Nous l'avons aussi envoyé par SMS.,,
+lang/fr.json,devices.shop.status_cash,On its way. You pay when it comes.,En route. Tu paies à la réception.,,
+lang/fr.json,devices.shop.status_paid,Paid. On its way.,Payé. En route.,,
+lang/fr.json,devices.shop.no_orders,No orders yet,Pas encore de commande,,
+lang/fr.json,devices.shop.return_by,You can return it within 14 days.,Tu peux le renvoyer dans les 14 jours.,,
+lang/fr.json,devices.shop.why,Why do you want to return it?,Pourquoi veux-tu le renvoyer ?,,
+lang/fr.json,devices.shop.why_broken,"It's broken, or it isn't what I ordered","Il est cassé, ou ce n'est pas ce que j'ai commandé",,
+lang/fr.json,devices.shop.why_mind,I changed my mind,J'ai changé d'avis,,
+lang/fr.json,devices.shop.need_why,Choose a reason.,Choisis une raison.,,
+lang/fr.json,devices.shop.return,Ask to return it,Demander le retour,,
+lang/fr.json,devices.shop.status_return,"Return asked for. We'll collect it, then pay you back.","Retour demandé. Nous viendrons le chercher, puis nous te rembourserons.",,
+lang/fr.json,devices.app.cloud,Faya Cloud,Faya Cloud,,
+lang/fr.json,devices.cloud.files,Files,Fichiers,,
+lang/fr.json,devices.cloud.backup,Backup,Sauvegarde,,
+lang/fr.json,devices.cloud.used,{used} GB used of {total} GB,{used} Go utilisés sur {total} Go,,
+lang/fr.json,devices.cloud.upload,Upload a file,Importer un fichier,,
+lang/fr.json,devices.cloud.uploaded,{name} is in the cloud.,{name} est dans le cloud.,,
+lang/fr.json,devices.cloud.only_you,Only you,Toi seulement,,
+lang/fr.json,devices.cloud.with_people,Shared with {who},Partagé avec {who},,
+lang/fr.json,devices.cloud.by_link,Anyone with the link,Toute personne qui a le lien,,
+lang/fr.json,devices.cloud.can_view,Can only look,Peut seulement voir,,
+lang/fr.json,devices.cloud.can_edit,Can change it,Peut le modifier,,
+lang/fr.json,devices.cloud.share_with,Share with,Partager avec,,
+lang/fr.json,devices.cloud.they_can,That person,Cette personne,,
+lang/fr.json,devices.cloud.share,Share,Partager,,
+lang/fr.json,devices.cloud.need_who,"Choose a person, and what they can do.",Choisis une personne et ce qu'elle peut faire.,,
+lang/fr.json,devices.cloud.shared,Shared with {who}.,Partagé avec {who}.,,
+lang/fr.json,devices.cloud.link,Link,Lien,,
+lang/fr.json,devices.cloud.link_off,No link,Pas de lien,,
+lang/fr.json,devices.cloud.link_view,Anyone with the link can look,Toute personne qui a le lien peut voir,,
+lang/fr.json,devices.cloud.link_edit,Anyone with the link can change it,Toute personne qui a le lien peut modifier,,
+lang/fr.json,devices.cloud.deleted,{name} is in the Trash.,{name} est dans la corbeille.,,
+lang/fr.json,devices.cloud.trash_about,Files stay here for 30 days.,Les fichiers restent ici 30 jours.,,
+lang/fr.json,devices.cloud.put_back,Put back,Remettre,,
+lang/fr.json,devices.cloud.is_back,{name} is back in Files.,{name} est de nouveau dans Fichiers.,,
+lang/fr.json,devices.cloud.back_up,Back up photos and videos,Sauvegarder les photos et les vidéos,,
+lang/fr.json,devices.cloud.back_up_pc,Back up Documents and Pictures,Sauvegarder Documents et Images,,
+lang/fr.json,devices.cloud.wifi_only,Only on Wi-Fi,Seulement en Wi-Fi,,
+lang/fr.json,devices.cloud.wifi_only_pc,Not on a phone's hotspot,Pas sur le partage de connexion d'un téléphone,,
+lang/fr.json,devices.cloud.last,Last backup: {when},Dernière sauvegarde : {when},,
+lang/fr.json,devices.cloud.never,never,jamais,,
+lang/fr.json,devices.cloud.now,Back up now,Sauvegarder maintenant,,
+lang/fr.json,devices.cloud.backed_up,Backed up.,Sauvegarde faite.,,
+lang/fr.json,devices.cloud.kept,Your account has a backup from your old phone: {n} photos ({when}).,Ton compte a une sauvegarde de ton ancien téléphone : {n} photos ({when}).,,
+lang/fr.json,devices.cloud.kept_pc,Your account has a backup from your old computer: {n} files ({when}).,Ton compte a une sauvegarde de ton ancien ordinateur : {n} fichiers ({when}).,,
+lang/fr.json,devices.cloud.restore,Restore it here,La restaurer ici,,
+lang/fr.json,devices.cloud.restored,Restored: {n},Restaurés : {n},,
+lang/fr.json,devices.app.meet,Faya Meet,Faya Meet,,
+lang/fr.json,devices.meet.code,Meeting code,Code de la réunion,,
+lang/fr.json,devices.meet.join,Join,Rejoindre,,
+lang/fr.json,devices.meet.wrong_code,No meeting has that code. Check each letter.,Aucune réunion n'a ce code. Vérifie chaque lettre.,,
+lang/fr.json,devices.meet.waiting,Waiting to be let in,En attente d'être admis,,
+lang/fr.json,devices.meet.waiting_about,The person who runs the meeting will let you in.,La personne qui dirige la réunion va te laisser entrer.,,
+lang/fr.json,devices.meet.left,You left the meeting,Tu as quitté la réunion,,
+lang/fr.json,devices.meet.again,Join again,Rejoindre de nouveau,,
+lang/fr.json,devices.meet.mute,Mute,Couper le micro,,
+lang/fr.json,devices.meet.unmute,Unmute,Activer le micro,,
+lang/fr.json,devices.meet.cam_off,Camera off,Couper la caméra,,
+lang/fr.json,devices.meet.cam_on,Camera on,Activer la caméra,,
+lang/fr.json,devices.meet.share,Share screen,Partager l'écran,,
+lang/fr.json,devices.meet.what_share,What do you want to show?,Que veux-tu montrer ?,,
+lang/fr.json,devices.meet.sharing,Everyone sees: {what},Tout le monde voit : {what},,
+lang/fr.json,devices.meet.stop,Stop sharing,Arrêter le partage,,
+lang/fr.json,devices.meet.hand,Raise hand,Lever la main,,
+lang/fr.json,devices.meet.chat,Chat,Discussion,,
+lang/fr.json,devices.meet.type,Write to everyone,Écrire à tout le monde,,
+lang/fr.json,devices.meet.audio,Audio only,Audio seul,,
+lang/fr.json,devices.meet.leave,Leave,Quitter,,
+lang/fr.json,devices.meet.tools,Meeting controls,Commandes de la réunion,,
+lang/fr.json,devices.meet.no_picture,no picture,pas d'image,,
+lang/fr.json,devices.meet.muted,microphone off,micro coupé,,
+lang/fr.json,devices.meet.you,{name} (you),{name} (toi),,
+lang/fr.json,devices.meet.data,Uses about {size} an hour,Utilise environ {size} par heure,,
+lang/fr.json,devices.meet.weak,Your connection is weak,Ta connexion est faible,,
 lang/fr.json,devices.site.sms,New text message,Nouveau SMS,,
 lang/fr.json,devices.site.sms_phone,Text message on your phone,SMS sur ton téléphone,,
 lang/fr.json,devices.site.show,Show,Afficher,,
@@ -7134,6 +7635,8 @@ lang/fr.json,_names [Faya Library],Faya Library,Bibliothèque Faya,,"Agreed name
 lang/fr.json,_names [Faya Jobs],Faya Jobs,Faya Emploi,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Market],Faya Market,Faya Marché,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Cloud],Faya Cloud,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Meet],Faya Meet,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Recipes],Faya Recipes,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Super Fast Cleaner],Super Fast Cleaner,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Authenticator],Authenticator,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

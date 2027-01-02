@@ -3798,7 +3798,7 @@
     hint: fillSite(JOBS_AT + "alerts", [["name", "Musa"], ["phone", "555 0142"], ["adverts", false, "tick"]], "alerts") });
 
   var ONLINE_FORMS = {
-    id: "online-forms", group: "internet", device: "either", next: "is-this-true",
+    id: "online-forms", group: "internet", device: "either", next: "shopping-online",
     steps: [
       { learn: "frm.learn_1", scenario: formAt(LIB_AT + "card"), tasks: [
         options("frm.try_star", "frm.a_", ["must", "best"], "must", "frm.why_star"),
@@ -4261,6 +4261,230 @@
       taskOf("em.check_all", tellAll, mailDevice),
       taskOf("em.check_bcc", hideBoth, mailDevice),
       taskOf("em.check_spam", reportSpam, mailDevice)
+    ]
+  };
+
+  // ------------------------------------------------------------------ Shopping online
+  // Faya Market (devices/shop.js), made up, in the browser. Prices: the cheapest lamp and bag aren't the cheapest delivered.
+
+  var SHOP_AT = "https://market.faya/";
+  function shopAt(more) {
+    return function (t, kind) {
+      var made = {}, lampFacts = [t("shp.lamp_size"), t("shp.lamp_light")], x = more(t);
+      made[SHOP_AT] = { title: t("shp.market"), html: "", app: "shop" };
+      function thing(id, name, price, delivery, seller, stars, ratings, about, facts, art) { return { id: id, name: t(name), price: price, delivery: delivery, seller: t(seller), stars: stars, ratings: ratings, about: t(about), facts: facts, art: art }; }
+      var point = t("devices.size.point");
+      function rate(a, b) { return a + point + b; }
+      var items = [
+        thing("sunny", "shp.sunny", 80, 60, "shp.s_home", rate(4, 4), 96, "shp.lamp_about", lampFacts, "lamp"),
+        thing("bright", "shp.bright", 110, 10, "shp.s_light", rate(4, 6), 212, "shp.lamp_about", lampFacts, "lamp"),
+        thing("star", "shp.star", 100, 40, "shp.s_power", rate(4, 5), 150, "shp.lamp_about", lampFacts, "lamp"),
+        thing("kettle", "shp.kettle", 70, 20, "shp.s_home", rate(4, 2), 61, "shp.kettle", [], "kettle")];
+      var bags = [thing("red-bag", "shp.red_bag", 60, 55, "shp.s_home", rate(4, 3), 80, "shp.bag_about", [t("shp.bag_size")], "bag"), thing("big-bag", "shp.big_bag", 85, 15, "shp.s_light", rate(4, 4), 118, "shp.bag_about", [t("shp.bag_size")], "bag")];
+      var s = siteDevice(function () { return made; }, SHOP_AT)(t, kind);
+      s.shop = { name: t("shp.market"), items: x.bags ? bags : items, address: t("shp.address"), phone: "555 0139", pay: { pin: "2580", asks: x.asks || null } };
+      ["basket", "extra", "orders", "view"].forEach(function (k) { if (x[k]) s.shop[k] = x[k]; });
+      if (x.items) { s.shop.items = x.items; s.shop.name = t("shp.people"); }
+      return s;
+    };
+  }
+  var LAMPS = shopAt(function () { return {}; });
+  var BAGS = shopAt(function () { return { bags: true }; });
+  var WRONG_BASKET = shopAt(function (t) { return { basket: { bright: 2 }, extra: { name: t("shp.extra"), price: 15, on: true }, view: "basket" }; });
+  var ONE_LAMP = shopAt(function () { return { basket: { bright: 1 }, view: "checkout" }; });
+  var WRONG_AMOUNT = shopAt(function () { return { basket: { bright: 1 }, view: "checkout", asks: 1200 }; });
+  var KETTLE_CAME = shopAt(function (t) { return { view: "orders", orders: [{ id: "kettle-1", number: "FM-4102", item: "kettle", total: 90, status: t("shp.arrived"), arrived: true }] }; });
+  var PEOPLE = shopAt(function (t) { return { items: [
+    { id: "kadi", name: t("shp.radio_2"), price: 40, seller: "Kadi", person: true, about: t("shp.kadi_about"), art: "radio" },
+    { id: "sorie", name: t("shp.radio"), price: 65, seller: "Sorie", person: true, about: t("shp.sorie_about"), art: "radio" }] }; });
+  function inShop(then) { return inSite(function (s, b) { return b.url === SHOP_AT && b.made.app ? then(b.made.app) : { target: "address", action: "type", text: SHOP_AT, enter: true }; }); }
+  function toItem(id, then) { return inShop(function (a) { return a.view === "item" ? a.open === id ? then : "shop-back" : a.view === "list" ? "shop-item:" + id : a.view === "checkout" || a.view === "order" ? "shop-back" : a.view === "done" ? "shop-orders" : "shop-home"; }); }
+  function buyIt(id, why) { return judged({ judge: true, done: function (e) { return e.type === "shop.add" && e.id === id; }, fail: function (e) { return e.type === "shop.add" ? why : null; }, hint: toItem(id, "shop-add") }); }
+  // From an order placed by mistake: the lamp again.
+  function backToBasket(a) {
+    if (a.view === "done") return "shop-orders";
+    if (a.view === "order") return "shop-back";
+    if (a.basket.bright) return a.view === "item" ? "shop-back" : "shop-basket";
+    return a.view === "item" ? a.open === "bright" ? "shop-add" : "shop-back" : a.view === "list" ? "shop-item:bright" : "shop-home";
+  }
+  var fixBasket = judged({ done: function (e) { return e.type === "shop.checkout" && e.basket.bright === 1 && !e.extra; }, fail: function (e) { return e.type === "shop.checkout" ? "shp.why_basket" : null; },
+    hint: inShop(function (a) { return a.view !== "basket" ? a.view === "checkout" ? "shop-back" : backToBasket(a) : !a.basket.bright ? "shop-home" : a.basket.bright > 1 ? "shop-less:bright" : a.extra ? "shop-extra" : "shop-checkout"; }) });
+  function checkoutHint(pay, asked) {
+    return inShop(function (a) {
+      if (a.ask) return asked(a);
+      if (a.view !== "checkout") return a.view === "basket" && a.basket.bright ? "shop-checkout" : backToBasket(a);
+      return a.deliver !== "home" ? "shop-deliver:home" : a.pay !== pay ? "shop-pay:" + pay : "shop-place";
+    });
+  }
+  function typePin(a) { return a.pin === "2580" ? "shop-pay-ok" : { target: "shop-pin", action: "type", text: "2580" }; }
+  var payMobile = { done: function (e) { return e.type === "shop.paid"; }, hint: checkoutHint("mobile", typePin) };
+  var payCash = judged({ done: function (e) { return e.type === "shop.order" && e.pay === "cash" && e.deliver === "home"; }, fail: function (e) { return e.type === "shop.order" ? "shp.why_cash" : null; }, hint: checkoutHint("cash", function () { return "shop-pay-no"; }) });
+  var refuseAmount = { judge: true, done: function (e) { return e.type === "shop.nopay"; }, fail: function (e) { return e.type === "shop.paid" ? "shp.why_amount" : null; }, hint: checkoutHint("mobile", function () { return "shop-pay-no"; }) };
+  var returnIt = { done: function (e) { return e.type === "shop.return" && e.why === "broken"; }, fail: function (e) { return e.type === "shop.return" && e.why === "mind" ? "shp.why_mind" : null; },
+    hint: inShop(function (a) { return a.view === "order" ? a.why === "broken" ? "shop-return" : "shop-why:broken" : a.view === "orders" ? "shop-order:kettle-1" : a.view === "item" || a.view === "checkout" ? "shop-back" : "shop-orders"; }) };
+  var writeSorie = { judge: true, done: function (e) { return e.type === "shop.message" && e.id === "sorie"; }, fail: function (e) { return e.type === "shop.message" && e.id === "kadi" ? "shp.why_person" : null; }, hint: toItem("sorie", "shop-message") };
+
+  var SHOPPING = {
+    id: "shopping-online", group: "internet", device: "either", next: "the-cloud-and-backups",
+    steps: [
+      { learn: "shp.learn_1", scenario: LAMPS, tasks: [
+        taskOf("shp.try_lamp", buyIt("bright", "shp.why_lamp")),
+        options("shp.try_reviews", "shp.a_", ["five_two", "many"], "many", "shp.why_reviews")] },
+      { learn: "shp.learn_2", scenario: WRONG_BASKET, tasks: [
+        taskOf("shp.try_basket", fixBasket),
+        options("shp.try_total", "shp.a_", ["t50", "t75", "t80"], "t80", "shp.why_total")] },
+      { learn: "shp.learn_3", scenario: ONE_LAMP, tasks: [
+        taskOf("shp.try_mobile", payMobile),
+        options("shp.try_pin_page", "shp.a_", ["type_it", "leave_shop"], "leave_shop", "shp.why_pin_page")] },
+      { learn: "shp.learn_4", scenario: KETTLE_CAME, tasks: [
+        taskOf("shp.try_return", returnIt),
+        options("shp.try_parcel", "shp.a_", ["pay_first", "look_first"], "look_first", "shp.why_parcel")] },
+      { learn: "shp.learn_5", scenario: PEOPLE, tasks: [
+        taskOf("shp.try_person", writeSorie),
+        options("shp.try_meet", "shp.a_", ["his_house", "market", "my_house"], "market", "shp.why_meet")] }
+    ],
+    check: [
+      taskOf("shp.check_bag", buyIt("big-bag", "shp.why_lamp"), BAGS),
+      options("shp.check_size", "shp.a_", ["photo", "describe"], "describe", "shp.why_size"),
+      taskOf("shp.check_basket", fixBasket, WRONG_BASKET),
+      taskOf("shp.check_cash", payCash, ONE_LAMP),
+      taskOf("shp.check_amount", refuseAmount, WRONG_AMOUNT),
+      taskOf("shp.check_return", returnIt, KETTLE_CAME),
+      options("shp.check_deposit", "shp.a_", ["half", "see_it"], "see_it", "shp.why_deposit"),
+      taskOf("shp.try_person", writeSorie, PEOPLE)
+    ]
+  };
+
+  // ------------------------------------------------------------------ The cloud and backups
+  // Faya Cloud (devices/apps/cloud.js), made up, and the device's own Files for a copy without the internet.
+
+  // One app on the phone, or one program on the computer, open and in front.
+  function withApp(id, make) {
+    return function (t, kind) {
+      var s = kind === "phone" ? appPhone({ home: [id], open: { app: id } })(t) : computer(t, { icons: ["files", id, "settings", "bin"], open: [{ app: id }], keyboard: { shown: false } });
+      s[id] = make(t);
+      return s;
+    };
+  }
+  function inApp(id, then) {
+    return both(function (s) {
+      var x = win(s, id);
+      if (!x) return { target: "icon:" + id, action: "double" };
+      return x.min || s.focus !== id ? "task:" + id : then(s.apps[id]);
+    }, function (s) { return s.view === "app" && s.app === id ? then(s.appState) : iconHint(id)(s); });
+  }
+  function cloudWith(more) {
+    return withApp("cloud", function (t) {
+      var c = { files: [{ name: t("cld.f_album"), size: 38, icon: "folder" }, { name: t("cld.f_list"), size: 0.3, icon: "pdf" }], trash: [{ name: t("cld.f_old"), size: 0.2, icon: "pdf" }, { name: t("cld.f_cv"), size: 0.4, icon: "pdf" }],
+        mine: [{ name: t("cld.f_photo"), size: 3.1, icon: "image" }, { name: t("cld.f_report"), size: 0.4, icon: "pdf" }], people: ["Musa", "Ama", "Fatu"], used: 2, total: 5, backup: { on: false, wifi: false } }, x = more ? more(t) : {};
+      Object.keys(x).forEach(function (k) { c[k] = x[k]; });
+      return c;
+    });
+  }
+  var CLOUD = cloudWith();
+  var SHARED_ALBUM = cloudWith(function (t) { return { files: [{ name: t("cld.f_album"), size: 38, icon: "folder", people: [{ name: "Musa", edit: false }, { name: "Ama", edit: false }] }, { name: t("cld.f_list"), size: 0.3, icon: "pdf" }] }; });
+  var NEW_DEVICE = cloudWith(function (t) { return { kept: { n: 124, when: t("cld.when") }, tab: "backup" }; });
+  function onTab(tab, then) { return inApp("cloud", function (c) { return c.open && (tab !== "files") ? "cloud-back" : c.tab !== tab ? "cloud-tab:" + tab : then(c); }); }
+  function inFile(nameKey, then) { return onTab("files", function (c) { return c.open === w(nameKey) ? then(c) : c.open ? "cloud-back" : "cloud-file:" + w(nameKey); }); }
+  var uploadIt = { done: function (e) { return e.type === "cloud.upload" && e.name === w("cld.f_report"); }, hint: onTab("files", function (c) { return c.open ? "cloud-back" : c.picking ? "cloud-pick:1" : "cloud-upload"; }) };
+  var shareMusa = judged({ done: function (e) { return e.type === "cloud.share" && e.name === w("cld.f_album") && e.who === "Musa" && !e.edit; }, fail: function (e) { return e.type === "cloud.share" ? "cld.why_share" : null; },
+    hint: inFile("cld.f_album", function (c) { return c.who !== "0" ? "cloud-who:0" : c.can !== "view" ? "cloud-can:view" : "cloud-share"; }) });
+  var linkList = { done: function (e) { return e.type === "cloud.link" && e.name === w("cld.f_list") && e.mode === "view"; }, fail: function (e) { return e.type === "cloud.link" && e.mode === "edit" ? "cld.why_check_link" : null; }, hint: inFile("cld.f_list", function () { return "cloud-link:view"; }) };
+  var stopMusa = { done: function (e) { return e.type === "cloud.unshare" && e.who === "Musa"; }, hint: inFile("cld.f_album", function () { return "cloud-unshare:0"; }) };
+  var backUp = { done: function (e) { return e.type === "backup.set" && e.on && e.wifi; }, hint: onTab("backup", function (c) { return !c.backup.wifi ? "backup-wifi" : "backup-on"; }) };
+  var undelete = { done: function (e) { return e.type === "cloud.undelete" && e.name === w("cld.f_cv"); }, fail: function (e) { return e.type === "cloud.undelete" && e.name !== w("cld.f_cv") ? "cld.why_other" : null; }, hint: onTab("trash", function () { return "cloud-undelete:" + w("cld.f_cv"); }) };
+  var restoreAll = { done: function (e) { return e.type === "backup.restore"; }, hint: onTab("backup", function () { return "backup-restore"; }) };
+  var toSd = { done: function (e, s) { return onPhone(s, "sd/Movies/VID_0511.mp4") && onPhone(s, "internal/DCIM/Camera/VID_0511.mp4"); }, hint: phoneMove("VID_0511.mp4", "internal/DCIM/Camera", "sd/Movies", "copy") };
+  var toUsb = { done: function (e, s) { return pathIn(s.files, "@usb/" + w("ff.f_beach")) && pathIn(s.files, "Pictures/" + w("ff.f_beach")); }, hint: function (s) { return dragTo(w("ff.f_beach"), "Pictures", "place:usb")(s); } };
+  function copyScene(t, kind) { return kind === "phone" ? FULL_FILES(t) : withUsb(t); }
+  var which = options("cld.try_which", "cld.a_", ["same_place", "usb_home"], "usb_home", "cld.why_which"), after = options("cld.try_after", "cld.a_", ["leave_in", "take_out"], "take_out", "cld.why_after");
+  function cloudCheck(backupSay) {
+    return [
+      taskOf("cld.check_upload", uploadIt, CLOUD),
+      taskOf("cld.check_link", linkList, CLOUD),
+      options("cld.check_space", "cld.a_", ["stay", "go_too"], "go_too", "cld.why_space"),
+      taskOf(backupSay, backUp, CLOUD),
+      taskOf("cld.check_stop", stopMusa, SHARED_ALBUM),
+      taskOf("cld.check_undelete", undelete, CLOUD),
+      options("cld.check_two", "cld.a_", ["yes_cloud", "no_one"], "no_one", "cld.why_two"),
+      taskOf("cld.check_restore", restoreAll, NEW_DEVICE)
+    ];
+  }
+
+  var CLOUD_LESSON = {
+    id: "the-cloud-and-backups", group: "internet", device: "either", next: "video-calls",
+    steps: [
+      { learn: "cld.learn_1", scenario: CLOUD, tasks: [
+        taskOf("cld.try_upload", uploadIt),
+        options("cld.try_lost", "cld.a_", ["on_phone", "in_cloud"], "in_cloud", "cld.why_lost")] },
+      { learn: "cld.learn_2", scenario: CLOUD, tasks: [
+        taskOf("cld.try_share", shareMusa),
+        options("cld.try_link", "cld.a_", ["only_ama", "anyone"], "anyone", "cld.why_link")] },
+      { learn: { phone: "cld.learn_3", desktop: "cld.learn_3_pc" }, scenario: CLOUD, tasks: { phone: [taskOf("cld.try_backup", backUp), which], desktop: [taskOf("cld.try_backup_pc", backUp), which] } },
+      { learn: { phone: "cld.learn_4_phone", desktop: "cld.learn_4" }, scenario: copyScene, tasks: { phone: [taskOf("cld.try_sd", toSd), after], desktop: [taskOf("cld.try_usb", toUsb), after] } },
+      { learn: "cld.learn_5", scenario: CLOUD, tasks: [
+        taskOf("cld.try_undelete", undelete),
+        taskOf("cld.try_restore", restoreAll, NEW_DEVICE)] }
+    ],
+    check: { phone: cloudCheck("cld.check_backup"), desktop: cloudCheck("cld.check_backup_pc") }
+  };
+
+  // ------------------------------------------------------------------ Video calls
+  // Faya Meet (devices/apps/meet.js), made up. It never uses the real microphone or camera.
+
+  function callWith(more) {
+    return withApp("meet", function (t) {
+      var m = { code: "river-42", title: t("vc.title"), me: { name: "Aminata", look: 0 }, people: [{ name: t("em.conteh"), look: 1 }, { name: "Musa", look: 2 }, { name: "Fatu", look: 4, cam: false }], mic: false, cam: true, inside: true,
+        windows: [{ id: "screen", name: t("vc.screen"), icon: "desktop" }, { id: "chats", name: t("vc.chats"), icon: "chat" }, { id: "slides", name: t("vc.slides"), icon: "w_slides" }], chat: [{ from: t("em.conteh"), text: t("vc.m_chat") }] }, x = more(t);
+      Object.keys(x).forEach(function (k) { m[k] = x[k]; });
+      return m;
+    });
+  }
+  var DOOR = callWith(function () { return { inside: false, mic: true }; });
+  var ASKED_ALOUD = callWith(function (t) { return { says: { who: t("em.conteh"), text: t("vc.ask") }, thanks: t("vc.thanks") }; });
+  var WEAK = callWith(function () { return { weak: true }; });
+  var IN_CALL = callWith(function () { return {}; });
+  var SHOWING = callWith(function () { return { sharing: "slides" }; });
+  function inCall(then) { return inApp("meet", function (m) { return m.view === "call" ? then(m) : m.view === "left" ? "meet-again" : null; }); }
+  var joinQuietly = { done: function (e) { return e.type === "meet.join" && !e.mic; }, fail: function (e) { return e.type === "meet.join" && e.mic ? "vc.why_mic" : null; },
+    hint: inApp("meet", function (m) { return m.view === "call" ? "meet-leave" : m.view === "left" ? "meet-again" : m.view === "waiting" ? null : m.mic ? "meet-mic" : m.typed !== "river-42" ? { target: "meet-code", action: "type", text: "river-42" } : "meet-join"; }) };
+  var answerAloud = { done: function (e) { return e.type === "meet.mic" && !e.on && e.talked; }, hint: inCall(function (m) { return m.mic && !m.talked ? "meet-says" : "meet-mic"; }) };
+  var camOff = { done: function (e) { return (e.type === "meet.cam" && !e.on) || (e.type === "meet.audio" && e.on); }, hint: inCall(function () { return "meet-cam"; }) };
+  var showSlides = { judge: true, done: function (e) { return e.type === "meet.share" && e.id === "slides"; }, fail: function (e) { return e.type === "meet.share" && e.id !== "slides" ? "vc.why_" + e.id : null; },
+    hint: inCall(function (m) { return m.sharing ? "meet-stop" : m.picking ? "meet-window:slides" : "meet-share"; }) };
+  var stopShowing = { done: function (e) { return e.type === "meet.stop"; }, fail: function (e) { return e.type === "meet.leave" && e.sharing ? "vc.why_left" : null; }, hint: inCall(function (m) { return m.sharing ? "meet-stop" : m.picking ? "meet-window:slides" : "meet-share"; }) };
+  var audioOnly = { done: function (e) { return e.type === "meet.audio" && e.on; }, hint: inCall(function () { return "meet-audio"; }) };
+  var leaveCall = { done: function (e) { return e.type === "meet.leave"; }, hint: inCall(function () { return "meet-leave"; }) };
+  var raiseHand = { done: function (e) { return (e.type === "meet.hand" && e.up) || e.type === "meet.chat"; }, hint: inCall(function () { return "meet-hand"; }) };
+
+  var VIDEO_CALLS = {
+    id: "video-calls", group: "internet", device: "either", next: "is-this-true",
+    steps: [
+      { learn: "vc.learn_1", scenario: DOOR, tasks: [
+        taskOf("vc.try_join", joinQuietly),
+        options("vc.try_wait", "vc.a_", ["wait", "call_again"], "wait", "vc.why_wait")] },
+      { learn: "vc.learn_2", scenario: ASKED_ALOUD, tasks: [
+        taskOf("vc.try_answer", answerAloud),
+        options("vc.try_nobody", "vc.a_", ["is_muted", "restart_all"], "is_muted", "vc.why_nobody")] },
+      { learn: "vc.learn_3", scenario: WEAK, tasks: [
+        taskOf("vc.try_cam", camOff),
+        options("vc.try_light", "vc.a_", ["back_window", "face_window"], "face_window", "vc.why_light")] },
+      { learn: "vc.learn_4", scenario: IN_CALL, tasks: [
+        taskOf("vc.try_share", showSlides),
+        taskOf("vc.try_stop", stopShowing, SHOWING)] },
+      { learn: "vc.learn_5", scenario: IN_CALL, tasks: [
+        taskOf("vc.try_audio", audioOnly),
+        taskOf("vc.try_leave", leaveCall, IN_CALL)] }
+    ],
+    check: [
+      taskOf("vc.check_join", joinQuietly, DOOR),
+      options("vc.check_echo", "vc.a_", ["louder", "earphones"], "earphones", "vc.why_echo"),
+      taskOf("vc.check_answer", answerAloud, ASKED_ALOUD),
+      taskOf("vc.check_cam", camOff, WEAK),
+      taskOf("vc.check_hand", raiseHand, IN_CALL),
+      taskOf("vc.check_share", showSlides, IN_CALL),
+      options("vc.check_data", "vc.a_", ["all_video", "sound_only", "only_mine"], "sound_only", "vc.why_data"),
+      taskOf("vc.check_stop", stopShowing, SHOWING)
     ]
   };
 
@@ -5157,5 +5381,5 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
 })();

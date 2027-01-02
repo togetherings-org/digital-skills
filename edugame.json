@@ -78,6 +78,9 @@
         "two-step-verification": "lesson.two-step-verification",
         "email": "lesson.email",
         "online-forms": "lesson.online-forms",
+        "shopping-online": "lesson.shopping-online",
+        "the-cloud-and-backups": "lesson.the-cloud-and-backups",
+        "video-calls": "lesson.video-calls",
         "is-this-true": "lesson.is-this-true",
         "scam-or-not": "lesson.scam-or-not",
         "is-this-site-real": "lesson.is-this-site-real",
@@ -708,6 +711,51 @@
         "menu": {
           "group": "internet",
           "heading": "menu.everyday_tasks"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "shopping-online",
+      "title": "lesson.shopping-online",
+      "description": "lesson.shopping-online.about",
+      "config": {
+        "lesson": "shopping-online",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.everyday_tasks"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "the-cloud-and-backups",
+      "title": "lesson.the-cloud-and-backups",
+      "description": "lesson.the-cloud-and-backups.about",
+      "config": {
+        "lesson": "the-cloud-and-backups",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.everyday_tasks"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "video-calls",
+      "title": "lesson.video-calls",
+      "description": "lesson.video-calls.about",
+      "config": {
+        "lesson": "video-calls",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.talking_and_sharing"
         }
       },
       "exclude": [

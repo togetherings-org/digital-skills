@@ -10,6 +10,12 @@
 - **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
   radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- **A shop** for both browsers (`scenario.shop`, devices/shop.js): products, a basket, delivery, cash or mobile money (Faya
+  Money asks on the phone), orders, returns, and people selling their own things.
+- **Faya Cloud** on both devices (`scenario.cloud`, devices/apps/cloud.js): uploading, sharing with people or by link, backups,
+  and Trash.
+- **Faya Meet** on both devices (`scenario.meet`, devices/apps/meet.js): video calls with drawings of people: joining, muting,
+  the camera, sharing a window, chat, Audio only, and the data it uses.
 - **Faya Mail** on both devices (`scenario.mail`, devices/mail.js): a webmail with folders, Reply, Reply all, Forward, Cc and
   Bcc, names from contacts, attachments with a biggest size, drafts, and spam. It opens in the browser.
 - **Downloads** in both browsers (devices/downloads.js): buttons and pictures on made-up websites save files in the

@@ -69,6 +69,9 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Two-step verification | Internet | On a phone: codes by text message, an authenticator app, approving a sign-in, passkeys, a chat app's PIN, and backup codes |
 | Email | Internet | On a phone or a computer, in Faya Mail: reading, replying, writing, attachments, Reply all, Cc and Bcc, and spam |
 | Online forms | Internet | On a phone or a computer: boxes, lists, and stars, fixing what a form says is wrong, checking before sending, attaching a file, and sharing only what's needed |
+| Shopping online | Internet | On a phone or a computer, in Faya Market: the whole cost, the basket, ways to pay, returning something, and buying from a person |
+| The cloud and backups | Internet | On a phone or a computer, in Faya Cloud: uploading, sharing with people or by link, backing up, a copy on a card or a drive, and getting files back |
+| Video calls | Internet | On a phone or a computer, in Faya Meet: joining, muting, the camera, sharing one window, saving data, and leaving |
 | Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
 | Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |

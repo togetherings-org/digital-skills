@@ -577,6 +577,10 @@ Three more parts load after site.js, and the top of each file has its scenario, 
 save. `devices/signin.js`: a form's `approve` and `passkey`, and **Authenticator** (the phone's app, `scenario.authenticator`).
 `devices/mail.js`: **Faya Mail**, a page with `app: "mail"`, and `scenario.mail` `{ me, contacts, files, limit, messages }`.
 
+`devices/shop.js` (after mail.js, whose looks it shares) is a shop: a page with `app: "shop"`, and `scenario.shop` `{ name, items, basket,
+extra, orders, view, pay }`. Two more apps work on both devices, each with its scenario, events, and targets at the top of its file:
+**Faya Cloud** (`devices/apps/cloud.js`, `scenario.cloud`) and **Faya Meet** (`devices/apps/meet.js`, `scenario.meet`).
+
 `scenario.browser = { home, insecure: [hosts that are http], start, shortcuts: [{ title, url }] }` (shortcuts are
 on a new tab). `state().apps.browser` is `{ tabs: [{ url, title }], active, url, canBack, canForward, links }`,
 `links` being the page's links to other pages the game has.

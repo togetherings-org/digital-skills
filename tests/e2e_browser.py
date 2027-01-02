@@ -1947,12 +1947,156 @@ def accounts_lessons(page, server_for, shots, only):
     for lesson, kinds, nxt, pages in (
             ("downloading-files", both, "Accounts and signing in", 5), ("accounts-and-signing-in", both, "Password managers", 5),
             ("password-managers", both, "Two-step verification", 5), ("two-step-verification", ("phone",), "Email", 6),
-            ("email", both, "Online forms", 6), ("online-forms", both, "Is this true?", 5), ("account-theft", ("phone",), "Privacy", 5)):
+            ("email", both, "Online forms", 6), ("online-forms", both, "Shopping online", 5),
+            ("shopping-online", both, "The cloud and backups", 5), ("the-cloud-and-backups", both, "Video calls", 5), ("video-calls", both, "Is this true?", 5), ("account-theft", ("phone",), "Privacy", 5)):
         if only and lesson not in only:
             continue
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=pages)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=pages)
+
+
+def shop_cloud_and_calls(page, server_for, shots):
+    """Faya Market, Faya Cloud, and Faya Meet, by hand: what they refuse and say, and the mistakes the lessons watch for;
+    everything stands out in both themes, and fits the screen."""
+    state, bad = "emberGame.device().state()", []
+
+    for kind, box in (("phone", "#phone "), ("desktop", "#pc ")):
+        def at(lesson, n):
+            game = open_lesson(page, server_for, lesson)
+            if game.js("emberGame.kind()") != kind:
+                game.click("#use-" + kind)
+            for _ in range(n - 1):
+                game.click("#learn-next")
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(200)
+            return game
+
+        def loc(target):
+            return game.frame.locator(box + '[data-target="%s"]' % target).first
+
+        def press(target):
+            loc(target).click()
+            page.wait_for_timeout(80)
+
+        def look(name, where):
+            bad.extend(themes_contrast(game, name + ", " + kind))
+            over = game.js("(() => { var b = document.querySelector('%s%s'); return b.scrollWidth - b.clientWidth; })()" % (box, where))
+            assert over <= 1, "%s is wider than the %s" % (name, kind)
+            shot(page, shots, name.lower().replace(" ", "-") + "-" + kind)
+
+        def why():
+            return game.text("#try-why")
+
+        def app(name):
+            return state + (".appState" if kind == "phone" else ".apps." + name)
+
+        # The shop: the cheapest price isn't the cheapest, a wrong PIN, no way to pay chosen, and the risky seller.
+        shop, web = app("browser") + ".made.app", ".egd-web-page"
+        game = at("shopping-online", 1)
+        look("Shop list", web)
+        press("shop-item:sunny")
+        look("Shop item", web)
+        press("shop-add")
+        assert "delivery" in why(), why()
+        assert game.js(shop + ".total") == 140
+        game = at("shopping-online", 2)
+        look("Shop basket", web)
+        press("shop-checkout")
+        assert "one lamp" in why(), why()
+        game = at("shopping-online", 3)
+        press("shop-place")
+        assert "Choose how" in game.text(box + ".egd-made-error")
+        press("shop-deliver:collect")
+        assert game.js(shop + ".total") == 110 and loc("shop-address").count() == 0, "collecting is free"
+        press("shop-deliver:home")
+        press("shop-pay:mobile")
+        look("Shop checkout", web)
+        press("shop-place")
+        loc("shop-pin").fill("1111")
+        press("shop-pay-ok")
+        assert "isn't right" in game.text(box + ".egd-ask .egd-made-error"), "a wrong PIN"
+        look("Shop pay", web)
+        press("shop-pay-no")
+        assert game.js(shop + ".ask") is None and game.js(shop + ".view") == "checkout", "cancelled: nothing is bought"
+        game = at("shopping-online", 4)
+        press("shop-order:kettle-1")
+        press("shop-return")
+        assert "reason" in game.text(box + ".egd-made-error")
+        look("Shop return", web)
+        press("shop-why:mind")
+        press("shop-return")
+        assert "broken" in why(), why()
+        game = at("shopping-online", 5)
+        look("Shop people", web)
+        press("shop-item:kadi")
+        press("shop-message")
+        assert "before you've seen" in why(), why()
+
+        # Faya Cloud: sharing needs a person, the wrong person, and the wrong file from the Trash.
+        game = at("the-cloud-and-backups", 2)
+        press("cloud-upload")
+        look("Cloud files", ".egd-cloud")
+        press("cloud-file:garden-photos.zip")
+        look("Cloud share", ".egd-cloud")
+        press("cloud-share")
+        assert "Choose a person" in game.text(box + ".egd-mail-note")
+        press("cloud-who:1")
+        press("cloud-can:edit")
+        press("cloud-share")
+        assert "Choose Musa" in why(), why()
+        game = at("the-cloud-and-backups", 3)
+        press("cloud-tab:backup")
+        press("backup-on")
+        look("Cloud backup", ".egd-cloud")
+        assert not why(), "on, but not yet only on Wi-Fi"
+        game = at("the-cloud-and-backups", 5)
+        press("cloud-tab:trash")
+        look("Cloud trash", ".egd-cloud")
+        press("cloud-undelete:old-timetable.pdf")
+        assert "aminata-cv" in why(), why()
+
+        # Faya Meet: a wrong code, coming in loud, showing the wrong thing, the chat, and the data it uses.
+        meet = app("meet")
+        game = at("video-calls", 1)
+        look("Meet start", ".egd-meet")
+        loc("meet-code").fill("river-24")
+        press("meet-join")
+        assert "No meeting" in game.text(box + ".egd-made-error")
+        loc("meet-code").fill("River 42")
+        press("meet-join")
+        assert "microphone on" in why(), why()
+        game.wait_for(meet + ".view === 'call'")
+        press("meet-leave")
+        press("meet-again")
+        assert game.js(meet + ".view") == "start", "back to the door, to turn the microphone off"
+        game = at("video-calls", 2)
+        press("meet-mic")
+        press("meet-mic")
+        page.wait_for_timeout(1200)
+        assert not game.js(meet + ".talked"), "muted again too soon: nobody heard"
+        press("meet-mic")
+        game.wait_for(meet + ".talked")
+        press("meet-hand")
+        press("meet-chat")
+        loc("meet-text").fill("Thank you")
+        press("meet-send")
+        assert "Thank you" in game.text(box + ".egd-meet-chat")
+        look("Meet call", ".egd-meet")
+        game = at("video-calls", 3)
+        look("Meet weak", ".egd-meet")
+        game = at("video-calls", 4)
+        press("meet-share")
+        look("Meet choose", ".egd-meet")
+        press("meet-window:screen")
+        assert "messages" in why(), why()
+        look("Meet sharing", ".egd-meet")
+        game = at("video-calls", 5)
+        assert "800 MB" in game.text(box + ".egd-meet-data")
+        press("meet-audio")
+        assert "30 MB" in game.text(box + ".egd-meet-data")
+        look("Meet audio", ".egd-meet")
+    assert not bad, "hard to read: %s" % bad
 
 
 def mail_and_proofs(page, server_for, shots):
@@ -2895,6 +3039,8 @@ def main():
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
                 ("accounts", 75, lambda: accounts_lessons(page, server_for, shots, ("accounts-and-signing-in", "password-managers", "online-forms", "account-theft"))),
                 ("email", 60, lambda: accounts_lessons(page, server_for, shots, ("downloading-files", "two-step-verification", "email"))),
+                ("shopping", 70, lambda: accounts_lessons(page, server_for, shots, ("shopping-online", "the-cloud-and-backups", "video-calls"))),
+                ("shopping-by-hand", 60, lambda: shop_cloud_and_calls(page, server_for, shots)),
                 ("email-by-hand", 60, lambda: mail_and_proofs(page, server_for, shots)),
                 ("tricks", 70, lambda: tricks_lessons(page, server_for, shots)),
                 ("tricks-by-hand", 30, lambda: tricks_by_hand(page, server_for, shots)),
