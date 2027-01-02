@@ -16,7 +16,7 @@
 
   Codes: a number that starts with * or # and ends with # is a code. The phone itself answers the standard ones (the
   same on every GSM network): *#06# (the IMEI), *#21# (is call forwarding on?), **21*number# or *21*number# (forward
-  calls), ##21# and ##002# (cancel forwarding). The rest belong to the SIM's carrier: sims[n].codes, each a menu:
+  calls), ##21# and ##002# (cancel forwarding), **04*old*new*new# (change the SIM's PIN: simPin, "1234" at first). The rest belong to the SIM's carrier: sims[n].codes, each a menu:
     node = { id, text, reply: { "1": node, "2": node }, any: node }
   text may use {1}, {2} ... for what was answered so far (a pattern's digits first: "*555*{n}#"), and {name2} for the
   name the carrier has for the number in answer 2 (sims[n].names: { "5550193": "Ama B." }), as confirm screens show. A node with neither
@@ -27,7 +27,7 @@
   dialer: only emergency numbers and emergency contacts).
   Events: dial.key {key}, call.start {number, name, sim, emergency}, call.answer {number}, call.end {number, talked},
   call.decline {number}, ussd.start {code, sim}, ussd.node {code, id, sim}, ussd.reply {code, text}, ussd.end {code,
-  id}, mmi {code, kind: imei | forwarding-check | forwarding-on | forwarding-off}, contact.open {id}, contact.add
+  id}, mmi {code, kind: imei | forwarding-check | forwarding-on | forwarding-off | pin-change, ok}, contact.open {id}, contact.add
   {name, number}, sim.choose {sim}, emergency.info.
   Targets: tab:keypad, tab:recents, tab:contacts, dial:0 ... dial:9, dial:*, dial:#, dial-delete, dial-call,
   recent:<n>, recent-add:<n>, contact:<id>, contact-new, contact-call, contact-message, contact-name, contact-number,
@@ -356,11 +356,12 @@
         if (n === "*#06#") return "imei";
         if (n === "*#21#") return "forwarding-check";
         if (/^\*\*?21\*[0-9+]+#$/.test(n)) return "forwarding-on";
+        if (/^\*\*04\*[0-9]+\*[0-9]+\*[0-9]+#$/.test(n)) return "pin-change";
         if (n === "##21#" || n === "##002#" || n === "#21#") return "forwarding-off";
         return null;
       }
       function mmi(n, sim) {
-        var kind = mmiKind(n), text;
+        var kind = mmiKind(n), text, ok = true;
         if (kind === "imei") {
           var imei = data.imei || ["35 291207 412836 4"];
           text = word("imei_title") + "\n" + imei.slice(0, sims.length > 1 ? 2 : 1).map(function (x, i) { return (imei.length > 1 && sims.length > 1 ? "IMEI " + (i + 1) + ": " : "IMEI: ") + x; }).join("\n");
@@ -369,12 +370,17 @@
         } else if (kind === "forwarding-on") {
           data.forwarding = n.replace(/^\*\*?21\*/, "").replace(/#$/, "");
           text = word("forwarding_title") + "\n" + word("forwarding_set");
+        } else if (kind === "pin-change") {
+          var p = n.slice(5, -1).split("*");
+          ok = p[0] === (data.simPin || "1234") && p[1] === p[2] && p[1].length >= 4 && p[1].length <= 8;
+          if (ok) data.simPin = p[1];
+          text = word("pin_title") + "\n" + word(ok ? "pin_changed" : "pin_wrong");
         } else {
           data.forwarding = null;
           text = word("forwarding_title") + "\n" + word("forwarding_erased");
         }
         ussd = { code: n, sim: sim, node: null, text: text, answers: [] };
-        ctx.emit("mmi", { code: n, kind: kind, forwarding: data.forwarding || null });
+        ctx.emit("mmi", { code: n, kind: kind, forwarding: data.forwarding || null, ok: ok });
         draw(); ctx.render();
       }
 

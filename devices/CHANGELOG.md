@@ -10,6 +10,10 @@
 - **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
   radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- Accessibility settings: Mono audio and Touch and hold delay on the phone (`mono`, `hold`), and Live captions and Sticky keys on
+  the computer (`captions`, `stickyKeys`). They're settings to find; they don't change how the pretend devices work.
+- The Phone app changes the SIM's PIN (`**04*old*new*new#`; `phone.simPin`, "1234" at first).
+- Faya Slides exports slides as images, one or all of them (`slides.images`), and Photos shows them.
 - Copying from Faya Sheets to Faya Writer, and the other way round, with Ctrl+C and Ctrl+V, or buttons
   (`scenario.copyButtons`); `sheet.copy` and `writer.paste` events.
 - **Faya Friends** for both browsers (`scenario.social`, devices/social.js): a social network with a feed that follows what's liked

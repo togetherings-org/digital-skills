@@ -34,7 +34,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Touch screens | Phones | Tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom (an extra), and all together, in levels |
 | Home screen and buttons | Phones | Unlock with a PIN, open apps, all apps, Back, Home, Recent apps, the notification panel and quick settings, Settings |
 | Typing on a phone | Phones | The on-screen keyboard: capitals and Caps lock, numbers and symbols, accents, suggestions and autocorrect, the cursor, selecting, and copy and paste |
-| Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, and magnification |
+| Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, magnification, captions, and speaking instead of typing |
 | Files on a phone | Phones | The Files app, categories and folders (DCIM, Download), touch and hold to select, move, copy, rename, delete, and the Trash (or Bin); freeing space |
 | Storage and SD cards | Phones | Settings › Storage (used and free, GB and MB), the SD card, moving videos to it, ejecting it safely, and fake cards |
 | Installing apps | Phones | Faya Store: searching, an app's page (maker, size, rating, reviews), installing on Wi-Fi, making space, permissions, and uninstalling |
@@ -42,13 +42,13 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Calls and messages | Phones | The Phone app: calling from contacts and the keypad, two SIM cards, answering, missed calls, saving contacts, calling from messages, what a text costs, emergency calls, and emergency contacts |
 | Chat apps | Phones | FayaChat: messages over the internet and why they cost less than texts, ticks, voice notes, photos, groups, forwarding, and blocking and reporting strangers |
 | Short codes | Phones | Codes like *555# (made up: each carrier has its own): balances, data bundles, airtime cards, mobile money and its confirm screen and PIN, and codes on a dual-SIM phone |
-| Useful codes | Phones | The IMEI (*#06#), finding your own number, checking and turning off call forwarding (*#21#, ##002#), codes never to dial for a stranger, and short numbers that send texts |
+| Useful codes | Phones | The IMEI (*#06#), finding your own number, checking and turning off call forwarding (*#21#, ##002#), codes never to dial for a stranger, short numbers that send texts, and the SIM's PIN and PUK |
 | Phone shortcuts (optional) | Phones | Split screen, choosing the quick settings, pressing Power twice for the camera or the flashlight, sliding on the space bar to move the cursor, and gesture navigation |
 | Fixing problems on a phone | Phones | The unit's review: no internet, a full phone, a frozen app, restarting, no sound, TalkBack on by mistake, asking for help, and factory resets |
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
-| Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, and high contrast |
+| Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, high contrast, captions, and sticky keys |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
 | Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
 | The keyboard | Computers | Special keys (Enter, Backspace, Esc, Shift, Caps Lock, Home, Delete), copy, cut, paste, Undo, and save with the keyboard, and screenshots, on a keyboard under the pretend screen |
@@ -94,7 +94,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Spreadsheet basics | Office programs | Faya Sheets (a pretend spreadsheet): cells, columns, rows, and cell names, typing and changing cells, ranges and their sum, and saving as .ods or .xlsx |
 | Formulas | Office programs | Formulas with =, + - * /, SUM and AutoSum, the fill handle, answers that update, and fixing errors |
 | Sorting and formatting a table | Office programs | A bold heading row, money and percent formats, and sorting rows without mixing them up |
-| Making slides | Office programs | Faya Slides (a pretend presentation program): titles and points, new slides and layouts, putting slides in order, and saving as .odp or .pptx |
+| Making slides | Office programs | Faya Slides (a pretend presentation program): titles and points, new slides and layouts, putting slides in order, saving as .odp or .pptx, and sharing slides as a PDF or images |
 | Designing slides | Office programs | Few words, text that can be read from the back of the room, one theme, and pictures that keep their shape |
 | Giving a presentation | Office programs | The slideshow and its keys, notes and presenter view, a projector, talking to the room, and a PDF as a backup |
 | Scam or not? | Safety and security | Signs of a scam in messages and web pages, deleting one without tapping its link, checking in the real app |

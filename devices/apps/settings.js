@@ -29,7 +29,8 @@
     battery: { word: "devices.settings.battery", icon: "battery", rows: [["battery"], ["toggle", "batterySaver", "devices.settings.batterySaver"]] },
     accessibility: { word: "devices.settings.accessibility", icon: "accessibility", rows: [
       ["toggle", "talkback", "devices.settings.talkback"], ["toggle", "magnify", "devices.settings.magnify"],
-      ["toggle", "captions", "devices.settings.captions"], ["choice", "font", "devices.settings.font", ["small", "default", "large", "largest"]],
+      ["toggle", "captions", "devices.settings.captions"], ["toggle", "mono", "devices.settings.mono"],
+      ["choice", "hold", "devices.settings.hold", ["short", "medium", "long"]], ["choice", "font", "devices.settings.font", ["small", "default", "large", "largest"]],
       ["toggle", "dark", "devices.tile.dark"]] },
     storage: { word: "devices.settings.storage", icon: "phone_storage" },
     data: { word: "devices.settings.data_usage", icon: "data", when: function (ctx) { return !!ctx.scenario.dataUsage; } },

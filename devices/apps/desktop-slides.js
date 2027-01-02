@@ -26,7 +26,7 @@
   {x, y, w, h, how: "move" | "corner" | "side"}, slides.unpicture, slides.notes, slides.undo, slides.redo, slides.save
   {path, format, name, as}, slides.open {path}, slides.new, slides.menu {menu}; show.start {at, presenter}, show.go
   {at, back}, show.black {on}, show.end {at}. (at counts from 1.)
-  Targets: p-file, p-new, p-open, p-open:<path>, p-open-close, p-save, p-save-as, p-export, p-print, p-save-name,
+  Targets: p-file, p-new, p-open, p-open:<path>, p-open-close, p-save, p-save-as, p-export, p-images, p-which:this, p-which:all, p-type:png, p-type:jpg, p-print, p-save-name,
   p-type:odp, p-type:pptx, p-save-ok, p-save-cancel, p-undo, p-redo, p-add, p-layout, p-layout:<layout>, p-delete,
   p-up, p-down, p-theme, p-theme:<white|night|leaf|sand>, p-picture, p-picture:<file name>, p-picture-close, p-size,
   p-size:<n>, p-bold, p-color, p-color:<auto|black|white|yellow|red|blue|green>, p-align:<left|center>, p-show,
@@ -211,6 +211,7 @@
           m.appendChild(item("p-save", w("save"), function () { save(false); }));
           m.appendChild(item("p-save-as", w("save_as"), function () { save(true); }));
           m.appendChild(item("p-export", w("export_pdf"), function () { startSave("pdf"); }));
+          m.appendChild(item("p-images", w("export_images"), function () { startSave("png"); saveAs.all = false; drawPanel(); }));
           if (ctx.print) m.appendChild(item("p-print", t("devices.print.print"), function () { ctx.print.open(printable()); }));
         } else if (menu === "layout") Object.keys(LAYOUTS).forEach(function (k) { m.appendChild(item("p-layout:" + k, w("layout_" + k), function () { setLayout(k); }, s.layout === k)); });
         else if (menu === "theme") Object.keys(THEMES).forEach(function (k) { m.appendChild(item("p-theme:" + k, w("theme_" + k), function () { remember(); deck.theme = k; ctx.emit("slides.theme", { theme: k }); changed(); }, deck.theme === k, THEMES[k][0])); });
@@ -521,20 +522,29 @@
         var name = h("input", { type: "text", "class": "egd-pc-input", "data-target": "p-save-name", value: saveAs.name, "aria-label": w("file_name"), autocomplete: "off", spellcheck: "false" });
         name.addEventListener("input", function () { saveAs.name = name.value; });
         name.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); finishSave(); } });
-        side.appendChild(h("h3", { text: saveAs.format === "pdf" ? w("export_pdf") : w("save_as") }));
+        side.appendChild(h("h3", { text: saveAs.format === "pdf" ? w("export_pdf") : isImage(saveAs.format) ? w("export_images") : w("save_as") }));
         side.appendChild(h("label", { "class": "egd-pc-field" }, [h("span", { text: w("file_name") }), name]));
         side.appendChild(h("p", { "class": "egd-w-where", text: t("devices.writer.saves_in") }));
         if (saveAs.format !== "pdf") {
           var types = h("div", { "class": "egd-w-types", role: "radiogroup", "aria-label": w("file_type") });
-          ["odp", "pptx"].forEach(function (f) {
+          (isImage(saveAs.format) ? ["png", "jpg"] : ["odp", "pptx"]).forEach(function (f) {
             types.appendChild(h("button", { type: "button", role: "radio", "aria-checked": saveAs.format === f ? "true" : "false", "class": "egd-w-type" + (saveAs.format === f ? " egd-on" : ""),
               "data-target": "p-type:" + f, text: w("type_" + f), onclick: function () { saveAs.format = f; drawPanel(); ctx.render(); } }));
           });
           side.appendChild(h("span", { "class": "egd-w-label", text: w("file_type") }));
           side.appendChild(types);
         }
+        if (isImage(saveAs.format)) {
+          var which = h("div", { "class": "egd-w-types", role: "radiogroup", "aria-label": w("which") });
+          [["this", false], ["all", true]].forEach(function (x) {
+            which.appendChild(h("button", { type: "button", role: "radio", "aria-checked": saveAs.all === x[1] ? "true" : "false", "class": "egd-w-type" + (saveAs.all === x[1] ? " egd-on" : ""),
+              "data-target": "p-which:" + x[0], text: w(x[0] + (x[1] ? "_slides" : "_slide")), onclick: function () { saveAs.all = x[1]; drawPanel(); ctx.render(); } }));
+          });
+          side.appendChild(h("span", { "class": "egd-w-label", text: w("which") }));
+          side.appendChild(which);
+        }
         if (saveAs.error) side.appendChild(h("p", { "class": "egd-pc-error", text: t(saveAs.error) }));
-        side.appendChild(h("div", { "class": "egd-w-prow" }, [pbtn("p-save-cancel", t("devices.pc.cancel"), closePanel), pbtn("p-save-ok", saveAs.format === "pdf" ? t("devices.writer.export") : w("save"), finishSave, true)]));
+        side.appendChild(h("div", { "class": "egd-w-prow" }, [pbtn("p-save-cancel", t("devices.pc.cancel"), closePanel), pbtn("p-save-ok", saveAs.format === "pdf" || isImage(saveAs.format) ? t("devices.writer.export") : w("save"), finishSave, true)]));
       }
       function stem(p) { return fs.base(p).replace(/\.(odp|pptx|pdf)$/i, ""); }
       function name() { return path ? fs.base(path) : w("untitled"); }
@@ -569,9 +579,27 @@
         var bad = n ? fs.badName("Documents", whole) : "devices.files.name_empty";
         if (bad && !(bad === "devices.files.name_taken" && fs.find("Documents", whole))) { saveAs.error = bad; drawPanel(); ctx.render(); return; }
         if (!fs.exists("Documents")) fs.makePath("Documents");
-        var f = saveAs.format;
+        var f = saveAs.format, all = saveAs.all;
+        if (isImage(f)) { panel = null; saveAs = null; drawPanel(); images(n, f, all); return; }
         panel = null; saveAs = null; drawPanel();
         write("Documents", whole, f, true);
+      }
+      function isImage(f) { return f === "png" || f === "jpg"; }
+      // A slide as a picture (its words, and its drawing), for the photo viewer.
+      function pictureOf(s) {
+        var th = THEMES[deck.theme], esc = function (x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+        var lines = s.layout === "title" ? [s.sub] : s.layout === "content" ? s.body.map(function (x) { return "• " + x; }) : [];
+        return '<svg viewBox="0 0 320 180" role="img" aria-label="' + esc(s.title).replace(/"/g, "&quot;") + '"><rect width="320" height="180" fill="' + th[0] + '"/><text x="20" y="' + (s.layout === "title" ? 85 : 38) + '" font-size="22" font-weight="700" fill="' + th[2] + '">' + esc(s.title) + "</text>" +
+          lines.filter(Boolean).map(function (x, i) { return '<text x="24" y="' + ((s.layout === "title" ? 115 : 70) + i * 24) + '" font-size="15" fill="' + th[1] + '">' + esc(x) + "</text>"; }).join("") + "</svg>";
+      }
+      // Images: one slide is one file; all of them go in a folder of their own.
+      function images(n, f, all) {
+        var folder = all ? "Documents/" + n : "Documents";
+        if (!fs.exists(folder)) fs.makePath(folder);
+        (all ? deck.slides : [now()]).forEach(function (s, i) { fs.put(folder, (all ? w("image_name", { n: i + 1 }) : n) + "." + f, { type: "image", svg: pictureOf(s) }); });
+        ctx.say(t("devices.writer.exported", { name: all ? n : n + "." + f }));
+        ctx.emit("slides.images", { format: f, all: all, count: all ? deck.slides.length : 1, folder: folder });
+        changed();
       }
       // What printing and a PDF get: a page for each slide.
       function pages() { return deck.slides.map(function (s) { return [s.title].concat(s.layout === "title" ? [s.sub] : s.layout === "content" ? s.body.map(function (x) { return "• " + x; }) : []).filter(Boolean).join("\n"); }); }
@@ -625,7 +653,7 @@
         },
         state: function () {
           return { path: path, name: name(), format: format, dirty: dirty(), at: at + 1, count: deck.slides.length, box: sel, menu: menu, panel: panel,
-            saving: saveAs ? { name: saveAs.name, format: saveAs.format } : null, theme: deck.theme, unit: desk.firstChild ? desk.firstChild.clientWidth / 100 : 4,
+            saving: saveAs ? { name: saveAs.name, format: saveAs.format, all: !!saveAs.all } : null, theme: deck.theme, unit: desk.firstChild ? desk.firstChild.clientWidth / 100 : 4,
             slides: deck.slides.map(function (s) {
               var o = { layout: s.layout, title: s.title.trim(), sub: s.sub.trim(), body: s.body.map(function (x) { return x.trim(); }).filter(Boolean), notes: s.notes, sizes: {}, colors: {}, bolds: {}, aligns: {},
                         pictures: s.pictures.map(function (p) { return { name: p.name, x: p.x, y: p.y, w: p.w, h: p.h }; }) };
