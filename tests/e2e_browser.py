@@ -1160,10 +1160,10 @@ def settings_lessons(page, server_for, shots):
     """Phone settings and Computer settings: done right in English and French scores 100%. Text size, TalkBack and
     magnification on the phone; text size, the sound button, high contrast, the magnifier and the screen reader on the
     computer; every settings page stands out in both themes."""
-    play_through(page, server_for, "phone-settings", "phone", "Files on a phone", pages=5)
-    play_through(page, server_for, "phone-settings", "phone", None, lang="fr", pages=5)
-    play_through(page, server_for, "computer-settings", "desktop", "Files on a computer", pages=5)
-    play_through(page, server_for, "computer-settings", "desktop", None, lang="fr", pages=5)
+    play_through(page, server_for, "phone-settings", "phone", "Camera and sensors", pages=6)
+    play_through(page, server_for, "phone-settings", "phone", None, lang="fr", pages=6)
+    play_through(page, server_for, "computer-settings", "desktop", "Files on a computer", pages=6)
+    play_through(page, server_for, "computer-settings", "desktop", None, lang="fr", pages=6)
 
     game = open_lesson(page, server_for, "phone-settings")
     state = "emberGame.device().state()"
@@ -1199,6 +1199,7 @@ def settings_lessons(page, server_for, shots):
     game.click('#pc [data-target="toggle:contrast"]')
     bad += ["high contrast: " + b for b in game.js(CONTRAST)]
     shot(page, shots, "computer-high-contrast")
+    assert not game.js("!!document.querySelector('#pc [data-target=\"toggle:camera\"]')"), "the camera's settings only where a lesson needs them"
     game.click('#pc [data-target="toggle:contrast"]')
     game.click('#pc [data-target="toggle:reader"]')
     game.click('#pc [data-target="toggle:dark"]')
@@ -1435,6 +1436,104 @@ def search_lesson(page, server_for, shots):
     assert found, "a phrase in quotes finds pages"
     assert not search("zzqx"), "nothing for words no page has"
     assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
+def camera_and_sensors(page, server_for, shots):
+    """Camera and sensors: done right in English and French scores 100%. QR codes in Camera (a page, a Wi-Fi network, a fake),
+    the Sensors app, a fingerprint that unlocks the phone but not after a restart, the sign that an app is using the microphone,
+    and Privacy; they stand out in both themes."""
+    play_through(page, server_for, "camera-and-sensors", "phone", "Files on a phone", pages=6)
+    play_through(page, server_for, "camera-and-sensors", "phone", None, lang="fr", pages=6)
+    state, bad = "emberGame.device().state()", []
+
+    def at(n):
+        game = open_lesson(page, server_for, "camera-and-sensors")
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        return game
+
+    def there(game, target):
+        return game.frame.locator('#phone [data-target="%s"]' % target).count() > 0
+
+    game = at(1)
+    game.tap("app:sensors")
+    bad += themes_contrast(game, "Sensors")
+    for part in ("light", "motion", "compass", "near", "location", "vibration"):
+        game.tap("part:" + part)
+        bad += themes_contrast(game, "Sensors, " + part)
+        shot(page, shots, "sensors-" + part)
+        if part == "location":
+            assert game.js(state + ".appState.map"), "with the internet there's a map"
+        game.tap("app-back")
+
+    game = at(3)
+    game.tap("app:camera")
+    game.tap("see:sticker")
+    assert "free-prize.win" in game.text('#phone [data-target="qr-open"]'), "what the code holds, before it opens"
+    bad += themes_contrast(game, "a QR code")
+    shot(page, shots, "qr-code")
+    game.tap("see:wifi")
+    game.tap("qr-open")
+    assert game.js(state + ".network.wifi") == "Library Wi-Fi" and game.js(state + ".settings.wifi")
+    game.tap("see:books")
+    game.tap("qr-open")
+    assert game.js(state + ".app") == "browser" and "Town library" in game.text("#phone")
+
+    game = at(4)                                     # no internet: the dot, but no map; and a screen that doesn't follow
+    game.tap("app:sensors")
+    game.tap("part:location")
+    assert not game.js(state + ".appState.map") and "blue dot" in game.text("#phone")
+    game.tap("status-bar")
+    game.tap("tile:autoRotate")
+    game.tap("shade-close")
+    game.tap("app-back")
+    game.tap("part:motion")
+    game.tap("part-turn")
+    assert "Auto-rotate is off" in game.text("#phone")
+
+    game = at(5)
+    game.tap("app:settings")
+    game.tap("settings:security")
+    bad += themes_contrast(game, "Security")
+    game.tap("finger-add")
+    for _ in range(4):
+        assert not game.js(state + ".settings.fingerprint")
+        bad += themes_contrast(game, "adding a fingerprint")
+        game.tap("finger-touch")
+    assert game.js(state + ".settings.fingerprint")
+    game.tap("status-bar")
+    game.tap("power-menu")
+    game.tap("power:restart")
+    game.wait_for(state + ".view === 'lock'")
+    assert not there(game, "lock-finger") and "PIN comes first" in game.text("#phone"), "after a restart, the PIN"
+    bad += themes_contrast(game, "the PIN first")
+    game.tap("lock")
+    for k in "2580":
+        game.tap("pin:" + k)
+    game.tap("power")
+    game.wait_for(state + ".view === 'lock'")
+    assert there(game, "lock-finger"), "then the finger works again"
+    shot(page, shots, "lock-finger")
+    game.tap("lock-finger")
+    assert not game.js(state + ".locked")
+
+    game = at(6)
+    using = "document.querySelectorAll('#phone .egd-using').length"
+    assert game.js(using) == 1
+    game.tap("status-bar")
+    bad += themes_contrast(game, "who is using the microphone")
+    shot(page, shots, "using-microphone")
+    game.tap("using:light")
+    game.tap("perm:microphone")
+    assert game.js(using) == 0, "not allowed: the sign goes"
+    game.tap("app-back")
+    game.tap("app-back")
+    game.tap("settings:privacy")
+    bad += themes_contrast(game, "Privacy")
+    game.tap("perm-kind:location")
+    bad += themes_contrast(game, "who may use the location")
+    shot(page, shots, "privacy-location")
+    assert not bad, "hard to read: %s" % bad
 
 
 def calls_lessons(page, server_for, shots):
@@ -3235,6 +3334,7 @@ def main():
                 ("browser-pages", 11, lambda: browser_pages(page, server_for, shots)),
                 ("typing", 26, lambda: typing_lesson(page, server_for, shots)),
                 ("settings", 21, lambda: settings_lessons(page, server_for, shots)),
+                ("camera-and-sensors", 25, lambda: camera_and_sensors(page, server_for, shots)),
                 ("computers", 5, lambda: computers_lessons(page, server_for, shots)),
                 ("computer-keyboard", 44, lambda: computer_keyboard(page, server_for, shots)),
                 ("computer-extras", 30, lambda: computer_extras(page, server_for, shots)),

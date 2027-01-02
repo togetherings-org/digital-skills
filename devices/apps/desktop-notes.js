@@ -179,6 +179,15 @@
         el.appendChild(toggle("contrast", "devices.pc.contrast", s));
         el.appendChild(toggle("captions", "devices.pc.captions", s));
         el.appendChild(toggle("stickyKeys", "devices.pc.stickyKeys", s));
+        // Camera and microphone (scenario.av: { mics: [{ id, name, hears }] }): which microphone programs hear, and the camera's switch.
+        var av = ctx.scenario && ctx.scenario.av;
+        if (av) {
+          el.appendChild(h("h3", { text: t("devices.pc.av") }));
+          el.appendChild(choice("mic", "devices.pc.mic", av.mics.map(function (m) { return m.id; }), { mic: s.mic || av.mics[0].id }, function (id) { return av.mics.filter(function (m) { return m.id === id; })[0].name; }));
+          var heard = av.mics.filter(function (m) { return m.id === (s.mic || av.mics[0].id); })[0];
+          el.appendChild(h("p", { "class": "egd-pc-hears" + (heard.hears ? " egd-on" : ""), role: "status" }, [h("span", { "class": "egd-pc-level", "aria-hidden": "true" }, [h("span")]), h("span", { text: t(heard.hears ? "devices.pc.mic_hears" : "devices.pc.mic_quiet") })]));
+          el.appendChild(toggle("camera", "devices.pc.camera", s));
+        }
         // Data usage (scenario.dataUsage: { used, apps: [[name, MB]] }) and Metered connection, which saves data.
         var d = ctx.scenario && ctx.scenario.dataUsage;
         if (d) {

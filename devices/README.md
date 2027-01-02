@@ -28,6 +28,7 @@ Version 0.6.0 (`EdugameDevices.version`). MIT licence; the icons are our own.
 <script src="devices/apps/share.js"></script>      <!-- Faya Send -->
 <script src="devices/apps/chat.js"></script>       <!-- FayaChat -->
 <script src="devices/apps/camera.js"></script>     <!-- Camera -->
+<script src="devices/apps/sensors.js"></script>    <!-- Sensors -->
 ```
 
 ```js
@@ -217,7 +218,13 @@ Settings `settings-app:<id>`, `app-open`, `app-uninstall`, `perm:<permission>`, 
 - **`dataFirst: true`** (with `networks`): on a Wi-Fi with no internet and mobile data on, local addresses can't be
   reached, as on many phones.
 - **Camera** (`devices/apps/camera.js`): `camera-shutter` saves a photo in DCIM › Camera, or says the phone is full
-  (`state().dialogKind` `camera-full`: `dialog:ok`, or `dialog:files`).
+  (`state().dialogKind` `camera-full`: `dialog:ok`, or `dialog:files`). With `camera: { sees: [{ id, name, label, qr: { address } or
+  { wifi } }] }` it can be pointed at QR codes (`see:<id>`, `qr-open`; `qr.seen` and `qr.open` `{id, address, wifi}`).
+- **Sensors** (`devices/apps/sensors.js`, when `home` has `sensors`): a page for each part (`part:<name>`; its header lists the rest).
+- **Privacy** and **Security** in Settings (`privacy: true`, `security: true`): `perm-kind:<permission>` and `perm-app:<app>`; `finger-add`
+  and `finger-touch`, then `lock-finger` on the lock screen, which a restart takes away until the PIN is typed.
+- **An app using the microphone, camera, or location** (`using: [{ app, permission }]`): a green sign at the top while it's allowed to,
+  and `using:<app>` in the notification panel (`using.open`), which opens the app's page in Settings.
 
 Events: `card.menu` `{app}`, `split.start` `{app}`, `split.open` `{top, bottom}`, `split.close` `{app, kept}`,
 `tiles.edit`, `tiles.change` `{key, added}`, `tiles.done`, `volume.press` `{up}`, `power.double` `{opens}`, `lock`,

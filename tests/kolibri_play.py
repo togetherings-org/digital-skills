@@ -48,6 +48,9 @@ def act(game, h):
             target.click(button="right", position={"x": box["width"] - 12, "y": box["height"] - 12})
         else:
             target.click(button="right")
+    elif action == "press":                  # one press of a button that waits for a second one (Power)
+        target.click()
+        game.page.wait_for_timeout(600)
     elif action == "triple":                 # three taps in a row (magnification)
         target.click(click_count=3)
     elif action == "set":                    # a slider, moved to a value

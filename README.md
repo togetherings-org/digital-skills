@@ -34,7 +34,8 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Touch screens | Phones | Tap, double tap, touch and hold, drag, scroll, swipe, pinch to zoom (an extra), and all together, in levels |
 | Home screen and buttons | Phones | Unlock with a PIN, open apps, all apps, Back, Home, Recent apps, the notification panel and quick settings, Settings |
 | Typing on a phone | Phones | The on-screen keyboard: capitals and Caps lock, numbers and symbols, accents, suggestions and autocorrect, the cursor, selecting, and copy and paste |
-| Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, magnification, captions, and speaking instead of typing |
+| Phone settings | Phones | Display (text size, screen timeout), sound and vibration, Do not disturb, Battery saver, TalkBack, magnification, captions, speaking instead of typing, and permissions |
+| Camera and sensors | Phones | What's in a phone and which apps use it, the camera's many jobs, QR codes, Auto-rotate, the compass, and GPS, fingerprint and face, and which apps are using the camera and microphone |
 | Files on a phone | Phones | The Files app, categories and folders (DCIM, Download), touch and hold to select, move, copy, rename, delete, and the Trash (or Bin); freeing space |
 | Storage and SD cards | Phones | Settings › Storage (used and free, GB and MB), the SD card, moving videos to it, ejecting it safely, and fake cards |
 | Installing apps | Phones | Faya Store: searching, an app's page (maker, size, rating, reviews), installing on Wi-Fi, making space, permissions, and uninstalling |
@@ -48,7 +49,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Kinds of computers | Computers | Desktops, all-in-ones, laptops, mini PCs like the Raspberry Pi, and servers; Windows, Linux, macOS, and ChromeOS; About this computer |
 | Mouse and touchpad | Computers | Point, click, double-click, right-click, drag, scroll, middle-click (an extra), and all together, in levels |
 | Desktop and windows | Computers | The desktop, double-clicking, the app menu, the taskbar, windows (minimize, maximize, restore, move, resize, close), the mouse's buttons (middle click, and Ctrl+click), and the desktop's right-click menu |
-| Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, high contrast, captions, and sticky keys |
+| Computer settings | Computers | Display (text and app size, night light), sound and mute, power and sleep, energy saver, a screen reader, the magnifier, high contrast, captions, sticky keys, and the camera and microphone |
 | Files on a computer | Computers | Folders and places, Back and Up, new folders, renaming, moving (dragging, cut and paste), the Trash, and saving a note |
 | Drives and file paths | Computers | Drives and USB drives (and Windows' drive letters), paths on Faya OS and Windows, typing a path, copying to and from a USB drive, and ejecting it safely |
 | The keyboard | Computers | Special keys (Enter, Backspace, Esc, Shift, Caps Lock, Home, Delete), copy, cut, paste, Undo, and save with the keyboard, and screenshots, on a keyboard under the pretend screen |

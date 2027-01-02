@@ -10,6 +10,14 @@
 - **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
   radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- **Sensors**, a phone app that tries the light, motion, compass, near, location, and vibration parts (`devices/apps/sensors.js`; put
+  `sensors` in `home`), and Auto-rotate among the quick settings.
+- **QR codes** in Camera (`scenario.camera.sees`): it shows what a code holds, and opens its page or joins its Wi-Fi.
+- Settings has **Privacy** (`scenario.privacy`: each permission, and the apps that may use it) and **Security** (`scenario.security`:
+  adding a fingerprint, which then unlocks the phone, but not after a restart). A green sign shows when an app is using the
+  camera, the microphone, or the location (`scenario.using`), and the notification panel says which app.
+- The computer's Settings have the camera and microphone (`scenario.av`).
+- `unlock` says how (`by`: "pin" or "fingerprint").
 - Accessibility settings: Mono audio and Touch and hold delay on the phone (`mono`, `hold`), and Live captions and Sticky keys on
   the computer (`captions`, `stickyKeys`). They're settings to find; they don't change how the pretend devices work.
 - The Phone app changes the SIM's PIN (`**04*old*new*new#`; `phone.simPin`, "1234" at first).
