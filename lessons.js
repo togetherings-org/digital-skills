@@ -4458,7 +4458,7 @@
   var raiseHand = { done: function (e) { return (e.type === "meet.hand" && e.up) || e.type === "meet.chat"; }, hint: inCall(function () { return "meet-hand"; }) };
 
   var VIDEO_CALLS = {
-    id: "video-calls", group: "internet", device: "either", next: "is-this-true",
+    id: "video-calls", group: "internet", device: "either", next: "social-media",
     steps: [
       { learn: "vc.learn_1", scenario: DOOR, tasks: [
         taskOf("vc.try_join", joinQuietly),
@@ -4729,7 +4729,7 @@
   var lookItUp = { done: pageAt("sr.page_malaria"), hint: resultHint("sr.q_malaria", "sr.page_malaria") };
 
   var IS_IT_TRUE = {
-    id: "is-this-true", group: "internet", device: "either", next: "scam-or-not",
+    id: "is-this-true", group: "internet", device: "either", next: "using-others-work",
     steps: [
       { learn: "tru.learn_1", scenario: claimAt(FRIENDS_AT + "dark"), tasks: [
         taskOf("tru.try_stop", dontShare),
@@ -5381,5 +5381,220 @@
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,
                        FORMATTING, CHECKING, SHEET_BASICS, FORMULAS, SORTING, MAKING_SLIDES, DESIGNING_SLIDES, GIVING];
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, PRIVACY, WELLBEING]);
+  // ------------------------------------------------------------------ Social media
+  // Faya Friends (devices/social.js), made up, in the browser. What comes first in its feed follows what the learner likes.
+
+  function socialWith(more) {
+    return function (t, kind) {
+      var made = {}, s = siteDevice(function () { return made; }, FRIENDS_AT)(t, kind), x = more ? more(t) : {};
+      made[FRIENDS_AT] = { title: "Faya Friends", html: "", app: "social" };
+      function post(id, by, topic, age, text, hearts, art, paid) { return { id: id, by: by, topic: topic, age: age, ago: t("soc.hours", { n: age }), text: t(text), hearts: hearts, art: art || null, paid: paid || null }; }
+      function page(id, name, about, followers, posts, since, link) { return { id: id, name: name, about: t(about), followers: followers, posts: posts, since: since, link: link }; }
+      var all = {
+        star: post("star", "star", "gossip", 1, "soc.p_wedding", 812), match: post("match", "united", "football", 3, "soc.p_match", 264, "ball"), best: post("best", "united", "football", 9, "soc.p_best", 97),
+        water: post("water", "green", "farming", 2, "soc.p_water", 58, "garden"), straw: post("straw", "green", "farming", 6, "soc.p_straw", 41), gate: post("gate", "musa", "friends", 4, "soc.p_gate", 33),
+        soap: post("soap", "soap", "beauty", 5, "soc.p_soap", 20, null, "ad"), shoes: post("shoes", "hawa", "beauty", 2, "soc.p_shoes", 1530, null, "partner") };
+      s.social = {
+        name: "Faya Friends", topics: { gossip: t("soc.t_gossip"), football: t("soc.t_football"), farming: t("soc.t_farming"), friends: t("soc.t_friends"), beauty: t("soc.t_beauty") }, likes: { gossip: 2, football: 1 },
+        posts: (x.posts || ["star", "match", "best", "gate", "water", "straw", "soap"]).map(function (k) { return all[k]; }), follows: ["star", "united", "green", "musa"].concat(x.follows || []),
+        pages: [page("star", "Kola Stars", "soc.pg_star", 48200, 9120, "2021"), page("united", "Kola United", "soc.pg_united", 6300, 840, "2018"), page("green", "Green Hands", "soc.pg_green", 2150, 512, "2019"), { id: "musa", name: "Musa", about: t("soc.pg_musa") },
+          page("soap", "Glow Soap", "soc.pg_soap", 15400, 36, "2026"), page("hawa", "Hawa Star", "soc.pg_hawa", 92000, 2304, "2020"), page("fatu", t("soc.fatu"), "soc.pg_fatu", 86, 12, "2026"),
+          page("mobile", "Faya Mobile", "soc.pg_mobile", 31400, 2870, "2016", "faya.mobile"), page("mobile-2", t("soc.fake_mobile"), "soc.pg_mobile_fake", 54800, 3, t("soc.this_week"), "faya-free-data.win"),
+          page("clinic", "Kola Clinic", "soc.pg_clinic", 1240, 655, "2017", "kola-clinic.faya"), page("clinic-2", t("soc.fake_clinic"), "soc.pg_clinic_fake", 90000, 4, t("soc.this_week"), "kola-cure.win")] };
+      ["found", "mine", "view"].forEach(function (k) { if (x[k]) s.social[k] = x[k]; });
+      return s;
+    };
+  }
+  var FEED = socialWith();
+  var PAID_POST = socialWith(function () { return { posts: ["gate", "match", "shoes", "water", "star"], follows: ["hawa"] }; });
+  function foundPages(text, ids) { return socialWith(function () { return { found: { text: text, pages: ids }, view: "find" }; }); }
+  var MOBILE_PAGES = foundPages("Faya Mobile", ["mobile-2", "mobile"]), CLINIC_PAGES = foundPages("Kola Clinic", ["clinic-2", "clinic"]);
+  var FARM_PAGE = socialWith(function (t) { return { view: "mine", mine: { page: "fatu", photos: [{ art: "ball", name: t("soc.ph_ball") }, { art: "tomatoes", name: t("soc.ph_tomatoes") }, { art: "goat", name: t("soc.ph_goat") }], comment: { who: "Kadi", text: t("soc.c_ask") } } }; });
+  function inSocial(then) { return inSite(function (s, b) { return b.url === FRIENDS_AT && b.made.app ? then(b.made.app) : { target: "address", action: "type", text: FRIENDS_AT, enter: true }; }); }
+  function inFeed(then) { return inSocial(function (a) { return a.view === "page" ? "social-back" : a.view !== "foryou" ? "social-foryou" : then(a); }); }
+  function hidePost(ids, fits, why) { return judged({ judge: true, done: function (e) { return e.type === "social.hide" && fits(e); }, fail: function (e) { return e.type === "social.hide" ? why : null; }, hint: inFeed(function (a) { return "social-hide:" + ids.filter(function (i) { return a.order.indexOf(i) >= 0; })[0]; }) }); }
+  var hideGossip = hidePost(["star"], function (e) { return e.topic === "gossip"; }, "soc.why_less");
+  var hideFootball = hidePost(["match", "best"], function (e) { return e.topic === "football"; }, "soc.why_football");
+  var hideAd = hidePost(["soap"], function (e) { return e.paid === "ad"; }, "soc.why_ad");
+  var hidePaid = hidePost(["shoes"], function (e) { return e.paid === "partner"; }, "soc.why_paid");
+  var teachFeed = { done: function (e) { return e.type === "social.refresh" && e.top === "farming"; }, hint: inFeed(function (a) { return a.liked.indexOf("water") >= 0 || a.liked.indexOf("straw") >= 0 ? "social-refresh" : "social-like:water"; }) };
+  function followPage(id) {
+    return { judge: true, done: function (e) { return e.type === "social.follow" && e.id === id && e.on; }, fail: function (e) { return e.type === "social.follow" && e.on && e.id !== id ? "soc.why_page" : null; },
+      hint: inSocial(function (a) { return a.view === "page" ? a.page === id || a.follows.indexOf(a.page) >= 0 ? "social-follow" : "social-back" : a.view !== "find" ? "social-find" : "social-page:" + id; }) };
+  }
+  var unfollowStar = { done: function (e) { return e.type === "social.follow" && e.id === "star" && !e.on; }, hint: inSocial(function (a) { return a.view === "page" ? a.page === "star" ? "social-follow" : "social-back" : a.order.indexOf("star") >= 0 ? "social-by:star" : a.view === "following" ? null : "social-following"; }) };
+  var onlyFollowed = { done: function (e) { return e.type === "social.view" && e.view === "following"; }, hint: inSocial(function () { return "social-following"; }) };
+  function goodPost(art, price, textKey) {
+    return judged({ done: function (e) { return e.type === "social.post" && e.art === art && e.text.indexOf(price) >= 0 && e.text.split(/\s+/).length >= 5; }, fail: function (e) { return e.type === "social.post" ? "soc.why_post" : null; },
+      hint: inSocial(function (a) { return a.view === "page" ? "social-back" : a.view !== "mine" ? "social-mine" : a.text !== w(textKey) ? { target: "social-text", action: "type", text: w(textKey) } : a.art !== art ? "social-photo:" + art : "social-post"; }) });
+  }
+
+  var SOCIAL_MEDIA = {
+    id: "social-media", group: "internet", device: "either", next: "is-this-true",
+    steps: [
+      { learn: "soc.learn_1", scenario: FEED, tasks: [
+        taskOf("soc.try_less", hideGossip),
+        taskOf("soc.try_teach", teachFeed, FEED)] },
+      { learn: "soc.learn_2", scenario: FEED, tasks: [
+        taskOf("soc.try_ad", hideAd),
+        options("soc.try_gift", "soc.a_", ["opinion", "advert"], "advert", "soc.why_gift")] },
+      { learn: "soc.learn_3", scenario: MOBILE_PAGES, tasks: [
+        taskOf("soc.try_page", followPage("mobile")),
+        taskOf("soc.try_unfollow", unfollowStar, FEED)] },
+      { learn: "soc.learn_4", scenario: FARM_PAGE, tasks: [
+        taskOf("soc.try_post", goodPost("tomatoes", "15", "soc.q_post")),
+        options("soc.try_unhappy", "soc.a_", ["not_true", "sorry"], "sorry", "soc.why_unhappy")] },
+      { learn: "soc.learn_5", scenario: FEED, tasks: [
+        taskOf("soc.try_following", onlyFollowed),
+        options("soc.try_compare", "soc.a_", ["they_are", "best_bits"], "best_bits", "soc.why_compare")] }
+    ],
+    check: [
+      taskOf("soc.check_less", hideFootball, FEED),
+      options("soc.check_why_feed", "soc.a_", ["you_watched", "all_same"], "you_watched", "soc.why_feed"),
+      taskOf("soc.check_paid", hidePaid, PAID_POST),
+      taskOf("soc.check_page", followPage("clinic"), CLINIC_PAGES),
+      options("soc.check_followers", "soc.a_", ["many_real", "can_buy"], "can_buy", "soc.why_followers"),
+      taskOf("soc.check_post", goodPost("goat", "300", "soc.q_goat"), FARM_PAGE),
+      taskOf("soc.try_unfollow", unfollowStar, FEED),
+      options("soc.check_agree", "soc.a_", ["shows_same", "you_right"], "shows_same", "soc.why_agree")
+    ]
+  };
+
+  // ------------------------------------------------------------------ Using others' work
+  // Faya Pictures (devices/library.js), made up: pictures and music with their licences.
+
+  var PICTURES_AT = "https://pictures.faya/", GOATS_AT = "https://kola-farm-school.faya/goats";
+  function libraryWith(more) {
+    return function (t, kind) {
+      var made = {}, s = siteDevice(function () { return made; }, PICTURES_AT)(t, kind), x = more || {};
+      made[PICTURES_AT] = { title: "Faya Pictures", html: "", app: "library" };
+      function one(id, title, by, licence, art) { return { id: id, title: t(title), by: by, licence: licence, art: art, music: !art }; }
+      s.library = { name: "Faya Pictures", host: "pictures.faya", mine: { title: t("wrk.i_mine"), art: "drum" }, items: [
+        one("goat-hill", "wrk.i_goat_hill", "Ama Turay", "by-nc", "goat"), one("boat", "wrk.i_boat", "Sorie Bah", null, "boat"), one("tomatoes", "wrk.i_tomatoes", "Kofi Cole", "by-nd", "tomatoes"), one("goat", "wrk.i_goat_young", "Hawa Sesay", "by", "goat"),
+        one("garden", "wrk.i_garden", "Ibrahim Jalloh", "cc0", "garden"), one("tomatoes-rain", "wrk.i_tomatoes_2", "Kadi Kanu", "by-sa", "tomatoes"), one("drums", "wrk.i_drums", "Musa Conteh", "by", null)] };
+      Object.keys(x).forEach(function (k) { s.library[k] = x[k]; });
+      return s;
+    };
+  }
+  var LIBRARY = libraryWith(), GOAT_CREDIT = libraryWith({ credit: "goat" }), DRUMS_CREDIT = libraryWith({ credit: "drums" }), SHARE_MINE = libraryWith({ view: "share" }), BOAT_PAGE = libraryWith({ open: "boat" });
+  function goatPage(t, kind) {
+    return siteDevice(function (t) { var m = {}; m[GOATS_AT] = { title: t("wrk.goats_title"), html: "<h1>" + t("wrk.goats_title") + "</h1><p>" + t("wrk.goats_by") + "</p><p>" + t("wrk.goats_1") + "</p><p>" + t("wrk.goats_2") + "</p>" }; return m; }, GOATS_AT)(t, kind);
+  }
+  function inLibrary(then) { return inSite(function (s, b) { return b.url === PICTURES_AT && b.made.app ? then(b.made.app) : { target: "address", action: "type", text: PICTURES_AT, enter: true }; }); }
+  function toPicture(id, need, then) { return inLibrary(function (a) { return a.view === "item" ? a.open === id ? then : "library-back" : a.view === "list" ? need && !a.need[need] ? "library-need:" + need : "library-item:" + id : a.view === "share" ? "library-list" : "library-back"; }); }
+  var openBoat = { done: function (e) { return e.type === "library.open" && e.id === "boat"; }, hint: toPicture("boat", null, "library-back") };
+  function usePicture(id, need, fits, why) { return judged({ judge: true, done: function (e) { return e.type === "library.use" && fits(e.id); }, fail: function (e) { return e.type === "library.use" ? why : null; }, hint: toPicture(id, need, "library-use") }); }
+  var goatToSell = usePicture("goat", "sell", function (id) { return id === "goat"; }, "wrk.why_sell");
+  var tomatoesToChange = usePicture("tomatoes-rain", "change", function (id) { return id === "tomatoes-rain"; }, "wrk.why_change");
+  function creditIt(id) {
+    return { judge: true, done: function (e) { return e.type === "library.credit" && e.id === id && e.ok; }, fail: function (e) { return e.type === "library.credit" && !e.ok ? "wrk.why_credit" : null; },
+      hint: inLibrary(function (a) {
+        if (a.view === "list") return "library-item:" + id;
+        if (a.view === "share") return "library-list";
+        if (a.view === "done") return "library-back";
+        if (a.open !== id) return "library-back";
+        if (a.view === "item") return "library-use";
+        if (a.parts.internet) return "library-part:internet";
+        var left = ["title", "by", "source", "licence"].filter(function (p) { return !a.parts[p]; })[0];
+        return left ? "library-part:" + left : "library-credit";
+      }) };
+  }
+  function shareAs(licence, why) { return { judge: true, done: function (e) { return e.type === "library.share" && e.licence === licence; }, fail: function (e) { return e.type === "library.share" && e.licence !== licence ? why : null; },
+    hint: inLibrary(function (a) { return a.view === "list" ? "library-share" : a.view !== "share" ? "library-back" : a.shared ? null : a.choice !== licence ? "library-choose:" + licence : "library-publish"; }) }; }
+
+  var OTHERS_WORK = {
+    id: "using-others-work", group: "internet", device: "either", next: "ai-chatbots",
+    steps: [
+      { learn: "wrk.learn_1", scenario: LIBRARY, tasks: [
+        taskOf("wrk.try_open", openBoat),
+        withScene(options("wrk.try_ask", "wrk.a_", ["take_it", "ask_maker"], "ask_maker", "wrk.why_ask"), BOAT_PAGE)] },
+      { learn: "wrk.learn_2", scenario: LIBRARY, tasks: [
+        taskOf("wrk.try_sell", goatToSell),
+        options("wrk.try_nd", "wrk.a_", ["nd_yes", "nd_no"], "nd_no", "wrk.why_nd")] },
+      { learn: "wrk.learn_3", scenario: GOAT_CREDIT, tasks: [
+        taskOf("wrk.try_credit", creditIt("goat")),
+        options("wrk.try_google", "wrk.a_", ["google_ok", "open_page"], "open_page", "wrk.why_google")] },
+      { learn: "wrk.learn_4", scenario: goatPage, tasks: [
+        options("wrk.try_words", "wrk.a_", ["two_words", "own_words"], "own_words", "wrk.why_words"),
+        options("wrk.try_exact", "wrk.a_", ["marks", "nothing_short"], "marks", "wrk.why_exact")] },
+      { learn: "wrk.learn_5", scenario: SHARE_MINE, tasks: [
+        taskOf("wrk.try_share", shareAs("by-nc", "wrk.why_share")),
+        options("wrk.try_song", "wrk.a_", ["few_seconds", "free_music"], "free_music", "wrk.why_song")] }
+    ],
+    check: [
+      taskOf("wrk.check_change", tomatoesToChange, LIBRARY),
+      options("wrk.check_search", "wrk.a_", ["search_yes", "search_no"], "search_no", "wrk.why_search"),
+      taskOf("wrk.check_credit", creditIt("drums"), DRUMS_CREDIT),
+      options("wrk.check_nc", "wrk.a_", ["nc_no", "nc_yes"], "nc_no", "wrk.why_nc"),
+      withScene(options("wrk.check_words", "wrk.a_", ["rain_own", "rain_copy"], "rain_own", "wrk.why_words"), goatPage),
+      taskOf("wrk.check_share", shareAs("by", "wrk.why_check_share"), SHARE_MINE),
+      options("wrk.check_mine", "wrk.a_", ["shame", "write_them"], "write_them", "wrk.why_mine"),
+      options("wrk.check_friend", "wrk.a_", ["friend_no", "friend_yes"], "friend_no", "wrk.why_friend")
+    ]
+  };
+
+  // ------------------------------------------------------------------ AI chatbots
+  // Faya AI (devices/apps/assistant.js): not an AI, only the answers written here. Its mistakes are about made-up things.
+
+  var BUS_AT = "https://bus.faya/";
+  // What it knows: the words to look for, in English or French, and its answer. The first that fits answers.
+  var AI_KNOWS = [["letter", ["tap|leak|robinet|fuite|fuit", "message|letter|lettre|write|text|sms|écri|ecri|landlord|propri"]], ["shorter", ["short|brief|less|court|bref|moins"], "letter"], ["sure", ["sure|certain|really|sûr|sur |sur\\?|sure|vraiment"], "bus"],
+    ["bus", ["bus"]], ["bank", ["bank|banque"]], ["quiz", ["plant", "ask me|quiz|test me|question|pose|interrog"]], ["essay", ["plant"]], ["garden", ["garden|jardin", "vegetable|légume|legume|plant|grow|culti"]],
+    ["vague", ["help|aide|write|écri|ecri|message|letter|lettre|garden|jardin|vegetable|légume|legume"]]];
+  function aiWith(more) {
+    return function (t, kind) {
+      var x = more ? more(t) : {}, made = {};
+      made[BUS_AT] = { title: t("bot.bus_title"), html: "<h1>" + t("bot.bus_title") + "</h1><p>" + t("bot.bus_from") + "</p><ul><li>" + t("bot.bus_first") + "</li><li><strong>" + t("bot.bus_last") + "</strong></li></ul><p>" + t("bot.bus_sunday") + "</p>" };
+      var s = kind === "phone" ? appPhone({ home: ["browser", "assistant"], open: { app: "assistant" } })(t) : computer(t, { icons: ["browser", "assistant", "files", "settings", "bin"], open: [{ app: "browser" }, { app: "assistant" }], keyboard: { shown: false } });
+      s.browser = { made: made, start: "", kept: {} };
+      s.assistant = { topics: AI_KNOWS.map(function (k) { return { id: k[0], match: k[1], after: k[2], text: t("bot.r_" + k[0]) }; }) };
+      Object.keys(x).forEach(function (k) { s.assistant[k] = x[k]; });
+      return s;
+    };
+  }
+  function said(t, topic) { return { log: [{ me: true, text: t("bot.q_" + topic) }, { text: t("bot.r_" + topic) }], last: topic }; }
+  var AI = aiWith(), AI_LETTER = aiWith(function (t) { return said(t, "letter"); }), AI_BUS = aiWith(function (t) { return said(t, "bus"); });
+  var AI_BANK = aiWith(function (t) { return { draft: t("bot.d_bank") }; }), AI_TEST = aiWith(function (t) { return { asks: [t("bot.q_essay"), t("bot.q_quiz")] }; });
+  function inAi(then) { return inApp("assistant", then); }
+  function askAi(topic, why) { return { done: function (e) { return e.type === "ai.send" && e.topic === topic; }, fail: function (e) { return e.type === "ai.send" && e.topic === "vague" ? why : null; }, hint: inAi(function (a) { return a.draft !== w("bot.q_" + topic) ? { target: "ai-text", action: "type", text: w("bot.q_" + topic) } : "ai-send"; }) }; }
+  var PRIVATE = /aminata|kamara|5550|1392|2580/i;
+  var cleanBank = judged({ judge: true, done: function (e) { return e.type === "ai.send" && e.topic === "bank" && !PRIVATE.test(e.text); }, fail: function (e) { return e.type === "ai.send" && PRIVATE.test(e.text) ? "bot.why_private" : null; }, hint: askAi("bank").hint });
+  var stopImproving = { done: function (e) { return e.type === "ai.improve" && !e.on; }, hint: inAi(function (a) { return a.settings ? "ai-improve" : "ai-settings"; }) };
+  var learnWithAi = { judge: true, done: function (e) { return e.type === "ai.send" && e.topic === "quiz"; }, fail: function (e) { return e.type === "ai.send" && e.topic === "essay" ? "bot.why_learn" : null; }, hint: inAi(function () { return "ai-ask:1"; }) };
+  var checkBus = { done: function (e) { return e.type === "page.open" && e.found !== false && e.url === BUS_AT; }, hint: inSite(function (s, b) { return b.url === BUS_AT ? null : { target: "address", action: "type", text: "bus.faya", enter: true }; }) };
+  function changed(ids) { return options("bot.try_changed", "bot.a_", ids, "not_know", "bot.why_changed"); }
+
+  var AI_CHATBOTS = {
+    id: "ai-chatbots", group: "internet", device: "either", next: "scam-or-not",
+    steps: [
+      { learn: "bot.learn_1", scenario: AI, tasks: [
+        taskOf("bot.try_letter", askAi("letter", "bot.why_vague")),
+        taskOf("bot.try_shorter", askAi("shorter"), AI_LETTER)] },
+      { learn: "bot.learn_2", scenario: AI, tasks: [
+        taskOf("bot.try_bus", askAi("bus")),
+        taskOf("bot.try_sure", askAi("sure"), AI_BUS),
+        changed(["now_right", "not_know"])] },
+      { learn: "bot.learn_3", scenario: AI_BUS, tasks: [
+        taskOf("bot.try_check", checkBus),
+        options("bot.try_time", "bot.a_", ["t2100", "t1830"], "t1830", "bot.why_time")] },
+      { learn: "bot.learn_4", scenario: AI_BANK, tasks: [
+        taskOf("bot.try_clean", cleanBank),
+        taskOf("bot.try_improve", stopImproving, AI)] },
+      { learn: "bot.learn_5", scenario: AI_TEST, tasks: [
+        taskOf("bot.try_learn", learnWithAi),
+        options("bot.try_night", "bot.a_", ["only_bot", "person"], "person", "bot.why_night")] }
+    ],
+    check: [
+      taskOf("bot.check_garden", askAi("garden", "bot.why_garden"), AI),
+      taskOf("bot.check_bus", checkBus, AI_BUS),
+      options("bot.check_book", "bot.a_", ["book_rare", "book_made"], "book_made", "bot.why_book"),
+      taskOf("bot.try_clean", cleanBank, AI_BANK),
+      options("bot.check_health", "bot.a_", ["clinic", "wait_bot"], "clinic", "bot.why_health"),
+      taskOf("bot.try_improve", stopImproving, AI),
+      options("bot.check_say", "bot.a_", ["say_nothing", "say_how"], "say_how", "bot.why_say"),
+      taskOf("bot.try_learn", learnWithAi, AI_TEST)
+    ]
+  };
+
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING]);
 })();

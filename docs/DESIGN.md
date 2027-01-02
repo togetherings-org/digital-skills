@@ -282,9 +282,10 @@ says what needs a SIM card (calls, text messages, short codes).
     camera or microphone): joining with a code, muted; unmuting to answer, Raise hand, chat, and echo; the camera, light, and
     what's behind you; sharing one window, and stopping; data (about 800 MB to more than 2 GB an hour with a group, about
     30 MB with sound only: Zoom's published figures), and leaving. Jitsi Meet (open source) is named.
-14. **Social media** (planned, either): how a feed chooses what you see; paid posts and influencers; following people and
-    pages; using it for a business or a community. Who sees your posts is also in Privacy, and bullying and blocking in
-    Digital wellbeing.
+14. **Social media** (done, `social-media`, either): Faya Friends (made up, `devices/social.js`): how a feed chooses what you see
+    (its order really follows what the learner likes and hides); adverts, paid partnerships, and influencers; real and false
+    pages, and unfollowing; a page for a business or a group, a good post, and an unhappy customer; comparing yourself,
+    and seeing only people who agree. Who sees your posts is in Privacy, and bullying and blocking in Digital wellbeing.
 
 #### Checking and using information
 
@@ -293,9 +294,15 @@ says what needs a SIM card (calls, text messages, short codes).
     how Wikipedia works, and its sources; old or made-up photos, copied voices, and putting a mistake right. It follows
     the SIFT moves (Mike Caulfield: stop, investigate the source, find better coverage, trace claims). The false claims
     are harmless ones, and never about politics or real people.
-16. **Using others' work** (planned, either): copyright, Creative Commons, saying where something came from (as this
-    course does with real Wikipedia pages).
-17. **AI chatbots** (planned, either): what they're good at, that they can be confidently wrong, what not to share.
+16. **Using others' work** (done, `using-others-work`, either): Faya Pictures (made up, `devices/library.js`): copyright, and
+    asking; Creative Commons licences, and finding a picture by what you want to do with it; a credit's four parts (title, maker,
+    where it is, and licence, as Creative Commons recommends); your own words, quoting, and plagiarism; a licence for your
+    own work, and music in videos. Laws differ, so it says "in nearly every country" and "many countries". Software
+    licences are in Open source software.
+17. **AI chatbots** (done, `ai-chatbots`, either): Faya AI (made up, `devices/apps/assistant.js`: answers we wrote, not an AI, and
+    it says so): asking clearly, and asking for changes; wrong answers that sound sure ("Are you sure?" gets another wrong
+    one), checked on the bus company's own website; what not to type, and the setting that keeps chats; learning with it rather
+    than handing in its work, saying that you used it, ages, and talking to a person when it matters.
 
 ### 4. Safety and security
 

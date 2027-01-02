@@ -1948,12 +1948,138 @@ def accounts_lessons(page, server_for, shots, only):
             ("downloading-files", both, "Accounts and signing in", 5), ("accounts-and-signing-in", both, "Password managers", 5),
             ("password-managers", both, "Two-step verification", 5), ("two-step-verification", ("phone",), "Email", 6),
             ("email", both, "Online forms", 6), ("online-forms", both, "Shopping online", 5),
-            ("shopping-online", both, "The cloud and backups", 5), ("the-cloud-and-backups", both, "Video calls", 5), ("video-calls", both, "Is this true?", 5), ("account-theft", ("phone",), "Privacy", 5)):
+            ("shopping-online", both, "The cloud and backups", 5), ("the-cloud-and-backups", both, "Video calls", 5), ("video-calls", both, "Social media", 5), ("social-media", both, "Is this true?", 5),
+            ("using-others-work", both, "AI chatbots", 5), ("ai-chatbots", both, "Scam or not?", 5), ("account-theft", ("phone",), "Privacy", 5)):
         if only and lesson not in only:
             continue
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=pages)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=pages)
+
+
+def social_library_and_ai(page, server_for, shots):
+    """Faya Friends, Faya Pictures, and Faya AI, by hand: how the feed follows what you like, the mistakes the lessons watch
+    for, and a chatbot that changes its answer; everything stands out in both themes, and fits the screen."""
+    state, bad = "emberGame.device().state()", []
+
+    for kind, box in (("phone", "#phone "), ("desktop", "#pc ")):
+        def at(lesson, n):
+            game = open_lesson(page, server_for, lesson)
+            if game.js("emberGame.kind()") != kind:
+                game.click("#use-" + kind)
+            for _ in range(n - 1):
+                game.click("#learn-next")
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(200)
+            return game
+
+        def loc(target):
+            return game.frame.locator(box + '[data-target="%s"]' % target).first
+
+        def press(target):
+            loc(target).click()
+            page.wait_for_timeout(80)
+
+        def look(name, where):
+            bad.extend(themes_contrast(game, name + ", " + kind))
+            over = game.js("(() => { var b = document.querySelector('%s%s'); return b.scrollWidth - b.clientWidth; })()" % (box, where))
+            assert over <= 1, "%s is wider than the %s" % (name, kind)
+            shot(page, shots, name.lower().replace(" ", "-") + "-" + kind)
+
+        def why():
+            return game.text("#try-why")
+
+        web = ".egd-web-page"
+        made = state + (".appState" if kind == "phone" else ".apps.browser") + ".made.app"
+        ai = state + (".appState" if kind == "phone" else ".apps.assistant")
+
+        # The feed: the wrong post hidden, a like that moves farming to the top, and a list of only what you follow.
+        game = at("social-media", 1)
+        look("Social feed", web)
+        assert game.js(made + ".order[1]") == "soap", "an advert comes second"
+        press("social-hide:match")
+        assert "isn't gossip" in why(), why()
+        game = at("social-media", 2)
+        press("social-why:soap")
+        assert "paid" in game.text(box + '[data-post="soap"] .egd-mail-note')
+        press("social-hide:star")
+        assert "Sponsored" in why(), why()
+        press("social-like:straw")
+        press("social-refresh")
+        assert game.js(made + ".order[0]") in ("water", "straw"), "what you like comes first"
+        press("social-following")
+        order = game.js(made + ".order")
+        assert "soap" not in order and order[0] in ("water", "star"), "only what you follow, newest first: %s" % order
+        # Pages: the one with the most followers is the false one.
+        game = at("social-media", 3)
+        look("Social pages", web)
+        press("social-page:mobile-2")
+        look("Social page", web)
+        press("social-follow")
+        assert "address" in why(), why()
+        # A page of your own: nothing written, then no price.
+        game = at("social-media", 4)
+        press("social-post")
+        assert "Write something" in game.text(box + ".egd-made-error")
+        look("Social post", web)
+        loc("social-text").fill("Come and buy our good tomatoes")
+        press("social-photo:tomatoes")
+        press("social-post")
+        assert "missing" in why(), why()
+        look("Social posted", web)
+
+        # The library: a goat that can't be sold, the ticks, a credit that names nobody, and sharing your own.
+        game = at("using-others-work", 2)
+        look("Library list", web)
+        press("library-item:goat-hill")
+        look("Library item", web)
+        press("library-use")
+        assert "NC" in why(), why()
+        game = at("using-others-work", 2)
+        press("library-need:sell")
+        assert loc("library-item:goat-hill").count() == 0 and loc("library-item:boat").count() == 0 and loc("library-item:goat").count() == 1
+        press("library-need:change")
+        assert loc("library-item:tomatoes").count() == 0 and loc("library-item:tomatoes-rain").count() == 1
+        game = at("using-others-work", 3)
+        press("library-credit")
+        assert "Choose" in game.text(box + ".egd-made-error")
+        press("library-part:internet")
+        look("Library credit", web)
+        press("library-credit")
+        assert "four things" in why(), why()
+        look("Library done", web)
+        game = at("using-others-work", 5)
+        press("library-publish")
+        assert "Choose" in game.text(box + ".egd-made-error")
+        look("Library share", web)
+        press("library-choose:by")
+        press("library-publish")
+        assert "earn" in why(), why()
+
+        # The chatbot: a vague question, one it has no answer for, and a message with a PIN in it.
+        game = at("ai-chatbots", 1)
+        loc("ai-text").fill("Help me write a letter")
+        press("ai-send")
+        assert "guess" in why(), why()
+        loc("ai-text").fill("zzz")
+        loc("ai-text").press("Enter")
+        page.wait_for_timeout(80)
+        assert "pretend" in loc("ai-last").inner_text() and game.js(ai + ".last") is None
+        loc("ai-text").fill("Please write a text to my landlord, my tap is leaking")
+        press("ai-send")
+        assert "bucket" in loc("ai-last").inner_text(), "other words get the same answer"
+        look("AI answer", ".egd-ai")
+        game = at("ai-chatbots", 4)
+        look("AI draft", ".egd-ai")
+        press("ai-send")
+        assert "PIN" in why(), why()
+        press("ai-settings")
+        look("AI settings", ".egd-ai")
+        game = at("ai-chatbots", 5)
+        look("AI ask", ".egd-ai")
+        press("ai-ask:0")
+        assert "question you" in why(), why()
+    assert not bad, "Hard to see: " + "; ".join(bad)
 
 
 def shop_cloud_and_calls(page, server_for, shots):
@@ -2687,7 +2813,7 @@ def tricks_by_hand(page, server_for, shots):
 def judgement_lessons(page, server_for, shots):
     """Is this true?, Privacy, and Digital wellbeing, done right on each device they're for, in English and French."""
     both = ("phone", "desktop")
-    for lesson, kinds, nxt in (("is-this-true", both, "Scam or not?"), ("privacy", both, "Viruses and malware"),
+    for lesson, kinds, nxt in (("is-this-true", both, "Using others' work"), ("privacy", both, "Viruses and malware"),
                                ("digital-wellbeing", ("phone",), "What software is")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
@@ -3039,7 +3165,9 @@ def main():
                 ("choosing-apps", 20, lambda: choosing_apps(page, server_for, shots)),
                 ("accounts", 75, lambda: accounts_lessons(page, server_for, shots, ("accounts-and-signing-in", "password-managers", "online-forms", "account-theft"))),
                 ("email", 60, lambda: accounts_lessons(page, server_for, shots, ("downloading-files", "two-step-verification", "email"))),
+                ("social", 80, lambda: accounts_lessons(page, server_for, shots, ("social-media", "using-others-work", "ai-chatbots"))),
                 ("shopping", 70, lambda: accounts_lessons(page, server_for, shots, ("shopping-online", "the-cloud-and-backups", "video-calls"))),
+                ("social-by-hand", 60, lambda: social_library_and_ai(page, server_for, shots)),
                 ("shopping-by-hand", 60, lambda: shop_cloud_and_calls(page, server_for, shots)),
                 ("email-by-hand", 60, lambda: mail_and_proofs(page, server_for, shots)),
                 ("tricks", 70, lambda: tricks_lessons(page, server_for, shots)),

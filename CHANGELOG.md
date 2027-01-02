@@ -9,6 +9,9 @@
 - **The repository is now `ember`,** so the lessons are at faya.games/ember.
 - **Edugame Kit 0.11.2** (was 0.8.1): a tidier About panel, with its credits folded. A spreadsheet for people who check the
   French: docs/translations/fr.csv.
+- **Social media**, in a made-up network (Faya Friends) whose feed follows what the learner likes, **Using others' work**, in a
+  made-up library of pictures and music with their licences (Faya Pictures), and **AI chatbots**, with a made-up chatbot (Faya
+  AI) that only has answers we wrote. The Internet unit is complete.
 - **Shopping online**, in a made-up shop (Faya Market), **The cloud and backups**, in made-up cloud storage (Faya Cloud), and
   **Video calls**, in a made-up app (Faya Meet) that never uses the real camera or microphone. Video calls starts a new
   heading in Internet, Talking and sharing.

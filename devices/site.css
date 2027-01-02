@@ -195,3 +195,22 @@
 .egd-meet-chat { box-sizing: border-box; width: 100%; padding: 0.5rem; border: 1px solid var(--st-edge); border-radius: 0.5rem; }
 .egd-meet-write { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .egd-meet-write input { flex: 1 1 8rem; min-width: 0; box-sizing: border-box; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; }
+
+/* Faya Friends (devices/social.js), pictures and their licences (devices/library.js), and Faya AI (devices/apps/assistant.js). */
+.egd-social-post { margin: 0 0 0.6rem; padding: 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.6rem; background: var(--st-bg); }
+.egd-phone .egd-web-page .egd-mail button.egd-social-by, .egd-pc .egd-web-page .egd-mail button.egd-social-by { display: block; color: var(--st-text); font-weight: 700; text-decoration: none; }
+.egd-social-when { display: block; margin-bottom: 0.3rem; color: var(--st-muted); font-size: 0.85rem; }
+.egd-social-post .egd-shop-pic { width: 100%; max-width: 13rem; margin-bottom: 0.5rem; }
+.egd-social-row { display: flex; flex-wrap: wrap; align-items: center; }
+.egd-social h2 { margin: 0.4rem 0; font-size: 1.1rem; }
+.egd-social-photos .egd-shop-pic { width: 3.5rem; }
+.egd-library-music { color: var(--st-accent); }
+.egd-mail .egd-library-music svg { width: 3.5rem; height: 3.5rem; margin: 0 auto; }
+.egd-ai-top { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.egd-ai-log { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+.egd-ai-says { box-sizing: border-box; max-width: 92%; padding: 0.45rem 0.7rem; border: 1px solid var(--st-edge); border-radius: 0.6rem; background: var(--st-surface); }
+.egd-ai-me { align-self: flex-end; border: 2px solid var(--st-accent); background: var(--st-bg); }
+.egd-ai .egd-meet-write { width: 100%; margin: 0; }
+.egd-ai textarea { flex: 1 1 9rem; min-width: 0; box-sizing: border-box; padding: 0.4rem 0.6rem; border: 1px solid var(--st-edge); border-radius: 0.4rem; background: var(--st-bg); color: var(--st-text); font: inherit; }
+.egd-ai .egd-made-files { width: 100%; box-sizing: border-box; }
+.egd-ai-warn { color: var(--st-muted); font-size: 0.9rem; }
