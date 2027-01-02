@@ -3009,7 +3009,7 @@ def software_lessons(page, server_for, shots):
     mistakes the lessons watch for (opening a disguised program, pressing a false warning's button); every new page
     stands out in both themes."""
     chain = [("what-software-is", "Open source software"), ("open-source-software", "Choosing apps"),
-             ("file-types-and-default-apps", "Updates"), ("updates", "Office basics")]
+             ("file-types-and-default-apps", "Updates"), ("updates", "Calculator")]
     for lesson, nxt in chain:
         for kind in ("phone", "desktop"):
             play_through(page, server_for, lesson, kind, nxt)
@@ -3139,6 +3139,190 @@ def choosing_apps(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def everyday_lessons(page, server_for, lessons):
+    """The everyday apps' lessons, done right on a phone and a computer, in English and French, score 100%."""
+    names = {"calculator": "Calendar, clock, and weather", "calendar-clock-and-weather": "Maps and directions",
+             "maps-and-directions": "Translation", "translation": "Office basics"}
+    for lesson in lessons:
+        for kind in ("phone", "desktop"):
+            play_through(page, server_for, lesson, kind, names[lesson], pages=5)
+            play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
+
+
+def everyday_by_hand(page, server_for, shots):
+    """Calculator, Calendar, Clock, Weather, Faya Maps, and Faya Translate, by hand: how they work, what they refuse, and the
+    mistakes the lessons watch for; everything stands out in both themes, and fits the screen."""
+    state, bad = "emberGame.device().state()", []
+
+    for kind, box in (("phone", "#phone "), ("desktop", "#pc ")):
+        def at(lesson, n, lang="en"):
+            game = open_lesson(page, server_for, lesson, lang=lang)
+            if game.js("emberGame.kind()") != kind:
+                game.click("#use-" + kind)
+            for _ in range(n - 1):
+                game.click("#learn-next")
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(200)
+            return game
+
+        def loc(target):
+            return game.frame.locator(box + '[data-target="%s"]' % target).first
+
+        def press(*targets):
+            for target in targets:
+                loc(target).click()
+                page.wait_for_timeout(60)
+
+        def look(name):
+            bad.extend(themes_contrast(game, name + ", " + kind))
+            over = game.js("(() => { var b = document.querySelector('%s.egd-ev'); return b.scrollWidth - b.clientWidth; })()" % box)
+            assert over <= 1, "%s is wider than the %s" % (name, kind)
+            shot(page, shots, name.lower().replace(" ", "-") + "-" + kind)
+
+        def why():
+            return game.text("#try-why")
+
+        def app(name):
+            return state + (".appState" if kind == "phone" else ".apps." + name)
+
+        # Calculator: sums with the keyboard, a % after - on both kinds, squares, dividing by 0, and French decimals.
+        calc = app("calculator")
+        game = at("calculator", 1)
+
+        def sums(keys):
+            press("calc:C", *["calc:" + k for k in keys])
+            return game.js(calc + ".shown")
+        look("Calculator")
+        loc("calc:C").focus()
+        page.keyboard.type("12.5*4")
+        page.keyboard.press("Enter")
+        assert game.js(calc + ".value") == 50, "the keyboard works, and Enter is ="
+        assert sums("2+3*4=") == "20" and sums("250-20%=") == "200" and sums("5-8=") == "\u22123"
+        assert sums("6/0=") == "Error"
+        assert sums("7=+1=") == "8", "it carries on with the answer"
+        press("calc-mode:scientific")
+        look("Scientific calculator")
+        assert sums("2+3*4=") == "14" and sums("(2+3)*4=") == "20" and sums("250-20%=") == "200" and sums("3s+r1=") == "10"
+        assert sums("2*=") == "Error"
+        game = at("calculator", 2, lang="fr")
+        assert sums("7/2=") == "3,5"
+        game = at("calculator", 2)
+        sums("80*15%=")
+        game.click("#try-next")
+        sums("250-20=")
+        assert "20%" in why(), why()
+
+        # Calendar: nothing without a title and a time, other ways to write a time, every week, deleting, and sharing too much.
+        cal = app("calendar")
+        game = at("calendar-clock-and-weather", 2)
+        look("Calendar")
+        press("day:15", "cal-new")
+        look("New event")
+        press("cal-save")
+        assert "title" in game.text(box + ".egd-made-error")
+        loc("cal-title").fill("Test")
+        loc("cal-time").fill("25:00")
+        press("cal-save")
+        assert "time" in game.text(box + ".egd-made-error")
+        loc("cal-time").fill("7h05")
+        press("cal-repeat:weekly", "cal-save", "day:29")
+        assert "07:05" in game.text(box + ".egd-ev-list"), "two weeks later, it's there again"
+        press("day:28")
+        assert game.js("!document.querySelector('%s.egd-ev-list')" % box), "but not the day before"
+        press("day:22", "cal-event:new-1", "cal-delete", "day:15")
+        assert game.js(cal + ".events.length") == 2
+        game = at("calendar-clock-and-weather", 3)
+        press("cal-share", "cal-who:Ama", "cal-can:edit", "cal-share-ok")
+        assert "change or delete" in why(), why()
+        look("Shared calendar")
+
+        # Clock: wrong days, an alarm off and on, and a timer that pauses.
+        clock = app("clock")
+        game = at("calendar-clock-and-weather", 4)
+        press("alarm-on:wake")
+        assert game.js(clock + ".alarms[0].on")
+        press("alarm-new")
+        look("New alarm")
+        loc("alarm-time").fill("5:30")
+        press("alarm-day:0", "alarm-save")
+        assert "days" in why(), why()
+        look("Alarms")
+        press("clock-tab:timer", "timer-start")
+        assert "minutes" in game.text(box + ".egd-made-error")
+        loc("timer-minutes").fill("3")
+        press("timer-start", "timer-pause")
+        look("Timer")
+        left = game.js(clock + ".timer.left")
+        page.wait_for_timeout(1200)
+        assert left > 170 and game.js(clock + ".timer.left") == left, "a paused timer waits"
+
+        # Weather: letting it have the location is explained, and a town it doesn't know.
+        game = at("calendar-clock-and-weather", 5)
+        look("Weather asks")
+        press("weather-allow")
+        assert "knows where you are" in why(), why()
+        look("Weather")
+        press("weather-change")
+        loc("weather-town").fill("Nowhere")
+        press("weather-find")
+        assert "No town" in game.text(box + ".egd-ev")
+
+        # Maps: the wrong clinic, the two ways there, a map that isn't saved, and sharing for too long.
+        maps = app("maps")
+        game = at("maps-and-directions", 1)
+        look("Map")
+        loc("maps-text").fill("CLINIC")
+        press("maps-find")
+        look("Map search")
+        press("maps-result:clinic-2")
+        assert "42 km" in why(), why()
+        game = at("maps-and-directions", 2)
+        press("maps-route")
+        look("Directions")
+        walk = game.text(box + ".egd-map-sum")
+        assert "footpath" in game.text(box + ".egd-map-steps")
+        press("maps-mode:drive")
+        drive = game.text(box + ".egd-map-sum")
+        assert walk != drive and "footpath" not in game.text(box + ".egd-map-steps"), (walk, drive)
+        game = at("maps-and-directions", 4)
+        press("maps-new", "maps-add")
+        assert "name" in game.text(box + ".egd-made-error")
+        press("maps-kind:shop")
+        loc("maps-name").fill("Kola Farm School")
+        press("maps-add")
+        assert "School" in why(), why()
+        game = at("maps-and-directions", 5)
+        press("maps-share", "maps-share-ok")
+        assert "Choose" in game.text(box + ".egd-made-error")
+        press("maps-who:Ama", "maps-time:always", "maps-share-ok")
+        assert "short time" in why(), why()
+        look("Sharing where you are")
+
+        # Translate: the wrong number, a sentence it doesn't know, and no internet.
+        tr = app("translate")
+        game = at("translation", 2)
+        look("Translate")
+        loc("tr-text").fill("Good morning")
+        press("tr-go")
+        assert "pretend" in game.text(box + ".egd-made-error")
+        loc("tr-text").fill("where is the bus station")
+        press("tr-go")
+        assert game.js(tr + ".out").startswith("O\u00f9 est"), "capitals and the question mark don't matter"
+        look("Translated")
+        press("tr-swap")
+        assert game.js(tr + ".from") == "fr" and game.js(tr + ".text").startswith("O\u00f9"), "swapping takes the translation along"
+        press("tr-from", "tr-from:en")
+        assert game.js(tr + ".to") == "fr", "choosing the other one's language swaps them"
+        press("translate-tab:speak")
+        look("Translate by speaking")
+        game = at("translation", 3)
+        look("Translate a sign")
+        game = at("translation", 4)
+        press("translate-tab:langs")
+        look("Languages")
+    assert not bad, "hard to read: %s" % ", ".join(bad)
+
+
 def check_menu(page, shots):
     """The website's menu: a card for each group of lessons."""
     import functools
@@ -3175,7 +3359,8 @@ def check_menu(page, shots):
             assert name in lessons[2], lessons[2]
         for name in ("Setting up a computer", "Phone chargers, cables, and slots", "Power and plugs", "Inside a computer"):
             assert name in lessons[cards.index("Hardware")], name
-        for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates"):
+        for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates",
+                     "How software works", "Everyday apps", "Calculator", "Calendar, clock, and weather", "Maps and directions", "Translation"):
             assert name in lessons[cards.index("Software")], name
         for name in ("Office basics", "Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
                      "Sorting and formatting a table", "Making slides", "Designing slides", "Giving a presentation"):
@@ -3266,6 +3451,9 @@ def main():
                 ("practice-touch", 12, lambda: practice_touch(browser, server_for, shots)),
                 ("practice-themes", 7, lambda: practice_themes(page, server_for, shots)),
                 ("touch-practice", 16, lambda: touch_practice(page, server_for, shots)),
+                ("everyday-1", 65, lambda: everyday_lessons(page, server_for, ("calculator", "calendar-clock-and-weather"))),
+                ("everyday-2", 45, lambda: everyday_lessons(page, server_for, ("maps-and-directions", "translation"))),
+                ("everyday-by-hand", 75, lambda: everyday_by_hand(page, server_for, shots)),
                 ("menu", 19, lambda: check_menu(page, shots)),
                 ("play-steps", 3, lambda: testing.play_steps(page, server_for("scam-or-not"), ROOT, shots=shots)),
                 ("play-steps-practice", 5, lambda: testing.play_steps(page, server_for("mouse-and-touchpad"), ROOT, shots=shots)),

@@ -872,8 +872,11 @@
       notes = copy(sc.notifications);
       dialog = null;
       if (pm) pm.stop();
+      // The phone's own apps: one that only some scenarios have (Weather) leaves its id to an app from the store in the others.
+      var own = {};
+      Object.keys(APPS).forEach(function (id) { if (!D.hasExtra || D.hasExtra(APPS[id], sc)) own[id] = APPS[id]; });
       pm = D.PhoneApps ? new D.PhoneApps(sc, storage, { t: t, emit: emit, say: say, dialog: showDialog, open: openApp, name: appName, online: online,
-        apps: APPS, render: render,
+        apps: own, render: render,
         redraw: function () { Object.keys(apps).forEach(function (id) { if (apps[id].redraw) apps[id].redraw(); }); },
         gone: function (id) { closeApp(id, true); if (st.view === "app" && !st.app) st.view = "home"; } }) : null;
       (sc.recents || []).slice().reverse().forEach(function (id) { if (appOf(id)) { apps[id] = appOf(id).open(context(id)); st.recents.unshift(id); } });

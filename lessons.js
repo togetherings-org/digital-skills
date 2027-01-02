@@ -3590,7 +3590,7 @@
   function firstWithLittleData(say) { return options(say, "ud.a_", ["game", "money_app", "wallpaper"], "money_app", "ud.why_little"); }
 
   var UPDATES = {
-    id: "updates", group: "software", device: "either", next: "office-basics",
+    id: "updates", group: "software", device: "either", next: "calculator",
     steps: [
       { learn: byKind("ud.learn_1"), scenario: updateDevice(), tasks: [
         task(byKind("ud.try_check"), checkUpdates),
@@ -5611,6 +5611,290 @@
     ]
   };
 
+  // ------------------------------------------------------------------ Everyday apps (devices/apps/everyday.js and the apps after it)
+
+  // A phone or a computer with these apps, the first one open. more(t): their part of the scenario, { calendar: ..., clock: ... }.
+  function everyday(ids, more) {
+    return function (t, kind) {
+      var s = kind === "phone" ? appPhone({ home: ids.filter(function (i) { return i !== "clock"; }), open: { app: ids[0] } })(t) :
+        computer(t, { icons: ids.concat(["files", "settings", "bin"]), open: [{ app: ids[0] }], keyboard: { shown: false } });
+      // Faya Store has apps of its own with some of these ids (Faya Weather), which aren't installed: leave them out of it.
+      if (s.store) s.store.apps = s.store.apps.filter(function (a) { return ids.indexOf(a.id) < 0; });
+      return Object.assign(s, more(t));
+    };
+  }
+  function putIn(target, key) { return { target: target, action: "type", text: w(key) }; }
+
+  // Calculator. Keys as the app takes them: * and / for × and ÷, s for squared.
+  function calcWith(x) { return everyday(["calculator"], function () { return { calculator: x || {} }; }); }
+  // keys: one way to do it (any other way with the same answer is right too). mode: it must be that kind.
+  function works(keys, answer, mode, wrong, why) {
+    return { done: function (e) { return e.type === "calc.result" && e.value === answer && (!mode || e.mode === mode); },
+      fail: wrong === undefined ? undefined : function (e) { return e.type === "calc.result" && e.value === wrong ? why : null; },
+      hint: inApp("calculator", function (a) {
+        if (mode && a.mode !== mode) return "calc-mode:" + mode;
+        return a.done || keys.indexOf(a.pressed) !== 0 ? "calc:C" : "calc:" + keys.charAt(a.pressed.length);
+      }) };
+  }
+  var CALC = calcWith(), CALC_SCI = calcWith({ mode: "scientific" });
+  var fixSum = { done: works("", 73).done, hint: inApp("calculator", function (a) { return a.pressed === "48+256" ? "calc:<" : a.done || "48+25=".indexOf(a.pressed) !== 0 ? "calc:C" : "calc:" + "48+25=".charAt(a.pressed.length); }) };
+  var CALCULATOR = {
+    id: "calculator", group: "software", device: "either", next: "calendar-clock-and-weather",
+    steps: [
+      { learn: "clc.learn_1", scenario: CALC, tasks: [
+        taskOf("clc.try_rice", works("4*12.5=", 50)),
+        taskOf("clc.try_fix", fixSum, calcWith({ pressed: "48+256" }))] },
+      { learn: "clc.learn_2", scenario: CALC, tasks: [
+        taskOf("clc.try_percent", works("80*15%=", 12)),
+        taskOf("clc.try_off", works("250-20%=", 200, null, 230, "clc.why_off")),
+        options("clc.try_two", "clc.a_", ["kl70", "kl72"], "kl72", "clc.why_two")] },
+      { learn: "clc.learn_3", scenario: CALC, tasks: [
+        taskOf("clc.try_share", works("60+120+20/5=", 40, null, 184, "clc.why_share")),
+        options("clc.try_round", "clc.a_", ["all33", "33_34"], "33_34", "clc.why_round")] },
+      { learn: "clc.learn_4", scenario: CALC, tasks: [
+        taskOf("clc.try_left", works("2+3*4=", 20, "basic")),
+        taskOf("clc.try_sci", works("2+3*4=", 14, "scientific")),
+        taskOf("clc.try_brackets", works("(2+3)*4=", 20, "scientific"))] },
+      { learn: "clc.learn_5", scenario: CALC, tasks: [
+        taskOf("clc.try_phones", works("6*198=", 1188)),
+        options("clc.try_sense", "clc.a_", ["it_knows", "zero"], "zero", "clc.why_sense")] }
+    ],
+    check: [
+      taskOf("clc.check_books", works("6*3.25=", 19.5), CALC),
+      taskOf("clc.check_off", works("90-30%=", 63, null, 60, "clc.why_off"), CALC),
+      taskOf("clc.check_share", works("75+45+30/6=", 25, null, 125, "clc.why_share"), CALC),
+      options("clc.check_order", "clc.a_", ["n60", "n20"], "n20", "clc.why_order"),
+      taskOf("clc.check_brackets", works("(8+4)*3=", 36, "scientific"), CALC_SCI),
+      options("clc.check_sense", "clc.a_", ["write_it", "press_again"], "press_again", "clc.why_check_sense")
+    ]
+  };
+
+  // Calendar, clock, and weather: today is Monday 14 June, as on the pretend phone.
+  function planner(ids, o) {
+    o = o || {};
+    return everyday(ids || ["calendar", "clock", "weather"], function (t) {
+      var days = [["sun", 29, 23, 20], ["cloud", 28, 22, 40], ["storm", 27, 22, 90], ["sun", 31, 23, 10], ["rain", 28, 22, 60]], long = t("devices.cal.short").split(",");
+      function town(id, name, area, turn) {
+        return { id: id, name: name, area: area, days: days.map(function (d, n) {
+          var x = days[(n + turn) % days.length];
+          return { name: n ? long[n] : t("pln.today"), sky: x[0], high: x[1], low: x[2], rain: x[3], wind: x[0] === "storm" ? 38 : 9 + n, hours: [["09:00", -5, -10], ["12:00", -1, 0], ["15:00", 0, 0], ["18:00", -3, -5]].map(function (h) { return { time: h[0], sky: h[2] && x[3] < 50 && x[3] > 20 ? "sun" : x[0], temp: x[1] + h[1], rain: Math.max(0, x[3] + h[2]) }; }) };
+        }) };
+      }
+      return {
+        calendar: { people: ["Ama", "Kofi"], shared: o.shared || [], at: o.at, events: [{ id: "meeting", title: t("pln.e_meeting"), day: 18, time: "14:00" }].concat(o.clinic ? [{ id: "clinic", title: t("pln.e_clinic"), day: 16, time: "09:00" }] : []) },
+        clock: { alarms: [{ id: "wake", time: "06:30", days: [5, 6], on: false, label: t("pln.wake") }], tab: o.tab },
+        weather: { asks: !o.town, here: "near", place: o.town ? "kola" : null, places: [town("kola", "Kola Town", t("pln.area"), 0), town("near", t("pln.near"), t("pln.area_2"), 2)] }
+      };
+    });
+  }
+  var inCalendar = function (then) { return inApp("calendar", then); };
+  // An event saved with all of `want` ({ key: the title's word, or id: one that's there; day, time, repeat, remind }).
+  function saves(want, why) {
+    function right(e) { return (want.id ? e.id === want.id : same(e.title, w(want.key))) && ["day", "time", "repeat", "remind"].every(function (k) { return want[k] === undefined || e[k] === want[k]; }); }
+    return judged({ done: function (e) { return e.type === "calendar.save" && right(e); }, fail: function (e) { return e.type === "calendar.save" && why ? why : null; },
+      hint: inCalendar(function (a) {
+        var f = a.form, mine = !f && !want.id && a.events.filter(function (e) { return same(e.title, w(want.key)); })[0];
+        if (a.view === "share") return "cal-cancel";
+        if (!f) {
+          var day = mine ? mine.day : want.id ? a.events.filter(function (e) { return e.id === want.id; })[0].day : want.day;
+          return a.at !== day ? "day:" + day : mine ? "cal-event:" + mine.id : want.id ? "cal-event:" + want.id : "cal-new";
+        }
+        if (want.id && f.id !== want.id) return "cal-cancel";
+        if (want.key && !same(f.title, w(want.key))) return putIn("cal-title", want.key);
+        if (want.day && f.day !== want.day) return f.day > want.day ? "cal-day-less" : "cal-day-more";
+        if (want.time && !sameTime(f.time, want.time)) return { target: "cal-time", action: "type", text: want.time };
+        if (want.repeat && f.repeat !== want.repeat) return "cal-repeat:" + want.repeat;
+        if (want.remind && f.remind !== want.remind) return "cal-remind:" + want.remind;
+        return "cal-save";
+      }) });
+  }
+  function sameTime(typed, time) { var a = window.EdugameDevices.timeOf(typed); return !!a && window.EdugameDevices.timeWords(a) === time; }
+  var clinicVisit = saves({ key: "pln.e_clinic", day: 16, time: "09:00" }), laterMeeting = saves({ id: "meeting", day: 18, time: "15:30" });
+  var showAma = { done: function (e) { return e.type === "calendar.share" && e.who === "Ama" && !e.edit; }, fail: function (e) { return e.type === "calendar.share" && e.who === "Ama" && e.edit ? "pln.why_share" : null; },
+    hint: inCalendar(function (a) { return a.view === "form" ? "cal-cancel" : a.view !== "share" ? "cal-share" : a.shared.some(function (p) { return p.name === "Ama"; }) ? "cal-unshare:Ama" : a.who !== "Ama" ? "cal-who:Ama" : a.can !== "see" ? "cal-can:see" : "cal-share-ok"; }) };
+  function alarmAt(time, days, why) {
+    return judged({ done: function (e) { return e.type === "alarm.save" && e.time === time && e.days.join() === days.join(); }, fail: function (e) { return e.type === "alarm.save" ? why : null; },
+      hint: inApp("clock", function (a) {
+        if (a.tab !== "alarm") return "clock-tab:alarm";
+        if (!a.form) return "alarm-new";
+        if (!sameTime(a.form.time, time)) return { target: "alarm-time", action: "type", text: time };
+        for (var d = 0; d < 7; d++) if ((a.form.days.indexOf(d) >= 0) !== (days.indexOf(d) >= 0)) return "alarm-day:" + d;
+        return "alarm-save";
+      }) });
+  }
+  function timerFor(n) { return { done: function (e) { return e.type === "timer.start" && e.minutes === n; }, hint: inApp("clock", function (a) { return a.tab !== "timer" ? "clock-tab:timer" : a.timer ? "timer-stop" : a.minutes !== String(n) ? { target: "timer-minutes", action: "type", text: String(n) } : "timer-start"; }) }; }
+  var typeTown = { done: function (e) { return e.type === "weather.place" && e.id === "kola" && e.how === "typed"; }, fail: function (e) { return e.type === "weather.location" && e.allow ? "pln.why_town" : null; },
+    hint: inApp("weather", function (a) { return a.view === "ask" ? "weather-deny" : a.view === "place" ? "weather-change" : a.found.indexOf("kola") >= 0 ? "weather-place:kola" : !same(a.typed, "Kola Town") ? { target: "weather-town", action: "type", text: "Kola Town" } : "weather-find"; }) };
+  var dryDay = { judge: true, done: function (e) { return e.type === "weather.day" && e.n === 3; }, fail: function (e) { return e.type === "weather.day" && e.n !== 3 ? "pln.why_dry" : null; }, hint: inApp("weather", function () { return "weather-day:3"; }) };
+  var PLANNING = {
+    id: "calendar-clock-and-weather", group: "software", device: "either", next: "maps-and-directions",
+    steps: [
+      { learn: "pln.learn_1", scenario: planner(), tasks: [taskOf("pln.try_add", clinicVisit), taskOf("pln.try_move", laterMeeting)] },
+      { learn: "pln.learn_2", scenario: planner(null, { clinic: true }), tasks: [
+        taskOf("pln.try_weekly", saves({ key: "pln.e_choir", day: 15, time: "17:00", repeat: "weekly" })),
+        taskOf("pln.try_remind", saves({ id: "clinic", remind: "1d" }))] },
+      { learn: "pln.learn_3", scenario: planner(null, { clinic: true }), tasks: [
+        taskOf("pln.try_share", showAma),
+        options("pln.try_gone", "pln.a_", ["still", "gone"], "gone", "pln.why_gone")] },
+      { learn: "pln.learn_4", scenario: planner(["clock", "calendar", "weather"]), tasks: [
+        taskOf("pln.try_alarm", alarmAt("05:30", [0, 1, 2, 3, 4], "pln.why_alarm")),
+        taskOf("pln.try_timer", timerFor(20)),
+        options("pln.try_off", "pln.a_", ["rings", "silent"], "silent", "pln.why_off")] },
+      { learn: "pln.learn_5", scenario: planner(["weather", "calendar", "clock"]), tasks: [
+        taskOf("pln.try_town", typeTown),
+        taskOf("pln.try_dry", dryDay, planner(["weather", "calendar", "clock"], { town: true })),
+        options("pln.try_sixty", "pln.a_", ["hours", "sure", "likely"], "likely", "pln.why_sixty")] }
+    ],
+    check: [
+      taskOf("pln.check_class", saves({ key: "pln.e_english", day: 17, time: "18:00", repeat: "weekly", remind: "1h" }), planner()),
+      taskOf("pln.try_share", showAma, planner()),
+      taskOf("pln.check_alarm", alarmAt("04:45", [5], "pln.why_check_alarm"), planner(["clock", "calendar", "weather"])),
+      taskOf("pln.check_timer", timerFor(45)),
+      options("pln.check_exam", "pln.a_", ["switched", "charged"], "charged", "pln.why_exam"),
+      taskOf("pln.try_town", typeTown, planner(["weather", "calendar", "clock"])),
+      taskOf("pln.try_dry", dryDay, planner(["weather", "calendar", "clock"], { town: true })),
+      options("pln.try_sixty", "pln.a_", ["sure", "likely", "hours"], "likely", "pln.why_sixty")
+    ]
+  };
+
+  // Faya Maps and Faya Walks: Kola Town, made up. You start at the market's corner of Station Road, unless o.me says so.
+  function townMap(o) {
+    o = o || {};
+    return everyday(o.walks ? ["maps", "walks"] : ["maps"], function (t) {
+      function p(id, kind, at, more) { return Object.assign({ id: id, name: t("mpd." + id), kind: kind, at: at }, more || {}); }
+      return { walks: o.walks, settings: o.offline ? { wifi: false, data: false } : { wifi: true }, maps: {
+        name: t("mpd.town"), size: 14, people: ["Ama", "Kofi"], me: o.me || "h", offline: !!o.offline, saved: !!o.saved, show: o.show, sharing: o.sharing || null,
+        nodes: { a: [40, 45], b: [150, 45], c: [262, 45], d: [40, 145], e: [150, 145], f: [262, 145], g: [40, 255], h: [150, 255], i: [262, 255], k: [212, 205] },
+        river: "M-10 200 C30 190 60 215 95 195 S120 120 95 95 S90 30 105 -10",
+        roads: [{ name: t("mpd.r_path"), path: ["h", "k", "f"], foot: true }, { name: t("mpd.r_north"), path: ["a", "b", "c"] }, { name: t("mpd.r_market"), path: ["d", "e", "f"] }, { name: t("mpd.r_south"), path: ["g", "h", "i"] },
+          { name: t("mpd.r_mill"), path: ["a", "d", "g"] }, { name: t("mpd.r_station"), path: ["b", "e", "h"] }, { name: t("mpd.r_river"), path: ["c", "f", "i"] }],
+        places: [p("clinic", "clinic", "c", { hours: t("mpd.h_clinic") }), { id: "clinic-2", name: t("mpd.clinic"), kind: "clinic", area: t("mpd.other_town"), far: 42, hours: t("mpd.h_other") },
+          p("market", "market", "e"), p("bus", "bus", "i"), p("library", "library", "a", { hours: t("mpd.h_library") }), p("pump", "water", "d")]
+      } };
+    });
+  }
+  var inMaps = function (then) { return inApp("maps", then); }, TOWN = townMap();
+  var findClinic = { done: function (e) { return e.type === "maps.place" && e.id === "clinic"; }, fail: function (e) { return e.type === "maps.place" && e.id === "clinic-2" ? "mpd.why_find" : null; },
+    hint: inMaps(function (a) { return a.view !== "map" ? (a.view === "share" || a.view === "add" ? "maps-cancel" : "maps-close") : a.found && a.found.indexOf("clinic") >= 0 ? "maps-result:clinic" : !same(a.text, w("mpd.q_clinic")) ? putIn("maps-text", "mpd.q_clinic") : "maps-find"; }) };
+  function wayTo(id, mode) {
+    return { done: function (e, s) { return (e.type === "maps.route" || e.type === "maps.go") && e.id === id && e.mode === mode; },
+      hint: inMaps(function (a) { return a.view === "share" || a.view === "add" ? "maps-cancel" : a.found ? "maps-result:" + id : a.place && a.place !== id ? "maps-close" : a.view === "map" ? "maps-pin:" + id : a.view === "place" ? "maps-route" : "maps-mode:" + mode; }) };
+  }
+  var saveMap = { done: function (e) { return e.type === "maps.save"; }, hint: inMaps(function (a) { return a.view === "map" ? "maps-save" : a.view === "share" || a.view === "add" ? "maps-cancel" : "maps-close"; }) };
+  function addPlace(kind, key, why) {
+    return judged({ done: function (e) { return e.type === "maps.add" && e.kind === kind && same(e.name, w(key)); }, fail: function (e) { return e.type === "maps.add" ? why : null; },
+      hint: inMaps(function (a) { return a.view === "share" ? "maps-cancel" : a.view !== "add" ? (a.view === "map" ? "maps-new" : "maps-close") : a.kind !== kind ? "maps-kind:" + kind : !same(a.name, w(key)) ? putIn("maps-name", key) : "maps-add"; }) });
+  }
+  var seeWalks = { done: function (e) { return e.type === "maps.place" && e.app === "walks" && /^added-/.test(e.id); }, hint: inApp("walks", function (a) { return a.place && !/^added-/.test(a.place) ? "walks-close" : a.added.length ? "walks-pin:" + a.added[0].id : null; }) };
+  var anHour = { done: function (e) { return e.type === "maps.share" && e.who === "Ama" && e.time === "1h"; }, fail: function (e) { return e.type === "maps.share" && e.who === "Ama" && e.time === "always" ? "mpd.why_share" : null; },
+    hint: inMaps(function (a) { return a.view !== "share" ? (a.view === "map" ? "maps-share" : a.view === "add" ? "maps-cancel" : "maps-close") : a.sharing ? "maps-unshare" : a.who !== "Ama" ? "maps-who:Ama" : a.time !== "1h" ? "maps-time:1h" : "maps-share-ok"; }) };
+  var stopKofi = { done: function (e) { return e.type === "maps.unshare" && e.who === "Kofi"; }, hint: inMaps(function (a) { return a.view === "share" ? "maps-unshare" : a.view === "map" ? "maps-share" : a.view === "add" ? "maps-cancel" : "maps-close"; }) };
+  var KOFI_SEES = townMap({ sharing: { who: "Kofi", time: "always" } });
+  var MAPS_LESSON = {
+    id: "maps-and-directions", group: "software", device: "either", next: "translation",
+    steps: [
+      { learn: "mpd.learn_1", scenario: TOWN, tasks: [
+        taskOf("mpd.try_find", findClinic),
+        options("mpd.try_hours", "mpd.a_", ["five", "noon"], "noon", "mpd.why_hours")] },
+      { learn: "mpd.learn_2", scenario: townMap({ show: "clinic" }), tasks: [
+        taskOf("mpd.try_walk", wayTo("clinic", "walk")),
+        taskOf("mpd.try_drive", wayTo("clinic", "drive")),
+        options("mpd.try_differ", "mpd.a_", ["wrong_map", "path"], "path", "mpd.why_differ")] },
+      { learn: "mpd.learn_3", scenario: TOWN, tasks: [
+        taskOf("mpd.try_save", saveMap),
+        taskOf("mpd.try_offline", wayTo("library", "walk"), townMap({ offline: true, saved: true })),
+        options("mpd.try_gps", "mpd.a_", ["all", "dot"], "dot", "mpd.why_gps")] },
+      { learn: "mpd.learn_4", scenario: townMap({ walks: true, me: "g" }), tasks: [
+        taskOf("mpd.try_add", addPlace("school", "mpd.school", "mpd.why_add")),
+        taskOf("mpd.try_walks", seeWalks),
+        options("mpd.try_private", "mpd.a_", ["pump", "house", "road"], "house", "mpd.why_private")] },
+      { learn: "mpd.learn_5", scenario: TOWN, tasks: [
+        taskOf("mpd.try_share", anHour),
+        taskOf("mpd.try_stop", stopKofi, KOFI_SEES)] }
+    ],
+    check: [
+      taskOf("mpd.try_find", findClinic, TOWN),
+      taskOf("mpd.try_drive", wayTo("clinic", "drive"), townMap({ show: "clinic" })),
+      options("mpd.check_trip", "mpd.a_", ["search_there", "save_today"], "save_today", "mpd.why_trip"),
+      taskOf("mpd.try_offline", wayTo("library", "walk"), townMap({ offline: true, saved: true })),
+      taskOf("mpd.check_add", addPlace("water", "mpd.pump_name", "mpd.why_check_add"), townMap({ me: "g" })),
+      options("mpd.check_osm", "mpd.a_", ["one_app", "many_apps"], "many_apps", "mpd.why_osm"),
+      taskOf("mpd.try_share", anHour, TOWN),
+      taskOf("mpd.try_stop", stopKofi, KOFI_SEES)
+    ]
+  };
+
+  // Faya Translate: between the lesson's own language (trl.p_ words) and another (trl.o_).
+  function translator(o) {
+    return everyday(["translate"], function (t) {
+      var mine = t("trl.mine"), other = t("trl.other"), phrases = [];
+      ["bus", "reply", "chairs", "heard", "price", "metal"].forEach(function (k) { phrases.push({ from: mine, to: other, text: t("trl.p_" + k), out: t("trl.o_" + k) }, { from: other, to: mine, text: t("trl.o_" + k), out: t("trl.p_" + k) }); });
+      phrases.push({ from: mine, to: other, text: t("trl.p_nail"), out: t("trl.o_nail") }, { from: other, to: mine, text: t("trl.o_nail"), out: t("trl.b_nail") });
+      return { settings: o.offline ? { wifi: false, data: false } : { wifi: true }, translate: {
+        from: o.from || mine, to: o.to || other, text: o.text ? t("trl." + o.text) : "", tab: o.tab, offline: !!o.offline, saved: o.saved ? [mine, other] : [mine], hears: t("trl.p_heard"), phrases: phrases,
+        langs: [{ id: "en", size: 48 }, { id: "fr", size: 52 }, { id: "es", size: 46 }, { id: "pt", size: 47 }], sign: { from: other, text: t("trl.sign_other"), out: t("trl.sign_mine") } } };
+    });
+  }
+  var inTr = function (then) { return inApp("translate", then); };
+  // back: from the other language into the learner's own.
+  function translates(key, back, wrong, why) {
+    function ways() { return back ? [w("trl.other"), w("trl.mine")] : [w("trl.mine"), w("trl.other")]; }
+    function bare(x) { return String(x).replace(/[.!?\s\u00a0]+$/, ""); }
+    return { done: function (e) { var d = ways(); return e.type === "translate.done" && !!e.out && e.from === d[0] && e.to === d[1] && same(bare(e.text), bare(w(key))); },
+      fail: wrong ? function (e) { return e.type === "translate.done" && same(bare(e.text), bare(w(wrong))) ? why : null; } : undefined,
+      hint: inTr(function (a) {
+        var d = ways();
+        if (a.tab !== "text") return "translate-tab:text";
+        if (a.picking) return "tr-" + a.picking + ":" + d[a.picking === "from" ? 0 : 1];
+        if (a.from === d[1] && a.to === d[0]) return "tr-swap";
+        if (a.from !== d[0]) return "tr-from";
+        if (a.to !== d[1]) return "tr-to";
+        return same(a.text, w(key)) ? "tr-go" : putIn("tr-text", key);
+      }) };
+  }
+  var FIFTEEN = translator({ text: "p_heard" }), SIGN = translator({ tab: "camera" }), NAIL = translator({ text: "p_nail" });
+  var heardIt = { done: function (e) { return e.type === "translate.heard"; }, hint: inTr(function (a) { return a.tab !== "speak" || a.listening ? "translate-tab:speak" : "tr-mic"; }) };
+  var fixHeard = translates("trl.p_chairs", false, "trl.p_heard", "trl.why_fix");
+  var readSign = { done: function (e) { return e.type === "translate.camera" && e.on; }, hint: inTr(function (a) { return a.tab !== "camera" ? "translate-tab:camera" : "tr-shutter"; }) };
+  var saveLang = { done: function (e) { return e.type === "translate.save" && e.id === w("trl.other"); }, hint: inTr(function (a) { return a.tab !== "langs" ? "translate-tab:langs" : "tr-save:" + w("trl.other"); }) };
+  var thereAndBack = { done: translates("trl.o_nail", true).done, hint: inTr(function (a) {
+    if (a.tab !== "text") return "translate-tab:text";
+    if (a.picking) return "tr-" + a.picking;
+    if (a.from === w("trl.other")) return same(a.text, w("trl.o_nail")) ? "tr-go" : "tr-swap";
+    return !same(a.text, w("trl.p_nail")) ? putIn("tr-text", "trl.p_nail") : a.out ? "tr-swap" : "tr-go";
+  }) };
+  var TRANSLATION = {
+    id: "translation", group: "software", device: "either", next: "office-basics",
+    steps: [
+      { learn: "trl.learn_1", scenario: translator({ from: "es", to: "pt" }), tasks: [
+        taskOf("trl.try_bus", translates("trl.p_bus")),
+        taskOf("trl.try_reply", translates("trl.o_reply", true), translator({ text: "o_reply" }))] },
+      { learn: "trl.learn_2", scenario: translator({}), tasks: [
+        taskOf("trl.try_mic", heardIt),
+        taskOf("trl.try_fix", fixHeard, FIFTEEN)] },
+      { learn: "trl.learn_3", scenario: SIGN, tasks: [
+        taskOf("trl.try_sign", readSign),
+        options("trl.try_swim", "trl.a_", ["swim_ok", "swim_no"], "swim_no", "trl.why_swim")] },
+      { learn: "trl.learn_4", scenario: translator({}), tasks: [
+        taskOf("trl.try_save", saveLang),
+        taskOf("trl.try_offline", translates("trl.p_price"), translator({ offline: true, saved: true }))] },
+      { learn: "trl.learn_5", scenario: NAIL, tasks: [
+        taskOf("trl.try_back", thereAndBack),
+        taskOf("trl.try_clear", translates("trl.p_metal")),
+        options("trl.try_medicine", "trl.a_", ["give", "twice", "ask"], "ask", "trl.why_medicine")] }
+    ],
+    check: [
+      taskOf("trl.try_bus", translates("trl.p_bus"), translator({ from: "pt", to: "es" })),
+      options("trl.check_write", "trl.a_", ["slang", "short"], "short", "trl.why_write"),
+      taskOf("trl.try_fix", fixHeard, FIFTEEN),
+      taskOf("trl.try_sign", readSign, SIGN),
+      taskOf("trl.try_save", saveLang, translator({})),
+      taskOf("trl.try_back", thereAndBack, NAIL),
+      options("trl.try_medicine", "trl.a_", ["twice", "ask", "give"], "ask", "trl.why_medicine"),
+      options("trl.check_contract", "trl.a_", ["translate_sign", "someone"], "someone", "trl.why_contract")
+    ]
+  };
+
   // ------------------------------------------------------------------ Office basics
   // Faya Writer, Faya Sheets, and Faya Slides together: a school fair's letter, costs, and talk.
 
@@ -5730,5 +6014,5 @@
     options("ms.try_which", "ms.a_", ["whole_pptx", "one_png"], "one_png", "ms.why_which")] });
   MAKING_SLIDES.check.push(taskOf("ms.check_images", allImages, openSlides));
 
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING, OFFICE_BASICS]);
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, CALCULATOR, PLANNING, MAPS_LESSON, TRANSLATION, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING, OFFICE_BASICS]);
 })();

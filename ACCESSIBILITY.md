@@ -34,6 +34,7 @@ we'd like to fix it.
 - **Shopping, the cloud, and video calls:** buttons, boxes, and choices have labels, and work with the keyboard. In video calls, what people say is in words, never only sound; who has no picture or a muted microphone is said, not only shown; and nothing is timed.
 - **Faya Mail, downloads, and signing in:** every field and button has a label, what's wrong is in words under its field, and a finished or stopped download is said aloud. Codes in Authenticator change every 30 seconds, as real ones do, but an older code still works, so nobody is hurried. The seconds aren't read aloud as they change.
 - **Saving a picture** (Downloading files): touch and hold, a right-click, or the keyboard's menu key (or Shift+F10).
+- **Everyday apps** (Calculator, Calendar, Clock, Weather, Faya Maps, and Faya Translate): every button, box, day, and place on the map has a name, and they work with the keyboard (the calculator also takes typed numbers, and Enter for =). Directions are in words as well as on the map, and a day's weather is in words as well as a picture. Nothing needs to be heard or spoken: the pretend microphone writes what it hears, and timers in the lessons don't have to run out. Known gap: what a footpath looks like on the map is only drawn; the directions say when one is used.
 - **Warnings in words:** Updates says in words when a download would use mobile data or a metered connection, as well as in red, and choosing an app in Open with works with the keyboard.
 
 ## Known gaps
