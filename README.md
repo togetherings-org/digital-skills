@@ -76,17 +76,17 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Is this true? | Internet | On a phone or a computer: stopping before sharing, who wrote something and when, checking it on real Wikipedia pages, and old or made-up photos |
 | Using others' work | Internet | On a phone or a computer, in Faya Pictures: copyright, Creative Commons, crediting, your own words, and sharing your own work |
 | AI chatbots | Internet | On a phone or a computer, with Faya AI (answers we wrote, not an AI): asking clearly, checking answers, what not to type, and learning with it |
-| What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
-| Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
-| Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
-| File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
-| Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
 | Setting up a computer | Hardware | On a workbench: USB-A, USB-B, and USB-C, HDMI, DisplayPort, and VGA, Ethernet, the sound sockets, power, and older ports |
 | Phone chargers, cables, and slots | Hardware | USB-C, micro-USB, and Lightning, chargers and power banks, the SIM and SD card tray, and OTG adapters |
 | Power and plugs | Hardware | West Africa's plugs and sockets, plug adapters and voltage converters, surges and power cuts, and charging centres |
 | Inside a computer | Hardware | Safety, the motherboard, CPU and cooler, RAM and storage, drives, the power supply, and the graphics card; putting one together |
 | Choosing a used phone or computer (optional) | Hardware | RAM and storage, whether it still gets updates, trying a phone and a laptop before paying, a phone that's locked, and prices too good to be true |
 | Looking after devices | Hardware | Batteries and heat, cleaning safely, water and falls, e-waste, and looking after your back and your eyes |
+| What software is | Software | On a phone or a computer: hardware and software, the operating system and its apps, versions, and closing an app that's stuck |
+| Open source software | Software | On a phone or a computer: source code, why open source matters, free, "free with ads", and pirated, and licences (MIT and GPL) |
+| Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
+| File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
+| Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |
 | Checking a document | Office programs | Spelling (and names it doesn't know), find and replace, and exporting a PDF to share |

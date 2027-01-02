@@ -3575,7 +3575,7 @@
   function firstWithLittleData(say) { return options(say, "ud.a_", ["game", "money_app", "wallpaper"], "money_app", "ud.why_little"); }
 
   var UPDATES = {
-    id: "updates", group: "software", device: "either", next: "setting-up-a-computer",
+    id: "updates", group: "software", device: "either", next: "writing-a-document",
     steps: [
       { learn: byKind("ud.learn_1"), scenario: updateDevice(), tasks: [
         task(byKind("ud.try_check"), checkUpdates),
@@ -4880,7 +4880,7 @@
   }
 
   var WELLBEING = {
-    id: "digital-wellbeing", group: "safety", next: "what-software-is",
+    id: "digital-wellbeing", group: "safety", next: "setting-up-a-computer",
     steps: [
       { learn: "wb.learn_1", scenario: wellPhone(), tasks: [
         taskOf("wb.try_look", lookAtTime),
@@ -5217,7 +5217,7 @@
              } };
   }
   var LOOKING_AFTER = {
-    id: "looking-after-devices", group: "hardware", device: "bench", next: "writing-a-document",
+    id: "looking-after-devices", group: "hardware", device: "bench", next: "what-software-is",
     steps: [
       { learn: "la.learn_1", scenario: chargeBench(), tasks: [
         benchPut("la.try_spot", "charging-phone", "spot-table"),
