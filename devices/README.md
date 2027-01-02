@@ -112,7 +112,7 @@ show for a number; `ctx.hideKeyboard()` puts the keyboard away.
 
 Settings has Display (dark theme, brightness, text size, screen timeout), Sound and vibration (Sound, Vibrate, or
 Silent; ring, media, and alarm volumes; Do not disturb), Battery (Battery saver), and Accessibility (TalkBack,
-magnification, live caption). Text size and brightness change the whole screen. With TalkBack on, a tap picks
+magnification, live caption, mono audio, touch and hold delay). Text size and brightness change the whole screen. With TalkBack on, a tap picks
 something and reads it out (in a bar at the bottom), and a double tap uses it; with magnification on, three taps
 zoom in and out (`magnify.zoom` `{on}`).
 
@@ -136,7 +136,7 @@ phone: {
 ```
 
 A number that starts with * or # and ends with # is a code. The phone answers its own standard codes, the same on
-every GSM network: `*#06#` (the IMEI, at once), `*#21#` (is call forwarding on?), `**21*number#` (forward calls),
+every GSM network: `*#06#` (the IMEI, at once), `*#21#` (is call forwarding on?), `**21*number#` (forward calls), `**04*old*new*new#` (change the SIM's PIN),
 and `##21#` or `##002#` (stop). Other codes go to the chosen SIM's carrier: a menu of nodes `{ id, text, reply,
 any }`, answered on a number pad; a node with neither `reply` nor `any` ends it. An unknown code says "Connection
 problem or invalid MMI code", as Android does. Menus here never close by themselves.
@@ -442,7 +442,8 @@ its boxes to type in, and the speaker's notes. A presentation is `{ type: "doc",
 `deck = { theme, slides: [{ layout, title, sub, body: [points], notes, style, pictures }] }` (the file's header has it
 all, with its targets and events); `pc.open("slides", { path })`, or `{ deck, at }` for a new one with something in it.
 Layouts: `title`, `content`, `only`. Themes: `white`, `night`, `leaf`, `sand`. It exports PDFs and prints as Faya
-Writer does, a page for each slide.
+Writer does, a page for each slide, and exports images (.png or .jpg): this slide, or all of them in a folder of their own
+(`slides.images` `{format, all, count, folder}`).
 
 Pictures come from the Pictures folder: files like `{ type: "image", art: "tomatoes" }`, whose drawing is in
 `EdugameDevices.pictures` (tomatoes, watering-can, and garden; a game can add its own SVGs, 4 wide and 3 tall). Photos

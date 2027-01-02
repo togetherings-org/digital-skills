@@ -29,7 +29,7 @@
     settings: { background: "blue", dark: false, wifi: true, metered: false,
                 // Computer settings: display, sound, power, and accessibility
                 brightness: 80, scale: 100, nightLight: false, volume: 60, mute: false, screenOff: "5m", sleep: "15m",
-                energySaver: false, magnifier: false, reader: false, contrast: false,
+                energySaver: false, magnifier: false, reader: false, contrast: false, captions: false, stickyKeys: false,
                 showExt: true },                          // Files shows files' extensions
     files: { Documents: {}, Pictures: {}, Downloads: {} },
     bin: []

@@ -12,6 +12,9 @@
 - **Office basics**, the first Office programs lesson: which program for which job, opening and saving, file types and PDFs, and
   what's the same in all of them. Spreadsheet basics now teaches opening a file, saving again, and making a PDF, and
   Making slides teaches opening and saving again.
+- **Accessibility** has two pages in Phone settings and in Computer settings: seeing, then hearing, moving, and writing
+  without typing (captions, mono audio, a longer touch and hold, sticky keys, and voice typing).
+- **Useful codes** teaches the SIM's PIN and PUK, and **Making slides** teaches sharing slides as a PDF or as images.
 - **Hardware** comes before **Software** in the menu, so that the units about programs follow each other.
 - **Social media**, in a made-up network (Faya Friends) whose feed follows what the learner likes, **Using others' work**, in a
   made-up library of pictures and music with their licences (Faya Pictures), and **AI chatbots**, with a made-up chatbot (Faya

@@ -1160,10 +1160,10 @@ def settings_lessons(page, server_for, shots):
     """Phone settings and Computer settings: done right in English and French scores 100%. Text size, TalkBack and
     magnification on the phone; text size, the sound button, high contrast, the magnifier and the screen reader on the
     computer; every settings page stands out in both themes."""
-    play_through(page, server_for, "phone-settings", "phone", "Files on a phone")
-    play_through(page, server_for, "phone-settings", "phone", None, lang="fr")
-    play_through(page, server_for, "computer-settings", "desktop", "Files on a computer")
-    play_through(page, server_for, "computer-settings", "desktop", None, lang="fr")
+    play_through(page, server_for, "phone-settings", "phone", "Files on a phone", pages=5)
+    play_through(page, server_for, "phone-settings", "phone", None, lang="fr", pages=5)
+    play_through(page, server_for, "computer-settings", "desktop", "Files on a computer", pages=5)
+    play_through(page, server_for, "computer-settings", "desktop", None, lang="fr", pages=5)
 
     game = open_lesson(page, server_for, "phone-settings")
     state = "emberGame.device().state()"
@@ -1179,6 +1179,9 @@ def settings_lessons(page, server_for, shots):
     assert game.js("document.querySelector('#phone [data-font]').getAttribute('data-font')") == "largest"
     game.tap("app-back")
     game.tap("settings:accessibility")
+    game.tap("choice:hold:long")
+    game.tap("toggle:mono")
+    assert game.js(state + ".settings.hold") == "long" and game.js(state + ".settings.mono")
     game.tap("toggle:talkback")
     assert game.js(state + ".settings.talkback"), "TalkBack is on"
     game.tap("toggle:talkback")
@@ -1439,9 +1442,9 @@ def calls_lessons(page, server_for, shots):
     app: the keypad (and a real keyboard), Recents, Contacts, a call, two SIMs, a code's menu and its number pad, the
     phone's own codes, the locked phone's Emergency call, emergency contacts, and calling from Messages; they stand
     out in both themes."""
-    for lesson, nxt in (("calls-and-messages", "Chat apps"), ("short-codes", "Useful codes"), ("useful-codes", "Fixing problems on a phone")):
-        play_through(page, server_for, lesson, "phone", nxt, pages=5)
-        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=5)
+    for lesson, nxt, pages in (("calls-and-messages", "Chat apps", 5), ("short-codes", "Useful codes", 5), ("useful-codes", "Fixing problems on a phone", 6)):
+        play_through(page, server_for, lesson, "phone", nxt, pages=pages)
+        play_through(page, server_for, lesson, "phone", None, lang="fr", pages=pages)
 
     state = "emberGame.device().state()"
     bad = []
@@ -1495,6 +1498,12 @@ def calls_lessons(page, server_for, shots):
     game.tap("dial-call")
     assert "invalid MMI code" in game.text("#phone .egd-ussd-text"), "an unknown code"
     game.tap("ussd-ok")
+    for code, said in (("**04*9999*2580*2580#", "Wrong PIN"), ("**04*1234*2580*2581#", "Wrong PIN"), ("**04*1234*2580*2580#", "was changed"), ("**04*1234*1111*1111#", "Wrong PIN")):
+        for k in code:
+            game.tap("dial:" + k)
+        game.tap("dial-call")
+        assert said in game.text("#phone .egd-ussd-text"), code + ": " + game.text("#phone .egd-ussd-text")
+        game.tap("ussd-ok")
     for k in "**21*5550188#":
         game.tap("dial:" + k)
     game.tap("dial-call")
@@ -2586,7 +2595,7 @@ def slides_lessons(page, server_for, shots):
     deleting slides, Undo, layouts keeping the words, a picture by mouse and by keys, saving and opening again from
     Files, a PDF with a page for each slide, the slideshow's keys and buttons, and presenter view; the mistakes the
     lessons watch for; it stands out in both themes, and fits a phone."""
-    for lesson, nxt, pages in (("making-slides", "Designing slides", 5), ("designing-slides", "Giving a presentation", 4), ("giving-a-presentation", None, 4)):
+    for lesson, nxt, pages in (("making-slides", "Designing slides", 6), ("designing-slides", "Giving a presentation", 4), ("giving-a-presentation", None, 4)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -2664,6 +2673,27 @@ def slides_lessons(page, server_for, shots):
     game.frame.locator('#pc [data-target="item:Talk.odp"]').dblclick()
     game.wait_for("!!" + sl)
     assert game.js(sl + ".count") == 5 and game.js(sl + ".theme") == "sand", "Files opens it in Faya Slides"
+
+    # Slides as images: this one, then all of them in a folder; Photos shows them.
+    click("p-file")
+    click("p-images")
+    bad += themes_contrast(game, "slides images")
+    shot(page, shots, "slides-images")
+    game.frame.locator('#pc [data-target="p-save-name"]').fill("One")
+    click("p-type:jpg")
+    click("p-save-ok")
+    click("p-file")
+    click("p-images")
+    game.frame.locator('#pc [data-target="p-save-name"]').fill("All of them")
+    click("p-which:all")
+    click("p-save-ok")
+    click("win:slides:close")
+    game.frame.locator('#pc [data-target="item:One.jpg"]').wait_for()
+    game.frame.locator('#pc [data-target="item:All of them"]').dblclick()
+    assert game.frame.locator('#pc [data-target^="item:Slide "]').count() == 5, "a picture for each slide"
+    game.frame.locator('#pc [data-target="item:Slide 2.png"]').dblclick()
+    game.frame.locator("#pc .egd-photo svg text").first.wait_for()
+    shot(page, shots, "slides-image-open")
 
     # A pale colour is explained, and a picture works with the keyboard; its side stretches it.
     game = open_lesson(page, server_for, "designing-slides")

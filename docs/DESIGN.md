@@ -80,8 +80,10 @@ says what needs a SIM card (calls, text messages, short codes).
 5. **Phone settings** (done, `phone-settings`): Display (brightness, dark theme, text size, screen timeout), Sound
    and vibration (Sound, Vibrate, Silent; each volume; Do not disturb, and alarms still ringing), Battery (Battery
    saver; what uses the most), Accessibility (TalkBack and its double tap, turning it off when it's on by mistake,
-   magnification by triple tap, live caption). Wi-Fi and mobile data are in Networks and Data. Accessibility may
-   become a lesson of its own.
+   magnification by triple tap) on a page about seeing, then a page about hearing, moving, and writing by voice (live
+   caption, mono audio, the touch and hold delay, the keyboard's microphone). Wi-Fi and mobile data are in Networks and
+   Data. Accessibility has no lesson of its own (owner, 2027-01-02): each setting is taught where it's used. Captions come
+   back in Media players, and describing a picture is in Pictures and tables.
 
 #### Files and apps
 
@@ -134,8 +136,8 @@ says what needs a SIM card (calls, text messages, short codes).
     IMEI, two on a dual-SIM phone; `*#21#`, `##002#`, and `**21*number#` for call forwarding; `*#21#` misses calls
     forwarded only when busy or unanswered, so `##002#` is the safe one); finding your own number (About phone often
     says Unknown, then the carrier's code); never dialling a code someone sends you, and what to do if you did; short
-    numbers that send texts (subscriptions that cost airtime; STOP often ends them, or ask the carrier). To add, maybe:
-    the SIM PIN and PUK (three wrong tries lock the SIM).
+    numbers that send texts (subscriptions that cost airtime; STOP often ends them, or ask the carrier); the SIM PIN
+    (`**04*old*new*new#`) and the PUK: three wrong PINs lock the SIM, and ten wrong PUKs end it for good.
 
 #### Shortcuts and troubleshooting
 
@@ -171,7 +173,8 @@ says what needs a SIM card (calls, text messages, short codes).
 5. **Computer settings** (done, `computer-settings`): Display (brightness, text and app size, night light, dark
    mode), Sound (the taskbar's sound button, volume, mute, what to check when there's no sound), Power (screen off,
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
-   screen; the magnifier; high contrast). Wi-Fi is in Networks.
+   screen; the magnifier; high contrast; a browser's page size and reader view) on a page about seeing, then a page about
+   hearing and the keyboard (live captions, sticky keys, the on-screen keyboard, voice typing). Wi-Fi is in Networks.
 
 #### Files and programs
 
@@ -440,9 +443,13 @@ Considered and left out: mobile money (Short codes teaches it) and a lesson on t
 
 Several lessons for each program, on the computer, in **pretend office apps** in Edugame Devices (owner,
 2026-12-26): Faya Writer first, then a spreadsheet and slides. Like every other lesson, each task is checked as the
-learner works, with Show me, offline, on any device. Real LibreOffice, with a "check my file" task, may come later
-(at the end of lessons); for now the lessons rely only on the pretend apps. Printing is Computers'
-Printing and PDFs.
+learner works, with Show me, offline, on any device. Printing is Computers' Printing and PDFs.
+
+**Three optional lessons check a real file** (planned; owner, 2027-01-02), the last in Documents, Spreadsheets, and
+Presentations: learners start from a template (.docx, .xlsx, or .pptx), change it in any real program, and choose the
+file in the lesson, which reads it on their own device and sends it nowhere. Documents comes first. Kolibri's frame
+blocks downloads, and has no resource type for office files, so how learners get the template is still being tried out:
+see "Real files in Kolibri" below.
 
 Real programs to name: LibreOffice (Writer, Calc, Impress, and Draw and Base where they fit) beside Microsoft's and
 Google's; on Android, Collabora Office, which is built on LibreOffice; for working together, Collabora Online. They're open
@@ -464,9 +471,11 @@ Microsoft Publisher was retired in October 2026.
       colour; bulleted and numbered lists.
    3. **Checking a document** (done, `checking-a-document`): Spelling (Change, and Ignore for names), find and
       replace (and reading it over after), and exporting a PDF to share while keeping the .odt or .docx to change.
-   4. **Pictures and tables** (planned): inserting a picture, a simple table.
+   4. **Pictures and tables** (planned): inserting a picture, describing it for people who can't see it (alt text), a
+      simple table.
    5. **Page layout** (planned): margins, page size, page breaks, headers and footers, page numbers.
    6. **A letter and a CV** (planned): putting it together, from a template.
+   7. **Check a real document** (planned, optional): a real file, made in any program.
 3. **Spreadsheets** (Faya Sheets, a pretend spreadsheet: columns A to H, rows 1 to 15):
    1. **Spreadsheet basics** (done, `spreadsheet-basics`): what a spreadsheet is (real ones named: LibreOffice Calc,
       Microsoft Excel, Google Sheets, WPS Spreadsheets), cells, columns, rows, and cell names; typing words and
@@ -485,12 +494,14 @@ Microsoft Publisher was retired in October 2026.
       heading row, filters, and when a spreadsheet isn't enough: what a database is (LibreOffice Base and Microsoft
       Access named).
    6. **A budget** (planned): a spreadsheet of money in and out, from start to end.
+   7. **Check a real spreadsheet** (planned, optional): a real file, made in any program.
 4. **Presentations** (Faya Slides, a pretend presentation program). The lessons share one made-up talk, about a school
    garden:
    1. **Making slides** (done, `making-slides`): what a presentation is (real programs named: LibreOffice Impress,
       Microsoft PowerPoint, Google Slides, WPS Presentation); typing in a slide's boxes; new slides and layouts, one
       idea each; putting slides in order, deleting, Undo; saving as .odp or .pptx, and checking on the other computer;
-      opening it again, and saving again.
+      opening it again, and saving again; sharing slides as a PDF (a page each) or as images (.png or .jpg, a file each;
+      LibreOffice Impress exports only the slide you're on).
    2. **Designing slides** (done, `designing-slides`): the main words only (about five points at most); text of 24 or
       more, and contrast; one theme for every slide; a picture clear of the words, resized by its corner.
    3. **Giving a presentation** (done, `giving-a-presentation`): the slideshow and its keys (right, left, Esc, B),
@@ -499,12 +510,19 @@ Microsoft Publisher was retired in October 2026.
    4. **Charts and tables in slides** (planned): one clear chart instead of a table of numbers.
    5. **Transitions and animations** (planned): what they're for, and why to use few.
    6. **A talk from start to end** (planned): from an outline to the slideshow, putting it all together.
+   7. **Check a real presentation** (planned, optional): a real file, made in any program.
 5. **Working together** (last, once people have used all three programs):
    1. **Editing together** (planned): sharing a document, who can view or change it, seeing others type, and earlier
       versions. Collabora Online, Google Docs, and Microsoft 365 named.
    2. **Comments and changes** (planned): commenting, suggesting changes, and accepting or rejecting them, online or by
       sending a file back and forth.
    3. **Making a form** (planned): good questions, sharing it, and answers that arrive as a spreadsheet.
+
+**Real files in Kolibri** (tested in Kolibri 0.19.5 with Chromium, 2027-01-02): a lesson's frame is
+`sandbox="allow-scripts allow-same-origin"`, so a normal click on a file in the lesson's zip does nothing, nor do
+`download`, `target="_blank"`, or `window.open`. Ctrl+click, Shift+click, and the middle button do download it, if the link
+has no `download` attribute, and so does the file's own address in a new tab. Choosing a file and reading it in the lesson
+works, and so does copying formatted text. Still to try: Firefox, phones, and the Kolibri app for Android.
 
 ### 8. Creative programs (planned)
 

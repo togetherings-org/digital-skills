@@ -131,7 +131,7 @@
         el.innerHTML = "";
         if (!path || !ctx.fs.exists(path)) { el.appendChild(h("p", { "class": "egd-files-empty", text: t("devices.photos.none") })); return; }
         var n = ctx.fs.get(path);
-        el.appendChild(h("div", { "class": "egd-photo", html: n.shot ? shotOf(n.shot) : (D.pictures && D.pictures[n.art]) || scene(ctx.fs.base(path)) }));
+        el.appendChild(h("div", { "class": "egd-photo", html: n.svg || (n.shot ? shotOf(n.shot) : (D.pictures && D.pictures[n.art]) || scene(ctx.fs.base(path))) }));
       }
       function show(a) { path = a && a.path ? a.path : path; draw(); }
       show(args);
@@ -177,6 +177,8 @@
         el.appendChild(toggle("magnifier", "devices.pc.magnifier", s));
         el.appendChild(toggle("reader", "devices.pc.reader", s));
         el.appendChild(toggle("contrast", "devices.pc.contrast", s));
+        el.appendChild(toggle("captions", "devices.pc.captions", s));
+        el.appendChild(toggle("stickyKeys", "devices.pc.stickyKeys", s));
         // Data usage (scenario.dataUsage: { used, apps: [[name, MB]] }) and Metered connection, which saves data.
         var d = ctx.scenario && ctx.scenario.dataUsage;
         if (d) {

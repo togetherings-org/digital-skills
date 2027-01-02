@@ -1669,7 +1669,11 @@
       { learn: "ps.learn_4", scenario: SETTINGS_PHONE, tasks: [
         task("ps.try_talkback", setTo("accessibility", "talkback", true)),
         task("ps.try_talkback_off", talkbackOff),
-        task("ps.try_zoom", zoomIn)] }
+        task("ps.try_zoom", zoomIn)] },
+      { learn: "ps.learn_5", scenario: SETTINGS_PHONE, tasks: [
+        task("ps.try_captions", setTo("accessibility", "captions", true)),
+        task("ps.try_hold", setTo("accessibility", "hold", "long")),
+        options("ps.try_speak", "ps.a_", ["talkback_writes", "mic"], "mic", "ps.why_speak")] }
     ],
     check: [
       task("ps.check_font", setTo("display", "font", "largest")),
@@ -1679,6 +1683,7 @@
       options("ps.check_dnd", "ps.a_", ["alarm_rings", "alarm_silent"], "alarm_rings", "ps.why_dnd"),
       task("ps.check_talkback", setTo("accessibility", "talkback", true)),
       task("ps.check_talkback_off", talkbackOff),
+      task("ps.check_captions", setTo("accessibility", "captions", true)),
       options("ps.check_stuck", "ps.a_", ["volume_keys", "new_phone"], "volume_keys", "ps.why_stuck")
     ].map(function (x, i) { if (i === 0) x.scenario = SETTINGS_PHONE; return x; })
   };
@@ -1716,7 +1721,11 @@
         task("pcs.try_reader", pcSet("reader", true)),
         task("pcs.try_hear", readerSays),
         task("pcs.try_reader_off", pcSet("reader", false)),
-        task("pcs.try_contrast", pcSet("contrast", true))] }
+        task("pcs.try_contrast", pcSet("contrast", true))] },
+      { learn: "pcs.learn_5", scenario: PC_SETTINGS_SCENE, tasks: [
+        task("pcs.try_sticky", pcSet("stickyKeys", true)),
+        task("pcs.try_captions", pcSet("captions", true)),
+        options("pcs.try_shift", "pcs.a_", ["virus", "offer"], "offer", "pcs.why_shift")] }
     ],
     check: [
       task("pcs.check_scale", pcSet("scale", 150)),
@@ -1724,6 +1733,7 @@
       task("pcs.check_volume", soundPanelDown),
       task("pcs.check_saver", pcSet("energySaver", true)),
       task("pcs.check_magnifier", pcSet("magnifier", true)),
+      task("pcs.check_captions", pcSet("captions", true)),
       options("pcs.check_reader", "pcs.a_", ["magnifier", "reader"], "reader", "pcs.why_reader"),
       options("pcs.check_sleep_or_off", "pcs.a_", ["sleep", "shut_down"], "sleep", "pcs.why_sleep")
     ].map(function (x, i) { if (i === 0) x.scenario = PC_SETTINGS_SCENE; return x; })
@@ -2050,7 +2060,10 @@
       { learn: "uc.learn_5", scenario: callScene({ threads: tipsThread }), tasks: [
         { say: "uc.try_stop", done: function (e) { return e.type === "message.send" && e.thread === "tips" && e.text.toUpperCase() === w("uc.stop").toUpperCase(); },
           hint: typeHint(function () { return w("uc.stop"); }, { thread: "tips" }) },
-        options("uc.try_short", "uc.a_", ["may_cost", "always_free"], "may_cost", "uc.why_short")] }
+        options("uc.try_short", "uc.a_", ["may_cost", "always_free"], "may_cost", "uc.why_short")] },
+      { learn: "uc.learn_6", scenario: callScene(), tasks: [
+        { say: "uc.try_pin", done: mmiDone("pin-change", function (e) { return e.ok; }), hint: codeHint("**04*1234*2580*2580#") },
+        options("uc.try_puk", "uc.a_", ["guess", "ask_carrier"], "ask_carrier", "uc.why_puk")] }
     ],
     check: [
       { say: "uc.check_imei", scenario: callScene(), done: mmiDone("imei"), hint: codeHint("*#06#") },
@@ -2059,7 +2072,9 @@
       options("uc.check_code", "uc.a_", ["nothing", "forward"], "forward", "uc.why_what"),
       options("uc.check_stranger", "uc.a_", ["dial", "dont_dial"], "dont_dial", "uc.why_stranger"),
       options("uc.check_imei_use", "uc.a_", ["airtime", "stolen"], "stolen", "uc.why_imei"),
-      options("uc.check_short", "uc.a_", ["always_free", "may_cost"], "may_cost", "uc.why_short")
+      options("uc.check_short", "uc.a_", ["always_free", "may_cost"], "may_cost", "uc.why_short"),
+      options("uc.check_pin", "uc.a_", ["use_number", "see_photos"], "use_number", "uc.why_pin"),
+      options("uc.try_puk", "uc.a_", ["ask_carrier", "guess"], "ask_carrier", "uc.why_puk")
     ]
   };
 
@@ -5700,6 +5715,20 @@
     hint: function (s) { var sl = slidesOf(s); return sl && sl.count < 4 ? inSlides(function () { return "p-add"; })(s) : inSlides(slidesMenu("file", "p-save"), "file")(s); } };
   MAKING_SLIDES.steps.push({ learn: "ms.learn_5", scenario: savedSlides, tasks: [
     taskOf("ms.try_open_file", openFromFiles("slides", slidesFile)), taskOf("ms.try_save_again", slidesAgain)] });
+  var openSlides = slidesPc(function (t) { return [SLIDE.first(t), SLIDE.why(t), SLIDE.grow(t)]; });
+  var allImages = judged({ done: function (e) { return e.type === "slides.images" && e.all && e.format === "png"; }, fail: function (e) { return e.type === "slides.images" ? "ms.why_images" : null; },
+    hint: function (s) {
+      var sl = slidesOf(s);
+      if (sl && sl.panel === "save" && !sl.menu && /^(png|jpg)$/.test(sl.saving.format)) return inSlides(function (s, sl) {
+        return sl.saving.format !== "png" ? "p-type:png" : !sl.saving.all ? "p-which:all" : !same(sl.saving.name, d_("file")) ? { target: "p-save-name", action: "type", text: d_("file") } : "p-save-ok";
+      }, "save")(s);
+      return inSlides(slidesMenu("file", "p-images"), "file")(s);
+    } });
+  MAKING_SLIDES.steps.push({ learn: "ms.learn_6", scenario: openSlides, tasks: [
+    taskOf("ms.try_pdf", { done: function (e) { return e.type === "slides.save" && e.format === "pdf"; }, hint: slidesSave("pdf").hint }),
+    taskOf("ms.try_images", allImages),
+    options("ms.try_which", "ms.a_", ["whole_pptx", "one_png"], "one_png", "ms.why_which")] });
+  MAKING_SLIDES.check.push(taskOf("ms.check_images", allImages, openSlides));
 
   window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING, OFFICE_BASICS]);
 })();

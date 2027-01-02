@@ -49,7 +49,7 @@
     settings: { wifi: false, data: true, airplane: false, torch: false, dark: false, hotspot: false, saver: false,
                 // Phone settings: sound, display, battery, and accessibility
                 ring: 6, media: 7, alarm: 8, mode: "sound", dnd: false, brightness: 70, font: "default", timeout: "1m",
-                batterySaver: false, talkback: false, magnify: false, captions: false, doublePower: "camera" },
+                batterySaver: false, talkback: false, magnify: false, captions: false, mono: false, hold: "medium", doublePower: "camera" },
     dock: ["phone", "messages", "browser", "camera"],
     home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"],
     notifications: []

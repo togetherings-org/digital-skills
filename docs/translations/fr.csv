@@ -5810,6 +5810,26 @@ lang/fr.json,devices.settings.talkback_on_say,"TalkBack is on. Tap something to 
 lang/fr.json,devices.settings.talkback_off_say,TalkBack is off.,TalkBack est désactivé.,,
 lang/fr.json,devices.settings.magnify,Magnification,Agrandissement,,
 lang/fr.json,devices.settings.magnify_about,"Tap three times to zoom in, three times again to zoom out","Touche trois fois pour zoomer, trois fois encore pour revenir",,
+lang/fr.json,devices.settings.hold,Touch and hold delay,Durée de l'appui long,,
+lang/fr.json,devices.settings.hold_short,Short,Courte,,
+lang/fr.json,devices.settings.hold_medium,Medium,Moyenne,,
+lang/fr.json,devices.settings.hold_long,Long,Longue,,
+lang/fr.json,devices.settings.mono,Mono audio,Son mono,,
+lang/fr.json,devices.settings.mono_about,Both ears hear everything,Les deux oreilles entendent tout,,
+lang/fr.json,devices.pc.stickyKeys,Sticky keys,Touches rémanentes,,
+lang/fr.json,devices.pc.stickyKeys_about,"Press Ctrl, Shift, or Alt first, then the other key","Appuie d'abord sur Ctrl, Maj ou Alt, puis sur l'autre touche",,
+lang/fr.json,devices.pc.captions,Live captions,Sous-titres en direct,,
+lang/fr.json,devices.pc.captions_about,Shows the words of videos and calls,Affiche les paroles des vidéos et des appels,,
+lang/fr.json,devices.call.pin_title,SIM PIN,PIN de la SIM,,
+lang/fr.json,devices.call.pin_changed,The PIN was changed.,Le code PIN a été modifié.,,
+lang/fr.json,devices.call.pin_wrong,"Wrong PIN, or the two new ones aren't the same. Nothing was changed.","Mauvais code PIN, ou les deux nouveaux ne sont pas pareils. Rien n'a été modifié.",,
+lang/fr.json,devices.slides.export_images,Export as images…,Exporter en images…,,
+lang/fr.json,devices.slides.which,Which slides?,Quelles diapositives ?,,
+lang/fr.json,devices.slides.all_slides,All slides,Toutes les diapositives,,
+lang/fr.json,devices.slides.this_slide,Only this slide,Seulement celle-ci,,
+lang/fr.json,devices.slides.type_png,PNG (.png): sharp words,PNG (.png) : mots nets,,
+lang/fr.json,devices.slides.type_jpg,"JPEG (.jpg): smaller, for photos","JPEG (.jpg) : plus petit, pour les photos",,
+lang/fr.json,devices.slides.image_name,Slide {n},Diapositive {n},,
 lang/fr.json,devices.settings.captions,Live caption,Sous-titres instantanés,,
 lang/fr.json,devices.settings.captions_about,Shows the words of videos and calls on the screen,Affiche les paroles des vidéos et des appels à l'écran,,
 lang/fr.json,devices.pc.scale,Text and app size,Taille du texte et des applis,,
@@ -5846,8 +5866,8 @@ lang/fr.json,lesson.phone-settings,Phone settings,Les paramètres du téléphone
 lang/fr.json,lesson.computer-settings,Computer settings,Les paramètres de l'ordinateur,,
 lang/fr.json,lesson.searching,Searching,Chercher sur internet,,
 lang/fr.json,lesson.typing-on-a-phone.about,"The on-screen keyboard: capitals, numbers, and symbols, accents, suggestions and autocorrect, moving the cursor, and copy and paste.","Le clavier à l'écran : majuscules, chiffres et symboles, accents, suggestions et correction automatique, déplacer le curseur, et copier-coller.",,
-lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, and accessibility (TalkBack, magnification) in Settings.","L'affichage, le son et le vibreur, la batterie, et l'accessibilité (TalkBack, agrandissement) dans Paramètres.",,
-lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, and accessibility (screen reader, magnifier, high contrast) in Settings.","L'affichage, le son, l'alimentation et la veille, et l'accessibilité (lecteur d'écran, loupe, contraste élevé) dans Paramètres.",,
+lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, and accessibility (TalkBack, magnification, captions, and speaking instead of typing) in Settings.","L'affichage, le son et le vibreur, la batterie, et l'accessibilité (TalkBack, agrandissement, sous-titres et parler au lieu d'écrire) dans Paramètres.",,
+lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, and accessibility (screen reader, magnifier, high contrast, captions, and sticky keys) in Settings.","L'affichage, le son, l'alimentation et la veille, et l'accessibilité (lecteur d'écran, loupe, contraste élevé, sous-titres et touches rémanentes) dans Paramètres.",,
 lang/fr.json,lesson.searching.about,"Search with words, read the results, spot ads and look-alikes, and search better with quotes, minus, and site:.","Chercher avec des mots, lire les résultats, repérer les publicités et les imitations, et mieux chercher avec les guillemets, le moins et site:.",,
 lang/fr.json,lesson.downloading-files,Downloading files,Télécharger des fichiers,,
 lang/fr.json,lesson.downloading-files.about,"Tell the real button from an ad, save a file or a picture, find it again, check what it is, and carry on with a download that stopped.","Distingue le vrai bouton d'une pub, enregistre un fichier ou une image, retrouve-les, vérifie ce que c'est et reprends un téléchargement arrêté.",,
@@ -5977,15 +5997,39 @@ lang/fr.json,ps.try_most,What usually uses the most battery?,"Qu'est-ce qui use 
 lang/fr.json,ps.a_screen,The screen,L'écran,,
 lang/fr.json,ps.a_texts,Text messages,Les SMS,,
 lang/fr.json,ps.why_most,The screen uses the most: turn down the brightness to save battery.,L'écran use le plus : baisse la luminosité pour économiser la batterie.,,
-lang/fr.json,ps.learn_4,"**Settings › Accessibility** helps people who see, hear, or move differently, and anyone else.
+lang/fr.json,ps.learn_5,"**Accessibility** also helps people who don't hear well, or whose hands shake or get tired.
+
+**Hearing:** **Live caption** shows the words of videos and calls, on phones that have it. It's handy in a noisy place too. **Mono audio** plays everything in both ears, for someone who hears with one.
+
+**Hands:** **Touch and hold delay** set to **Long** gives you more time before a tap counts as touch and hold.
+
+**Instead of typing:** tap the **microphone** on the keyboard, and speak. The phone writes your words. Check them: it makes mistakes, mostly with names.
+
+On a real phone, look around in Accessibility. Every maker adds more.","**Accessibilité** aide aussi les personnes qui entendent mal, ou dont les mains tremblent ou se fatiguent.
+
+**Entendre :** les **sous-titres instantanés** affichent les paroles des vidéos et des appels, sur les téléphones qui les ont. C'est pratique aussi dans un endroit bruyant. Le **son mono** envoie tout dans les deux oreilles, pour quelqu'un qui entend d'une seule.
+
+**Les mains :** la **durée de l'appui long** réglée sur **Longue** te laisse plus de temps avant qu'une touche compte comme un appui long.
+
+**Au lieu d'écrire :** touche le **microphone** sur le clavier et parle. Le téléphone écrit tes mots. Vérifie-les : il fait des erreurs, surtout avec les noms.
+
+Sur un vrai téléphone, regarde tout ce qu'il y a dans Accessibilité. Chaque marque en ajoute.",,
+lang/fr.json,ps.try_captions,A friend doesn't hear well. Turn on Live caption.,Un ami entend mal. Active les sous-titres instantanés.,,
+lang/fr.json,ps.try_hold,Taps often turn into touch and hold for someone whose hands shake. Set the delay to Long.,"Chez quelqu'un dont les mains tremblent, une touche devient souvent un appui long. Règle la durée sur Longue.",,
+lang/fr.json,ps.try_speak,Your hands are tired. How can you write a long message without typing it?,Tes mains sont fatiguées. Comment écrire un long message sans le taper ?,,
+lang/fr.json,ps.a_mic,"Tap the microphone on the keyboard, and speak",Toucher le microphone du clavier et parler,,
+lang/fr.json,ps.a_talkback_writes,Turn on TalkBack,Activer TalkBack,,
+lang/fr.json,ps.why_speak,The microphone turns speech into writing. TalkBack does the opposite: it reads the screen out loud.,Le microphone transforme la parole en texte. TalkBack fait l'inverse : il lit l'écran à voix haute.,,
+lang/fr.json,ps.check_captions,You want to read what people say in a video. Turn that on.,Tu veux lire ce que les gens disent dans une vidéo. Active ce réglage.,,
+lang/fr.json,ps.learn_4,"**Settings › Accessibility** helps people who see, hear, or move differently, and anyone else. This page is about **seeing**.
 
 **TalkBack** reads out what you touch, for people who can't see the screen. With it on, a tap picks something and reads it; a **double tap** uses it. If it turns on by mistake, hold **both volume buttons** for three seconds, or double-tap TalkBack in Settings to turn it off.
 
-**Magnification**: tap the screen three times to zoom in, three times again to zoom out. **Live caption** shows the words of videos and calls. Text size is here too.","**Paramètres › Accessibilité** aide les personnes qui voient, entendent ou bougent autrement, et tout le monde.
+**Magnification**: tap the screen three times to zoom in, three times again to zoom out. **Text size** and **Dark theme** are here too.","**Paramètres › Accessibilité** aide les personnes qui voient, entendent ou bougent autrement, et tout le monde. Cette page parle de la **vue**.
 
 **TalkBack** lit à voix haute ce que tu touches, pour les personnes qui ne voient pas l'écran. Activé, une touche choisit quelque chose et le lit ; une **double touche** l'utilise. S'il s'active par erreur, garde **les deux boutons de volume** appuyés trois secondes, ou touche deux fois TalkBack dans Paramètres pour le désactiver.
 
-**Agrandissement** : touche l'écran trois fois pour zoomer, trois fois encore pour revenir. Les **sous-titres instantanés** affichent les paroles des vidéos et des appels. La taille du texte est là aussi.",,
+**Agrandissement** : touche l'écran trois fois pour zoomer, trois fois encore pour revenir. La **taille du texte** et le **thème sombre** sont là aussi.",,
 lang/fr.json,ps.try_talkback,"Turn on TalkBack, in Settings › Accessibility.","Active TalkBack, dans Paramètres › Accessibilité.",,
 lang/fr.json,ps.try_talkback_off,"Now turn TalkBack off again: tap its switch, then double-tap.","Maintenant, désactive TalkBack : touche son interrupteur, puis touche deux fois.",,
 lang/fr.json,ps.try_zoom,"Turn on Magnification, then tap the page's title three times to zoom in.","Active l'Agrandissement, puis touche le titre de la page trois fois pour zoomer.",,
@@ -6025,9 +6069,41 @@ lang/fr.json,pcs.try_sleep_or_off,"You'll be back in ten minutes, with your work
 lang/fr.json,pcs.a_shut_down,Shut down,Arrêter,,
 lang/fr.json,pcs.a_sleep,Sleep,Mettre en veille,,
 lang/fr.json,pcs.why_sleep,Sleep keeps your work open and wakes quickly. Shut down closes everything.,La veille garde ton travail ouvert et se réveille vite. Arrêter ferme tout.,,
-lang/fr.json,pcs.learn_4,"Under **Accessibility**: a **Screen reader** reads out what's on the screen (Narrator on Windows, Orca on Linux, VoiceOver on Macs). The **Magnifier** makes everything bigger around the pointer. **High contrast** uses black, white, and yellow, easier to read.
+lang/fr.json,pcs.learn_5,"**Accessibility** also helps people who don't hear well, or for whom the keyboard is hard.
 
-Here the screen reader shows its words at the bottom of the screen, instead of saying them.","Sous **Accessibilité** : un **Lecteur d'écran** lit à voix haute ce qui est à l'écran (Narrateur sous Windows, Orca sous Linux, VoiceOver sur Mac). La **Loupe** agrandit tout autour du pointeur. Le **Contraste élevé** utilise le noir, le blanc et le jaune, plus faciles à lire.
+**Hearing:** **Live captions** show the words of videos and calls on the screen. Many websites have their own, often a button marked **CC** under the video.
+
+**Keyboard:** with **Sticky keys**, you can press Ctrl, **let go**, and then press C: one hand, or one finger, is enough. On Windows, pressing Shift five times offers to turn it on, so now you know why that question appears.
+
+**No keyboard at all:** the **on-screen keyboard** lets you click the letters, and with **voice typing** you speak, and the computer writes.
+
+Windows, Macs, and Linux have most of these, sometimes under other names.","**Accessibilité** aide aussi les personnes qui entendent mal, ou pour qui le clavier est difficile.
+
+**Entendre :** les **sous-titres en direct** affichent à l'écran les paroles des vidéos et des appels. Beaucoup de sites ont les leurs, souvent un bouton marqué **CC** ou **ST** sous la vidéo.
+
+**Le clavier :** avec les **touches rémanentes**, tu peux appuyer sur Ctrl, **relâcher**, puis appuyer sur C : une main, ou un doigt, suffit. Sous Windows, appuyer cinq fois sur Maj propose de les activer : tu sais maintenant pourquoi cette question apparaît.
+
+**Sans clavier :** le **clavier visuel** te permet de cliquer sur les lettres, et avec la **saisie vocale**, tu parles et l'ordinateur écrit.
+
+Windows, les Mac et Linux ont presque tout cela, parfois sous d'autres noms.",,
+lang/fr.json,pcs.try_sticky,"Someone types with one hand, so Ctrl+C is hard. Turn on Sticky keys.","Quelqu'un tape d'une seule main, et Ctrl+C est difficile. Active les touches rémanentes.",,
+lang/fr.json,pcs.try_captions,Now turn on Live captions.,Active maintenant les sous-titres en direct.,,
+lang/fr.json,pcs.try_shift,"You press Shift many times in a game, and a question about Sticky keys appears. What is it?","Tu appuies plusieurs fois sur Maj dans un jeu, et une question sur les touches rémanentes apparaît. Qu'est-ce que c'est ?",,
+lang/fr.json,pcs.a_virus,A virus,Un virus,,
+lang/fr.json,pcs.a_offer,The computer's own offer: say No if you don't need it,Une proposition de l'ordinateur : réponds Non si tu n'en as pas besoin,,
+lang/fr.json,pcs.why_shift,Five presses of Shift are a quick way to turn on Sticky keys. Nothing is wrong.,Cinq appuis sur Maj sont un moyen rapide d'activer les touches rémanentes. Tout va bien.,,
+lang/fr.json,pcs.check_captions,You want to read what people say in a video call. Turn that on.,Tu veux lire ce que les gens disent dans un appel vidéo. Active ce réglage.,,
+lang/fr.json,pcs.learn_4,"**Accessibility** in Settings helps people who see, hear, or move differently, and anyone else. This page is about **seeing**.
+
+A **Screen reader** reads out what's on the screen (Narrator on Windows, Orca on Linux, VoiceOver on Macs). The **Magnifier** makes everything bigger around the pointer. **High contrast** uses black, white, and yellow, easier to read.
+
+**In a browser,** **Ctrl** and **+** makes a page bigger, and many browsers have a **reader view**: only the text, large and clear.
+
+Here the screen reader shows its words at the bottom of the screen, instead of saying them.","**Accessibilité**, dans Paramètres, aide les personnes qui voient, entendent ou bougent autrement, et tout le monde. Cette page parle de la **vue**.
+
+Un **Lecteur d'écran** lit à voix haute ce qui est à l'écran (Narrateur sous Windows, Orca sous Linux, VoiceOver sur Mac). La **Loupe** agrandit tout autour du pointeur. Le **Contraste élevé** utilise le noir, le blanc et le jaune, plus faciles à lire.
+
+**Dans un navigateur,** **Ctrl** et **+** agrandissent la page, et beaucoup de navigateurs ont un **mode lecture** : seulement le texte, grand et clair.
 
 Ici, le lecteur d'écran montre ses mots en bas de l'écran, au lieu de les dire.",,
 lang/fr.json,pcs.try_reader,Turn on the Screen reader.,Active le Lecteur d'écran.,,
@@ -6239,7 +6315,7 @@ lang/fr.json,lesson.calls-and-messages.about,"The Phone app: calling from contac
 lang/fr.json,lesson.short-codes,Short codes,Les codes courts,,
 lang/fr.json,lesson.short-codes.about,"Codes like *555#: checking your balance, buying a data bundle, loading airtime from a card, sending mobile money safely, and codes on a phone with two SIMs.","Les codes comme *555# : voir son solde, acheter un forfait internet, recharger avec une carte, envoyer de l'argent mobile sans risque, et les codes sur un téléphone à deux SIM.",,
 lang/fr.json,lesson.useful-codes,Useful codes,Des codes utiles,,
-lang/fr.json,lesson.useful-codes.about,"The IMEI (*#06#), finding your own number, checking and turning off call forwarding, codes never to dial for a stranger, and short numbers that send texts.","L'IMEI (*#06#), trouver son propre numéro, vérifier et couper le transfert d'appel, les codes à ne jamais composer pour un inconnu, et les numéros courts qui envoient des SMS.",,
+lang/fr.json,lesson.useful-codes.about,"The IMEI (*#06#), finding your own number, checking and turning off call forwarding, codes never to dial for a stranger, short numbers that send texts, and the SIM's PIN and PUK.","L'IMEI (*#06#), trouver son propre numéro, vérifier et couper le transfert d'appel, les codes à ne jamais composer pour un inconnu, les numéros courts qui envoient des SMS, et le PIN et le PUK de la SIM.",,
 lang/fr.json,pic.sim-tray,Dual-SIM tray,Tiroir double SIM,,
 lang/fr.json,pic.sim-tray.looks,"A tray with a place for a SIM, and one for a second SIM or a memory card","Un tiroir avec une place pour une SIM, et une pour une deuxième SIM ou une carte mémoire",,
 lang/fr.json,pic.sit-badly,Bent over,Penché,,
@@ -6466,6 +6542,28 @@ lang/fr.json,uc.try_dialled,Someone dialled a code like that by mistake. What sh
 lang/fr.json,uc.a_check_cancel,"Dial ##002# to turn forwarding off, check with *#21#, and tell the carrier","Composer ##002# pour couper le transfert, vérifier avec *#21#, et prévenir l'opérateur",,
 lang/fr.json,uc.a_nothing,Nothing: a code can't do anything,Rien : un code ne peut rien faire,,
 lang/fr.json,uc.why_dialled,"##002# turns off all forwarding. *#21# doesn't show every kind, so dial ##002# even if *#21# shows nothing.",##002# coupe tous les transferts. *#21# ne les montre pas tous : compose ##002# même si *#21# ne montre rien.,,
+lang/fr.json,uc.learn_6,"A **SIM PIN** is a code that your SIM asks for when the phone starts. If someone steals your phone, they can't use your number, or get its text messages, in another phone. It isn't the code that unlocks the screen.
+
+Most phones let you turn it on in Settings, under **SIM lock**. The first PIN comes from your carrier, often on the SIM's card. Change it: `**04*`, the old PIN, `*`, the new one, `*`, the new one again, then `#`.
+
+**Three wrong tries lock the SIM.** Then it asks for the **PUK**, a longer code. It's on the SIM's card, or your carrier gives it to you once they know who you are. **Never guess it:** ten wrong tries, and the SIM never works again.
+
+Here, the old PIN is 1234.","Un **code PIN de SIM** est un code que ta SIM demande quand le téléphone démarre. Si quelqu'un vole ton téléphone, il ne peut pas utiliser ton numéro, ni recevoir ses SMS, dans un autre téléphone. Ce n'est pas le code qui déverrouille l'écran.
+
+La plupart des téléphones permettent de l'activer dans Paramètres, sous **Verrouillage SIM**. Le premier PIN vient de ton opérateur, souvent sur la carte de la SIM. Change-le : `**04*`, l'ancien PIN, `*`, le nouveau, `*`, encore le nouveau, puis `#`.
+
+**Trois essais faux bloquent la SIM.** Elle demande alors le **PUK**, un code plus long. Il est sur la carte de la SIM, ou ton opérateur te le donne quand il sait qui tu es. **Ne le devine jamais :** après dix essais faux, la SIM ne marchera plus jamais.
+
+Ici, l'ancien PIN est 1234.",,
+lang/fr.json,uc.try_pin,Change the SIM's PIN from 1234 to 2580: dial **04*1234*2580*2580#.,Change le PIN de la SIM de 1234 à 2580 : compose **04*1234*2580*2580#.,,
+lang/fr.json,uc.try_puk,"After three wrong PINs, the phone asks for a PUK. You don't know it. What do you do?","Après trois PIN faux, le téléphone demande un PUK. Tu ne le connais pas. Que fais-tu ?",,
+lang/fr.json,uc.a_guess,Try a few numbers,Essayer quelques numéros,,
+lang/fr.json,uc.a_ask_carrier,"Look on the SIM's card, or ask the carrier",Regarder la carte de la SIM ou demander à l'opérateur,,
+lang/fr.json,uc.why_puk,Ten wrong tries end the SIM for good. Then you need a new one.,"Dix essais faux, et la SIM est perdue pour toujours. Il t'en faut alors une nouvelle.",,
+lang/fr.json,uc.check_pin,What does a SIM PIN stop a thief from doing?,Qu'est-ce qu'un PIN de SIM empêche un voleur de faire ?,,
+lang/fr.json,uc.a_use_number,Using your number in another phone,Utiliser ton numéro dans un autre téléphone,,
+lang/fr.json,uc.a_see_photos,Seeing the photos on your phone,Voir les photos de ton téléphone,,
+lang/fr.json,uc.why_pin,The PIN protects the SIM. Your photos need a screen lock.,Le PIN protège la SIM. Tes photos ont besoin d'un verrouillage d'écran.,,
 lang/fr.json,uc.learn_5,"Some services send text messages from **short numbers**, like 55500: your carrier, information services, and subscriptions (a tip, a joke, or a song every day). Some take airtime for every message they send, and you may have been signed up without asking.
 
 Often, replying **STOP** ends it, but not always: if it doesn't, ask your carrier to stop it.","Certains services envoient des SMS depuis des **numéros courts**, comme 55500 : ton opérateur, des services d'information, et des abonnements (un conseil, une blague ou une chanson par jour). Certains prennent du crédit pour chaque message, et tu as peut-être été inscrit sans le demander.
@@ -8101,7 +8199,36 @@ lang/fr.json,ms.d_pic_can,watering can.jpg,arrosoir.jpg,,
 lang/fr.json,ms.d_pic_garden,garden.jpg,jardin.jpg,,
 lang/fr.json,ms.d_long,"A garden is a good idea for our school because it gives us fresh food to eat, and when we sell some of what we grow, it also gives us money that we can spend on books.","Un jardin est une bonne idée pour notre école parce qu'il nous donne des aliments frais à manger, et quand on vend une partie de ce qu'on cultive, il nous donne aussi de l'argent qu'on peut dépenser en livres.",,
 lang/fr.json,lesson.making-slides,Making slides,Créer des diapositives,,
-lang/fr.json,lesson.making-slides.about,"What a presentation is, titles and points, new slides and layouts, putting slides in order, and saving as .odp or .pptx.","Ce qu'est une présentation, les titres et les points, les nouvelles diapositives et leurs mises en page, mettre les diapositives dans l'ordre, et enregistrer en .odp ou .pptx.",,
+lang/fr.json,lesson.making-slides.about,"What a presentation is, titles and points, new slides and layouts, putting slides in order, saving as .odp or .pptx, and sharing slides as a PDF or images.","Ce qu'est une présentation, les titres et les points, les nouvelles diapositives et leurs mises en page, mettre les diapositives dans l'ordre, enregistrer en .odp ou .pptx, et partager les diapositives en PDF ou en images.",,
+lang/fr.json,ms.learn_6,"People can't always open a presentation, so you can share your slides in two other ways. Both are in the **File** menu.
+
+**As a PDF:** each slide becomes a page, in one file. It looks the same everywhere, and it's good for printing, or for sending a whole talk.
+
+**As images:** each slide becomes a picture of its own. Use them to post one slide, or to put it in a document or a chat.
+**.png** keeps words and lines sharp.
+**.jpg** (or .jpeg) makes smaller files, good for slides full of photos.
+
+Look for **All slides**. Some programs, such as LibreOffice Impress, save only the slide that you're on, so you export each one in turn.
+
+Moving parts stop moving in both, and nobody can change the words. So keep your .odp or .pptx too.","Tout le monde ne peut pas ouvrir une présentation. Tu peux donc partager tes diapositives de deux autres façons, toutes deux dans le menu **Fichier**.
+
+**En PDF :** chaque diapositive devient une page, dans un seul fichier. Il a le même aspect partout, et il est bon pour imprimer ou pour envoyer toute une présentation.
+
+**En images :** chaque diapositive devient une image à part. Sers-t'en pour publier une diapositive, ou pour la mettre dans un document ou une discussion.
+Le **.png** garde les mots et les lignes nets.
+Le **.jpg** (ou .jpeg) donne des fichiers plus petits, bons pour les diapositives pleines de photos.
+
+Cherche **Toutes les diapositives**. Certains programmes, comme LibreOffice Impress, n'enregistrent que celle où tu es : tu les exportes alors une par une.
+
+Ce qui bouge s'arrête dans les deux cas, et personne ne peut changer les mots. Garde donc aussi ton .odp ou ton .pptx.",,
+lang/fr.json,ms.try_pdf,Export the slides as a PDF.,Exporte les diapositives en PDF.,,
+lang/fr.json,ms.try_images,Now export all the slides as .png images.,Exporte maintenant toutes les diapositives en images .png.,,
+lang/fr.json,ms.why_images,"That saved only one slide, or another type. Export again, with All slides and PNG.","Ça n'a enregistré qu'une diapositive, ou un autre type. Exporte de nouveau, avec Toutes les diapositives et PNG.",,
+lang/fr.json,ms.try_which,"You want to send one slide in a chat, and it's all words. What do you send?","Tu veux envoyer une diapositive dans une discussion, et elle n'a que des mots. Qu'envoies-tu ?",,
+lang/fr.json,ms.a_one_png,A .png of that slide,Un .png de cette diapositive,,
+lang/fr.json,ms.a_whole_pptx,The whole .pptx,Tout le .pptx,,
+lang/fr.json,ms.why_which,"A picture opens right in the chat, on any phone. And .png keeps the words sharp.","Une image s'ouvre directement dans la discussion, sur tous les téléphones. Et le .png garde les mots nets.",,
+lang/fr.json,ms.check_images,Save every slide as a .png image.,Enregistre chaque diapositive en image .png.,,
 lang/fr.json,ms.learn_5,"To work on a presentation again, **open** it: double-click it in **Files**, or use **File › Open** in Faya Slides.
 
 After changes, **Save** again: it keeps the same name and type, without asking. To keep the old one too, like last year's talk, use **Save as**, with another name.
