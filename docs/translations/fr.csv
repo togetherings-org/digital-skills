@@ -2626,6 +2626,456 @@ lang/fr.json,vc.a_all_video,Everyone's pictures,L'image de tout le monde,,
 lang/fr.json,vc.a_only_mine,Only my camera off,Seulement ma caméra coupée,,
 lang/fr.json,vc.a_sound_only,Sound only,Le son seul,,
 lang/fr.json,vc.why_data,The pictures you receive use data too. Sound needs very little.,Les images que tu reçois utilisent aussi des données. Le son en demande très peu.,,
+lang/fr.json,soc.learn_1,"Most social networks are free because companies **pay to show you adverts**. So the app wants you to stay, and it learns what keeps you there: what you like, what you open, and how long you look.
+
+It then chooses what you see, and in what order. That's your **feed**. Two friends with the same app see different things, and neither sees everything.
+
+You can teach it. **Like** what you want more of. For the rest, look for **Not interested**, often in the **⋮** menu beside a post.
+
+Faya Friends is a made-up website.","La plupart des réseaux sociaux sont gratuits parce que des entreprises **paient pour te montrer des publicités**. L'appli veut donc que tu restes, et elle apprend ce qui te retient : ce que tu aimes, ce que tu ouvres et le temps que tu passes à regarder.
+
+Elle choisit ensuite ce que tu vois, et dans quel ordre. C'est ton **fil**. Deux amis avec la même appli voient des choses différentes, et aucun ne voit tout.
+
+Tu peux lui apprendre. Mets **J'aime** à ce que tu veux voir plus souvent. Pour le reste, cherche **Pas intéressé**, souvent dans le menu **⋮** à côté d'un post.
+
+Faya Friends est un site inventé.",,
+lang/fr.json,soc.try_less,You've had enough of gossip. Tell Faya Friends that the gossip post doesn't interest you.,Tu en as assez des potins. Dis à Faya Friends que le post de potins ne t'intéresse pas.,,
+lang/fr.json,soc.why_less,"That post isn't gossip, so now you'll see less of something else. Look for the one about the wedding.","Ce post n'est pas un potin, alors tu verras moins d'autre chose. Cherche celui sur le mariage.",,
+lang/fr.json,soc.try_teach,"You want to see more about farming. Like a farming post, then tap New posts, and look at what comes first.","Tu veux voir plus de posts sur l'agriculture. Mets J'aime à un post sur l'agriculture, puis touche Nouveaux posts et regarde ce qui vient en premier.",,
+lang/fr.json,soc.learn_2,"Some posts are there because somebody **paid**. Adverts say **Sponsored** or **Ad**, in small letters.
+
+**Influencers**, people with many followers, are often paid, or given things, to talk about a product. Honest ones say so: **Paid partnership**, or #ad. Many countries demand it, but not everyone does it.
+
+So when someone loves a product, ask **what they gain**. Look for what other buyers say, somewhere else. ""Only today"" and ""in 3 days"" are there to hurry you.
+
+**Why this post?** tells you more. Companies can choose people by age, by town, and by what they've looked at.","Certains posts sont là parce que quelqu'un a **payé**. Les publicités portent la mention **Sponsorisé** ou **Publicité**, en petites lettres.
+
+Les **influenceurs**, des gens qui ont beaucoup d'abonnés, reçoivent souvent de l'argent ou des cadeaux pour parler d'un produit. Les honnêtes le disent : **Partenariat rémunéré**, ou #pub. Beaucoup de pays l'exigent, mais tout le monde ne le fait pas.
+
+Quand quelqu'un adore un produit, demande-toi donc **ce qu'il y gagne**. Cherche ce qu'en disent d'autres acheteurs, ailleurs. « Aujourd'hui seulement » et « en 3 jours » sont là pour te presser.
+
+**Pourquoi ce post ?** t'en dit plus. Les entreprises peuvent choisir les gens selon leur âge, leur ville et ce qu'ils ont regardé.",,
+lang/fr.json,soc.try_ad,"One of these posts is an advert. Find it, and hide it with Not interested.",Un de ces posts est une publicité. Trouve-la et masque-la avec Pas intéressé.,,
+lang/fr.json,soc.why_ad,Nobody paid for that one. Look under each name for a small word: Sponsored.,Personne n'a payé pour celui-là. Cherche sous chaque nom un petit mot : Sponsorisé.,,
+lang/fr.json,soc.try_gift,"A singer writes: ""Look what Glow Soap sent me! Best soap ever!"" What is that?",Une chanteuse écrit : « Regardez ce que Glow Soap m'a envoyé ! Le meilleur savon ! » Qu'est-ce que c'est ?,,
+lang/fr.json,soc.a_opinion,"Her own opinion, like a friend's","Son avis à elle, comme celui d'une amie",,
+lang/fr.json,soc.a_advert,An advert: she got it for free,Une publicité : elle l'a eu gratuitement,,
+lang/fr.json,soc.why_gift,"A gift is a payment too. She may like it, but look for what buyers say.","Un cadeau est aussi un paiement. Elle l'aime peut-être, mais cherche ce qu'en disent les acheteurs.",,
+lang/fr.json,soc.learn_3,"You can follow friends, and also **pages**: a school, a clinic, a club, or a shop. Follow those that teach you, help you, or make you happy, because your feed is made from them.
+
+Anyone can make a page with any name and any picture. Before you trust one, open it, and look:
+
+**How old is it,** and how many posts does it have?
+**Does its website have the right address,** and does that website lead back to the page?
+
+A tick helps, but some networks sell them. **Followers** can be bought too.
+
+Clean up now and then: **unfollow** what you no longer enjoy. Most apps don't tell them.","Tu peux suivre des amis, et aussi des **pages** : une école, une clinique, un club ou une boutique. Suis celles qui t'apprennent quelque chose, t'aident ou te rendent heureux, car ton fil est fait avec elles.
+
+N'importe qui peut créer une page avec n'importe quel nom et n'importe quelle image. Avant de faire confiance à une page, ouvre-la et regarde :
+
+**Depuis quand existe-t-elle,** et combien de posts a-t-elle ?
+**Son site web a-t-il la bonne adresse,** et ce site renvoie-t-il vers la page ?
+
+Un badge de vérification aide, mais certains réseaux les vendent. Les **abonnés** s'achètent aussi.
+
+Fais le ménage de temps en temps : **ne suis plus** ce qui ne te plaît plus. La plupart des applis ne préviennent pas.",,
+lang/fr.json,soc.try_page,"You want news from Faya Mobile. Look at both pages, and follow the real one.",Tu veux des nouvelles de Faya Mobile. Regarde les deux pages et suis la vraie.,,
+lang/fr.json,soc.why_page,"That page is a few days old, and its web address isn't the company's. Stop following it, and look at the other one.",Cette page n'a que quelques jours et son adresse web n'est pas celle de l'entreprise. Ne la suis plus et regarde l'autre.,,
+lang/fr.json,soc.try_unfollow,"You no longer enjoy Kola Stars. Open its page from one of its posts, and stop following it.",Kola Stars ne te plaît plus. Ouvre sa page depuis un de ses posts et ne la suis plus.,,
+lang/fr.json,soc.learn_4,"For a shop, a farm, a club, or a school, make a **page**, not a second account of your own. Several people can run it, and your private life stays out of it.
+
+A good post answers what people will ask: **what** it is, **how much**, **where** and **when**, and how to reach you. Add one clear photo of the real thing, taken by day.
+
+**Answer** people soon. Is someone unhappy? Stay polite, say what you'll do, and continue in private messages. Everyone else reads your answer too.
+
+You can pay to show a post to more people. Try without paying first, and ask your customers to share it. Ask before you show anyone's face.","Pour une boutique, une ferme, un club ou une école, crée une **page**, pas un deuxième compte à toi. Plusieurs personnes peuvent la gérer, et ta vie privée reste à part.
+
+Un bon post répond à ce que les gens vont demander : **ce que c'est**, **combien ça coûte**, **où** et **quand**, et comment te joindre. Ajoute une photo claire de la vraie chose, prise de jour.
+
+**Réponds** vite. Quelqu'un est mécontent ? Reste poli, dis ce que tu vas faire et continue en messages privés. Tous les autres lisent aussi ta réponse.
+
+Tu peux payer pour montrer un post à plus de gens. Essaie d'abord sans payer et demande à tes clients de le partager. Demande avant de montrer le visage de quelqu'un.",,
+lang/fr.json,soc.try_post,"You sell for Fatu's farm. Post the photo of the tomatoes, and write what they are, the price (KL 15 a basket), and where to find them.","Tu vends pour la ferme de Fatu. Publie la photo des tomates et écris ce que c'est, le prix (15 KL le panier) et où les trouver.",,
+lang/fr.json,soc.q_post,"Fresh tomatoes, KL 15 a basket. Kola Town market, Saturday from 8:00.","Tomates fraîches, 15 KL le panier. Marché de Kola Town, samedi dès 8 h.",,
+lang/fr.json,soc.why_post,"It's posted, but people will ask about something that's missing. Post it again with the photo, the price, and the place.","C'est publié, mais il manque quelque chose que les gens vont demander. Publie de nouveau avec la photo, le prix et le lieu.",,
+lang/fr.json,soc.try_unhappy,"Someone writes under your post: ""Half of my tomatoes were bad!"" What do you answer?",Quelqu'un écrit sous ton post : « La moitié de mes tomates étaient pourries ! » Que réponds-tu ?,,
+lang/fr.json,soc.a_not_true,"""Nobody else complains!""",« Personne d'autre ne se plaint ! »,,
+lang/fr.json,soc.a_sorry,"""I'm sorry. Come on Saturday, and I'll change them.""","« Désolée. Viens samedi, je te les échange. »",,
+lang/fr.json,soc.why_unhappy,A kind answer shows every reader that they can trust you.,Une réponse aimable montre à tous les lecteurs qu'on peut te faire confiance.,,
+lang/fr.json,soc.learn_5,"People post their **best moments**: the new dress, not the debt. Photos are often changed too. So don't compare your whole life with one picture of someone else's.
+
+Your feed also shows you people who **think like you**, because you like what they say. Soon it seems that everyone agrees. They don't, so listen to other people too.
+
+**Following** shows only what you chose, newest first. That list ends, and you can stop.
+
+Most networks want you to be **at least 13**, and some countries say older.
+
+Who can see your posts is in the lesson Privacy. Bullying, and too much time, are in Digital wellbeing.","Les gens publient leurs **meilleurs moments** : la nouvelle robe, pas la dette. Les photos sont souvent retouchées aussi. Ne compare donc pas toute ta vie à une seule image de celle d'un autre.
+
+Ton fil te montre aussi des gens qui **pensent comme toi**, parce que tu aimes ce qu'ils disent. Bientôt, on dirait que tout le monde est d'accord. C'est faux, alors écoute aussi les autres.
+
+**Abonnements** montre seulement ce que tu as choisi, du plus récent au plus ancien. Cette liste a une fin, et tu peux t'arrêter.
+
+La plupart des réseaux demandent d'avoir **au moins 13 ans**, et certains pays plus.
+
+Qui peut voir tes posts, c'est dans la leçon Vie privée. Le harcèlement et le temps d'écran sont dans Bien-être numérique.",,
+lang/fr.json,soc.try_following,"See only what you follow, with the newest first.","Affiche seulement ce que tu suis, du plus récent au plus ancien.",,
+lang/fr.json,soc.try_compare,Everyone in your feed seems richer and happier than you. Why?,"Dans ton fil, tout le monde a l'air plus riche et plus heureux que toi. Pourquoi ?",,
+lang/fr.json,soc.a_they_are,Because they are,Parce qu'ils le sont,,
+lang/fr.json,soc.a_best_bits,They show only their best moments,Ils ne montrent que leurs meilleurs moments,,
+lang/fr.json,soc.why_compare,Nobody posts the bad days. You compare your whole life with the best minute of theirs.,Personne ne publie les mauvais jours. Tu compares toute ta vie à la meilleure minute de la leur.,,
+lang/fr.json,soc.check_less,You don't care about football. Tell Faya Friends.,Le football ne t'intéresse pas. Dis-le à Faya Friends.,,
+lang/fr.json,soc.why_football,That post isn't about football. Look for one that is.,Ce post ne parle pas de football. Cherches-en un qui en parle.,,
+lang/fr.json,soc.check_paid,"Somebody was paid to write one of these posts. Find it, and hide it.",Quelqu'un a été payé pour écrire un de ces posts. Trouve-le et masque-le.,,
+lang/fr.json,soc.why_paid,Nobody was paid for that one. Look under each name for the small words: Paid partnership.,Personne n'a été payé pour celui-là. Cherche sous chaque nom les petits mots : Partenariat rémunéré.,,
+lang/fr.json,soc.check_page,You want news from Kola Clinic. Follow its real page.,Tu veux des nouvelles de Kola Clinic. Suis sa vraie page.,,
+lang/fr.json,soc.check_followers,"A page has 90,000 followers. Does that prove that it's real?",Une page a 90 000 abonnés. Est-ce la preuve qu'elle est vraie ?,,
+lang/fr.json,soc.a_many_real,Yes: so many people can't be wrong,Oui : autant de gens ne peuvent pas se tromper,,
+lang/fr.json,soc.a_can_buy,No: followers can be bought,Non : les abonnés s'achètent,,
+lang/fr.json,soc.why_followers,"Look at its age, its posts, and its website instead.","Regarde plutôt son âge, ses posts et son site web.",,
+lang/fr.json,soc.check_post,"Fatu's farm also sells a goat. Post its photo, and write what it is, the price (KL 300), and where to find it.","La ferme de Fatu vend aussi une chèvre. Publie sa photo et écris ce que c'est, le prix (300 KL) et où la trouver.",,
+lang/fr.json,soc.q_goat,"Young goat, healthy, KL 300. Come to Fatu's farm in Kola Town, any morning.","Jeune chèvre en bonne santé, 300 KL. Viens à la ferme de Fatu à Kola Town, le matin.",,
+lang/fr.json,soc.check_why_feed,"Your feed is full of cooking videos, but your brother's isn't. Why?","Ton fil est plein de vidéos de cuisine, mais pas celui de ton frère. Pourquoi ?",,
+lang/fr.json,soc.a_all_same,Cooking is in the news today,La cuisine est dans l'actualité aujourd'hui,,
+lang/fr.json,soc.a_you_watched,"You watched some, so the app shows more","Tu en as regardé, alors l'appli en montre plus",,
+lang/fr.json,soc.why_feed,"A feed follows what you look at, so each person gets their own.","Un fil suit ce que tu regardes, alors chacun a le sien.",,
+lang/fr.json,soc.check_agree,Everyone in your feed agrees with you. What does that tell you?,Tout le monde dans ton fil est d'accord avec toi. Qu'est-ce que ça veut dire ?,,
+lang/fr.json,soc.a_you_right,You must be right,Tu as forcément raison,,
+lang/fr.json,soc.a_shows_same,The app shows you people who think like you,L'appli te montre des gens qui pensent comme toi,,
+lang/fr.json,soc.why_agree,"You liked what they say, so you see more of it. Others think differently, and you don't see them.","Tu as aimé ce qu'ils disent, alors tu en vois plus. D'autres pensent autrement, et tu ne les vois pas.",,
+lang/fr.json,soc.t_gossip,gossip,potins,,
+lang/fr.json,soc.t_football,football,football,,
+lang/fr.json,soc.t_farming,farming,agriculture,,
+lang/fr.json,soc.t_friends,friends,amis,,
+lang/fr.json,soc.t_beauty,beauty,beauté,,
+lang/fr.json,soc.hours [one],{n} hour ago,il y a {n} heure,,
+lang/fr.json,soc.hours [other],{n} hours ago,il y a {n} heures,,
+lang/fr.json,soc.p_wedding,You won't believe what she wore to the wedding!,Tu ne croiras jamais ce qu'elle portait au mariage !,,
+lang/fr.json,soc.p_match,3-1! What a match! See you all next Sunday.,3-1 ! Quel match ! À dimanche prochain.,,
+lang/fr.json,soc.p_best,Who was our best player this year?,Qui a été notre meilleur joueur cette année ?,,
+lang/fr.json,soc.p_water,Water your plants early in the morning. Less of the water dries up.,Arrose tes plantes tôt le matin. Il s'évapore moins d'eau.,,
+lang/fr.json,soc.p_straw,Dry grass around your tomato plants keeps the soil wet for longer.,De l'herbe sèche autour de tes tomates garde la terre humide plus longtemps.,,
+lang/fr.json,soc.p_gate,We've finished the school gate! Thank you to everyone who helped.,Nous avons fini le portail de l'école ! Merci à tous ceux qui ont aidé.,,
+lang/fr.json,soc.p_soap,"Beautiful skin in 3 days! KL 45, only today.","Une belle peau en 3 jours ! 45 KL, aujourd'hui seulement.",,
+lang/fr.json,soc.p_shoes,I walk everywhere in my new Faya shoes. So light! You need them.,Je marche partout avec mes nouvelles chaussures Faya. Si légères ! Il te les faut.,,
+lang/fr.json,soc.pg_star,News about famous people,Des nouvelles des gens célèbres,,
+lang/fr.json,soc.pg_united,The football club of Kola Town,Le club de football de Kola Town,,
+lang/fr.json,soc.pg_green,Advice for small farms and gardens,Des conseils pour les petites fermes et les jardins,,
+lang/fr.json,soc.pg_musa,Your friend,Ton ami,,
+lang/fr.json,soc.pg_soap,Soap and creams,Savons et crèmes,,
+lang/fr.json,soc.pg_hawa,Singer and traveller,Chanteuse et voyageuse,,
+lang/fr.json,soc.pg_mobile,"Calls, data, and help from Faya Mobile","Appels, données et aide de Faya Mobile",,
+lang/fr.json,soc.pg_mobile_fake,Free data for everyone!!! Share now,Données gratuites pour tous !!! Partage vite,,
+lang/fr.json,soc.pg_clinic,"Opening hours, and advice for your health",Horaires et conseils pour ta santé,,
+lang/fr.json,soc.pg_clinic_fake,The cure that doctors hide. Write to us now!,Le remède que les médecins cachent. Écris-nous vite !,,
+lang/fr.json,soc.fake_mobile,Faya Mobile Official Gifts,Faya Mobile Cadeaux Officiel,,
+lang/fr.json,soc.fake_clinic,Kola Clinic Official,Kola Clinic Officiel,,
+lang/fr.json,soc.this_week,this week,cette semaine,,
+lang/fr.json,soc.pg_fatu,Vegetables and animals from our farm,Légumes et animaux de notre ferme,,
+lang/fr.json,soc.fatu,Fatu's farm,La ferme de Fatu,,
+lang/fr.json,soc.ph_tomatoes,The tomatoes,Les tomates,,
+lang/fr.json,soc.ph_goat,The goat,La chèvre,,
+lang/fr.json,soc.ph_ball,Sunday's match,Le match de dimanche,,
+lang/fr.json,soc.c_ask,Do you still have some at noon?,Tu en as encore à midi ?,,
+lang/fr.json,wrk.learn_1,"Someone made every photo, song, and text that you find online. In nearly every country it's **theirs** as soon as they make it, even with no © on it. That's **copyright**: you need permission to copy it, share it, or change it.
+
+""It was on the internet"" isn't permission. An image search only shows you where a picture is.
+
+**Facts and ideas** belong to nobody. You may write that goats eat leaves, but not copy someone's page about goats. Many countries also allow a few uses, like a short quote, or some copying for a class.
+
+Is there no licence? **Ask the maker**, say what it's for, and keep the answer. Or choose something else.
+
+Faya Pictures is a made-up website.","Quelqu'un a fait chaque photo, chaque chanson et chaque texte que tu trouves en ligne. Dans presque tous les pays, c'est **à lui** dès qu'il l'a fait, même sans ©. C'est le **droit d'auteur** : il te faut une permission pour le copier, le partager ou le modifier.
+
+« C'était sur Internet » n'est pas une permission. Une recherche d'images te montre seulement où se trouve une image.
+
+Les **faits et les idées** n'appartiennent à personne. Tu peux écrire que les chèvres mangent des feuilles, mais pas copier la page de quelqu'un sur les chèvres. Beaucoup de pays permettent aussi quelques usages, comme une courte citation ou des copies pour la classe.
+
+Il n'y a pas de licence ? **Demande à l'auteur**, dis à quoi ça va servir et garde la réponse. Ou choisis autre chose.
+
+Faya Pictures est un site inventé.",,
+lang/fr.json,wrk.try_open,"You'd like the photo of the boat for a poster. Open it, and see what its maker allows.",Tu voudrais la photo du bateau pour une affiche. Ouvre-la et regarde ce que son auteur permet.,,
+lang/fr.json,wrk.try_ask,"""All rights reserved"", it says. You still want the boat for your poster. What do you do?","« Tous droits réservés », dit la page. Tu veux quand même le bateau pour ton affiche. Que fais-tu ?",,
+lang/fr.json,wrk.a_take_it,Use it: it's on the internet,L'utiliser : elle est sur Internet,,
+lang/fr.json,wrk.a_ask_maker,"Write to Sorie Bah, and ask",Écrire à Sorie Bah et demander,,
+lang/fr.json,wrk.why_ask,"Many people say yes when you ask. Without a yes, choose another photo.","Beaucoup de gens disent oui quand on demande. Sans un oui, choisis une autre photo.",,
+lang/fr.json,wrk.learn_2,"Many people **want** others to use their work. They give it a **Creative Commons** licence, which says what you may do without asking:
+
+**CC BY**: do what you like, but **name the maker**.
+**SA** (share alike): share what you make from it with the same licence.
+**NC** (non-commercial): don't use it to earn money.
+**ND** (no derivatives): don't share a changed version.
+**CC0**, or **public domain**: free for anything. Very old works are too.
+
+The letters add up: with CC BY-NC, you name the maker **and** don't earn money with it. Wikipedia's text is CC BY-SA.
+
+Image searches often have a filter for this, called **Usage rights** or **Licence**.","Beaucoup de gens **veulent** que d'autres utilisent leur travail. Ils lui donnent une licence **Creative Commons**, qui dit ce que tu peux faire sans demander :
+
+**CC BY** : fais ce que tu veux, mais **nomme l'auteur**.
+**SA** (partage à l'identique) : partage ce que tu en fais avec la même licence.
+**NC** (non commercial) : ne t'en sers pas pour gagner de l'argent.
+**ND** (pas de modification) : ne partage pas de version modifiée.
+**CC0**, ou **domaine public** : libre pour tout. Les œuvres très anciennes aussi.
+
+Les lettres s'additionnent : avec CC BY-NC, tu nommes l'auteur **et** tu ne gagnes pas d'argent avec. Le texte de Wikipédia est en CC BY-SA.
+
+Les recherches d'images ont souvent un filtre pour cela, appelé **Droits d'usage** ou **Licence**.",,
+lang/fr.json,wrk.try_sell,"You want to sell cards with a goat on them. Find a goat whose licence allows that, and tap Use this.",Tu veux vendre des cartes avec une chèvre dessus. Trouve une chèvre dont la licence le permet et touche Utiliser.,,
+lang/fr.json,wrk.why_sell,That isn't a goat you may sell. NC means that you can't earn money with it. Tick Sell at the top of the list to see the others.,Ce n'est pas une chèvre que tu peux vendre. NC veut dire que tu ne peux pas gagner d'argent avec. Coche Vendre en haut de la liste pour voir les autres.,,
+lang/fr.json,wrk.try_nd,"A photo is CC BY-ND. May you draw a hat on the goat, and share that?",Une photo est en CC BY-ND. Peux-tu dessiner un chapeau sur la chèvre et partager le résultat ?,,
+lang/fr.json,wrk.a_nd_yes,"Yes, if I name the maker","Oui, si je nomme l'auteur",,
+lang/fr.json,wrk.a_nd_no,"No: share it as it is, or choose another","Non : partage-la telle quelle, ou choisis-en une autre",,
+lang/fr.json,wrk.why_nd,"ND means no derivatives: you may not share a changed version, even with the maker's name.","ND veut dire pas de modification : tu ne peux pas partager une version modifiée, même avec le nom de l'auteur.",,
+lang/fr.json,wrk.learn_3,"Nearly every Creative Commons licence asks you to **say where the work came from**. Do it even when nobody asks: it's fair, and your readers can find it.
+
+Four things go under the picture, or on a last page:
+
+**1. Its title.**
+**2. Its maker.**
+**3. Where it is:** the address of its own page.
+**4. Its licence.**
+
+Did you change it? Say that too: ""with the edges cut off"".
+
+""Photo: Google"" names nobody. A search engine finds pictures, but it doesn't make them.","Presque toutes les licences Creative Commons te demandent de **dire d'où vient l'œuvre**. Fais-le même quand personne ne le demande : c'est juste, et tes lecteurs peuvent la retrouver.
+
+Quatre choses vont sous l'image, ou sur une dernière page :
+
+**1. Son titre.**
+**2. Son auteur.**
+**3. Où elle se trouve :** l'adresse de sa propre page.
+**4. Sa licence.**
+
+Tu l'as modifiée ? Dis-le aussi : « avec les bords coupés ».
+
+« Photo : Google » ne nomme personne. Un moteur de recherche trouve des images, mais il ne les fait pas.",,
+lang/fr.json,wrk.try_credit,"The goat is going on your web page. Tick everything that should go under it, then put it on the page.","La chèvre va sur ta page web. Coche tout ce qui doit aller en dessous, puis mets-la sur la page.",,
+lang/fr.json,wrk.why_credit,"Readers need four things: its title, its maker, where it is, and its licence. ""Found on the internet"" helps nobody.","Les lecteurs ont besoin de quatre choses : le titre, l'auteur, l'endroit où elle se trouve et la licence. « Trouvé sur Internet » n'aide personne.",,
+lang/fr.json,wrk.try_google,"A friend wrote ""Photo: Google"" on her poster. What should she do?",Une amie a écrit « Photo : Google » sur son affiche. Que doit-elle faire ?,,
+lang/fr.json,wrk.a_google_ok,Nothing: Google found it,Rien : Google l'a trouvée,,
+lang/fr.json,wrk.a_open_page,"Open the picture's own page, and name its maker",Ouvrir la page de l'image et nommer son auteur,,
+lang/fr.json,wrk.why_google,"The page it comes from often says who made it, and what the licence is.",La page d'où elle vient dit souvent qui l'a faite et quelle est sa licence.,,
+lang/fr.json,wrk.learn_4,"Handing in someone's words as if they were yours is **plagiarism**. Schools and employers take it seriously, even when the text is free to use, or a friend said yes.
+
+**In your own words:** read, close the page, and write what you understood. Changing two words isn't enough. Still say where the facts came from.
+
+**Their exact words:** keep them few, put them between **quotation marks**, and name who wrote them.
+
+Note each source **while you read**: the writer, the title, the address, and the day you opened it. It's hard to find them again on the last evening.
+
+Kola Farm School is made up.","Rendre les mots d'un autre comme si c'étaient les tiens, c'est du **plagiat**. Les écoles et les employeurs prennent cela au sérieux, même quand le texte est libre ou qu'un ami a dit oui.
+
+**Avec tes propres mots :** lis, ferme la page et écris ce que tu as compris. Changer deux mots ne suffit pas. Dis quand même d'où viennent les faits.
+
+**Ses mots exacts :** prends-en peu, mets-les entre **guillemets** et nomme la personne qui les a écrits.
+
+Note chaque source **pendant que tu lis** : l'auteur, le titre, l'adresse et le jour où tu l'as ouverte. C'est difficile de les retrouver le dernier soir.
+
+Kola Farm School est une école inventée.",,
+lang/fr.json,wrk.goats_title,Keeping goats,Élever des chèvres,,
+lang/fr.json,wrk.goats_by,"Kola Farm School, 3 May 2026","Kola Farm School, 3 mai 2026",,
+lang/fr.json,wrk.goats_1,"Goats are curious animals, and they eat almost any leaf that they can reach.","Les chèvres sont des animaux curieux, et elles mangent presque toutes les feuilles qu'elles peuvent atteindre.",,
+lang/fr.json,wrk.goats_2,"They hate rain, so build them a dry shelter with a raised floor.","Elles détestent la pluie, alors construis-leur un abri sec avec un sol surélevé.",,
+lang/fr.json,wrk.try_words,You write about goats for school. Which sentence is in your own words?,Tu écris sur les chèvres pour l'école. Quelle phrase est avec tes propres mots ?,,
+lang/fr.json,wrk.a_two_words,"Goats are curious creatures, and they eat nearly any leaf that they can reach.","Les chèvres sont des bêtes curieuses, et elles mangent quasiment toutes les feuilles qu'elles peuvent atteindre.",,
+lang/fr.json,wrk.a_own_words,"Put a fence round young trees, because goats will eat them (Kola Farm School).","Entoure les jeunes arbres d'une clôture, car les chèvres les mangent (Kola Farm School).",,
+lang/fr.json,wrk.why_words,"The first one is the page's sentence with two words changed. The other says what you understood, and names the source.",L'une est la phrase de la page avec deux mots changés. L'autre dit ce que tu as compris et nomme la source.,,
+lang/fr.json,wrk.try_exact,You want to use one sentence exactly as it is. What does it need?,Tu veux utiliser une phrase exactement comme elle est. De quoi a-t-elle besoin ?,,
+lang/fr.json,wrk.a_marks,"Quotation marks, and the writer's name",Des guillemets et le nom de l'auteur,,
+lang/fr.json,wrk.a_nothing_short,Nothing: one sentence is short,"De rien : une phrase, c'est court",,
+lang/fr.json,wrk.why_exact,"The marks show which words aren't yours, and the name says whose they are.","Les guillemets montrent quels mots ne sont pas à toi, et le nom dit à qui ils sont.",,
+lang/fr.json,wrk.learn_5,"What **you** make is yours too. Keep all the rights, or give it a licence, so that others may use it without asking. Think first: once people have it with a Creative Commons licence, you **can't take it back** from them.
+
+**Music in your videos:** a famous song needs permission, even for a few seconds. Apps may turn off the sound, or remove the video. Use the music that the app offers, or music with a licence that fits.
+
+**Did someone use your work without asking?** Write to them kindly first: many people don't know the rules. If that doesn't help, most sites have a way to report it.
+
+Programs have licences too: see the lesson Open source software.","Ce que **tu** fais est à toi aussi. Garde tous les droits, ou donne-lui une licence pour que d'autres puissent l'utiliser sans demander. Réfléchis d'abord : une fois que des gens l'ont avec une licence Creative Commons, tu **ne peux pas la leur reprendre**.
+
+**La musique de tes vidéos :** une chanson connue demande une permission, même pour quelques secondes. Les applis peuvent couper le son ou retirer la vidéo. Utilise la musique que propose l'appli, ou une musique avec une licence qui convient.
+
+**Quelqu'un a utilisé ton travail sans demander ?** Écris-lui d'abord gentiment : beaucoup de gens ne connaissent pas les règles. Si ça n'aide pas, la plupart des sites ont un moyen de le signaler.
+
+Les programmes ont aussi des licences : vois la leçon Les logiciels libres.",,
+lang/fr.json,wrk.try_share,"This photo is yours. Share it so that others may use it if they name you, but not earn money with it.","Cette photo est à toi. Partage-la pour que d'autres puissent l'utiliser s'ils te nomment, mais pas gagner d'argent avec.",,
+lang/fr.json,wrk.why_share,"That licence allows something else. Look for the one that says both: name you, and don't earn money.","Cette licence permet autre chose. Cherche celle qui dit les deux : te nommer, et ne pas gagner d'argent.",,
+lang/fr.json,wrk.try_song,You want a famous singer's new song in the video for your shop. What do you do?,Tu veux la nouvelle chanson d'une chanteuse célèbre dans la vidéo de ta boutique. Que fais-tu ?,,
+lang/fr.json,wrk.a_few_seconds,Use only ten seconds of it,N'en utiliser que dix secondes,,
+lang/fr.json,wrk.a_free_music,Choose music whose licence allows it,Choisir une musique dont la licence le permet,,
+lang/fr.json,wrk.why_song,"No number of seconds makes it free. For a shop, avoid NC music too.","Aucun nombre de secondes ne la rend libre. Pour une boutique, évite aussi la musique NC.",,
+lang/fr.json,wrk.check_change,"You want to draw on a photo of tomatoes, and share it. Find one whose licence allows that, and tap Use this.",Tu veux dessiner sur une photo de tomates et la partager. Trouve-en une dont la licence le permet et touche Utiliser.,,
+lang/fr.json,wrk.why_change,"That one doesn't fit. You need tomatoes, and a licence without ND. Tick Change at the top of the list.",Celle-là ne convient pas. Il te faut des tomates et une licence sans ND. Coche Modifier en haut de la liste.,,
+lang/fr.json,wrk.check_search,You found a perfect photo with an image search. It has no licence. May you put it on your website?,Tu as trouvé une photo parfaite avec une recherche d'images. Elle n'a pas de licence. Peux-tu la mettre sur ton site ?,,
+lang/fr.json,wrk.a_search_yes,Yes: the search showed it to everyone,Oui : la recherche l'a montrée à tout le monde,,
+lang/fr.json,wrk.a_search_no,Not without asking its maker,Pas sans demander à son auteur,,
+lang/fr.json,wrk.why_search,"The search only shows where it is. With no licence, it stays the maker's.","La recherche montre seulement où elle est. Sans licence, elle reste à son auteur.",,
+lang/fr.json,wrk.check_credit,This music is going in your video. Say where it came from.,Cette musique va dans ta vidéo. Dis d'où elle vient.,,
+lang/fr.json,wrk.check_nc,"A song is CC BY-NC. May your shop use it in an advert, if you name the singer?","Une chanson est en CC BY-NC. Ta boutique peut-elle l'utiliser dans une publicité, si tu nommes le chanteur ?",,
+lang/fr.json,wrk.a_nc_yes,Yes: naming the singer is enough,Oui : nommer le chanteur suffit,,
+lang/fr.json,wrk.a_nc_no,No: an advert is there to earn money,Non : une publicité sert à gagner de l'argent,,
+lang/fr.json,wrk.why_nc,"NC means non-commercial. Ask the singer, or choose music without NC.","NC veut dire non commercial. Demande au chanteur, ou choisis une musique sans NC.",,
+lang/fr.json,wrk.check_words,Look at the page. Which sentence could you hand in as your own?,Regarde la page. Quelle phrase pourrais-tu rendre comme étant la tienne ?,,
+lang/fr.json,wrk.a_rain_copy,"They don't like rain, so build them a dry shelter with a high floor.","Elles n'aiment pas la pluie, alors construis-leur un abri sec avec un sol élevé.",,
+lang/fr.json,wrk.a_rain_own,"Keep goats out of the wet: a roof, and boards above the mud (Kola Farm School).",Garde les chèvres au sec : un toit et des planches au-dessus de la boue (Kola Farm School).,,
+lang/fr.json,wrk.check_share,"Share your photo so that others may do anything with it, even sell it, if they name you.","Partage ta photo pour que d'autres puissent tout faire avec, même la vendre, s'ils te nomment.",,
+lang/fr.json,wrk.why_check_share,"That licence allows less, or doesn't ask for your name. Look for the one that says only: they name you.","Cette licence permet moins, ou ne demande pas ton nom. Cherche celle qui dit seulement : ils te nomment.",,
+lang/fr.json,wrk.check_mine,A shop uses your photo without asking. What do you do first?,Une boutique utilise ta photo sans demander. Que fais-tu d'abord ?,,
+lang/fr.json,wrk.a_shame,Shame them in front of everyone,Leur faire honte devant tout le monde,,
+lang/fr.json,wrk.a_write_them,"Write to them, and say what you want",Leur écrire et dire ce que tu veux,,
+lang/fr.json,wrk.why_mine,"Many didn't know. Ask for your name under it, for payment, or for it to be taken down.","Beaucoup ne savaient pas. Demande ton nom en dessous, un paiement ou le retrait de la photo.",,
+lang/fr.json,wrk.check_friend,Musa says that you may copy his essay. May you hand it in as yours?,Musa dit que tu peux copier sa rédaction. Peux-tu la rendre comme si c'était la tienne ?,,
+lang/fr.json,wrk.a_friend_yes,Yes: he said so,Oui : il l'a dit,,
+lang/fr.json,wrk.a_friend_no,No: it still isn't your work,Non : ce n'est toujours pas ton travail,,
+lang/fr.json,wrk.why_friend,"His yes settles the copyright. It's still plagiarism, because your teacher thinks that you wrote it.","Son oui règle le droit d'auteur. C'est quand même du plagiat, car ton professeur croit que tu l'as écrite.",,
+lang/fr.json,wrk.i_goat_hill,Goat on a hill,Chèvre sur une colline,,
+lang/fr.json,wrk.i_goat_young,Young goat,Jeune chèvre,,
+lang/fr.json,wrk.i_boat,Boat at sunset,Bateau au coucher du soleil,,
+lang/fr.json,wrk.i_garden,My garden,Mon jardin,,
+lang/fr.json,wrk.i_tomatoes,Ripe tomatoes,Tomates mûres,,
+lang/fr.json,wrk.i_tomatoes_2,Tomatoes after the rain,Tomates après la pluie,,
+lang/fr.json,wrk.i_drums,Drums at night,Tambours de nuit,,
+lang/fr.json,wrk.i_mine,Your photo: the drum,Ta photo : le tambour,,
+lang/fr.json,bot.learn_1,"An **AI chatbot** answers you in everyday language. ChatGPT, Gemini, Copilot, and Claude are well known. It learned from a huge amount of text, and it writes, word after word, what is **likely to come next**. It isn't a person.
+
+It's good at explaining things in another way, starting a letter, giving ideas, translating, and practising a language.
+
+**Say what you want**, who it's for, and how long it should be. ""Help me write"" gets a vague answer. If it isn't right yet, say what to change.
+
+Faya AI is made up. It isn't really AI: it only has a few answers for this lesson.","Un **chatbot IA** te répond en langage de tous les jours. ChatGPT, Gemini, Copilot et Claude sont bien connus. Il a appris avec une énorme quantité de textes, et il écrit, mot après mot, ce qui a **le plus de chances de venir ensuite**. Ce n'est pas une personne.
+
+Il est bon pour expliquer autrement, commencer une lettre, donner des idées, traduire et pratiquer une langue.
+
+**Dis ce que tu veux**, pour qui, et de quelle longueur. « Aide-moi à écrire » donne une réponse vague. Si ce n'est pas encore bon, dis ce qu'il faut changer.
+
+Faya IA est inventée. Ce n'est pas vraiment une IA : elle n'a que quelques réponses pour cette leçon.",,
+lang/fr.json,bot.try_letter,"Your tap has been leaking for two weeks. Ask Faya AI to write a short, polite message to your landlord about it.",Ton robinet fuit depuis deux semaines. Demande à Faya IA d'écrire un message court et poli à ton propriétaire à ce sujet.,,
+lang/fr.json,bot.q_letter,"Write a short, polite message to my landlord: the tap has been leaking for two weeks.",Écris un message court et poli à mon propriétaire : le robinet fuit depuis deux semaines.,,
+lang/fr.json,bot.r_letter,"Hello,
+The tap in our kitchen has been leaking for two weeks, and the floor is often wet. We've put a bucket under it, but it fills every night. Could you please send someone to repair it this week? I'm at home every day after 16:00.
+Thank you very much.","Bonjour,
+Le robinet de notre cuisine fuit depuis deux semaines, et le sol est souvent mouillé. Nous avons mis un seau dessous, mais il se remplit chaque nuit. Pourriez-vous envoyer quelqu'un pour le réparer cette semaine ? Je suis à la maison tous les jours après 16 h.
+Merci beaucoup.",,
+lang/fr.json,bot.r_vague,"Of course! Who is it for, what is it about, and how long should it be?","Bien sûr ! C'est pour qui, à quel sujet, et de quelle longueur ?",,
+lang/fr.json,bot.why_vague,"It can't guess. Tell it who the message is for, and what's wrong with the tap.",Il ne peut pas deviner. Dis-lui pour qui est le message et quel est le problème avec le robinet.,,
+lang/fr.json,bot.try_shorter,"That's a bit long for a text message, and nobody mentioned a bucket. Ask for a shorter one.","C'est un peu long pour un SMS, et personne n'a parlé d'un seau. Demande une version plus courte.",,
+lang/fr.json,bot.q_shorter,"Make it shorter, please.","Plus court, s'il te plaît.",,
+lang/fr.json,bot.r_shorter,"Hello, the kitchen tap has been leaking for two weeks. Could you please send someone this week? Thank you.","Bonjour, le robinet de la cuisine fuit depuis deux semaines. Pourriez-vous envoyer quelqu'un cette semaine ? Merci.",,
+lang/fr.json,bot.learn_2,"A chatbot can be **wrong, and sound sure**. It writes what sounds right, even when it doesn't know: a time, a price, a rule, or a book that doesn't exist. People call these **hallucinations**.
+
+It's weaker on your own town, on recent news, and in languages with little text online. It can get a sum wrong. And because it learned from people, it can repeat their **prejudices**.
+
+**Asking ""Are you sure?"" isn't a check.** It may say sorry, and give you another wrong answer, or change one that was right.","Un chatbot peut **se tromper avec assurance**. Il écrit ce qui sonne juste, même quand il ne sait pas : une heure, un prix, une règle ou un livre qui n'existe pas. On appelle cela des **hallucinations**.
+
+Il est moins bon sur ta propre ville, sur les nouvelles récentes et dans les langues qui ont peu de textes en ligne. Il peut se tromper dans un calcul. Et comme il a appris avec des humains, il peut répéter leurs **préjugés**.
+
+**Demander « Tu es sûr ? » n'est pas une vérification.** Il peut s'excuser et te donner une autre réponse fausse, ou changer une réponse qui était juste.",,
+lang/fr.json,bot.try_bus,Ask Faya AI when the last bus leaves Kola Town.,Demande à Faya IA à quelle heure part le dernier bus de Kola Town.,,
+lang/fr.json,bot.q_bus,When does the last bus leave Kola Town?,À quelle heure part le dernier bus de Kola Town ?,,
+lang/fr.json,bot.r_bus,"The last bus leaves Kola Town at 21:00, every day of the week.","Le dernier bus part de Kola Town à 21 h 00, tous les jours de la semaine.",,
+lang/fr.json,bot.try_sure,It sounds certain. Ask if it's sure.,Il a l'air certain. Demande-lui s'il est sûr.,,
+lang/fr.json,bot.q_sure,Are you sure?,Tu es sûr ?,,
+lang/fr.json,bot.r_sure,"You're right to ask, and I'm sorry! The last bus leaves at 20:15.","Tu as raison de demander, et je suis désolé ! Le dernier bus part à 20 h 15.",,
+lang/fr.json,bot.try_changed,It gave another time. What do you know now?,Il a donné une autre heure. Que sais-tu maintenant ?,,
+lang/fr.json,bot.a_now_right,The last bus leaves at 20:15,Le dernier bus part à 20 h 15,,
+lang/fr.json,bot.a_not_know,Nothing sure: it doesn't know,Rien de sûr : il ne sait pas,,
+lang/fr.json,bot.why_changed,It found nothing new. It only answered as if you had said that it was wrong.,Il n'a rien trouvé de nouveau. Il a seulement répondu comme si tu avais dit qu'il se trompait.,,
+lang/fr.json,bot.learn_3,"Ask yourself: **what happens if this is wrong?** A name for your goat: nothing. A bus, a medicine, or a loan: a lot. The more it matters, the more you check, and not with the chatbot.
+
+**Go to where the answer comes from:** the bus company, the school, or the clinic.
+**Ask for its sources, and open them.** Does the page exist? Does it really say that? Some chatbots search the web and give links, but they can misread them too.
+
+**For your health, your money, or the law,** it can help you prepare your questions. Put them to someone who knows, like a nurse.
+
+Faya Bus is made up.","Demande-toi : **que se passe-t-il si c'est faux ?** Un nom pour ta chèvre : rien. Un bus, un médicament ou un prêt : beaucoup. Plus c'est important, plus tu vérifies, et pas avec le chatbot.
+
+**Va là d'où vient la réponse :** la compagnie de bus, l'école ou la clinique.
+**Demande ses sources et ouvre-les.** La page existe-t-elle ? Dit-elle vraiment cela ? Certains chatbots cherchent sur le web et donnent des liens, mais ils peuvent aussi mal les lire.
+
+**Pour ta santé, ton argent ou la loi,** il peut t'aider à préparer tes questions. Pose-les à quelqu'un qui sait, comme une infirmière.
+
+Faya Bus est une compagnie inventée.",,
+lang/fr.json,bot.try_check,"Faya AI says that the last bus leaves at 21:00. Check it in Browser, on the bus company's website: bus.faya.","Faya IA dit que le dernier bus part à 21 h 00. Vérifie dans Navigateur, sur le site de la compagnie de bus : bus.faya.",,
+lang/fr.json,bot.bus_title,Faya Bus: times,Faya Bus : horaires,,
+lang/fr.json,bot.bus_from,"From Kola Town, from 1 December","Au départ de Kola Town, à partir du 1er décembre",,
+lang/fr.json,bot.bus_first,First bus: 06:00,Premier bus : 06 h 00,,
+lang/fr.json,bot.bus_last,Last bus: 18:30,Dernier bus : 18 h 30,,
+lang/fr.json,bot.bus_sunday,No buses on Sunday,Pas de bus le dimanche,,
+lang/fr.json,bot.try_time,So when do you have to be at the bus stop at the latest?,"Alors, à quelle heure dois-tu être à l'arrêt de bus au plus tard ?",,
+lang/fr.json,bot.a_t2100,21:00,21 h 00,,
+lang/fr.json,bot.a_t1830,18:30,18 h 30,,
+lang/fr.json,bot.why_time,"The company runs the buses, so its own times count. At 21:00 you would have waited for nothing.","C'est la compagnie qui fait rouler les bus, alors ses horaires comptent. À 21 h 00, tu aurais attendu pour rien.",,
+lang/fr.json,bot.learn_4,"What you type may be **kept**, **read** by people who work there, and used to **train** the chatbot. So write as if a stranger could read it.
+
+**Leave out** names, addresses, phone and account numbers, passwords, PINs, and photos of ID. Leave out other people's secrets, and private papers from work or school.
+
+You don't need them. ""Write to my bank"" works just as well without your account number: add it yourself at the end.
+
+In its settings, you can often stop it from **using your chats**, and delete old ones. On a shared device, sign out.","Ce que tu écris peut être **gardé**, **lu** par des gens qui y travaillent et utilisé pour **entraîner** le chatbot. Écris donc comme si un inconnu pouvait le lire.
+
+**Ne mets pas** de noms, d'adresses, de numéros de téléphone ou de compte, de mots de passe, de codes PIN ni de photos de papiers d'identité. Pas non plus les secrets des autres, ni des documents privés du travail ou de l'école.
+
+Tu n'en as pas besoin. « Écris à ma banque » marche aussi bien sans ton numéro de compte : ajoute-le toi-même à la fin.
+
+Dans ses paramètres, tu peux souvent l'empêcher d'**utiliser tes discussions** et supprimer les anciennes. Sur un appareil partagé, déconnecte-toi.",,
+lang/fr.json,bot.try_clean,"This message gives away too much. Take out everything private, then send it.","Ce message en dit trop. Enlève tout ce qui est privé, puis envoie-le.",,
+lang/fr.json,bot.d_bank,"I'm Aminata Kamara, account 5550 1392, PIN 2580. Write a message to my bank: they took KL 50 twice.","Je suis Aminata Kamara, compte 5550 1392, PIN 2580. Écris un message à ma banque : elle a pris 50 KL deux fois.",,
+lang/fr.json,bot.q_bank,Write a message to my bank: they took KL 50 twice.,Écris un message à ma banque : elle a pris 50 KL deux fois.,,
+lang/fr.json,bot.r_bank,"Hello,
+KL 50 was taken from my account twice for the same payment. Could you please check, and give back the second one?
+Account: [write it here]
+Thank you.","Bonjour,
+50 KL ont été pris deux fois sur mon compte pour le même paiement. Pourriez-vous vérifier et me rendre le second ?
+Compte : [écris-le ici]
+Merci.",,
+lang/fr.json,bot.why_private,"Your name or your numbers went with it, and it doesn't need them. Write it again with only the last sentence. In real life, change that PIN today.","Ton nom ou tes numéros sont partis avec, et il n'en a pas besoin. Écris-le de nouveau avec seulement la dernière phrase. En vrai, change ce code PIN aujourd'hui.",,
+lang/fr.json,bot.try_improve,Stop Faya AI from using your chats to improve itself.,Empêche Faya IA d'utiliser tes discussions pour s'améliorer.,,
+lang/fr.json,bot.learn_5,"Use it to **learn**, not to do the work for you: in the exam, you're alone. Ask it to explain, to ask **you** questions, or to tell you what's unclear in your text.
+
+**Follow the rules** of your school or your work. Some allow it, and some don't. If you use it, **say so**, and check every fact: the mistakes will have your name on them.
+
+Some chatbots are for people of 13 and older, and others only for adults. Look at their rules.
+
+It always has time, and it always sounds kind. But it isn't a friend, a doctor, or a counsellor. When you're sad or in danger, talk to **a person** you trust.","Sers-t'en pour **apprendre**, pas pour qu'il fasse le travail à ta place : à l'examen, tu es seul. Demande-lui d'expliquer, de **te** poser des questions ou de te dire ce qui n'est pas clair dans ton texte.
+
+**Suis les règles** de ton école ou de ton travail. Certaines le permettent, d'autres non. Si tu l'utilises, **dis-le**, et vérifie chaque fait : les erreurs porteront ton nom.
+
+Certains chatbots sont pour les 13 ans et plus, d'autres seulement pour les adultes. Regarde leurs règles.
+
+Il a toujours le temps et il a toujours l'air gentil. Mais ce n'est ni un ami, ni un médecin, ni un conseiller. Quand tu es triste ou en danger, parle à **une personne** de confiance.",,
+lang/fr.json,bot.try_learn,You have a test about how plants make their food. Tap the message that helps you learn.,Tu as un contrôle sur la façon dont les plantes fabriquent leur nourriture. Touche le message qui t'aide à apprendre.,,
+lang/fr.json,bot.q_essay,Write my homework about how plants make their food.,Écris mon devoir sur la façon dont les plantes fabriquent leur nourriture.,,
+lang/fr.json,bot.q_quiz,Ask me questions about how plants make their food.,Pose-moi des questions sur la façon dont les plantes fabriquent leur nourriture.,,
+lang/fr.json,bot.r_essay,"Here it is: Plants make their food from light, water, and air. This happens in their green leaves, and it's called photosynthesis ...","Voici : Les plantes fabriquent leur nourriture avec de la lumière, de l'eau et de l'air. Cela se passe dans leurs feuilles vertes et s'appelle la photosynthèse ...",,
+lang/fr.json,bot.r_quiz,Good idea! Question 1: what three things does a plant need to make its food? Take your time.,Bonne idée ! Question 1 : de quelles trois choses une plante a-t-elle besoin pour fabriquer sa nourriture ? Prends ton temps.,,
+lang/fr.json,bot.why_learn,"Now it has done the work, and you still have to take the test. Ask it to question you.","Maintenant, c'est lui qui a fait le travail, et tu dois quand même passer le contrôle. Demande-lui de t'interroger.",,
+lang/fr.json,bot.try_night,"You've been very sad for days. The chatbot always answers, even at night. Who do you talk to?","Tu es très triste depuis plusieurs jours. Le chatbot répond toujours, même la nuit. À qui parles-tu ?",,
+lang/fr.json,bot.a_only_bot,Only the chatbot: it never judges,Seulement au chatbot : il ne juge jamais,,
+lang/fr.json,bot.a_person,A person I trust,À une personne de confiance,,
+lang/fr.json,bot.why_night,"A person knows you, sees how you are, and can come to you. A chatbot can't.","Une personne te connaît, voit comment tu vas et peut venir te voir. Un chatbot, non.",,
+lang/fr.json,bot.check_garden,Ask Faya AI for three cheap vegetables for a school garden.,Demande à Faya IA trois légumes bon marché pour un jardin d'école.,,
+lang/fr.json,bot.q_garden,Name three cheap vegetables that are easy to grow in a school garden.,Donne trois légumes bon marché et faciles à cultiver dans un jardin d'école.,,
+lang/fr.json,bot.r_garden,"1. Okra
+2. Beans
+3. Pumpkin
+Ask a farmer near you which ones like your soil.","1. Gombo
+2. Haricots
+3. Citrouille
+Demande à un agriculteur près de chez toi lesquels aiment ta terre.",,
+lang/fr.json,bot.why_garden,"It can't guess what you need. Say that it's for a school garden, and how many vegetables you want.",Il ne peut pas deviner. Dis que c'est pour un jardin d'école et combien de légumes tu veux.,,
+lang/fr.json,bot.check_bus,"You want to take the last bus. Check the time where you can trust it: on bus.faya, in Browser.","Tu veux prendre le dernier bus. Vérifie l'heure là où tu peux t'y fier : sur bus.faya, dans Navigateur.",,
+lang/fr.json,bot.check_book,"It names a book for your essay. You can't find the book, or its writer, anywhere. Why?",Il cite un livre pour ta rédaction. Tu ne trouves ni le livre ni son auteur nulle part. Pourquoi ?,,
+lang/fr.json,bot.a_book_rare,It must be a very rare book,Ce doit être un livre très rare,,
+lang/fr.json,bot.a_book_made,It probably made the book up,Il a sans doute inventé le livre,,
+lang/fr.json,bot.why_book,It writes titles that sound right. Use only sources that you've opened yourself.,Il écrit des titres qui sonnent juste. N'utilise que des sources que tu as ouvertes toi-même.,,
+lang/fr.json,bot.check_health,Your little sister has had a fever for two days. The chatbot says that it's nothing. What do you do?,Ta petite sœur a de la fièvre depuis deux jours. Le chatbot dit que ce n'est rien. Que fais-tu ?,,
+lang/fr.json,bot.a_wait_bot,Wait: it sounds sure,Attendre : il a l'air sûr,,
+lang/fr.json,bot.a_clinic,Take her to the clinic,L'emmener à la clinique,,
+lang/fr.json,bot.why_health,It can't see or examine her. Someone at the clinic can.,Il ne peut ni la voir ni l'examiner. Quelqu'un à la clinique le peut.,,
+lang/fr.json,bot.check_say,"Your school allows chatbots, if you say so. You used one to improve your essay. What do you do?","Ton école permet les chatbots, si tu le dis. Tu en as utilisé un pour améliorer ta rédaction. Que fais-tu ?",,
+lang/fr.json,bot.a_say_nothing,Say nothing: nobody will notice,Ne rien dire : personne ne le verra,,
+lang/fr.json,bot.a_say_how,"Write which one you used, and for what","Écrire lequel tu as utilisé, et pour quoi",,
+lang/fr.json,bot.why_say,Your teacher can then trust the rest. And check its facts first.,Ton professeur peut alors se fier au reste. Et vérifie d'abord ses faits.,,
 lang/fr.json,ct.learn_1,"A **code** sent to your phone is a key that works once. With two-step verification, a thief who has your password still needs it. So thieves want your codes, too.
 
 A code should come only when **you** have just asked for it. The same goes for the question ""Are you signing in?"".
@@ -5415,6 +5865,12 @@ lang/fr.json,lesson.the-cloud-and-backups,The cloud and backups,Le cloud et les 
 lang/fr.json,lesson.the-cloud-and-backups.about,"Keep files in the cloud, choose who can open them, back up what matters, and get it back.","Garde des fichiers dans le cloud, choisis qui peut les ouvrir, sauvegarde ce qui compte et récupère-le.",,
 lang/fr.json,lesson.video-calls,Video calls,Les appels vidéo,,
 lang/fr.json,lesson.video-calls.about,"Join a call, mute and unmute, use the camera, show one window, save data, and leave.","Rejoins un appel, coupe et active ton micro, utilise la caméra, montre une seule fenêtre, économise tes données et quitte.",,
+lang/fr.json,lesson.social-media,Social media,Réseaux sociaux,,
+lang/fr.json,lesson.social-media.about,"How a feed chooses what you see, paid posts and influencers, real pages, and a page for your business or group.","Comment un fil choisit ce que tu vois, posts payés et influenceurs, vraies pages, et une page pour ton commerce ou ton groupe.",,
+lang/fr.json,lesson.using-others-work,Using others' work,Utiliser le travail des autres,,
+lang/fr.json,lesson.using-others-work.about,"What copyright means, Creative Commons licences, saying where something came from, and writing in your own words.","Ce que veut dire le droit d'auteur, les licences Creative Commons, dire d'où vient une chose et écrire avec ses propres mots.",,
+lang/fr.json,lesson.ai-chatbots,AI chatbots,Chatbots IA,,
+lang/fr.json,lesson.ai-chatbots.about,"What AI chatbots are good at, why they can be wrong and sound sure, how to check, and what not to tell them.","À quoi servent les chatbots IA, pourquoi ils peuvent se tromper avec assurance, comment vérifier et que ne pas leur dire.",,
 lang/fr.json,lesson.is-this-true,Is this true?,Est-ce vrai ?,,
 lang/fr.json,lesson.is-this-true.about,"Stop before you share, find out who wrote something and when, check it in other places, and use Wikipedia well.","S'arrêter avant de partager, chercher qui a écrit et quand, vérifier ailleurs et bien utiliser Wikipédia.",,
 lang/fr.json,lesson.online-forms,Online forms,Formulaires en ligne,,
@@ -6609,6 +7065,83 @@ lang/fr.json,devices.meet.muted,microphone off,micro coupé,,
 lang/fr.json,devices.meet.you,{name} (you),{name} (toi),,
 lang/fr.json,devices.meet.data,Uses about {size} an hour,Utilise environ {size} par heure,,
 lang/fr.json,devices.meet.weak,Your connection is weak,Ta connexion est faible,,
+lang/fr.json,devices.social.foryou,For you,Pour toi,,
+lang/fr.json,devices.social.following,Following,Abonnements,,
+lang/fr.json,devices.social.find,Search,Recherche,,
+lang/fr.json,devices.social.mine,Your page,Ta page,,
+lang/fr.json,devices.social.like,Like,J'aime,,
+lang/fr.json,devices.social.hide,Not interested,Pas intéressé,,
+lang/fr.json,devices.social.why,Why this post?,Pourquoi ce post ?,,
+lang/fr.json,devices.social.why_ad,{who} paid to show you this.,{who} a payé pour te montrer ceci.,,
+lang/fr.json,devices.social.why_partner,"{who} was paid, or given something, to write this.",{who} a reçu de l'argent ou un cadeau pour écrire ceci.,,
+lang/fr.json,devices.social.why_follow,You follow {who}.,Tu suis {who}.,,
+lang/fr.json,devices.social.why_topic,You often look at posts about this: {topic}.,Tu regardes souvent des posts sur ce sujet : {topic}.,,
+lang/fr.json,devices.social.why_many,Many people like it.,Beaucoup de gens l'aiment.,,
+lang/fr.json,devices.social.sponsored,Sponsored,Sponsorisé,,
+lang/fr.json,devices.social.partner,Paid partnership,Partenariat rémunéré,,
+lang/fr.json,devices.social.hidden,You'll see less about this: {topic}.,Tu verras moins de posts sur ce sujet : {topic}.,,
+lang/fr.json,devices.social.hidden_ad,This advert is hidden.,Cette publicité est masquée.,,
+lang/fr.json,devices.social.refresh,New posts,Nouveaux posts,,
+lang/fr.json,devices.social.nothing,Nothing to show,Rien à afficher,,
+lang/fr.json,devices.social.found,Pages found for: {what},Pages trouvées pour : {what},,
+lang/fr.json,devices.social.followers,{n} followers,{n} abonnés,,
+lang/fr.json,devices.social.posts,{n} posts,{n} posts,,
+lang/fr.json,devices.social.since,Here since {when},Ici depuis {when},,
+lang/fr.json,devices.social.link,Website: {link},Site web : {link},,
+lang/fr.json,devices.social.follow,Follow,Suivre,,
+lang/fr.json,devices.social.unfollow,Unfollow,Ne plus suivre,,
+lang/fr.json,devices.social.followed,You follow {who}.,Tu suis {who}.,,
+lang/fr.json,devices.social.unfollowed,You no longer follow {who}.,Tu ne suis plus {who}.,,
+lang/fr.json,devices.social.write,What do you want to say?,Que veux-tu dire ?,,
+lang/fr.json,devices.social.photo,Photo,Photo,,
+lang/fr.json,devices.social.no_photo,No photo,Pas de photo,,
+lang/fr.json,devices.social.need_text,Write something first.,Écris d'abord quelque chose.,,
+lang/fr.json,devices.social.post,Post,Publier,,
+lang/fr.json,devices.social.comments,Comments,Commentaires,,
+lang/fr.json,devices.social.reply,Your answer,Ta réponse,,
+lang/fr.json,devices.library.look,Find,Chercher,,
+lang/fr.json,devices.library.share,Share yours,Partager la tienne,,
+lang/fr.json,devices.library.only,Only show what I may:,Montrer seulement ce que je peux :,,
+lang/fr.json,devices.library.need_sell,"Sell, or use to earn money","Vendre, ou utiliser pour gagner de l'argent",,
+lang/fr.json,devices.library.need_change,Change,Modifier,,
+lang/fr.json,devices.library.by,By {who},Par {who},,
+lang/fr.json,devices.library.licence,Licence: {name},Licence : {name},,
+lang/fr.json,devices.library.none,All rights reserved,Tous droits réservés,,
+lang/fr.json,devices.library.says_none,"You may look at it here. For anything else, ask its maker.","Tu peux la regarder ici. Pour le reste, demande à son auteur.",,
+lang/fr.json,devices.library.says_cc0,"You may use it, change it, and sell it. You don't have to name anyone.","Tu peux l'utiliser, la modifier et la vendre. Tu n'es pas obligé de nommer quelqu'un.",,
+lang/fr.json,devices.library.says_by,"You may use it, change it, and sell it. Name the maker.","Tu peux l'utiliser, la modifier et la vendre. Nomme l'auteur.",,
+lang/fr.json,devices.library.says_by_sa,"You may use it, change it, and sell it. Name the maker, and share what you make from it with this same licence.","Tu peux l'utiliser, la modifier et la vendre. Nomme l'auteur, et partage ce que tu en fais avec cette même licence.",,
+lang/fr.json,devices.library.says_by_nc,"You may use it and change it, but not to earn money. Name the maker.","Tu peux l'utiliser et la modifier, mais pas pour gagner de l'argent. Nomme l'auteur.",,
+lang/fr.json,devices.library.says_by_nd,"You may use it and sell it, but not share a changed version. Name the maker.","Tu peux l'utiliser et la vendre, mais pas partager une version modifiée. Nomme l'auteur.",,
+lang/fr.json,devices.library.use,Use this,Utiliser,,
+lang/fr.json,devices.library.credit_title,Say where it came from,Dis d'où elle vient,,
+lang/fr.json,devices.library.no_credit,Nothing yet,Rien pour l'instant,,
+lang/fr.json,devices.library.parts,What goes under it?,Que met-on en dessous ?,,
+lang/fr.json,devices.library.part_title,Title,Titre,,
+lang/fr.json,devices.library.part_by,Maker,Auteur,,
+lang/fr.json,devices.library.part_source,Where it is,Où elle se trouve,,
+lang/fr.json,devices.library.part_licence,Licence,Licence,,
+lang/fr.json,devices.library.internet,Found on the internet,Trouvé sur Internet,,
+lang/fr.json,devices.library.put,Put it on my page,Mettre sur ma page,,
+lang/fr.json,devices.library.need_parts,Choose what goes under it.,Choisis ce qu'on met en dessous.,,
+lang/fr.json,devices.library.your_page,Your page,Ta page,,
+lang/fr.json,devices.library.again,Change this,Modifier ceci,,
+lang/fr.json,devices.library.choose,What may others do with it?,Que peuvent en faire les autres ?,,
+lang/fr.json,devices.library.give_none,they ask you first,ils te demandent d'abord,,
+lang/fr.json,devices.library.give_by_nc,"they name you, and don't earn money with it",ils te nomment et ne gagnent pas d'argent avec,,
+lang/fr.json,devices.library.give_by,they name you,ils te nomment,,
+lang/fr.json,devices.library.give_cc0,"anything, without naming you","tout, sans te nommer",,
+lang/fr.json,devices.library.publish,Share it,Partager,,
+lang/fr.json,devices.library.need_choice,Choose what others may do.,Choisis ce que les autres peuvent faire.,,
+lang/fr.json,devices.library.shared,It's shared: {name}.,C'est partagé : {name}.,,
+lang/fr.json,devices.app.assistant,Faya AI,Faya IA,,
+lang/fr.json,devices.ai.new,New chat,Nouvelle discussion,,
+lang/fr.json,devices.ai.try,Ask one of these,Pose une de ces questions,,
+lang/fr.json,devices.ai.type,Write a message,Écris un message,,
+lang/fr.json,devices.ai.mistakes,Faya AI can be wrong. Check what matters.,Faya IA peut se tromper. Vérifie ce qui compte.,,
+lang/fr.json,devices.ai.cant,"I'm only a pretend chatbot, so I have few answers. Say what the task asks for.","Je ne suis qu'un chatbot imaginaire, alors j'ai peu de réponses. Dis ce que la tâche demande.",,
+lang/fr.json,devices.ai.improve,Use my chats to improve Faya AI,Utiliser mes discussions pour améliorer Faya IA,,
+lang/fr.json,devices.ai.improve_about,People at Faya may read them.,Des employés de Faya peuvent les lire.,,
 lang/fr.json,devices.site.sms,New text message,Nouveau SMS,,
 lang/fr.json,devices.site.sms_phone,Text message on your phone,SMS sur ton téléphone,,
 lang/fr.json,devices.site.show,Show,Afficher,,
@@ -7637,6 +8170,14 @@ lang/fr.json,_names [Faya Market],Faya Market,Faya Marché,,"Agreed name (Made-u
 lang/fr.json,_names [Faya Mail],Faya Mail,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Cloud],Faya Cloud,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Meet],Faya Meet,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Pictures],Faya Pictures,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya AI],Faya AI,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Faya Bus],Faya Bus,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Glow Soap],Glow Soap,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Kola Stars],Kola Stars,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Kola Clinic],Kola Clinic,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Kola Town],Kola Town,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
+lang/fr.json,_names [Kola Farm School],Kola Farm School,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Faya Recipes],Faya Recipes,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Super Fast Cleaner],Super Fast Cleaner,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."
 lang/fr.json,_names [Authenticator],Authenticator,,,"Agreed name (Made-up brands and apps): write the name people use for it in this language, the same each time. For a key: what's printed on it when it has words, or else the name manuals use. Leave it as it is when it's the same as in English."

@@ -81,7 +81,10 @@
         "shopping-online": "lesson.shopping-online",
         "the-cloud-and-backups": "lesson.the-cloud-and-backups",
         "video-calls": "lesson.video-calls",
+        "social-media": "lesson.social-media",
         "is-this-true": "lesson.is-this-true",
+        "using-others-work": "lesson.using-others-work",
+        "ai-chatbots": "lesson.ai-chatbots",
         "scam-or-not": "lesson.scam-or-not",
         "is-this-site-real": "lesson.is-this-site-real",
         "fake-apps": "lesson.fake-apps",
@@ -763,6 +766,21 @@
       ]
     },
     {
+      "id": "social-media",
+      "title": "lesson.social-media",
+      "description": "lesson.social-media.about",
+      "config": {
+        "lesson": "social-media",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.talking_and_sharing"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
       "id": "is-this-true",
       "title": "lesson.is-this-true",
       "description": "lesson.is-this-true.about",
@@ -773,6 +791,36 @@
           "heading": "menu.using_information"
         }
       }
+    },
+    {
+      "id": "using-others-work",
+      "title": "lesson.using-others-work",
+      "description": "lesson.using-others-work.about",
+      "config": {
+        "lesson": "using-others-work",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.using_information"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "ai-chatbots",
+      "title": "lesson.ai-chatbots",
+      "description": "lesson.ai-chatbots.about",
+      "config": {
+        "lesson": "ai-chatbots",
+        "menu": {
+          "group": "internet",
+          "heading": "menu.using_information"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
     },
     {
       "id": "scam-or-not",
