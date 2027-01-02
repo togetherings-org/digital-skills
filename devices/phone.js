@@ -49,7 +49,7 @@
     settings: { wifi: false, data: true, airplane: false, torch: false, dark: false, hotspot: false, saver: false,
                 // Phone settings: sound, display, battery, and accessibility
                 ring: 6, media: 7, alarm: 8, mode: "sound", dnd: false, brightness: 70, font: "default", timeout: "1m",
-                batterySaver: false, talkback: false, magnify: false, captions: false, mono: false, hold: "medium", doublePower: "camera" },
+                batterySaver: false, talkback: false, magnify: false, captions: false, mono: false, hold: "medium", autoRotate: true, fingerprint: false, doublePower: "camera" },
     dock: ["phone", "messages", "browser", "camera"],
     home: ["clock", "gallery", "settings", "store", "pay", "plenty-heaps", "bobo-na-mi"],
     notifications: []
@@ -65,7 +65,8 @@
   var MORE_TILES = [
     { key: "hotspot", icon: "hotspot", word: "devices.settings.hotspot" },
     { key: "batterySaver", icon: "battery_saver", word: "devices.settings.batterySaver" },
-    { key: "dnd", icon: "dnd", word: "devices.settings.dnd" }
+    { key: "dnd", icon: "dnd", word: "devices.settings.dnd" },
+    { key: "autoRotate", icon: "rotate", word: "devices.settings.autoRotate" }
   ];
   var BOOT_MS = 1400;
 
@@ -98,6 +99,7 @@
     // ------------------------------------------------------------------ events
 
     function emit(type, detail) {
+      if (type === "permission.set" && sc.using) renderStatus();       // an app that may not use the microphone stops
       var e = detail || {};
       e.type = type;
       var s = state();
@@ -146,12 +148,19 @@
       showDialog("", items, { title: appName(id), icon: appOf(id), kind: "icon-menu", stack: true });
     }
 
+    // Apps that are using the camera, the microphone, or the location right now (scenario.using: [{ app, permission }]), while
+    // they're allowed to: a green sign at the top, as on newer phones, and which app it is in the notification panel.
+    function using() {
+      return (sc.using || []).filter(function (u) { return pm && pm.permissions(u.app).some(function (x) { return x.id === u.permission && x.value === "allow"; }); });
+    }
+    var USING = { camera: "camera", microphone: "mic", location: "place" };
     function renderStatus() {
       var s = st.settings, onWall = st.view === "lock" || st.view === "home" || st.view === "drawer" || st.view === "recents";
       status.className = "egd-status" + (onWall ? " egd-on-wall" : "");
       status.setAttribute("aria-label", t("devices.phone.status_bar") + ". " + statusWords());
       status.setAttribute("aria-expanded", st.shade ? "true" : "false");
       var icons = [], net = connection(), wifi = wifiNow();
+      using().forEach(function (u) { icons.push('<span class="egd-using">' + D.icon(USING[u.permission]) + "</span>"); });
       if (s.mode === "vibrate") icons.push(D.icon("vibrate"));
       if (s.mode === "silent") icons.push(D.icon("mute"));
       if (s.dnd) icons.push(D.icon("dnd"));
@@ -169,6 +178,7 @@
     }
     function statusWords() {
       var s = st.settings, out = [sc.time];
+      using().forEach(function (u) { out.push(t("devices.phone.in_use", { part: t("devices.installer.perm_" + u.permission) })); });
       if (s.airplane) out.push(t("devices.tile.airplane"));
       else {
         var w = wifiNow();
@@ -203,7 +213,13 @@
           [h("span", { "class": "egd-tile-icon", html: D.icon(tile.icon) }), h("span", { text: t(tile.word) })]));
       });
       var list = h("div", { "class": "egd-notes", role: "list", "aria-label": t("devices.phone.notifications") });
-      if (!notes.length) list.appendChild(h("p", { "class": "egd-empty", text: t("devices.phone.no_notifications") }));
+      using().forEach(function (u) {
+        list.appendChild(h("div", { role: "listitem" }, [h("button", { "class": "egd-note", type: "button", "data-target": "using:" + u.app, onclick: function () {
+          st.shade = false; emit("using.open", { app: u.app, permission: u.permission }); openApp("settings", { page: "apps", app: u.app }, "notification");
+        } }, [h("span", { "class": "egd-note-icon egd-using-note", html: D.icon(USING[u.permission]) }),
+          h("span", { "class": "egd-note-text" }, [h("strong", { text: t("devices.phone.using_" + u.permission) }), h("span", { text: pm.name(u.app) })])])]));
+      });
+      if (!notes.length && !using().length) list.appendChild(h("p", { "class": "egd-empty", text: t("devices.phone.no_notifications") }));
       notes.forEach(function (n) {
         list.appendChild(h("div", { role: "listitem" }, [h("button", { "class": "egd-note", type: "button", "data-target": "note:" + n.id,
           onclick: function () { tapNote(n); } },
@@ -379,7 +395,7 @@
     function restart() {
       if (kb) kb.detach();
       apps = {}; st.recents = []; st.frozen = []; st.app = null; st.split = null; st.splitPick = null; st.shade = false;
-      st.locked = true; st.pinPad = false; st.entered = ""; st.view = "boot";
+      st.locked = true; st.pinPad = false; st.entered = ""; st.view = "boot"; st.restarted = true;
       emit("phone.restart");
       render();
       bootTimer = setTimeout(function () { st.view = "lock"; emit("phone.started"); render(); }, BOOT_MS);
@@ -391,6 +407,9 @@
         h("div", { "class": "egd-lock-date", text: sc.date }),
         notes.length ? h("p", { "class": "egd-lock-notes", text: t("devices.phone.lock_notes", { n: notes.length }) }) : null,
         h("div", { "class": "egd-lock-bottom" }, [
+          st.settings.fingerprint && !st.restarted ? h("button", { "class": "egd-finger", type: "button", "data-target": "lock-finger", "aria-label": t("devices.phone.finger_unlock"), html: D.icon("fingerprint"),
+            onclick: function () { unlock("fingerprint"); } }) : null,
+          st.settings.fingerprint && st.restarted ? h("p", { "class": "egd-lock-notes", text: t("devices.phone.pin_first") }) : null,
           h("button", { "class": "egd-unlock", type: "button", "data-target": "lock", "data-focus": true, onclick: showPin },
             [h("span", { html: D.icon("lock") }), h("span", { text: t("devices.phone.swipe_unlock") })]),
           APPS.phone ? h("button", { "class": "egd-lock-emergency", type: "button", "data-target": "lock-emergency", onclick: openEmergency },
@@ -520,10 +539,11 @@
         renderMain(); glow();
       }
     }
-    function unlock() {
+    function unlock(by) {
+      st.restarted = false;                          // after a restart, the PIN comes first: then fingerprints work again
       st.locked = false; st.pinPad = false; st.entered = "";
       st.view = "home";
-      emit("unlock");
+      emit("unlock", { by: by || "pin" });
       var go = st.afterUnlock;
       st.afterUnlock = null;
       if (go) { openNote(go); return; }

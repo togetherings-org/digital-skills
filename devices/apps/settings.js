@@ -37,16 +37,21 @@
     gestures: { word: "devices.settings.gestures", icon: "touch", when: function (ctx) { return !!ctx.scenario.buttons; }, rows: [
       ["choice", "doublePower", "devices.settings.doublePower", ["camera", "torch", "off"]]] },
     apps: { word: "devices.settings.apps", icon: "apps", when: function (ctx) { return !!ctx.installer; } },
+    privacy: { word: "devices.settings.privacy", icon: "privacy", when: function (ctx) { return !!ctx.installer && !!ctx.scenario.privacy; } },
+    security: { word: "devices.settings.security", icon: "fingerprint", when: function (ctx) { return !!ctx.scenario.security; } },
     emergency: { word: "devices.settings.emergency", icon: "emergency" },
     defaults: { word: "devices.settings.defaults", icon: "apps", when: function (ctx) { return !!ctx.scenario.openWith; } },
     update: { word: "devices.settings.update", icon: "download", when: function (ctx) { return !!ctx.scenario.updates; } },
     about: { word: "devices.settings.about", icon: "phone" }
   };
 
+  var KINDS = { camera: "camera", microphone: "mic", location: "place", contacts: "person", sms: "messages", phone: "phone", files: "folder", notifications: "bell" }, TOUCHES = 4;
+
   D.registerApp({
     id: "settings", name: "devices.app.settings", icon: "settings", color: "#4a5568",
     open: function (ctx, args) {
       var h = ctx.h, t = ctx.t, page = null, picking = false, timing = null;
+      var kind = null, touches = -1;                // Privacy: one permission's apps; Security: touches of the sensor so far
       var appId = null, unknown = false;           // Apps: one app's page, or "Install unknown apps"
       var el = h("div", { "class": "egd-app egd-settings" });
 
@@ -77,7 +82,7 @@
           return;
         }
         var p = PAGES[page];
-        el.appendChild(bar(appId ? ctx.installer.name(appId) : unknown ? t("devices.installer.unknown") : t(p.word), true));
+        el.appendChild(bar(appId ? ctx.installer.name(appId) : unknown ? t("devices.installer.unknown") : kind ? t("devices.installer.perm_" + kind) : t(p.word), true));
         var rows = h("div", { "class": "egd-list" });
         var net = ctx.network ? ctx.network() : null, nets = net && net.networks;
         var toggles = (p.toggles || []).concat(page === "network" && nets ? [["hotspot", "devices.settings.hotspot"]] : []);
@@ -101,6 +106,8 @@
         if (page === "storage" && ctx.storage) storagePage(rows);
         if (page === "data" && ctx.scenario.dataUsage) dataPage(rows, s);
         if (page === "apps" && ctx.installer) { if (appId) onePage(rows); else if (unknown) unknownPage(rows); else appsPage(rows); }
+        if (page === "privacy") privacyPage(rows);
+        if (page === "security") securityPage(rows, s);
         if (page === "emergency") emergencyPage(rows);
         if (page === "notifications") notifyPage(rows);
         if (page === "wellbeing") timePage(rows, s);
@@ -241,6 +248,48 @@
         });
       }
 
+      // Privacy (scenario.privacy): each permission, and the installed apps that ask for it, with a switch for each.
+      function privacyPage(rows) {
+        var P = ctx.installer, byKind = {};
+        P.ids().forEach(function (id) { P.permissions(id).forEach(function (x) { (byKind[x.id] = byKind[x.id] || []).push({ app: id, value: x.value }); }); });
+        rows.appendChild(h("p", { "class": "egd-list-about", text: kind ? t("devices.settings.privacy_kind") : t("devices.settings.privacy_note") }));
+        if (!kind) {
+          Object.keys(byKind).forEach(function (k) {
+            var yes = byKind[k].filter(function (x) { return x.value === "allow"; }).length;
+            rows.appendChild(h("button", { "class": "egd-row", type: "button", "data-target": "perm-kind:" + k, onclick: function () { kind = k; draw(); ctx.emit("permission.list", { permission: k }); ctx.render(); } }, [
+              h("span", { "class": "egd-row-icon", html: ctx.icon(KINDS[k] || "apps") }),
+              h("span", { "class": "egd-row-text" }, [h("strong", { text: t("devices.installer.perm_" + k) }), h("span", { text: t("devices.settings.privacy_count", { n: yes, total: byKind[k].length }) })]),
+              h("span", { "class": "egd-row-go", html: ctx.icon("chevron") })]));
+          });
+          return;
+        }
+        (byKind[kind] || []).forEach(function (x) {
+          var r = switchRow("perm-app:" + x.app, P.name(x.app), t("devices.installer.is_" + x.value), x.value === "allow",
+            function () { P.setPermission(x.app, kind, x.value === "allow" ? "deny" : "allow", "settings"); draw(); ctx.render(); });
+          r.insertBefore(appIcon(P.app(x.app)), r.firstChild);
+          rows.appendChild(r);
+        });
+      }
+      // Security (scenario.security): the screen lock, and adding a fingerprint, a few touches at a time.
+      function securityPage(rows, s) {
+        function info(a, b) { return h("div", { "class": "egd-row egd-info" }, [h("span", { "class": "egd-row-text" }, [h("strong", { text: t(a) }), h("span", { text: t(b) })])]); }
+        if (touches >= 0) {
+          rows.appendChild(h("p", { "class": "egd-list-about", role: "status", text: t("devices.settings.finger_how", { n: touches, total: TOUCHES }) }));
+          rows.appendChild(h("button", { type: "button", "class": "egd-finger", "data-target": "finger-touch", "aria-label": t("devices.settings.finger_touch"), html: ctx.icon("fingerprint"), onclick: function () {
+            touches++;
+            if (touches < TOUCHES) { ctx.emit("finger.touch", { n: touches }); draw(); ctx.render(); return; }
+            touches = -1; ctx.set("fingerprint", true); draw(); ctx.render();
+          } }));
+          return;
+        }
+        rows.appendChild(info("devices.settings.screen_lock", "devices.settings.screen_lock_pin"));
+        rows.appendChild(info("devices.settings.fingerprint", s.fingerprint ? "devices.settings.finger_on" : "devices.settings.finger_off"));
+        rows.appendChild(h("div", { "class": "egd-app-buttons" }, [s.fingerprint
+          ? h("button", { type: "button", "class": "egd-button egd-plain", "data-target": "finger-remove", text: t("devices.settings.finger_remove"), onclick: function () { ctx.set("fingerprint", false); } })
+          : h("button", { type: "button", "class": "egd-button", "data-target": "finger-add", text: t("devices.settings.finger_add"), onclick: function () { touches = 0; draw(); ctx.render(); } })]));
+        rows.appendChild(h("p", { "class": "egd-list-about", text: t("devices.settings.finger_note") }));
+      }
+
       // Safety and emergency: emergency contacts, which the locked phone's Emergency call shows (Emergency information).
       function emergencyPage(rows) {
         var ph = ctx.scenario.phone = ctx.scenario.phone || {};
@@ -371,18 +420,20 @@
 
       function show(a) {
         page = a && PAGES[a.page] ? a.page : null;
-        picking = false; timing = null;
+        picking = false; timing = null; kind = page === "privacy" && a.kind || null; touches = -1;
         appId = page === "apps" && a.app && ctx.installer && ctx.installer.has(a.app) ? a.app : null;
         unknown = page === "apps" && !!a.unknown;
         if (page) ctx.emit("settings.page", { page: page, id: appId, unknown: unknown });
         draw();
       }
       function back() { if (picking) { picking = false; draw(); return true; }
+        if (kind) { kind = null; draw(); return true; }
+        if (touches >= 0) { touches = -1; draw(); return true; }
         if (appId || unknown) { appId = null; unknown = false; draw(); return true; }
         if (!page) return false; page = null; draw(); return true; }
 
       show(args);
-      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking, app: appId, unknown: unknown, timing: timing,
+      return { el: el, show: show, back: back, redraw: draw, state: function () { return { page: page, picking: picking, app: appId, unknown: unknown, timing: timing, kind: kind, touches: touches,
         timers: ((ctx.scenario.wellbeing || {}).apps || []).reduce(function (m, a) { m[a.id] = a.timer || 0; return m; }, {}),
         notify: (ctx.scenario.notifyApps || []).filter(function (a) { return a.on; }).map(function (a) { return a.id; }) }; } };
     }

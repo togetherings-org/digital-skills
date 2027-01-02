@@ -226,6 +226,10 @@
 .egd-pc .egd-pc-net-text { display: flex; flex-direction: column; text-align: left; min-width: 0; }
 .egd-pc .egd-pc-net-text span { font-size: 0.8rem; color: var(--pc-muted); }
 .egd-pc .egd-pc-toggle-text { display: flex; flex-direction: column; text-align: left; }
+.egd-pc .egd-pc-hears { display: flex; align-items: center; gap: 0.5rem; margin: 0.3rem 0 0.5rem; font-size: 0.9rem; }
+.egd-pc .egd-pc-level { width: 6rem; height: 0.6rem; border: 1px solid var(--pc-muted); border-radius: 0.3rem; overflow: hidden; }
+.egd-pc .egd-pc-level span { display: block; width: 4%; height: 100%; background: #1b7a3d; }
+.egd-pc .egd-on .egd-pc-level span { width: 65%; }
 .egd-pc .egd-pc-toggle-text small { font-size: 0.8rem; color: var(--pc-muted); }
 
 /* Computer settings reach the whole computer: text size, night light, high contrast, the magnifier, the screen reader */

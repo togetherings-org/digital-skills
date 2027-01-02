@@ -1653,8 +1653,25 @@
     hint: phoneSettings("accessibility", function (s) { return s.settings.magnify ? { target: "app-title", action: "triple" } : "toggle:magnify"; })
   };
   function task(say, x) { return { say: say, done: x.done, hint: x.hint }; }
+  // Apps with permissions, in Privacy: a flashlight that asks for far too much, and apps that need what they ask for.
+  function privacyPhone(more) {
+    return function (t) {
+      var c = appPhone({ installed: [{ id: "light", permissions: { contacts: "allow", microphone: "allow", location: "allow" } }, { id: "scan", permissions: { camera: "allow" } },
+        { id: "weather", permissions: { location: "allow" } }, { id: "dictionary", permissions: { microphone: "allow" } }] })(t);
+      c.privacy = true;
+      Object.keys(more || {}).forEach(function (k) { c[k] = more[k]; });
+      return c;
+    };
+  }
+  function denyLight(permission) {
+    return { done: function (e) { return e.type === "permission.set" && e.app === "light" && e.permission === permission && e.value === "deny"; },
+      hint: function (s) {
+        if (s.view === "app" && s.app === "settings" && s.appState && s.appState.page === "apps" && s.appState.app === "light") return "perm:" + permission;
+        return phoneSettings("privacy", function (s) { var k = s.appState.kind; return k === permission ? "perm-app:light" : k ? "app-back" : "perm-kind:" + permission; })(s);
+      } };
+  }
   var PHONE_SETTINGS = {
-    id: "phone-settings", group: "phones", next: "files-on-a-phone",
+    id: "phone-settings", group: "phones", next: "camera-and-sensors",
     steps: [
       { learn: "ps.learn_1", scenario: SETTINGS_PHONE, tasks: [
         task("ps.try_font", setTo("display", "font", "large")),
@@ -1673,7 +1690,10 @@
       { learn: "ps.learn_5", scenario: SETTINGS_PHONE, tasks: [
         task("ps.try_captions", setTo("accessibility", "captions", true)),
         task("ps.try_hold", setTo("accessibility", "hold", "long")),
-        options("ps.try_speak", "ps.a_", ["talkback_writes", "mic"], "mic", "ps.why_speak")] }
+        options("ps.try_speak", "ps.a_", ["talkback_writes", "mic"], "mic", "ps.why_speak")] },
+      { learn: "ps.learn_6", scenario: privacyPhone(), tasks: [
+        task("ps.try_contacts", denyLight("contacts")),
+        options("ps.try_need", "ps.a_", ["calculator", "recorder"], "recorder", "ps.why_need")] }
     ],
     check: [
       task("ps.check_font", setTo("display", "font", "largest")),
@@ -1684,8 +1704,97 @@
       task("ps.check_talkback", setTo("accessibility", "talkback", true)),
       task("ps.check_talkback_off", talkbackOff),
       task("ps.check_captions", setTo("accessibility", "captions", true)),
-      options("ps.check_stuck", "ps.a_", ["volume_keys", "new_phone"], "volume_keys", "ps.why_stuck")
-    ].map(function (x, i) { if (i === 0) x.scenario = SETTINGS_PHONE; return x; })
+      options("ps.check_stuck", "ps.a_", ["volume_keys", "new_phone"], "volume_keys", "ps.why_stuck"),
+      task("ps.check_permission", denyLight("location"))
+    ].map(function (x, i) { if (i === 0) x.scenario = SETTINGS_PHONE; if (x.say === "ps.check_permission") x.scenario = privacyPhone(); return x; })
+  };
+
+  // ------------------------------------------------------------------ Camera and sensors
+
+  // Sensors, the app that tries the phone's parts: one of its pages, then then(state, the app's state).
+  function inSensors(part, then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.view !== "app" || s.app !== "sensors") return s.view === "home" ? "app:sensors" : "nav:home";
+      return s.appState.part === part ? then(s, s.appState) : s.appState.part ? "app-back" : "part:" + part;
+    };
+  }
+  function sensorsPhone(more) {
+    return function (t) {
+      var x = { home: ["clock", "gallery", "settings", "sensors", "store"], tiles: ["wifi", "data", "torch", "dark", "autoRotate"] };
+      Object.keys(more || {}).forEach(function (k) { x[k] = more[k]; });
+      return unlocked(x)(t);
+    };
+  }
+  function libraryPhone(t) {
+    function page(title, text, secure) { return { title: t(title), secure: secure, blocks: [{ h: t(title) }, { p: t(text) }] }; }
+    return unlocked({ networks: [{ name: t("cam.net"), internet: true }], settings: { wifi: false },
+      camera: { sees: [{ id: "books", name: t("cam.see_books"), label: t("cam.label_books"), qr: { address: "library.faya/books" } },
+        { id: "wifi", name: t("cam.see_wifi"), label: t("cam.label_wifi"), qr: { wifi: t("cam.net") } },
+        { id: "sticker", name: t("cam.see_sticker"), label: t("cam.label_sticker"), qr: { address: "free-prize.win/books" } }] },
+      browser: { pages: { "library.faya/books": page("cam.books_title", "cam.books_1", true), "free-prize.win/books": page("cam.win_title", "cam.win_1", false) } } })(t);
+  }
+  function readCode(id) {
+    return { done: function (e) { return e.type === "qr.open" && e.id === id; }, hint: inCamera(function (s, a) { return a.sees === id ? "qr-open" : "see:" + id; }) };
+  }
+  function inCamera(then) {
+    return function (s) {
+      if (s.shade) return "nav:back";
+      if (s.view !== "app" || s.app !== "camera") return s.view === "home" ? "app:camera" : "nav:home";
+      return then(s, s.appState);
+    };
+  }
+  function faceWay(heading) {
+    return { done: function (e) { return e.type === "part.compass" && e.heading === heading; },
+      hint: inSensors("compass", function (s, a) { return (heading - a.heading + 360) % 360 <= 180 ? "part-right" : "part-left"; }) };
+  }
+  function rotateTo(on) {
+    return { done: function (e) { return e.type === "setting.change" && e.key === "autoRotate" && e.value === on; }, hint: function (s) { return s.shade ? "tile:autoRotate" : "status-bar"; } };
+  }
+  var NO_NET = sensorsPhone({ settings: { wifi: false, data: false } });
+  var addFinger = { done: function (e) { return e.type === "setting.change" && e.key === "fingerprint" && e.value; },
+    hint: phoneSettings("security", function (s) { return s.appState.touches >= 0 ? "finger-touch" : s.settings.fingerprint ? "finger-remove" : "finger-add"; }) };
+  var SECURE_PHONE = unlocked({ security: true, buttons: true });
+  var CAMERA_AND_SENSORS = {
+    id: "camera-and-sensors", group: "phones", next: "files-on-a-phone",
+    steps: [
+      { learn: "cam.learn_1", scenario: sensorsPhone(), tasks: [
+        { say: "cam.try_light", done: function (e) { return e.type === "part.cover" && e.on; }, hint: inSensors("light", function () { return "part-cover"; }) },
+        { say: "cam.try_near", done: function (e) { return e.type === "part.near" && e.on; }, hint: inSensors("near", function () { return "part-near"; }) },
+        options("cam.try_call", "cam.a_", ["broken", "cheek"], "cheek", "cam.why_call")] },
+      { learn: "cam.learn_2", scenario: sensorsPhone(), tasks: [
+        { say: "cam.try_photo", done: function (e) { return e.type === "camera.photo"; }, hint: inCamera(function () { return "camera-shutter"; }) },
+        options("cam.try_sign", "cam.a_", ["translate", "calculator"], "translate", "cam.why_sign"),
+        options("cam.try_form", "cam.a_", ["selfie", "scanner"], "scanner", "cam.why_form")] },
+      { learn: "cam.learn_3", scenario: libraryPhone, tasks: [
+        task("cam.try_books", readCode("books")),
+        task("cam.try_wifi", readCode("wifi")),
+        options("cam.try_sticker", "cam.a_", ["open", "leave"], "leave", "cam.why_sticker")] },
+      { learn: "cam.learn_4", scenario: NO_NET, tasks: [
+        { say: "cam.try_turn", done: function (e) { return e.type === "part.turn" && e.side; }, hint: inSensors("motion", function () { return "part-turn"; }) },
+        task("cam.try_rotate", rotateTo(false)),
+        task("cam.try_east", faceWay(90)),
+        options("cam.try_gps", "cam.a_", ["map", "dot"], "dot", "cam.why_gps")] },
+      { learn: "cam.learn_5", scenario: SECURE_PHONE, tasks: [
+        task("cam.try_finger", addFinger),
+        { say: "cam.try_unlock", done: function (e) { return e.type === "unlock" && e.by === "fingerprint"; },
+          hint: function (s) { return !s.settings.fingerprint ? addFinger.hint(s) : s.view !== "lock" ? { target: "power", action: "press" } : s.pinPad ? "nav:back" : "lock-finger"; } },
+        options("cam.try_restart", "cam.a_", ["hacked", "normal"], "normal", "cam.why_restart")] },
+      { learn: "cam.learn_6", scenario: privacyPhone({ using: [{ app: "light", permission: "microphone" }] }), tasks: [
+        { say: "cam.try_who", done: function (e) { return e.type === "using.open"; }, hint: function (s) { return s.shade ? "using:light" : "status-bar"; } },
+        task("cam.try_stop", denyLight("microphone")),
+        options("cam.try_weather", "cam.a_", ["always", "while_using"], "while_using", "cam.why_weather")] }
+    ],
+    check: [
+      withScene(task("cam.check_wifi", readCode("wifi")), libraryPhone),
+      options("cam.check_qr", "cam.a_", ["words", "address"], "address", "cam.why_sticker"),
+      withScene(task("cam.check_rotate", rotateTo(true)), sensorsPhone({ settings: { autoRotate: false } })),
+      task("cam.check_south", faceWay(180)),
+      options("cam.check_gps", "cam.a_", ["yes_gps", "no_gps"], "yes_gps", "cam.why_gps"),
+      withScene(task("cam.check_finger", addFinger), SECURE_PHONE),
+      options("cam.try_restart", "cam.a_", ["normal", "hacked"], "normal", "cam.why_restart"),
+      withScene(task("cam.check_location", denyLight("location")), privacyPhone())
+    ]
   };
 
   // ------------------------------------------------------------------ Computer settings
@@ -1704,6 +1813,7 @@
   };
   var readerSays = { done: function (e) { return e.type === "reader.say"; }, hint: pcSettings(function () { return "toggle:dark"; }) };
   var PC_SETTINGS_SCENE = function (t) { return computer(t, { icons: ["files", "notes", "browser", "settings", "bin"] }); };
+  function PC_CALL_SCENE(t) { return computer(t, { icons: ["files", "notes", "browser", "settings", "bin"], av: { mics: [{ id: "built-in", name: t("pcs.mic_built_in"), hears: false }, { id: "headset", name: t("pcs.mic_headset"), hears: true }] } }); }
   var COMPUTER_SETTINGS = {
     id: "computer-settings", group: "computers", device: "desktop", next: "files-on-a-computer",
     steps: [
@@ -1725,7 +1835,11 @@
       { learn: "pcs.learn_5", scenario: PC_SETTINGS_SCENE, tasks: [
         task("pcs.try_sticky", pcSet("stickyKeys", true)),
         task("pcs.try_captions", pcSet("captions", true)),
-        options("pcs.try_shift", "pcs.a_", ["virus", "offer"], "offer", "pcs.why_shift")] }
+        options("pcs.try_shift", "pcs.a_", ["virus", "offer"], "offer", "pcs.why_shift")] },
+      { learn: "pcs.learn_6", scenario: PC_CALL_SCENE, tasks: [
+        task("pcs.try_mic", pcSet("mic", "headset")),
+        task("pcs.try_camera", pcSet("camera", false)),
+        options("pcs.try_no_camera", "pcs.a_", ["laptop", "webcam"], "webcam", "pcs.why_webcam")] }
     ],
     check: [
       task("pcs.check_scale", pcSet("scale", 150)),
@@ -5391,7 +5505,7 @@
     ]
   };
 
-  window.EMBER_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
+  window.EMBER_LESSONS = [KINDS_OF_PHONES, FIRST_STEPS, TYPING, PHONE_SETTINGS, CAMERA_AND_SENSORS, COMPUTER_SETTINGS, SEARCHING, FILES_ON_A_PHONE, STORAGE_AND_SD_CARDS,
     INSTALLING, SHARING, CALLS, CHAT_APPS, SHORT_CODES, USEFUL_CODES, PHONE_SHORTCUTS, FIXING_A_PHONE, KINDS_OF_COMPUTERS, COMPUTER_FIRST_STEPS,
                        FILES, DRIVES_AND_PATHS, THE_KEYBOARD, INSTALLING_PROGRAMS, SHARED_COMPUTERS, PRINTING, PHONE_AND_COMPUTER,
                        KEYBOARD_SHORTCUTS, MORE_WITH_WINDOWS, FIXING_ON_A_COMPUTER, BROWSER, NETWORKS, DATA, SCAM, SETTING_UP, PHONE_CHARGERS, POWER, INSIDE, CHOOSING_USED, LOOKING_AFTER, WRITING,

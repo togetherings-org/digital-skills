@@ -84,35 +84,34 @@ says what needs a SIM card (calls, text messages, short codes).
    caption, mono audio, the touch and hold delay, the keyboard's microphone). Wi-Fi and mobile data are in Networks and
    Data. Accessibility has no lesson of its own (owner, 2027-01-02): each setting is taught where it's used. Captions come
    back in Media players, and describing a picture is in Pictures and tables.
-   To add: a short page on permissions, because Settings is where people first meet the word (owner, 2027-01-02): what a
+   A short last page is on permissions, because Settings is where people first meet the word (owner, 2027-01-02): what a
    permission is, where the list is (often under Privacy; each maker names it differently), and turning one off. Permissions
-   then grow over three lessons: this page; Camera and sensors (who is using the camera, microphone, and location); and
+   grow over three lessons: this page; Camera and sensors (who is using the camera, microphone, and location); and
    Installing apps (what a new app asks for, and whether it needs it).
-
-   Then **Camera and sensors** (planned, last in The basics; the numbers after it move up when it's made): one part of the
-   phone does different jobs in different apps. Six pages: what's in a phone (camera, microphone, motion, light, location,
-   and fingerprint sensors, and vibration; cheaper phones leave some out); one camera, many jobs (photos, video calls,
-   scanning papers, translating signs, QR codes); QR codes (scanning one, reading the address before opening it, joining
-   Wi-Fi, linking a device); movement and place (turning the screen, the compass, and GPS, which works without the
-   internet even when the map doesn't); fingerprint and face (setting them up, why a PIN is still needed, where the
-   fingerprint is kept); and who's using them (the dot on newer phones, and the permissions for these parts, building on
-   Phone settings). Taking good photos is in Creative programs, and scanning in PDFs and scanning.
+6. **Camera and sensors** (done, `camera-and-sensors`, last in The basics): one part of the phone does different jobs in
+   different apps. What's in a phone (camera, microphone, motion, light, near your ear, compass, location, and fingerprint
+   sensors, and vibration; cheaper phones leave some out), tried in Sensors, an app; one camera, many jobs (photos, video
+   calls, scanning papers, translating signs, QR codes); QR codes (reading the address before opening it, joining Wi-Fi, and a
+   sticker that leads to a fake page); Auto-rotate, the compass, and GPS, which works without the internet even when the map
+   doesn't; fingerprint and face (adding one, why a PIN is still needed, and that it stays on the phone); and the green sign
+   on newer phones, Privacy, and roughly where you are instead of exactly. Taking good photos is in Creative programs, and
+   scanning in PDFs and scanning.
 
 #### Files and apps
 
-6. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
+7. **Files on a phone** (done, `files-on-a-phone`): the Files app (categories, internal storage, DCIM, Download),
    touch and hold to select, Move, Copy, Rename, Delete, the Trash (or Bin), and freeing space (videos take the
    most; the Trash still takes space until it's emptied). Many people don't know how, and phones with little
    storage fill up.
-7. **Storage and SD cards** (done, `storage-and-sd-cards`): Settings › Storage (used, free, and what's using it;
+8. **Storage and SD cards** (done, `storage-and-sd-cards`): Settings › Storage (used, free, and what's using it;
    GB and MB), the SD card in Files, moving videos to it (move, not copy; apps mostly can't go there), ejecting it,
    and fake cards.
-8. **Installing apps** (done, `installing-apps`): what a store is (Google Play and the App Store named; Faya Store is
+9. **Installing apps** (done, `installing-apps`): what a store is (Google Play and the App Store named; Faya Store is
    made up); searching, and reading an app's page (maker, size, rating, downloads, reviews, ads); installing on Wi-Fi;
    not enough space (uninstall what isn't used); permissions (does it need this for what I want? a flashlight (or
    torch) that asks for contacts; changing them in Settings › Apps); uninstalling, three ways. Fake apps (Safety and
    security) and Choosing apps (Software) reuse the store and its apps (`storeApps` in lessons.js).
-9. **Sharing apps** (done, `sharing-apps`): getting apps from other people, the way most do (Xender and Quick Share
+10. **Sharing apps** (done, `sharing-apps`): getting apps from other people, the way most do (Xender and Quick Share
    named; Faya Send, made up, is the same one as on the computer): no mobile data, install files (`.apk`), "Install
    unknown apps" (allow one app, then turn it off again), the risks (changed, incomplete, or old copies; money apps only
    from the store), Android's developer verification (a few countries from September 2026, others from 2027:
@@ -121,7 +120,7 @@ says what needs a SIM card (calls, text messages, short codes).
 
 #### Calls, messages, and codes
 
-10. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and ending a
+11. **Calls and messages** (done, `calls-and-messages`): the Phone app (Keypad, Recents, Contacts), calling and ending a
     call; **two SIM cards** (one SIM at first, then the dual-SIM tray, whose second place takes a SIM or a microSD card,
     and choosing a SIM for a call); answering and declining, missed calls, and ringing once on purpose to ask for a call
     back (explained, without a local name for it), but never calling back an unknown number; saving a contact from
@@ -130,18 +129,18 @@ says what needs a SIM card (calls, text messages, short codes).
     everywhere: learn your own country's numbers), realistic expectations (help can be far, slow, or not come; save the
     numbers of help nearby; never test or joke), emergency contacts (Settings › Safety and emergency) shown on the
     locked phone, and information and service numbers in general (no country's numbers).
-11. **Chat apps** (done, `chat-apps`): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less
+12. **Chat apps** (done, `chat-apps`): FayaChat, like WhatsApp; why most people use a chat app (data or Wi-Fi costs less
     than text messages); ticks, and a message that waits for the internet; voice notes and photos, and what uses the
     most data; groups (who sees what, mute, leave one you didn't ask for); forwarding, and "Forwarded many times";
     WhatsApp, Telegram, and Signal, and end-to-end encryption; blocking and reporting a stranger, and never sending a
     code (Account theft goes further).
-12. **Short codes** (done, `short-codes`): what a short code is (works on any phone, no internet); each carrier
+13. **Short codes** (done, `short-codes`): what a short code is (works on any phone, no internet); each carrier
     has its own, so these are made up (Faya Mobile's `*555#`, Faya Telecom's `*444#`) and learners find their own
     carrier's; answering a menu, confirming before paying, Back, and menus that close (said, never timed: learners
     have all the time they need); a data bundle; airtime from a scratch card (`*555*number#`) and keeping its number
     secret; mobile money by code (reading the name on the confirm screen, saying No to a wrong number, never telling
     anyone the PIN); on a dual-SIM phone, a code goes to the chosen SIM's carrier.
-13. **Useful codes** (done, `useful-codes`): codes that are the same on every GSM phone and network (`*#06#` for the
+14. **Useful codes** (done, `useful-codes`): codes that are the same on every GSM phone and network (`*#06#` for the
     IMEI, two on a dual-SIM phone; `*#21#`, `##002#`, and `**21*number#` for call forwarding; `*#21#` misses calls
     forwarded only when busy or unanswered, so `##002#` is the safe one); finding your own number (About phone often
     says Unknown, then the carrier's code); never dialling a code someone sends you, and what to do if you did; short
@@ -150,11 +149,11 @@ says what needs a SIM card (calls, text messages, short codes).
 
 #### Shortcuts and troubleshooting
 
-14. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
+15. **Phone shortcuts** (done, optional, `phone-shortcuts`): split screen, editing quick settings, pressing Power twice
     (the camera, or the flashlight (or torch), in Settings › Gestures), sliding a finger along the space bar to move the
     cursor while typing, and gesture navigation (explained: the pretend phone keeps its three buttons, since a real back
     swipe would leave Kolibri).
-15. **Fixing problems on a phone** (done, `fixing-problems-on-a-phone`, the unit's review): no internet (airplane mode,
+16. **Fixing problems on a phone** (done, `fixing-problems-on-a-phone`, the unit's review): no internet (airplane mode,
     Wi-Fi and data off, a finished bundle), a local page (`box.lan`) that won't open while mobile data is on (reported
     on many Android phones: when the Wi-Fi has no internet, everything goes by mobile data), a full phone whose camera
     won't save, a frozen app, no sound, a phone that doesn't ring, TalkBack on by mistake, and a slow phone (restart
@@ -184,8 +183,8 @@ says what needs a SIM card (calls, text messages, short codes).
    sleep, energy saver; sleep or shut down), Accessibility (a screen reader, shown as words at the bottom of the
    screen; the magnifier; high contrast; a browser's page size and reader view) on a page about seeing, then a page about
    hearing and the keyboard (live captions, sticky keys, the on-screen keyboard, voice typing). Wi-Fi is in Networks.
-   To add: a page on the camera, microphone, and fingerprint reader, which many computers don't have: choosing which
-   microphone to use, covering or switching off the camera, and plugging in a webcam. No lesson of its own.
+   A last page is on the camera, microphone, and fingerprint reader, which many computers don't have (so there's no lesson
+   of its own): choosing which microphone to use, switching off or covering the camera, and plugging in a webcam.
 
 #### Files and programs
 

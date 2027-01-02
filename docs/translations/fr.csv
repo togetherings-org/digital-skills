@@ -5862,12 +5862,14 @@ lang/fr.json,devices.pc.reader_says,Screen reader: {text},Lecteur d'écran : {te
 lang/fr.json,devices.pc.contrast,High contrast,Contraste élevé,,
 lang/fr.json,devices.pc.contrast_about,"Black, white, and yellow, easier to read","Noir, blanc et jaune, plus facile à lire",,
 lang/fr.json,lesson.typing-on-a-phone,Typing on a phone,Écrire sur un téléphone,,
+lang/fr.json,lesson.camera-and-sensors,Camera and sensors,Appareil photo et capteurs,,
+lang/fr.json,lesson.camera-and-sensors.about,"What's in a phone and which apps use it: the camera's many jobs, QR codes, movement, compass, and GPS, unlocking with a fingerprint or your face, and seeing which apps use the camera and microphone.","Ce qu'il y a dans un téléphone et quelles applis s'en servent : les nombreux usages de l'appareil photo, les codes QR, le mouvement, la boussole et le GPS, déverrouiller avec une empreinte ou le visage, et voir quelles applis utilisent l'appareil photo et le microphone.",,
 lang/fr.json,lesson.phone-settings,Phone settings,Les paramètres du téléphone,,
 lang/fr.json,lesson.computer-settings,Computer settings,Les paramètres de l'ordinateur,,
 lang/fr.json,lesson.searching,Searching,Chercher sur internet,,
 lang/fr.json,lesson.typing-on-a-phone.about,"The on-screen keyboard: capitals, numbers, and symbols, accents, suggestions and autocorrect, moving the cursor, and copy and paste.","Le clavier à l'écran : majuscules, chiffres et symboles, accents, suggestions et correction automatique, déplacer le curseur, et copier-coller.",,
-lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, and accessibility (TalkBack, magnification, captions, and speaking instead of typing) in Settings.","L'affichage, le son et le vibreur, la batterie, et l'accessibilité (TalkBack, agrandissement, sous-titres et parler au lieu d'écrire) dans Paramètres.",,
-lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, and accessibility (screen reader, magnifier, high contrast, captions, and sticky keys) in Settings.","L'affichage, le son, l'alimentation et la veille, et l'accessibilité (lecteur d'écran, loupe, contraste élevé, sous-titres et touches rémanentes) dans Paramètres.",,
+lang/fr.json,lesson.phone-settings.about,"Display, sound and vibration, battery, accessibility (TalkBack, magnification, captions, and speaking instead of typing), and permissions in Settings.","L'affichage, le son et le vibreur, la batterie, l'accessibilité (TalkBack, agrandissement, sous-titres et parler au lieu d'écrire), et les autorisations dans Paramètres.",,
+lang/fr.json,lesson.computer-settings.about,"Display, sound, power and sleep, accessibility (screen reader, magnifier, high contrast, captions, and sticky keys), and the camera and microphone in Settings.","L'affichage, le son, l'alimentation et la veille, l'accessibilité (lecteur d'écran, loupe, contraste élevé, sous-titres et touches rémanentes), et la caméra et le microphone dans Paramètres.",,
 lang/fr.json,lesson.searching.about,"Search with words, read the results, spot ads and look-alikes, and search better with quotes, minus, and site:.","Chercher avec des mots, lire les résultats, repérer les publicités et les imitations, et mieux chercher avec les guillemets, le moins et site:.",,
 lang/fr.json,lesson.downloading-files,Downloading files,Télécharger des fichiers,,
 lang/fr.json,lesson.downloading-files.about,"Tell the real button from an ad, save a file or a picture, find it again, check what it is, and carry on with a download that stopped.","Distingue le vrai bouton d'une pub, enregistre un fichier ou une image, retrouve-les, vérifie ce que c'est et reprends un téléchargement arrêté.",,
@@ -5969,6 +5971,160 @@ lang/fr.json,ty.a_tap_typed,Tap the name you typed in the suggestions,Toucher le
 lang/fr.json,ty.why_autocorrect,The suggestions show what you typed: tap it to put it back. Delete straight after works too.,Les suggestions montrent ce que tu as écrit : touche-le pour le remettre. Supprimer juste après marche aussi.,,
 lang/fr.json,ty.check_copy,Copy Mum's message with the number in it.,Copie le message de Maman qui contient le numéro.,,
 lang/fr.json,ty.check_paste,Paste it in your reply to Ama.,Colle-le dans ta réponse à Ama.,,
+lang/fr.json,cam.learn_1,"A phone is full of small parts that **sense** things. Apps share them, so one part can have many jobs.
+
+**Camera** and **microphone:** see and hear.
+**Light:** how bright it is around you.
+**Motion** and **compass:** how the phone moves, and which way it faces.
+**Near your ear:** turns off the screen in a call.
+**GPS:** where you are.
+**Fingerprint:** whether it's you.
+**Vibration** works the other way: it lets you feel something.
+
+Cheaper phones leave some out, often the compass, the fingerprint sensor, or part of the motion sensor.
+
+The app called **Sensors** here tries some of them. Some real phones have a test like it, and there are free apps for it.","Un téléphone est plein de petites pièces qui **sentent** des choses. Les applis les partagent, donc une pièce peut avoir plusieurs usages.
+
+**Appareil photo** et **microphone :** voir et entendre.
+**Lumière :** s'il fait clair autour de toi.
+**Mouvement** et **boussole :** comment le téléphone bouge, et vers où il regarde.
+**Près de l'oreille :** éteint l'écran pendant un appel.
+**GPS :** où tu es.
+**Empreinte digitale :** si c'est bien toi.
+**Le vibreur** fait l'inverse : il te fait sentir quelque chose.
+
+Les téléphones moins chers n'ont pas tout : il manque souvent la boussole, le capteur d'empreinte, ou une partie du capteur de mouvement.
+
+Ici, l'appli **Capteurs** en essaie quelques-uns. Certains vrais téléphones ont un test comme celui-ci, et il existe des applis gratuites pour ça.",,
+lang/fr.json,cam.try_light,"Open Sensors, then Light. Cover the top of the phone, and watch the screen.","Ouvre Capteurs, puis Lumière. Couvre le haut du téléphone, et regarde l'écran.",,
+lang/fr.json,cam.try_near,"Now open Near your ear, and hold the phone to your ear.","Ouvre maintenant Près de l'oreille, et mets le téléphone à l'oreille.",,
+lang/fr.json,cam.try_call,Why does the screen go off in a call?,Pourquoi l'écran s'éteint-il pendant un appel ?,,
+lang/fr.json,cam.a_cheek,So that your cheek doesn't press anything,Pour que ta joue n'appuie sur rien,,
+lang/fr.json,cam.a_broken,The phone is broken,Le téléphone est cassé,,
+lang/fr.json,cam.why_call,"The sensor notices your ear. Take the phone away, and the screen comes back.","Le capteur remarque ton oreille. Éloigne le téléphone, et l'écran revient.",,
+lang/fr.json,cam.learn_2,"Most phones have a camera on the back, and one on the front, for video calls and selfies. Many apps use them, each for its own job:
+
+**Camera:** photos and videos.
+**Chat and video calls:** people see you.
+**Scanner apps:** a paper becomes a clean, flat page that you can send.
+**Translation apps:** point at a sign, and read it in your language.
+**Maths, plant, and shopping apps:** point at something, and find out about it.
+**QR codes:** the next page.
+
+So when an app asks for the camera, think about what it does with it.","La plupart des téléphones ont un appareil photo à l'arrière, et un à l'avant, pour les appels vidéo et les selfies. Beaucoup d'applis s'en servent, chacune pour son travail :
+
+**Appareil photo :** les photos et les vidéos.
+**Discussions et appels vidéo :** les gens te voient.
+**Applis de numérisation :** un papier devient une page nette et plate, que tu peux envoyer.
+**Applis de traduction :** vise un panneau, et lis-le dans ta langue.
+**Applis de maths, de plantes ou d'achats :** vise quelque chose, et apprends ce que c'est.
+**codes QR :** la page suivante.
+
+Alors, quand une appli demande l'appareil photo, pense à ce qu'elle en fait.",,
+lang/fr.json,cam.try_photo,Take a photo of what's outside.,Prends une photo de ce qu'il y a dehors.,,
+lang/fr.json,cam.try_sign,"A sign is in a language that you can't read. Which app can help, with the camera?","Un panneau est dans une langue que tu ne lis pas. Quelle appli peut t'aider, avec l'appareil photo ?",,
+lang/fr.json,cam.a_translate,A translation app,Une appli de traduction,,
+lang/fr.json,cam.a_calculator,A calculator,Une calculatrice,,
+lang/fr.json,cam.why_sign,"It reads the words in the picture, and shows them in your language.","Elle lit les mots de l'image, et les montre dans ta langue.",,
+lang/fr.json,cam.try_form,"You have to send a signed form, straight and easy to read. What's best?","Tu dois envoyer un formulaire signé, droit et facile à lire. Quel est le mieux ?",,
+lang/fr.json,cam.a_scanner,A scanner app,Une appli de numérisation,,
+lang/fr.json,cam.a_selfie,A selfie with the form,Un selfie avec le formulaire,,
+lang/fr.json,cam.why_form,"It finds the paper's edges, makes it flat, and can put several pages in one PDF.","Elle trouve les bords du papier, l'aplatit, et peut mettre plusieurs pages dans un seul PDF.",,
+lang/fr.json,cam.learn_3,"A **QR code** is a square of dots that holds a few words, usually a web address. To read one, open **Camera** and point it at the code. If nothing happens, look for a QR scanner in the quick settings, or a scanner app.
+
+QR codes can open a web page, join a Wi-Fi network without typing its password, or link a chat app to a computer. Some shops use them for payments.
+
+**The phone shows you what's inside first. Read it before you tap.** Nobody can tell by looking at the dots. Someone can stick a code of their own over a real one, and it can lead to a fake page. If the address doesn't match the place, don't open it.","Un **code QR** est un carré de points qui contient quelques mots, d'habitude une adresse web. Pour en lire un, ouvre l'**Appareil photo** et vise le code. S'il ne se passe rien, cherche un lecteur de codes QR dans les réglages rapides, ou une appli de lecture.
+
+Les codes QR peuvent ouvrir une page web, rejoindre un réseau Wi-Fi sans taper son mot de passe, ou relier une appli de discussion à un ordinateur. Certains magasins s'en servent pour les paiements.
+
+**Le téléphone te montre d'abord ce qu'il y a dedans. Lis-le avant de toucher.** Personne ne peut le deviner en regardant les points. Quelqu'un peut coller son propre code sur un vrai, et il peut mener à une fausse page. Si l'adresse ne correspond pas à l'endroit, ne l'ouvre pas.",,
+lang/fr.json,cam.see_books,Library poster,Affiche de la bibliothèque,,
+lang/fr.json,cam.see_wifi,Wi-Fi sign,Panneau Wi-Fi,,
+lang/fr.json,cam.see_sticker,Sticker,Autocollant,,
+lang/fr.json,cam.label_books,Our new books,Nos nouveaux livres,,
+lang/fr.json,cam.label_wifi,Free Wi-Fi,Wi-Fi gratuit,,
+lang/fr.json,cam.label_sticker,Our new books,Nos nouveaux livres,,
+lang/fr.json,cam.net,Library Wi-Fi,Wi-Fi Bibliothèque,,
+lang/fr.json,cam.books_title,Town library: new books,Bibliothèque : nouveaux livres,,
+lang/fr.json,cam.books_1,"Forty new books this month. Ask at the desk, or come and look.","Quarante nouveaux livres ce mois-ci. Demande au comptoir, ou viens voir.",,
+lang/fr.json,cam.win_title,You won a phone!,Tu as gagné un téléphone !,,
+lang/fr.json,cam.win_1,"This page is a trick: it wants your number and your PIN. Close it, and type nothing.","Cette page est un piège : elle veut ton numéro et ton code PIN. Ferme-la, et n'écris rien.",,
+lang/fr.json,cam.try_books,"Read the library poster's code with Camera, and open its page.","Lis le code de l'affiche de la bibliothèque avec l'Appareil photo, et ouvre sa page.",,
+lang/fr.json,cam.try_wifi,"Now read the Wi-Fi sign, and join the library's Wi-Fi.","Lis maintenant le panneau Wi-Fi, et rejoins le Wi-Fi de la bibliothèque.",,
+lang/fr.json,cam.try_sticker,"Someone put a sticker on the door, with the library's words. Point the camera at it, and read the address. What do you do?","Quelqu'un a collé un autocollant sur la porte, avec les mots de la bibliothèque. Vise-le, et lis l'adresse. Que fais-tu ?",,
+lang/fr.json,cam.a_leave,"Don't open it, and tell the library","Je ne l'ouvre pas, et je préviens la bibliothèque",,
+lang/fr.json,cam.a_open,Open it: it says it's the library's,Je l'ouvre : il dit que c'est la bibliothèque,,
+lang/fr.json,cam.why_sticker,"The words say library, but the address is free-prize.win. Believe the address, not the words beside it.","Les mots disent bibliothèque, mais l'adresse est free-prize.win. Crois l'adresse, pas les mots à côté.",,
+lang/fr.json,cam.learn_4,"**Motion:** when you turn the phone on its side, the screen turns too. That's **Auto-rotate**. If it turns when you don't want it to, like when you read in bed, turn it off in the quick settings. Motion also counts your steps, and steers some games.
+
+**Compass:** which way you're facing. If it points the wrong way, move away from metal and magnets (some phone cases have one), and move the phone in a figure of eight.
+
+**GPS** finds where you are by listening to satellites. It **doesn't need the internet**. It works best outside, and can take a minute. The **map** is different: it comes from the internet, unless you saved it on the phone before. So with no internet, you may see your dot on an empty map.","**Mouvement :** quand tu mets le téléphone sur le côté, l'écran tourne aussi. C'est la **rotation automatique**. S'il tourne quand tu ne veux pas, comme quand tu lis au lit, désactive-la dans les réglages rapides. Le mouvement compte aussi tes pas, et dirige certains jeux.
+
+**Boussole :** vers où tu regardes. Si elle se trompe, éloigne-toi du métal et des aimants (certaines coques en ont un), et fais un huit avec le téléphone.
+
+Le **GPS** trouve où tu es en écoutant des satellites. Il **n'a pas besoin d'Internet**. Il marche mieux dehors, et peut prendre une minute. La **carte**, c'est différent : elle vient d'Internet, sauf si tu l'as enregistrée avant sur le téléphone. Sans Internet, tu peux donc voir ton point sur une carte vide.",,
+lang/fr.json,cam.try_turn,"In Sensors, open Motion, and turn the phone on its side.","Dans Capteurs, ouvre Mouvement, et mets le téléphone sur le côté.",,
+lang/fr.json,cam.try_rotate,"You're reading in bed, and the page keeps turning. Turn off Auto-rotate in the quick settings.","Tu lis au lit, et la page tourne tout le temps. Désactive la rotation automatique dans les réglages rapides.",,
+lang/fr.json,cam.try_east,"The sun rises in the east. Open Compass, and turn until you face east.","Le soleil se lève à l'est. Ouvre Boussole, et tourne jusqu'à regarder vers l'est.",,
+lang/fr.json,cam.try_gps,This phone has no internet now. Open Location in Sensors. What still works?,Ce téléphone n'a pas Internet en ce moment. Ouvre Position dans Capteurs. Qu'est-ce qui marche encore ?,,
+lang/fr.json,cam.a_dot,The dot that shows where you are,Le point qui montre où tu es,,
+lang/fr.json,cam.a_map,The map around it,La carte autour,,
+lang/fr.json,cam.why_gps,"GPS listens to satellites. The map needs the internet, or to be saved on the phone first.","Le GPS écoute des satellites. La carte a besoin d'Internet, ou d'être enregistrée avant.",,
+lang/fr.json,cam.learn_5,"Typing a PIN each time is slow. Many phones can also know you by your **fingerprint** or your **face**.
+
+**To add a fingerprint,** go to **Settings › Security**, and touch the sensor again and again, each time a little differently. It's in the Power button, on the back, or under the screen. Add a finger of each hand.
+
+**You still need a PIN.** The phone asks for it after a restart, or when it can't read your finger: wet, dirty, or hurt.
+
+**Face:** quick, but on some phones a photo of you, or a person who looks like you, can unlock it. A fingerprint or a PIN is safer there.
+
+**Your fingerprint stays on the phone.** Apps only hear ""yes"" or ""no"". Money apps may ask for it too. So add only your own fingers.","Taper un code PIN à chaque fois, c'est lent. Beaucoup de téléphones peuvent aussi te reconnaître à ton **empreinte digitale** ou à ton **visage**.
+
+**Pour ajouter une empreinte,** va dans **Paramètres › Sécurité**, et touche le capteur plusieurs fois, chaque fois un peu autrement. Il est dans le bouton Marche/Arrêt, à l'arrière, ou sous l'écran. Ajoute un doigt de chaque main.
+
+**Il te faut toujours un code PIN.** Le téléphone le demande après un redémarrage, ou quand il ne peut pas lire ton doigt : mouillé, sale ou blessé.
+
+**Le visage :** c'est rapide, mais sur certains téléphones, une photo de toi, ou quelqu'un qui te ressemble, peut le déverrouiller. Une empreinte ou un code PIN est alors plus sûr.
+
+**Ton empreinte reste dans le téléphone.** Les applis entendent seulement « oui » ou « non ». Les applis d'argent peuvent la demander aussi. N'ajoute donc que tes propres doigts.",,
+lang/fr.json,cam.try_finger,"Add your fingerprint, in Settings, under Security.","Ajoute ton empreinte, dans Paramètres, sous Sécurité.",,
+lang/fr.json,cam.try_unlock,Lock the phone with the Power button on its side. Then open it with your finger.,Verrouille le téléphone avec le bouton Marche/Arrêt sur le côté. Ouvre-le ensuite avec ton doigt.,,
+lang/fr.json,cam.try_restart,"The phone restarted, and now it wants the PIN, not your finger. Is something wrong?","Le téléphone a redémarré, et maintenant il veut le code PIN, pas ton doigt. Y a-t-il un problème ?",,
+lang/fr.json,cam.a_normal,"No, it always does that after a restart","Non, il fait toujours ça après un redémarrage",,
+lang/fr.json,cam.a_hacked,"Yes, someone changed it","Oui, quelqu'un l'a changé",,
+lang/fr.json,cam.why_restart,"It's a safety rule. So never forget your PIN, even if you use your finger every day.","C'est une règle de sécurité. N'oublie donc jamais ton code PIN, même si tu utilises ton doigt tous les jours.",,
+lang/fr.json,cam.learn_6,"The camera, the microphone, and your location can show a lot about you. You choose which apps may use them.
+
+**Who is using them now?** On newer phones, a **green sign** at the top of the screen means that an app is using the camera or the microphone. Open the notification panel to see which one. In a call, that's normal. If you weren't doing anything with it, find out why.
+
+**Who may use them?** Look in **Settings › Privacy**. When an app asks, **While using the app** is safer than all the time. For your location, many phones also let you give only **roughly** where you are: enough for the weather.
+
+If an app works without it, say no. If something stops working, you can say yes later.","L'appareil photo, le microphone et ta position peuvent dire beaucoup sur toi. Tu choisis quelles applis peuvent s'en servir.
+
+**Qui s'en sert maintenant ?** Sur les téléphones récents, un **signe vert** en haut de l'écran veut dire qu'une appli utilise l'appareil photo ou le microphone. Ouvre le volet des notifications pour voir laquelle. Pendant un appel, c'est normal. Si tu ne faisais rien avec, cherche pourquoi.
+
+**Qui peut s'en servir ?** Regarde dans **Paramètres › Confidentialité**. Quand une appli demande, **Pendant l'utilisation de l'appli** est plus sûr que tout le temps. Pour ta position, beaucoup de téléphones permettent aussi de donner seulement **à peu près** où tu es : c'est assez pour la météo.
+
+Si une appli marche sans, dis non. Si quelque chose ne marche plus, tu peux dire oui plus tard.",,
+lang/fr.json,cam.try_who,"There's a green sign at the top, and you're not in a call. Open the notification panel, and tap the app that's using the microphone.","Il y a un signe vert en haut, et tu n'es pas en appel. Ouvre le volet des notifications, et touche l'appli qui utilise le microphone.",,
+lang/fr.json,cam.try_stop,"It's a flashlight (or torch)! Turn off its microphone, and watch the sign go.","C'est une lampe torche ! Coupe son microphone, et regarde le signe disparaître.",,
+lang/fr.json,cam.try_weather,A weather app asks for your location. What's a good answer?,Une appli de météo demande ta position. Quelle est une bonne réponse ?,,
+lang/fr.json,cam.a_while_using,"While using the app, and only roughly","Pendant l'utilisation de l'appli, et à peu près",,
+lang/fr.json,cam.a_always,"All the time, exactly","Tout le temps, exactement",,
+lang/fr.json,cam.why_weather,"It needs your town, not your house, and only when you look at it. Or say no, and type your town.","Elle a besoin de ta ville, pas de ta maison, et seulement quand tu la regardes. Ou dis non, et écris ta ville.",,
+lang/fr.json,cam.check_wifi,Use the camera to join the library's Wi-Fi from its sign.,Sers-toi de l'appareil photo pour rejoindre le Wi-Fi de la bibliothèque depuis son panneau.,,
+lang/fr.json,cam.check_rotate,"You want to watch a video with the phone on its side, but the screen doesn't turn. Fix it.","Tu veux regarder une vidéo avec le téléphone sur le côté, mais l'écran ne tourne pas. Règle ça.",,
+lang/fr.json,cam.check_south,Use Compass in Sensors to face south.,Sers-toi de Boussole dans Capteurs pour regarder vers le sud.,,
+lang/fr.json,cam.check_finger,Let your finger unlock the phone: add your fingerprint.,"Pour que ton doigt déverrouille le téléphone, ajoute ton empreinte.",,
+lang/fr.json,cam.check_gps,You're on a path with no internet. Can the phone still find where you are?,Tu es sur un chemin sans Internet. Le téléphone peut-il encore trouver où tu es ?,,
+lang/fr.json,cam.a_yes_gps,"Yes, GPS works without the internet","Oui, le GPS marche sans Internet",,
+lang/fr.json,cam.a_no_gps,"No, never without the internet","Non, jamais sans Internet",,
+lang/fr.json,cam.check_qr,What should you read before you open a QR code's page?,Que dois-tu lire avant d'ouvrir la page d'un code QR ?,,
+lang/fr.json,cam.a_address,The address that the phone shows,L'adresse que le téléphone montre,,
+lang/fr.json,cam.a_words,The words printed beside it,Les mots imprimés à côté,,
+lang/fr.json,cam.check_location,Stop Bright Light Pro from knowing where you are.,Empêche Lumière Pro Plus de savoir où tu es.,,
 lang/fr.json,ps.learn_1,"**Settings › Display** changes the screen: **Brightness**, **Dark theme**, **Text size**, and **Screen timeout** (how soon the screen turns off when you don't touch it). A shorter timeout saves battery; a longer one is handy for reading.
 
 Many of these are in quick settings too: swipe down from the top of the screen.","**Paramètres › Affichage** change l'écran : **Luminosité**, **Thème sombre**, **Taille du texte**, et **Mise en veille de l'écran** (le temps avant que l'écran s'éteigne quand tu ne le touches pas). Une mise en veille plus courte économise la batterie ; plus longue, c'est pratique pour lire.
@@ -5997,6 +6153,21 @@ lang/fr.json,ps.try_most,What usually uses the most battery?,"Qu'est-ce qui use 
 lang/fr.json,ps.a_screen,The screen,L'écran,,
 lang/fr.json,ps.a_texts,Text messages,Les SMS,,
 lang/fr.json,ps.why_most,The screen uses the most: turn down the brightness to save battery.,L'écran use le plus : baisse la luminosité pour économiser la batterie.,,
+lang/fr.json,ps.learn_6,"Apps can't use everything on your phone. For your camera, your microphone, where you are, or your contacts, an app has to **ask you first**. That's a **permission**.
+
+Settings has the whole list, often under **Privacy** (or Security and privacy, or Permission manager). It shows which apps may use each thing. Turn off any that don't need it. You can always turn it on again.
+
+**How to decide:** does the app need this for its job? A map needs to know where you are. A flashlight (or torch) needs nothing.","Les applis ne peuvent pas tout utiliser sur ton téléphone. Pour ton appareil photo, ton microphone, l'endroit où tu es ou tes contacts, une appli doit **te demander d'abord**. C'est une **autorisation**.
+
+Paramètres a toute la liste, souvent sous **Confidentialité** (ou Sécurité et confidentialité, ou Gestionnaire d'autorisations). Elle montre quelles applis peuvent utiliser chaque chose. Désactive celles qui n'en ont pas besoin. Tu peux toujours les réactiver.
+
+**Comment décider :** l'appli en a-t-elle besoin pour son travail ? Une carte doit savoir où tu es. Une lampe torche n'a besoin de rien.",,
+lang/fr.json,ps.try_contacts,"Bright Light Pro is a flashlight (or torch). Stop it from seeing your contacts, in Privacy.","Lumière Pro Plus est une lampe torche. Empêche-la de voir tes contacts, dans Confidentialité.",,
+lang/fr.json,ps.try_need,Which app needs your microphone to do its job?,Quelle appli a besoin de ton microphone pour faire son travail ?,,
+lang/fr.json,ps.a_recorder,A voice recorder,Un dictaphone,,
+lang/fr.json,ps.a_calculator,A calculator,Une calculatrice,,
+lang/fr.json,ps.why_need,"A recorder has to hear you. A calculator never does, so you'd say no.","Un dictaphone doit t'entendre. Une calculatrice, jamais : tu dirais non.",,
+lang/fr.json,ps.check_permission,Stop Bright Light Pro from knowing your location.,Empêche Lumière Pro Plus de connaître ta position.,,
 lang/fr.json,ps.learn_5,"**Accessibility** also helps people who don't hear well, or whose hands shake or get tired.
 
 **Hearing:** **Live caption** shows the words of videos and calls, on phones that have it. It's handy in a noisy place too. **Mono audio** plays everything in both ears, for someone who hears with one.
@@ -6069,6 +6240,31 @@ lang/fr.json,pcs.try_sleep_or_off,"You'll be back in ten minutes, with your work
 lang/fr.json,pcs.a_shut_down,Shut down,Arrêter,,
 lang/fr.json,pcs.a_sleep,Sleep,Mettre en veille,,
 lang/fr.json,pcs.why_sleep,Sleep keeps your work open and wakes quickly. Shut down closes everything.,La veille garde ton travail ouvert et se réveille vite. Arrêter ferme tout.,,
+lang/fr.json,pcs.learn_6,"Many computers have a **camera** (a webcam), a **microphone**, and sometimes a **fingerprint reader**. Many don't, or only have some of them.
+
+**Microphone:** with a headset plugged in, a computer can have two. If people can't hear you, choose the other one in Settings, and watch the bar move as you speak.
+
+**Camera:** you can switch it off for every program. Some laptops have a small cover that slides over it, or a key that turns it off. A light beside it usually shows when it's on.
+
+**None?** A webcam or a headset plugs into a USB port. In many programs, a phone can join the call instead.
+
+**Fingerprint reader:** set it up in Settings, and sign in with a finger. Your password or PIN still works.","Beaucoup d'ordinateurs ont une **caméra** (une webcam), un **microphone**, et parfois un **lecteur d'empreintes**. Beaucoup n'en ont pas, ou seulement une partie.
+
+**Microphone :** avec un casque branché, un ordinateur peut en avoir deux. Si les gens ne t'entendent pas, choisis l'autre dans Paramètres, et regarde la barre bouger quand tu parles.
+
+**Caméra :** tu peux la couper pour tous les programmes. Certains portables ont un petit cache qui glisse devant, ou une touche qui la coupe. Une lumière à côté montre d'habitude quand elle est allumée.
+
+**Rien de tout ça ?** Une webcam ou un casque se branche sur un port USB. Dans beaucoup de programmes, un téléphone peut rejoindre l'appel à la place.
+
+**Lecteur d'empreintes :** configure-le dans Paramètres, et connecte-toi avec un doigt. Ton mot de passe ou ton code PIN marche toujours.",,
+lang/fr.json,pcs.mic_built_in,Built-in microphone,Microphone intégré,,
+lang/fr.json,pcs.mic_headset,Headset,Casque,,
+lang/fr.json,pcs.try_mic,"You're wearing a headset, and nobody can hear you. Choose its microphone.","Tu portes un casque, et personne ne t'entend. Choisis son microphone.",,
+lang/fr.json,pcs.try_camera,The call is over. Switch the camera off for every program.,L'appel est fini. Coupe la caméra pour tous les programmes.,,
+lang/fr.json,pcs.try_no_camera,"A desktop computer has no camera, and you need one for a call. What's the simplest way?","Un ordinateur de bureau n'a pas de caméra, et il t'en faut une pour un appel. Quel est le plus simple ?",,
+lang/fr.json,pcs.a_webcam,"Plug in a USB webcam, or join with a phone","Brancher une webcam USB, ou rejoindre avec un téléphone",,
+lang/fr.json,pcs.a_laptop,Buy a laptop,Acheter un portable,,
+lang/fr.json,pcs.why_webcam,A USB webcam works with almost any computer. And most phones have a camera already.,Une webcam USB marche avec presque tous les ordinateurs. Et la plupart des téléphones ont déjà un appareil photo.,,
 lang/fr.json,pcs.learn_5,"**Accessibility** also helps people who don't hear well, or for whom the keyboard is hard.
 
 **Hearing:** **Live captions** show the words of videos and calls on the screen. Many websites have their own, often a button marked **CC** under the video.
@@ -7771,6 +7967,88 @@ lang/fr.json,devices.settings.bedtime,Bedtime mode,Mode coucher,,
 lang/fr.json,devices.settings.bedtime_about,"At night: no sounds, and a gray screen. Alarms still ring.",La nuit : aucun son et un écran gris. Les alarmes sonnent toujours.,,
 lang/fr.json,devices.phone.screenshot,Screenshot,Capture d'écran,,
 lang/fr.json,devices.phone.screenshot_saved,Screenshot saved,Capture d'écran enregistrée,,
+lang/fr.json,devices.app.sensors,Sensors,Capteurs,,
+lang/fr.json,devices.sensors.light,Light,Lumière,,
+lang/fr.json,devices.sensors.light_for,Sets the screen's brightness,Règle la luminosité de l'écran,,
+lang/fr.json,devices.sensors.motion,Motion,Mouvement,,
+lang/fr.json,devices.sensors.motion_for,"Turns the screen, counts steps, and steers games","Tourne l'écran, compte les pas et dirige les jeux",,
+lang/fr.json,devices.sensors.compass,Compass,Boussole,,
+lang/fr.json,devices.sensors.compass_for,Knows which way you're facing,Sait dans quelle direction tu regardes,,
+lang/fr.json,devices.sensors.near,Near your ear,Près de l'oreille,,
+lang/fr.json,devices.sensors.near_for,Turns the screen off in a call,Éteint l'écran pendant un appel,,
+lang/fr.json,devices.sensors.location,Location (GPS),Position (GPS),,
+lang/fr.json,devices.sensors.location_for,Finds where you are,Trouve où tu es,,
+lang/fr.json,devices.sensors.vibration,Vibration,Vibreur,,
+lang/fr.json,devices.sensors.vibration_for,Shakes the phone,Fait vibrer le téléphone,,
+lang/fr.json,devices.sensors.light_now,Light: {n}.,Lumière : {n}.,,
+lang/fr.json,devices.sensors.light_bright,"It's bright here, so the screen is bright.","Il fait clair ici, donc l'écran est lumineux.",,
+lang/fr.json,devices.sensors.light_dark,"It's dark here, so the screen gets darker.","Il fait sombre ici, donc l'écran s'assombrit.",,
+lang/fr.json,devices.sensors.cover,Cover the top of the phone,Couvrir le haut du téléphone,,
+lang/fr.json,devices.sensors.uncover,Take your hand away,Enlever la main,,
+lang/fr.json,devices.sensors.motion_up,The phone is upright.,Le téléphone est droit.,,
+lang/fr.json,devices.sensors.motion_follows,"The phone is on its side, and the screen has turned with it.","Le téléphone est sur le côté, et l'écran a tourné avec lui.",,
+lang/fr.json,devices.sensors.motion_stays,"The phone is on its side, but the screen stays as it was: Auto-rotate is off.","Le téléphone est sur le côté, mais l'écran ne change pas : la rotation automatique est désactivée.",,
+lang/fr.json,devices.sensors.turn_side,Turn the phone on its side,Mettre le téléphone sur le côté,,
+lang/fr.json,devices.sensors.turn_up,Turn it upright,Le remettre droit,,
+lang/fr.json,devices.sensors.left,Turn left,Tourner à gauche,,
+lang/fr.json,devices.sensors.right,Turn right,Tourner à droite,,
+lang/fr.json,devices.sensors.facing,You're facing {way}.,Tu regardes vers {way}.,,
+lang/fr.json,devices.sensors.n,north,le nord,,
+lang/fr.json,devices.sensors.ne,northeast,le nord-est,,
+lang/fr.json,devices.sensors.e,east,l'est,,
+lang/fr.json,devices.sensors.se,southeast,le sud-est,,
+lang/fr.json,devices.sensors.s,south,le sud,,
+lang/fr.json,devices.sensors.sw,southwest,le sud-ouest,,
+lang/fr.json,devices.sensors.w,west,l'ouest,,
+lang/fr.json,devices.sensors.nw,northwest,le nord-ouest,,
+lang/fr.json,devices.sensors.short_n,N,N,,
+lang/fr.json,devices.sensors.short_e,E,E,,
+lang/fr.json,devices.sensors.short_s,S,S,,
+lang/fr.json,devices.sensors.short_w,W,O,,
+lang/fr.json,devices.sensors.near_no,"In a call, the screen is on.","Pendant un appel, l'écran est allumé.",,
+lang/fr.json,devices.sensors.near_yes,"Your ear is close, so the screen is off. Your cheek can't press anything.","Ton oreille est tout près, donc l'écran est éteint. Ta joue n'appuie sur rien.",,
+lang/fr.json,devices.sensors.ear,Hold it to your ear,Le mettre à l'oreille,,
+lang/fr.json,devices.sensors.ear_away,Take it away from your ear,L'éloigner de l'oreille,,
+lang/fr.json,devices.sensors.here,The blue dot is you.,"Le point bleu, c'est toi.",,
+lang/fr.json,devices.sensors.map_yes,The map came from the internet.,La carte vient d'Internet.,,
+lang/fr.json,devices.sensors.map_no,"There's no internet, so the map is empty.","Il n'y a pas d'Internet, donc la carte est vide.",,
+lang/fr.json,devices.sensors.vibration_about,"A small motor shakes the phone for calls, messages, and alarms.","Un petit moteur fait vibrer le téléphone pour les appels, les messages et les alarmes.",,
+lang/fr.json,devices.sensors.vibrate,Vibrate,Faire vibrer,,
+lang/fr.json,devices.sensors.buzz,Bzzz! You can feel it in your pocket.,Bzzz ! Tu le sens dans ta poche.,,
+lang/fr.json,devices.camera.point,Point the camera at:,Diriger l'appareil photo vers :,,
+lang/fr.json,devices.camera.outside,Outside,Dehors,,
+lang/fr.json,devices.camera.code,A QR code on {name}. Beside it: {label},Un code QR sur {name}. À côté : {label},,
+lang/fr.json,devices.camera.join,Join {name},Rejoindre {name},,
+lang/fr.json,devices.settings.autoRotate,Auto-rotate,Rotation automatique,,
+lang/fr.json,devices.settings.privacy,Privacy,Confidentialité,,
+lang/fr.json,devices.settings.privacy_about,What each app may use,Ce que chaque appli peut utiliser,,
+lang/fr.json,devices.settings.privacy_note,Permissions: what apps have asked to use.,Autorisations : ce que les applis ont demandé à utiliser.,,
+lang/fr.json,devices.settings.privacy_kind,"Turn an app off here, and it can't use this any more.","Désactive une appli ici, et elle ne pourra plus l'utiliser.",,
+lang/fr.json,devices.settings.privacy_count,{n} of {total} apps allowed,{n} sur {total} applis autorisées,,
+lang/fr.json,devices.settings.security,Security,Sécurité,,
+lang/fr.json,devices.settings.security_about,Screen lock and fingerprint,Verrouillage de l'écran et empreinte,,
+lang/fr.json,devices.settings.screen_lock,Screen lock,Verrouillage de l'écran,,
+lang/fr.json,devices.settings.screen_lock_pin,PIN,Code PIN,,
+lang/fr.json,devices.settings.fingerprint,Fingerprint,Empreinte digitale,,
+lang/fr.json,devices.settings.finger_on,One finger added,Un doigt ajouté,,
+lang/fr.json,devices.settings.finger_off,Not set up,Pas configurée,,
+lang/fr.json,devices.settings.finger_add,Add a fingerprint,Ajouter une empreinte,,
+lang/fr.json,devices.settings.finger_remove,Remove the fingerprint,Supprimer l'empreinte,,
+lang/fr.json,devices.settings.finger_touch,Fingerprint sensor: touch it,Capteur d'empreinte : touche-le,,
+lang/fr.json,devices.settings.finger_how,"Touch the sensor, lift your finger, and touch again, a little differently. {n} of {total}","Touche le capteur, lève le doigt, et touche encore, un peu autrement. {n} sur {total}",,
+lang/fr.json,devices.settings.finger_note,Your fingerprint stays on this phone. The PIN always works too.,Ton empreinte reste dans ce téléphone. Le code PIN marche toujours aussi.,,
+lang/fr.json,devices.phone.in_use,In use: {part},En cours d'utilisation : {part},,
+lang/fr.json,devices.phone.using_camera,Using the camera now,Utilise l'appareil photo,,
+lang/fr.json,devices.phone.using_microphone,Using the microphone now,Utilise le microphone,,
+lang/fr.json,devices.phone.using_location,Using your location now,Utilise ta position,,
+lang/fr.json,devices.phone.finger_unlock,Unlock with your fingerprint,Déverrouiller avec ton empreinte,,
+lang/fr.json,devices.phone.pin_first,"The phone has restarted, so the PIN comes first.","Le téléphone a redémarré, donc il faut d'abord le code PIN.",,
+lang/fr.json,devices.pc.av,Camera and microphone,Caméra et microphone,,
+lang/fr.json,devices.pc.mic,Microphone,Microphone,,
+lang/fr.json,devices.pc.mic_hears,It hears you.,Il t'entend.,,
+lang/fr.json,devices.pc.mic_quiet,It hears nothing.,Il n'entend rien.,,
+lang/fr.json,devices.pc.camera,Camera,Caméra,,
+lang/fr.json,devices.pc.camera_about,Programs may use the camera,Les programmes peuvent utiliser la caméra,,
 lang/fr.json,devices.camera.view,What the camera sees: a house and a tree,Ce que voit l'appareil photo : une maison et un arbre,,
 lang/fr.json,devices.camera.take,Take a photo,Prendre une photo,,
 lang/fr.json,devices.camera.taken,Photo saved.,Photo enregistrée.,,

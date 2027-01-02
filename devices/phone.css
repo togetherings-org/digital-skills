@@ -503,6 +503,24 @@
 .egd-phone .egd-camera { background: #000000; }
 .egd-phone .egd-camera-view { flex: 1; min-height: 0; }
 .egd-phone .egd-camera-view svg { width: 100%; height: 100%; }
+.egd-phone .egd-camera-sees { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding: 0.4rem 0.5rem; color: #ffffff; font-size: 0.8rem; }
+.egd-phone .egd-camera-sees button { padding: 0.3rem 0.6rem; border: 1px solid #ffffff; border-radius: 1rem; color: #ffffff; }
+.egd-phone .egd-camera-sees button[aria-pressed="true"] { background: #ffffff; color: #1b1c1f; font-weight: 600; }
+.egd-phone .egd-qr-open { flex: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; margin: 0.4rem 0.6rem 0; padding: 0.55rem 0.8rem; border-radius: 1.4rem; background: #ffe082; color: #1b1c1f; font-weight: 600; overflow-wrap: anywhere; }
+.egd-phone .egd-qr-open svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.egd-phone .egd-using { display: inline-flex; padding: 0.08rem 0.25rem; border-radius: 0.7rem; background: #1b7a3d; color: #ffffff; }
+.egd-phone .egd-using-note { background: #1b7a3d; }
+.egd-phone .egd-finger { display: flex; align-items: center; justify-content: center; width: 4.4rem; height: 4.4rem; margin: 0.6rem auto; border-radius: 50%; background: #0b57d0; color: #ffffff; }
+.egd-phone .egd-finger svg { width: 2.6rem; height: 2.6rem; }
+.egd-phone .egd-sensor { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; text-align: center; }
+.egd-phone .egd-sensor-pic svg { display: block; width: 8rem; height: 8rem; }
+.egd-phone .egd-sensor-pic.egd-wide svg { width: 13rem; height: 9rem; }
+.egd-phone .egd-sensor-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.egd-phone .egd-sensor-said { min-height: 3rem; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .egd-phone .egd-shaking { animation: egd-shake 0.08s linear 8 alternate; }
+  @keyframes egd-shake { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+}
 .egd-phone .egd-camera-said { flex: none; min-height: 1.6rem; padding: 0.2rem; color: #ffffff; font-size: 0.85rem; text-align: center; }
 .egd-phone .egd-camera-bar { flex: none; display: flex; justify-content: center; padding: 0.3rem 0 0.8rem; }
 .egd-phone .egd-camera-bar button { width: 3.8rem; height: 3.8rem; color: #ffffff; }

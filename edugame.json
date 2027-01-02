@@ -45,6 +45,7 @@
         "home-screen-and-buttons": "lesson.home-screen-and-buttons",
         "typing-on-a-phone": "lesson.typing-on-a-phone",
         "phone-settings": "lesson.phone-settings",
+        "camera-and-sensors": "lesson.camera-and-sensors",
         "files-on-a-phone": "lesson.files-on-a-phone",
         "storage-and-sd-cards": "lesson.storage-and-sd-cards",
         "installing-apps": "lesson.installing-apps",
@@ -208,6 +209,21 @@
       "description": "lesson.phone-settings.about",
       "config": {
         "lesson": "phone-settings",
+        "menu": {
+          "group": "phones",
+          "heading": "menu.basics"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "camera-and-sensors",
+      "title": "lesson.camera-and-sensors",
+      "description": "lesson.camera-and-sensors.about",
+      "config": {
+        "lesson": "camera-and-sensors",
         "menu": {
           "group": "phones",
           "heading": "menu.basics"

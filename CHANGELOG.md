@@ -12,6 +12,9 @@
 - **Office basics**, the first Office programs lesson: which program for which job, opening and saving, file types and PDFs, and
   what's the same in all of them. Spreadsheet basics now teaches opening a file, saving again, and making a PDF, and
   Making slides teaches opening and saving again.
+- **Camera and sensors**, which completes the Phones unit: the camera's many jobs, QR codes (and the fake ones that people stick
+  over them), Auto-rotate, the compass, and GPS, unlocking with a fingerprint, and the sign that an app is using the microphone.
+- **Phone settings** introduces permissions, and **Computer settings** has a page on the camera and microphone.
 - **Accessibility** has two pages in Phone settings and in Computer settings: seeing, then hearing, moving, and writing
   without typing (captions, mono audio, a longer touch and hold, sticky keys, and voice typing).
 - **Useful codes** teaches the SIM's PIN and PUK, and **Making slides** teaches sharing slides as a PDF or as images.
