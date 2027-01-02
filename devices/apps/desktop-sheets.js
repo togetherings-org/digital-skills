@@ -19,12 +19,13 @@
   PDF saves { type: "pdf", pages }, for the PDF reader; File › Print and Ctrl+P print it (printable()).
   pc.open("sheets", { path }) or { cells } for a new one with something in it.
   Events: sheet.select {cell, range}, sheet.change {cell, raw, value}, sheet.format {what, value, range},
-  sheet.sort {range, dir}, sheet.fill {from, to}, sheet.paste {to}, sheet.undo, sheet.redo, sheet.save {path,
+  sheet.sort {range, dir}, sheet.fill {from, to}, sheet.copy {range, text}, sheet.paste {to}, sheet.undo, sheet.redo, sheet.save {path,
   format, name, as}, sheet.open {path}, sheet.new, sheet.menu {menu}.
   Targets: cell:<A1>, col:<A>, row:<1>, s-bar, s-name, s-fill, s-file, s-new, s-open, s-open:<path>, s-save,
   s-save-as, s-export, s-save-name, s-type:ods, s-type:xlsx, s-save-ok, s-save-cancel, s-open-close, s-undo, s-redo,
   s-bold, s-align:left|center|right, s-format, s-format:general|number|money|percent, s-sort-up, s-sort-down,
-  s-autosum, s-stats.
+  s-autosum, s-stats, s-copy, s-paste (buttons for them, with scenario.copyButtons).
+  What's copied here can be pasted in Faya Writer, and the other way round (ctx.state.officeClip).
   state(): { path, name, format, dirty, selected, range, menu, panel, saving, stats: { sum, average, count },
   cells: { A1: { raw, value, text, bold, align, fmt } } } (only cells with something in them or a format).
 */
@@ -267,6 +268,10 @@
         tools.appendChild(sep());
         tools.appendChild(btn("s-undo", w("undo"), D.icon("w_undo"), doUndo));
         tools.appendChild(btn("s-redo", w("redo"), D.icon("w_redo"), doRedo));
+        if (ctx.scenario.copyButtons) {
+          tools.appendChild(btn("s-copy", t("devices.office.copy"), t("devices.office.copy"), copy));
+          tools.appendChild(btn("s-paste", t("devices.office.paste"), t("devices.office.paste"), paste));
+        }
         tools.appendChild(sep());
         tools.appendChild(btn("s-bold", w("bold"), "<b>B</b>", function () { setAll("bold", !c.bold); }, !!c.bold));
         ["left", "center", "right"].forEach(function (a) { tools.appendChild(btn("s-align:" + a, w("align_" + a), D.icon("w_align_" + a), function () { setAll("align", a); }, c.align === a)); });
@@ -442,9 +447,15 @@
       function copy() {
         var s = selection(), p = parseRef(s[0]);
         clip = s.map(function (r) { var q = parseRef(r); return { dc: q.c - p.c, dr: q.r - p.r, from: r, cell: cells[r] ? JSON.parse(JSON.stringify(cells[r])) : null }; });
+        var rows = {};
+        s.forEach(function (r) { var q = parseRef(r).r; (rows[q] = rows[q] || []).push(shown(r)); });
+        ctx.state.officeClip = { from: "sheets", text: Object.keys(rows).map(function (q) { return rows[q].join("\t"); }).join("\n") };
+        ctx.emit("sheet.copy", { range: rangeName(), text: ctx.state.officeClip.text });
         ctx.say(w("copied"));
       }
       function paste() {
+        var other = ctx.state.officeClip;
+        if (other && other.from !== "sheets") { remember(); put(sel, other.text); ctx.emit("sheet.paste", { to: sel }); changed(); return; }
         if (!clip) return;
         remember();
         var p = parseRef(sel);

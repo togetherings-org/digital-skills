@@ -15,6 +15,12 @@
   var PLACES = [["", "home_folder", "devices.files.home"], ["Documents", "file", "devices.files.documents"],
     ["Pictures", "image", "devices.files.pictures"], ["Downloads", "download", "devices.files.downloads"], [BIN, "bin", "devices.app.bin"]];
   var TYPE_ICON = { folder: "folder", text: "file", image: "image", doc: "file", pdf: "pdf", setup: "setup", audio: "audio", video: "video", program: "app_file" };
+  // A spreadsheet or a presentation has its program's own picture.
+  function iconFor(it) {
+    var ext = (/\.([a-z]+)$/i.exec(it.name || "") || [])[1], apps = D.desktopApps || {};
+    var app = it.type === "doc" && ext && Object.keys(apps).filter(function (id) { return (apps[id].formats || []).indexOf(ext.toLowerCase()) >= 0; })[0];
+    return app ? apps[app].icon : TYPE_ICON[it.type] || "file";
+  }
 
   D.registerDesktopApp({ id: "bin", name: "devices.app.bin", icon: "bin", color: "#5f6368", menu: false, opens: { app: "files", args: { place: BIN } } });
 
@@ -175,7 +181,7 @@
 
       function item(it) {
         var key = it.bin !== undefined ? "bin:" + it.bin : it.path;
-        var kids = [h("span", { "class": "egd-files-icon egd-type-" + it.type, html: ctx.icon(TYPE_ICON[it.type] || "file") })];
+        var kids = [h("span", { "class": "egd-files-icon egd-type-" + it.type, html: ctx.icon(iconFor(it)) })];
         if (renaming === key) {
           var input = h("input", { type: "text", "class": "egd-files-rename", "data-target": "rename", value: it.name,
             "aria-label": t("devices.files.rename_label"), autocomplete: "off", spellcheck: "false" });
@@ -390,7 +396,7 @@
           function move(ev) {
             if (!ghost) {
               if (Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 8) return;
-              ghost = h("div", { "class": "egd-files-ghost" }, [h("span", { html: ctx.icon(TYPE_ICON[it.type] || "file") }), h("span", { text: it.name })]);
+              ghost = h("div", { "class": "egd-files-ghost" }, [h("span", { html: ctx.icon(iconFor(it)) }), h("span", { text: it.name })]);
               document.body.appendChild(ghost);
             }
             ev.preventDefault();

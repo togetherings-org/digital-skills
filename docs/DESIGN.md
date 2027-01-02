@@ -449,12 +449,11 @@ Google's; on Android, Collabora Office, which is built on LibreOffice; for worki
 source and free for anyone, which is why they're named: never point to one school's or project's own server or box.
 Microsoft Publisher was retired in October 2026.
 
-1. **Office basics** (planned, next): one required lesson, first. Which program for which job (databases and drawings
+1. **Office basics** (done, `office-basics`): one required lesson, first, about one school fair: its letter, its costs, and its talk. Which program for which job (databases and drawings
    mentioned); opening from Files and from File › Open; Save, Save as, and programs that save as you type; file types you
    can change (.docx, .odt, .xlsx, .ods, .pptx, .odp) and PDFs to share; what's the same in all of them (the File menu,
    Undo, Print, and copying from one to another). Each program's own first lesson keeps its share of this, because
-   people may start there: Spreadsheet basics and Making slides get opening and saving again, and Spreadsheet basics
-   a PDF.
+   people may start there.
 2. **Documents** (Faya Writer, a pretend word processor: a real editable page):
    1. **Writing a document** (done, `writing-a-document`): what a word processor is (Faya Writer is made up; real
       ones named: LibreOffice Writer, Microsoft Word, Google Docs, WPS Writer), typing, Enter for a new paragraph,
@@ -472,7 +471,8 @@ Microsoft Publisher was retired in October 2026.
    1. **Spreadsheet basics** (done, `spreadsheet-basics`): what a spreadsheet is (real ones named: LibreOffice Calc,
       Microsoft Excel, Google Sheets, WPS Spreadsheets), cells, columns, rows, and cell names; typing words and
       numbers (numbers without the money's name), Enter and Tab, changing a cell, the formula bar; ranges and the
-      Sum, Average, and Count under the grid; saving as .ods or .xlsx, and what .csv is.
+      Sum, Average, and Count under the grid; saving as .ods or .xlsx, and what .csv is; opening it again,
+      saving again, and a PDF.
    2. **Formulas** (done, `formulas`): = and `+ - * /`, using cells' names; SUM (and AVERAGE, MIN, MAX, COUNT),
       ranges, AutoSum; the fill handle, and formulas that change their cells as they're copied; answers that update;
       errors (#NAME?, #DIV/0!, #ERROR!). Functions have English names; the lesson says real spreadsheets in other
@@ -489,7 +489,8 @@ Microsoft Publisher was retired in October 2026.
    garden:
    1. **Making slides** (done, `making-slides`): what a presentation is (real programs named: LibreOffice Impress,
       Microsoft PowerPoint, Google Slides, WPS Presentation); typing in a slide's boxes; new slides and layouts, one
-      idea each; putting slides in order, deleting, Undo; saving as .odp or .pptx, and checking on the other computer.
+      idea each; putting slides in order, deleting, Undo; saving as .odp or .pptx, and checking on the other computer;
+      opening it again, and saving again.
    2. **Designing slides** (done, `designing-slides`): the main words only (about five points at most); text of 24 or
       more, and contrast; one theme for every slide; a picture clear of the words, resized by its corner.
    3. **Giving a presentation** (done, `giving-a-presentation`): the slideshow and its keys (right, left, Esc, B),

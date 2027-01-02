@@ -6558,12 +6558,154 @@ lang/fr.json,menu.using_information,Checking and using information,Vérifier et 
 lang/fr.json,menu.documents,Documents,Documents,,
 lang/fr.json,menu.spreadsheets,Spreadsheets,Tableurs,,
 lang/fr.json,menu.presentations,Presentations,Présentations,,
+lang/fr.json,lesson.office-basics,Office basics,Les bases de la bureautique,,
+lang/fr.json,lesson.office-basics.about,"Documents, spreadsheets, and presentations: which program for which job, opening and saving, file types, and what's the same in all of them.","Documents, tableurs et présentations : quel programme pour quel travail, ouvrir et enregistrer, les types de fichiers et ce qui est pareil partout.",,
 lang/fr.json,lesson.writing-a-document,Writing a document,Écrire un document,,
 lang/fr.json,lesson.writing-a-document.about,"A word processor: typing, new paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document again.","Un traitement de texte : écrire, les nouveaux paragraphes, sélectionner et changer du texte, Annuler, enregistrer en .odt ou .docx, et rouvrir un document.",,
 lang/fr.json,lesson.formatting-text,Formatting text,Mettre en forme le texte,,
 lang/fr.json,lesson.formatting-text.about,"Bold and italic, titles and headings, centring, text size and colour, and bulleted and numbered lists.","Le gras et l'italique, les titres et sous-titres, centrer, la taille et la couleur du texte, et les listes à puces et numérotées.",,
 lang/fr.json,lesson.checking-a-document,Checking a document,Vérifier un document,,
 lang/fr.json,lesson.checking-a-document.about,"Spelling (and names it doesn't know), find and replace, and a PDF to share.","L'orthographe (et les noms qu'elle ne connaît pas), rechercher et remplacer, et un PDF à partager.",,
+lang/fr.json,ob.learn_1,"**Office programs** are for work on paper and on screen. There are three main kinds:
+
+A **word processor** is for words: letters, reports, and CVs.
+A **spreadsheet** is for lists and sums: prices, marks, and budgets.
+A **presentation program** is for slides to show while you talk.
+
+Microsoft Office has Word, Excel, and PowerPoint. LibreOffice, which is free and open source, has Writer, Calc, and Impress. On a phone there's Collabora Office, made from LibreOffice. Google Docs, Sheets, and Slides work in a browser.
+
+Some also have a **drawing** program, or one for a **database**: a very big set of lists, like a hospital's patients. LibreOffice has Draw and Base.
+
+Here you'll use Faya Writer, Faya Sheets, and Faya Slides, which are made up.","Les **programmes de bureautique** servent au travail sur papier et à l'écran. Il y en a trois grandes sortes :
+
+Un **traitement de texte** est fait pour les mots : lettres, rapports et CV.
+Un **tableur** est fait pour les listes et les calculs : prix, notes et budgets.
+Un **programme de présentation** est fait pour les diapositives à montrer pendant que tu parles.
+
+Microsoft Office a Word, Excel et PowerPoint. LibreOffice, gratuit et libre, a Writer, Calc et Impress. Sur un téléphone, il y a Collabora Office, fait à partir de LibreOffice. Google Docs, Sheets et Slides marchent dans un navigateur.
+
+Certains ont aussi un programme de **dessin**, ou un programme de **base de données** : un très grand ensemble de listes, comme les patients d'un hôpital. LibreOffice a Draw et Base.
+
+Ici, tu utilises Faya Writer, Faya Sheets et Faya Slides, qui sont inventés.",,
+lang/fr.json,ob.try_letter,Your school is having a fair. You'll write a letter to the parents. Open the right program.,Ton école organise une fête. Tu vas écrire une lettre aux parents. Ouvre le bon programme.,,
+lang/fr.json,ob.try_costs,"You'll list what the fair costs, and add it up. Open the right program.",Tu vas faire la liste de ce que coûte la fête et l'additionner. Ouvre le bon programme.,,
+lang/fr.json,ob.why_letter,"That one can hold a few words, but a letter is easier in a word processor: Faya Writer.","Il peut contenir quelques mots, mais une lettre est plus facile dans un traitement de texte : Faya Writer.",,
+lang/fr.json,ob.why_costs,That one doesn't add up for you. A spreadsheet does: Faya Sheets.,"Celui-là ne calcule pas pour toi. Un tableur, oui : Faya Sheets.",,
+lang/fr.json,ob.why_talk,"For a talk, you need slides that people can see from far away: Faya Slides.","Pour parler devant des gens, il te faut des diapositives qu'on voit de loin : Faya Slides.",,
+lang/fr.json,ob.learn_2,"There are two ways to open work that you've saved:
+
+**From Files:** find the file, and double-click it. The computer looks at its **type**, the letters after the dot, and starts the program for it.
+**From the program:** choose **File › Open**. You see only the files that it can open.
+
+Look at the picture beside a file's name too: each kind has its own.
+
+Did the wrong program start? Close it without saving, and open the file from the right one.","Il y a deux façons d'ouvrir un travail enregistré :
+
+**Depuis Fichiers :** trouve le fichier et double-clique dessus. L'ordinateur regarde son **type**, les lettres après le point, et lance le bon programme.
+**Depuis le programme :** choisis **Fichier › Ouvrir**. Tu ne vois que les fichiers qu'il peut ouvrir.
+
+Regarde aussi l'image à côté du nom du fichier : chaque sorte a la sienne.
+
+Le mauvais programme s'est lancé ? Ferme-le sans enregistrer et ouvre le fichier depuis le bon.",,
+lang/fr.json,ob.try_open_files,"Open the fair's costs from Files: Costs of the fair.xlsx, in Documents.","Ouvre les coûts de la fête depuis Fichiers : Coûts de la fête.xlsx, dans Documents.",,
+lang/fr.json,ob.try_which,The costs opened in Faya Sheets. How did the computer know?,Les coûts se sont ouverts dans Faya Sheets. Comment l'ordinateur l'a-t-il su ?,,
+lang/fr.json,ob.a_type,From the .xlsx at the end of its name,Grâce au .xlsx à la fin de son nom,,
+lang/fr.json,ob.a_guess,It was the last program you used,C'était le dernier programme utilisé,,
+lang/fr.json,ob.why_which,"The type says what kind of file it is: .docx for words, .xlsx for a spreadsheet, and .pptx for slides.","Le type dit de quelle sorte de fichier il s'agit : .docx pour les mots, .xlsx pour un tableur et .pptx pour des diapositives.",,
+lang/fr.json,ob.try_open_program,"Now open the letter to the parents another way: in Faya Writer, with File › Open.","Ouvre maintenant la lettre aux parents d'une autre façon : dans Faya Writer, avec Fichier › Ouvrir.",,
+lang/fr.json,ob.learn_3,"**Save** keeps your changes in the same file. Do it often: **Ctrl+S**, or **File › Save**. The first time, it asks for a name and a place.
+
+**Save as** makes a **second file** with another name, and leaves the first as it was. Use it when you start from something old, like last year's letter.
+
+Give a file a name that says what it is: ""Letter to parents"", not ""Document 3"".
+
+Some programs, mostly those that work in a browser, **save by themselves** as you type. There's no Save button to look for, but it means that your mistakes are saved too. Before you change something old, choose **Make a copy**.","**Enregistrer** garde tes changements dans le même fichier. Fais-le souvent : **Ctrl+S**, ou **Fichier › Enregistrer**. La première fois, il demande un nom et un endroit.
+
+**Enregistrer sous** crée un **deuxième fichier** avec un autre nom, et laisse le premier comme il était. Utilise-le quand tu pars de quelque chose d'ancien, comme la lettre de l'an dernier.
+
+Donne à un fichier un nom qui dit ce que c'est : « Lettre aux parents », pas « Document 3 ».
+
+Certains programmes, surtout ceux qui marchent dans un navigateur, **enregistrent tout seuls** pendant que tu écris. Il n'y a pas de bouton Enregistrer à chercher, mais tes erreurs sont enregistrées aussi. Avant de changer quelque chose d'ancien, choisis **Créer une copie**.",,
+lang/fr.json,ob.try_add,Add a new line at the end of the letter: Please come and bring your friends.,Ajoute une ligne à la fin de la lettre : Venez et amenez vos amis.,,
+lang/fr.json,ob.try_save,"Save the letter, with the same name.","Enregistre la lettre, avec le même nom.",,
+lang/fr.json,ob.try_save_as,"The teachers need a letter of their own. Keep this one, and save a second one named Letter to teachers.",Les professeurs ont besoin de leur propre lettre. Garde celle-ci et enregistres-en une deuxième nommée Lettre aux professeurs.,,
+lang/fr.json,ob.learn_4,"Some file types are for **changing**, and one is for **sharing**.
+
+**To change later**, with Microsoft's type first, and the open one that LibreOffice uses second:
+Documents: .docx or .odt
+Spreadsheets: .xlsx or .ods
+Presentations: .pptx or .odp
+Most office programs open both. If someone has Microsoft Office, send the first.
+
+**To share or print:** a **PDF**. It looks the same everywhere, and opens without an office program. It's hard to change, so keep the other file too.
+
+To make one, choose **File › Export as PDF**. Some programs call it Download, or Save as.","Certains types de fichiers servent à **modifier**, et un autre sert à **partager**.
+
+**Pour modifier plus tard**, avec le type de Microsoft d'abord, et le format ouvert de LibreOffice ensuite :
+Documents : .docx ou .odt
+Tableurs : .xlsx ou .ods
+Présentations : .pptx ou .odp
+La plupart des programmes de bureautique ouvrent les deux. Si quelqu'un a Microsoft Office, envoie le premier.
+
+**Pour partager ou imprimer :** un **PDF**. Il a le même aspect partout et s'ouvre sans programme de bureautique. Il est difficile à modifier, alors garde aussi l'autre fichier.
+
+Pour en faire un, choisis **Fichier › Exporter en PDF**. Certains programmes disent Télécharger, ou Enregistrer sous.",,
+lang/fr.json,ob.try_pdf,"The letter is ready to send. Make a PDF of it, with the same name.","La lettre est prête à être envoyée. Fais-en un PDF, avec le même nom.",,
+lang/fr.json,ob.try_next_week,"Next week, the day of the fair changes. Which file do you open to correct the letter?","La semaine prochaine, le jour de la fête change. Quel fichier ouvres-tu pour corriger la lettre ?",,
+lang/fr.json,ob.why_next_week,"The .docx is made to be changed. Correct it there, then export a new PDF.","Le .docx est fait pour être modifié. Corrige-le là, puis exporte un nouveau PDF.",,
+lang/fr.json,ob.learn_5,"Learn one office program, and you know half of the next. These are in all of them, and in many other programs:
+
+**The File menu:** New, Open, Save, and Print.
+**Undo** (Ctrl+Z) takes back what you just did. Press it again to go back further. **Redo** brings it back.
+**Copy** (Ctrl+C) and **Paste** (Ctrl+V). Select something first. You can copy from **one program and paste in another**, so you never have to type a total again, or type it wrong.
+
+If the numbers change in the spreadsheet, the ones you pasted usually **don't**. Copy them again.
+
+Is a button not where you expect it? Look in the menus, or rest the mouse on a button to read its name.","Apprends un programme de bureautique, et tu connais la moitié du suivant. Ceci se trouve dans tous, et dans beaucoup d'autres programmes :
+
+**Le menu Fichier :** Nouveau, Ouvrir, Enregistrer et Imprimer.
+**Annuler** (Ctrl+Z) défait ce que tu viens de faire. Appuie encore pour revenir plus loin. **Rétablir** le remet.
+**Copier** (Ctrl+C) et **Coller** (Ctrl+V). Sélectionne d'abord quelque chose. Tu peux copier dans **un programme et coller dans un autre** : tu n'as donc jamais à retaper un total, ni à le taper de travers.
+
+Si les nombres changent dans le tableur, ceux que tu as collés ne changent **pas**, en général. Copie-les de nouveau.
+
+Un bouton n'est pas là où tu l'attends ? Regarde dans les menus, ou laisse la souris sur un bouton pour lire son nom.",,
+lang/fr.json,ob.try_copy,"The letter needs the total. In the fair's costs, click the total (cell B5), and choose Copy.","La lettre a besoin du total. Dans les coûts de la fête, clique sur le total (cellule B5) et choisis Copier.",,
+lang/fr.json,ob.why_copy,"That copied something else. Click cell B5, beside the word Total, then Copy.","Ça a copié autre chose. Clique sur la cellule B5, à côté du mot Total, puis Copier.",,
+lang/fr.json,ob.try_paste,"Now go to the letter in Faya Writer, and paste the total on the empty line at the end.",Va maintenant à la lettre dans Faya Writer et colle le total sur la ligne vide à la fin.,,
+lang/fr.json,ob.try_undo,"You want to check the total first. Take back what you just pasted, with Undo.","Tu veux d'abord vérifier le total. Défais ce que tu viens de coller, avec Annuler.",,
+lang/fr.json,ob.check_talk,"You'll talk about the fair in front of the whole school, with pictures on a big screen. Open the right program.","Tu vas parler de la fête devant toute l'école, avec des images sur un grand écran. Ouvre le bon programme.",,
+lang/fr.json,ob.check_ods,A file is named marks.ods. What's in it?,Un fichier s'appelle notes.ods. Qu'y a-t-il dedans ?,,
+lang/fr.json,ob.a_sheet,A spreadsheet,Un tableur,,
+lang/fr.json,ob.a_slides,Slides,Des diapositives,,
+lang/fr.json,ob.a_letter,A letter,Une lettre,,
+lang/fr.json,ob.why_ods,".ods is the open type for spreadsheets, like .xlsx from Microsoft.",".ods est le format ouvert des tableurs, comme .xlsx chez Microsoft.",,
+lang/fr.json,ob.check_open,"Open the letter to the parents. Use Files, or Faya Writer.",Ouvre la lettre aux parents. Utilise Fichiers ou Faya Writer.,,
+lang/fr.json,ob.check_save_as,"Make a second letter from this one, and leave the first as it is. Name it Letter to helpers.",Fais une deuxième lettre à partir de celle-ci et laisse la première comme elle est. Nomme-la Lettre aux bénévoles.,,
+lang/fr.json,ob.why_save_as,"Save keeps the same file. To make a second one, use File › Save as, and the new name.","Enregistrer garde le même fichier. Pour en faire un deuxième, utilise Fichier › Enregistrer sous et le nouveau nom.",,
+lang/fr.json,ob.check_send,"You send the letter to 200 parents, and nobody should change it. Which file do you send?","Tu envoies la lettre à 200 parents, et personne ne doit la modifier. Quel fichier envoies-tu ?",,
+lang/fr.json,ob.why_send,"A PDF looks the same on every phone and computer, and opens without an office program.","Un PDF a le même aspect sur chaque téléphone et ordinateur, et s'ouvre sans programme de bureautique.",,
+lang/fr.json,ob.check_mistake,"In Faya Slides, you deleted the wrong slide. What's the quickest way to get it back?","Dans Faya Slides, tu as supprimé la mauvaise diapositive. Quel est le moyen le plus rapide de la récupérer ?",,
+lang/fr.json,ob.a_undo,Undo (Ctrl+Z),Annuler (Ctrl+Z),,
+lang/fr.json,ob.a_again,Make it again,La refaire,,
+lang/fr.json,ob.a_trash,Look in the Trash (or Bin),Regarder dans la corbeille,,
+lang/fr.json,ob.why_mistake,Undo works the same way in all of them. The Trash only holds whole files.,Annuler marche de la même façon partout. La corbeille ne contient que des fichiers entiers.,,
+lang/fr.json,ob.f_letter,Letter to parents,Lettre aux parents,,
+lang/fr.json,ob.f_teachers,Letter to teachers,Lettre aux professeurs,,
+lang/fr.json,ob.f_helpers,Letter to helpers,Lettre aux bénévoles,,
+lang/fr.json,ob.f_costs,Costs of the fair,Coûts de la fête,,
+lang/fr.json,ob.f_talk,About the fair,À propos de la fête,,
+lang/fr.json,ob.l_title,School fair,Fête de l'école,,
+lang/fr.json,ob.l_1,"Dear parents,","Chers parents,",,
+lang/fr.json,ob.l_2,"Our school fair is on Saturday, 15 May.",La fête de notre école a lieu le samedi 15 mai.,,
+lang/fr.json,ob.l_3,Please come and bring your friends.,Venez et amenez vos amis.,,
+lang/fr.json,ob.l_cost,"What the fair costs, in kola:","Ce que coûte la fête, en kola :",,
+lang/fr.json,ob.c_thing,Thing,Chose,,
+lang/fr.json,ob.c_price,Price,Prix,,
+lang/fr.json,ob.c_food,Food,Nourriture,,
+lang/fr.json,ob.c_music,Music,Musique,,
+lang/fr.json,ob.c_chairs,Chairs,Chaises,,
+lang/fr.json,ob.c_total,Total,Total,,
 lang/fr.json,wd.learn_1,"A **word processor** makes documents: letters, notices, reports, CVs. **Faya Writer** is a pretend one; real ones work the same way, like LibreOffice Writer (free and open source), Microsoft Word, Google Docs, and WPS Writer.
 
 Click the page and type. The text goes on to the next line by itself: press **Enter** only to start a new paragraph. The words count shows under the page.","Un **traitement de texte** sert à faire des documents : lettres, affiches, rapports, CV. **Faya Writer** est inventé ; les vrais marchent de la même façon, comme LibreOffice Writer (gratuit et libre), Microsoft Word, Google Docs et WPS Writer.
@@ -7142,6 +7284,8 @@ lang/fr.json,devices.ai.mistakes,Faya AI can be wrong. Check what matters.,Faya 
 lang/fr.json,devices.ai.cant,"I'm only a pretend chatbot, so I have few answers. Say what the task asks for.","Je ne suis qu'un chatbot imaginaire, alors j'ai peu de réponses. Dis ce que la tâche demande.",,
 lang/fr.json,devices.ai.improve,Use my chats to improve Faya AI,Utiliser mes discussions pour améliorer Faya IA,,
 lang/fr.json,devices.ai.improve_about,People at Faya may read them.,Des employés de Faya peuvent les lire.,,
+lang/fr.json,devices.office.copy,Copy,Copier,,
+lang/fr.json,devices.office.paste,Paste,Coller,,
 lang/fr.json,devices.site.sms,New text message,Nouveau SMS,,
 lang/fr.json,devices.site.sms_phone,Text message on your phone,SMS sur ton téléphone,,
 lang/fr.json,devices.site.show,Show,Afficher,,
@@ -7707,6 +7851,18 @@ lang/fr.json,ss.bread,Bread,Pain,,
 lang/fr.json,ss.sugar,Sugar,Sucre,,
 lang/fr.json,ss.soap,Soap,Savon,,
 lang/fr.json,ss.total_row,Total,Total,,
+lang/fr.json,ss.learn_5,"To work on a spreadsheet again, **open** it: double-click it in **Files**, or use **File › Open** in Faya Sheets.
+
+After changes, **Save** again: it keeps the same name and type, without asking. To keep the old one too, use **Save as**, with another name.
+
+To share it with someone who only needs to read it, or to print it, choose **File › Export as PDF**. A PDF shows the numbers, but not the formulas, and it's hard to change. So keep the .ods or .xlsx too.","Pour retravailler un tableur, **ouvre**-le : double-clique dessus dans **Fichiers**, ou utilise **Fichier › Ouvrir** dans Faya Sheets.
+
+Après des changements, **Enregistre** à nouveau : il garde le même nom et le même type, sans rien demander. Pour garder aussi l'ancien, utilise **Enregistrer sous**, avec un autre nom.
+
+Pour le partager avec quelqu'un qui doit seulement le lire, ou pour l'imprimer, choisis **Fichier › Exporter en PDF**. Un PDF montre les nombres, mais pas les formules, et il est difficile à modifier. Garde donc aussi le .ods ou le .xlsx.",,
+lang/fr.json,ss.try_open_file,"Open Shop sales.xlsx from Documents, in Files.","Ouvre Ventes.xlsx depuis Documents, dans Fichiers.",,
+lang/fr.json,ss.try_save_again,"The price of oil (B3) is now 10. Change it, then save again.","Le prix de l'huile (B3) est maintenant 10. Change-le, puis enregistre à nouveau.",,
+lang/fr.json,ss.try_pdf,"Make a PDF of it, to print.","Fais-en un PDF, pour l'imprimer.",,
 lang/fr.json,ss.learn_1,"A **spreadsheet** is a table that does sums for you: shop sales, a budget, marks, a list of people. **Faya Sheets** is a pretend one; real ones work the same way, like LibreOffice Calc (free and open source), Microsoft Excel, Google Sheets, and WPS Spreadsheets.
 
 It's made of **cells** in **columns** (A, B, C … across the top) and **rows** (1, 2, 3 … down the side). A cell's name is its column then its row: **B3** is in column B, row 3. The name of the selected cell shows on the left, above the grid.","Un **tableur** est un tableau qui fait les calculs pour toi : les ventes d'une boutique, un budget, des notes, une liste de personnes. **Faya Sheets** est inventé ; les vrais marchent de la même façon, comme LibreOffice Calc (gratuit et libre), Microsoft Excel, Google Sheets et WPS Spreadsheets.
@@ -7740,9 +7896,9 @@ lang/fr.json,ss.try_sum,Look at the bar under the grid. What do the four prices 
 lang/fr.json,ss.a_sum_right,28,28,,The sum of B2 to B5 in that step's table (12 + 9 + 3 + 4).
 lang/fr.json,ss.a_sum_wrong,4,4,,
 lang/fr.json,ss.why_sum,Sum adds up the selected numbers; Count says how many there are (4).,La somme additionne les nombres sélectionnés ; le nombre dit combien il y en a (4).,,
-lang/fr.json,ss.learn_4,"Save a spreadsheet as you'd save a document: **File › Save**, a name, and a type. **.ods** (OpenDocument) is LibreOffice Calc's own, an open standard; **.xlsx** is Microsoft Excel's. Most spreadsheet programs open both: if someone uses Excel, .xlsx is the safe choice.
+lang/fr.json,ss.learn_4,"Until you **save**, a spreadsheet is only in the program. Choose **File › Save** (Ctrl+S), a name, and a type. **.ods** (OpenDocument) is LibreOffice Calc's own, an open standard; **.xlsx** is Microsoft Excel's. Most spreadsheet programs open both: if someone uses Excel, .xlsx is the safe choice.
 
-Some programs and websites also take **.csv**: only the values, no formulas or formats. Faya Sheets doesn't make it, but you'll see it.","Enregistre un tableur comme un document : **Fichier › Enregistrer**, un nom, et un type. **.ods** (OpenDocument) est celui de LibreOffice Calc, un format ouvert ; **.xlsx** est celui de Microsoft Excel. La plupart des tableurs ouvrent les deux : si quelqu'un utilise Excel, .xlsx est le choix sûr.
+Some programs and websites also take **.csv**: only the values, no formulas or formats. Faya Sheets doesn't make it, but you'll see it.","Tant que tu n'as pas **enregistré**, un tableur n'est que dans le programme. Choisis **Fichier › Enregistrer** (Ctrl+S), un nom et un type. **.ods** (OpenDocument) est celui de LibreOffice Calc, un format ouvert ; **.xlsx** est celui de Microsoft Excel. La plupart des tableurs ouvrent les deux : si quelqu'un utilise Excel, .xlsx est le choix sûr.
 
 Certains programmes et sites prennent aussi le **.csv** : seulement les valeurs, sans formules ni formats. Faya Sheets n'en fait pas, mais tu en verras.",,
 lang/fr.json,ss.save_name,Shop sales,Ventes,,
@@ -7946,6 +8102,17 @@ lang/fr.json,ms.d_pic_garden,garden.jpg,jardin.jpg,,
 lang/fr.json,ms.d_long,"A garden is a good idea for our school because it gives us fresh food to eat, and when we sell some of what we grow, it also gives us money that we can spend on books.","Un jardin est une bonne idée pour notre école parce qu'il nous donne des aliments frais à manger, et quand on vend une partie de ce qu'on cultive, il nous donne aussi de l'argent qu'on peut dépenser en livres.",,
 lang/fr.json,lesson.making-slides,Making slides,Créer des diapositives,,
 lang/fr.json,lesson.making-slides.about,"What a presentation is, titles and points, new slides and layouts, putting slides in order, and saving as .odp or .pptx.","Ce qu'est une présentation, les titres et les points, les nouvelles diapositives et leurs mises en page, mettre les diapositives dans l'ordre, et enregistrer en .odp ou .pptx.",,
+lang/fr.json,ms.learn_5,"To work on a presentation again, **open** it: double-click it in **Files**, or use **File › Open** in Faya Slides.
+
+After changes, **Save** again: it keeps the same name and type, without asking. To keep the old one too, like last year's talk, use **Save as**, with another name.
+
+Save often while you work, with **Ctrl+S**.","Pour retravailler une présentation, **ouvre**-la : double-clique dessus dans **Fichiers**, ou utilise **Fichier › Ouvrir** dans Faya Slides.
+
+Après des changements, **Enregistre** à nouveau : elle garde le même nom et le même type, sans rien demander. Pour garder aussi l'ancienne, comme celle de l'an dernier, utilise **Enregistrer sous**, avec un autre nom.
+
+Enregistre souvent pendant que tu travailles, avec **Ctrl+S**.",,
+lang/fr.json,ms.try_open_file,"Open School garden.pptx from Documents, in Files.","Ouvre Jardin scolaire.pptx depuis Documents, dans Fichiers.",,
+lang/fr.json,ms.try_save_again,"Add a new slide, then save again.","Ajoute une nouvelle diapositive, puis enregistre à nouveau.",,
 lang/fr.json,ms.learn_1,"A **presentation** is a set of pages, called **slides**, shown one at a time on a big screen while someone talks: a class project, a lesson, a plan for a business. **Faya Slides** is a pretend program; real ones work the same way, like LibreOffice Impress (free and open source), Microsoft PowerPoint, Google Slides, and WPS Presentation.
 
 All the slides are on the left, small. The one you're working on is in the middle. Each slide has **boxes**: click one, and type.","Une **présentation** est une suite de pages, les **diapositives** (ou diapos), montrées une par une sur un grand écran pendant que quelqu'un parle : un projet de classe, une leçon, un plan pour un commerce. **Faya Slides** est inventé ; les vrais programmes marchent de la même façon, comme LibreOffice Impress (gratuit et libre), Microsoft PowerPoint, Google Slides et WPS Presentation.
@@ -7975,9 +8142,9 @@ lang/fr.json,ms.a_undo,Undo,Annuler,,
 lang/fr.json,ms.a_retype,Make it again,La refaire,,
 lang/fr.json,ms.a_bin,Look in the Trash (or Bin),Chercher dans la Corbeille,,
 lang/fr.json,ms.why_undo,"Undo takes back the last change. Only whole files go to the Trash (or Bin), not slides.","Annuler défait le dernier changement. Seuls les fichiers entiers vont dans la Corbeille, pas les diapositives.",,
-lang/fr.json,ms.learn_4,"Save a presentation as you'd save a document: **File › Save**, a name, and a type. **.odp** (OpenDocument) is LibreOffice Impress's own, an open standard; **.pptx** is Microsoft PowerPoint's. Most presentation programs open both.
+lang/fr.json,ms.learn_4,"Until you **save**, a presentation is only in the program. Choose **File › Save** (Ctrl+S), a name, and a type. **.odp** (OpenDocument) is LibreOffice Impress's own, an open standard; **.pptx** is Microsoft PowerPoint's. Most presentation programs open both.
 
-If you'll show it on someone else's computer, ask which program it has. A slide can look a little different in another program, so open it there and check **before** the day.","Enregistre une présentation comme un document : **Fichier › Enregistrer**, un nom, et un type. **.odp** (OpenDocument) est celui de LibreOffice Impress, un format ouvert ; **.pptx** est celui de Microsoft PowerPoint. La plupart des programmes de présentation ouvrent les deux.
+If you'll show it on someone else's computer, ask which program it has. A slide can look a little different in another program, so open it there and check **before** the day.","Tant que tu n'as pas **enregistré**, une présentation n'est que dans le programme. Choisis **Fichier › Enregistrer** (Ctrl+S), un nom et un type. **.odp** (OpenDocument) est celui de LibreOffice Impress, un format ouvert ; **.pptx** est celui de Microsoft PowerPoint. La plupart des programmes de présentation ouvrent les deux.
 
 Si tu vas la montrer sur l'ordinateur de quelqu'un d'autre, demande quel programme il a. Une diapositive peut changer un peu d'aspect dans un autre programme : ouvre-la là-bas et vérifie **avant** le jour même.",,
 lang/fr.json,ms.try_save,"Save it in Documents, named School garden, as a .pptx file.","Enregistre-la dans Documents, sous le nom Jardin scolaire, en fichier .pptx.",,

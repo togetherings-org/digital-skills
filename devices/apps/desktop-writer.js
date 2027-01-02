@@ -15,12 +15,12 @@
 
   Events: writer.change (after typing or formatting), writer.format {what, value}, writer.undo, writer.redo,
   writer.save {path, format, name, as}, writer.open {path}, writer.new, writer.spell {from, to} (or {ignore}),
-  writer.replace {find, with, count}, writer.menu {menu}.
+  writer.replace {find, with, count}, writer.paste {text}, writer.menu {menu}.
   Targets: w-page, w-file, w-new, w-open, w-open:<path>, w-save, w-save-as, w-export, w-save-name, w-type:odt,
   w-type:docx, w-save-ok, w-save-cancel, w-undo, w-redo, w-style, w-style:title|heading|normal, w-size-down,
   w-size-up, w-size, w-size:<n>, w-bold, w-italic, w-underline, w-color, w-color:<name>, w-align:left|center|right,
   w-bullets, w-numbers, w-spelling, w-spell-change, w-spell-ignore, w-spell-close, w-find, w-find-text,
-  w-replace-text, w-replace-all, w-find-close, w-words.
+  w-replace-text, w-replace-all, w-find-close, w-words, w-copy, w-paste (buttons for them, with scenario.copyButtons).
   state(): { path, name, format, dirty, readOnly, menu, panel, words, selection, paragraphs: [{ style: "title" |
   "heading" | "normal", list: null | "bullets" | "numbers", align, text, bold, italic, underline, size, color,
   marks: { bold, italic, underline } }], find: { find, replace } } (marks: the paragraph's bold, italic, or underlined
@@ -82,6 +82,10 @@
         tools.appendChild(sep());
         tools.appendChild(btn("w-undo", w("undo"), D.icon("w_undo"), function () { exec("undo"); ctx.emit("writer.undo"); changed(); }));
         tools.appendChild(btn("w-redo", w("redo"), D.icon("w_redo"), function () { exec("redo"); ctx.emit("writer.redo"); changed(); }));
+        if (ctx.scenario.copyButtons) {
+          tools.appendChild(btn("w-copy", t("devices.office.copy"), t("devices.office.copy"), copy));
+          tools.appendChild(btn("w-paste", t("devices.office.paste"), t("devices.office.paste"), paste));
+        }
         tools.appendChild(sep());
         tools.appendChild(btn("w-style", w("style"), w("style_" + f.style), function () { toggle("style"); }));
         tools.appendChild(btn("w-size-down", w("size_down"), "A−", function () { stepSize(-1); }));
@@ -155,6 +159,26 @@
       function restore() {
         page.focus();
         if (savedRange) { var s = window.getSelection(); s.removeAllRanges(); s.addRange(savedRange); }
+      }
+      // What's copied in one office program can be pasted in another.
+      function copy() {
+        var s = window.getSelection(), x = s.rangeCount && page.contains(s.anchorNode) ? s.toString() : "";
+        if (x) ctx.state.officeClip = { from: "writer", text: x };
+      }
+      function paste() {
+        var clip = ctx.state.officeClip;
+        if (!clip || readOnly) return;
+        if (document.activeElement !== page) {
+          if (savedRange) restore();
+          else {                                     // no cursor yet: at the end
+            page.focus();
+            var s = window.getSelection(), r = document.createRange();
+            r.selectNodeContents(page.lastElementChild || page); r.collapse(false); s.removeAllRanges(); s.addRange(r);
+          }
+        }
+        document.execCommand("insertText", false, clip.text);
+        ctx.emit("writer.paste", { text: clip.text });
+        changed();
       }
       function format1(what) {
         exec(what);
@@ -260,6 +284,8 @@
       page.addEventListener("keydown", function (e) {
         var k = (e.key || "").toLowerCase();
         if ((e.ctrlKey || e.metaKey) && k === "s") { e.preventDefault(); save(false); }
+        if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "x")) copy();
+        if ((e.ctrlKey || e.metaKey) && k === "v" && ctx.state.officeClip) { e.preventDefault(); paste(); }
         if ((e.ctrlKey || e.metaKey) && (k === "b" || k === "i" || k === "u")) { e.preventDefault(); format1(k === "b" ? "bold" : k === "i" ? "italic" : "underline"); }
       });
       document.addEventListener("selectionchange", function () {
