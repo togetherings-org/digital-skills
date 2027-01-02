@@ -900,7 +900,7 @@ def care_lessons(page, server_for, shots):
         return play_through(page, server_for, lesson, "bench", nxt, lang=lang, pages=5)
     play("choosing-a-used-phone-or-computer", "Looking after devices")
     play("choosing-a-used-phone-or-computer", None, "fr")
-    play("looking-after-devices", "Writing a document")
+    play("looking-after-devices", "What software is")
     play("looking-after-devices", None, "fr")
     b, state, bad = "#bench ", "emberGame.device().state()", []
 
@@ -2814,7 +2814,7 @@ def judgement_lessons(page, server_for, shots):
     """Is this true?, Privacy, and Digital wellbeing, done right on each device they're for, in English and French."""
     both = ("phone", "desktop")
     for lesson, kinds, nxt in (("is-this-true", both, "Using others' work"), ("privacy", both, "Viruses and malware"),
-                               ("digital-wellbeing", ("phone",), "What software is")):
+                               ("digital-wellbeing", ("phone",), "Setting up a computer")):
         for kind in kinds:
             play_through(page, server_for, lesson, kind, nxt, pages=5)
             play_through(page, server_for, lesson, kind, None, lang="fr", pages=5)
@@ -2924,7 +2924,7 @@ def software_lessons(page, server_for, shots):
     mistakes the lessons watch for (opening a disguised program, pressing a false warning's button); every new page
     stands out in both themes."""
     chain = [("what-software-is", "Open source software"), ("open-source-software", "Choosing apps"),
-             ("file-types-and-default-apps", "Updates"), ("updates", "Setting up a computer")]
+             ("file-types-and-default-apps", "Updates"), ("updates", "Writing a document")]
     for lesson, nxt in chain:
         for kind in ("phone", "desktop"):
             play_through(page, server_for, lesson, kind, nxt)
@@ -3074,7 +3074,7 @@ def check_menu(page, shots):
         page.goto("http://127.0.0.1:%d/en/" % server.server_port)
         page.wait_for_selector(".eg-menu-card h2")
         cards = page.eval_on_selector_all(".eg-menu-card h2", "hs => hs.map(h => h.textContent)")
-        assert cards[:7] == ["Phones", "Computers", "Internet", "Safety and security", "Software", "Hardware", "Office programs"], cards
+        assert cards[:7] == ["Phones", "Computers", "Internet", "Safety and security", "Hardware", "Software", "Office programs"], cards
         lessons = page.eval_on_selector_all(".eg-menu-card", "cs => cs.map(c => c.textContent)")
         for name in ("Choosing a used phone or computer", "Looking after devices"):
             assert name in lessons[cards.index("Hardware")], name

@@ -58,6 +58,8 @@
   Bobo na Mi ...), never a real company, bank or mobile money service. Real websites whose real pages we show keep
   their real names (Wikipedia, Wiktionary, Vikidia, Internet-in-a-Box). Money is the kola (KL), a made-up currency; places, when
   needed, are made up too, modelled on Sierra Leone and other West African countries. Phone numbers have 555 in them.
+- Anyone with Kolibri may use the lessons: never point to the owner's own server or box. Name open-source programs beside
+  the best-known ones (LibreOffice, and Collabora Office on Android) because they're free for anyone.
 - Never name a syllabus, a class or a term in lessons ("Computer Literacy SSS1 Term 2"): lessons serve several
   subjects and countries, and syllabi change.
 - `web/<language>/` is the pretend browser's pages, by address. Real pages come only from the lists in

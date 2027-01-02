@@ -921,76 +921,6 @@
       ]
     },
     {
-      "id": "what-software-is",
-      "title": "lesson.what-software-is",
-      "description": "lesson.what-software-is.about",
-      "config": {
-        "lesson": "what-software-is",
-        "menu": {
-          "group": "software"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
-      "id": "open-source-software",
-      "title": "lesson.open-source-software",
-      "description": "lesson.open-source-software.about",
-      "config": {
-        "lesson": "open-source-software",
-        "menu": {
-          "group": "software"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
-      "id": "choosing-apps",
-      "title": "lesson.choosing-apps",
-      "description": "lesson.choosing-apps.about",
-      "config": {
-        "lesson": "choosing-apps",
-        "menu": {
-          "group": "software"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
-      "id": "file-types-and-default-apps",
-      "title": "lesson.file-types-and-default-apps",
-      "description": "lesson.file-types-and-default-apps.about",
-      "config": {
-        "lesson": "file-types-and-default-apps",
-        "menu": {
-          "group": "software"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
-      "id": "updates",
-      "title": "lesson.updates",
-      "description": "lesson.updates.about",
-      "config": {
-        "lesson": "updates",
-        "menu": {
-          "group": "software"
-        }
-      },
-      "exclude": [
-        "web/*"
-      ]
-    },
-    {
       "id": "setting-up-a-computer",
       "title": "lesson.setting-up-a-computer",
       "description": "lesson.setting-up-a-computer.about",
@@ -1069,6 +999,76 @@
         "lesson": "looking-after-devices",
         "menu": {
           "group": "hardware"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "what-software-is",
+      "title": "lesson.what-software-is",
+      "description": "lesson.what-software-is.about",
+      "config": {
+        "lesson": "what-software-is",
+        "menu": {
+          "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "open-source-software",
+      "title": "lesson.open-source-software",
+      "description": "lesson.open-source-software.about",
+      "config": {
+        "lesson": "open-source-software",
+        "menu": {
+          "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "choosing-apps",
+      "title": "lesson.choosing-apps",
+      "description": "lesson.choosing-apps.about",
+      "config": {
+        "lesson": "choosing-apps",
+        "menu": {
+          "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "file-types-and-default-apps",
+      "title": "lesson.file-types-and-default-apps",
+      "description": "lesson.file-types-and-default-apps.about",
+      "config": {
+        "lesson": "file-types-and-default-apps",
+        "menu": {
+          "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "lesson.updates",
+      "description": "lesson.updates.about",
+      "config": {
+        "lesson": "updates",
+        "menu": {
+          "group": "software"
         }
       },
       "exclude": [
@@ -1249,10 +1249,10 @@
           "id": "safety"
         },
         {
-          "id": "software"
+          "id": "hardware"
         },
         {
-          "id": "hardware"
+          "id": "software"
         },
         {
           "id": "office"

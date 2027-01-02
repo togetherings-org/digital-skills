@@ -15,7 +15,7 @@ yet agreed).
 - **Units are menu groups.** Each lesson's `config.menu.group` in `edugame.json`; the heading is
   `menu.<group>_heading` in `lang/`. A lesson's place in its unit is the order learners should meet it, but any
   lesson can be taken on its own.
-- **The longest units have headings** (Phones, Computers, Internet, and Office programs): `config.menu.heading` in
+- **The longest units have headings** (Phones, Computers, Internet, and Office programs; Software once it has everyday apps): `config.menu.heading` in
   `edugame.json`, a word in `lang/`. Numbers run on through the unit. Keep lessons with the same heading together, and
   add a heading when its first lesson is made. Shorter units don't need them.
 - **Which unit a lesson goes in:** setting up and using something normally goes in that thing's unit; someone trying to
@@ -103,6 +103,10 @@ says what needs a SIM card (calls, text messages, short codes).
    from the store), Android's developer verification (a few countries from September 2026, others from 2027:
    unregistered apps need a setting, a restart, and a day's wait), and open alternatives (LocalSend, F-Droid's Nearby, a
    library of apps on an Internet-in-a-Box).
+
+   Then **Scanning papers** (planned; the numbers after it move up when it's made): a clear picture of a paper with the
+   phone's camera, its edges and its turn, several pages in one PDF, a good name, and sending it. FairScan (open source, no
+   ads) is named.
 
 #### Calls, messages, and codes
 
@@ -336,36 +340,10 @@ the skill and point here.
    report, tell someone), and standing by others; threats to share private photos (never pay, tell someone today; Take
    It Down and StopNCII), and strangers who want secrets or to meet. No helpline numbers: they differ by country.
 
-### 5. Software
+### 5. Hardware
 
-On a phone or a computer (the learner chooses), with tasks for each where they differ.
-
-1. **What software is** (done, `what-software-is`): hardware and software; the operating system and apps, in more depth
-   than the Kinds lessons (an app is made for a system); versions, and comparing them (4.12 is newer than 4.9);
-   closing an app that's stuck, restarting, and telling a software problem from a hardware one.
-2. **Open source software** (done, `open-source-software`): source code, read in a small made-up app (Faya Sums); why
-   it matters, and why it isn't always better; free, "free with ads", free to start, and pirated; licences (MIT and
-   GPL), read in the app's LICENSE file. LibreOffice, GIMP, and VLC are named beside the paid programs they replace.
-3. **Choosing apps** (done, `choosing-apps`, phone): two or more apps for each job in Faya Store, compared by maker,
-   rating (and how many people gave it), reviews, and size; ads at the top of the results; well-known apps with their
-   open alternatives, and F-Droid; permissions that the job doesn't need; Lite versions; and when a website is enough.
-   The apps in the store are made up. Installing, uninstalling, and sharing apps are in Phones and Computers.
-4. **File types and default apps** (done, `file-types-and-default-apps`): extensions (.jpg, .mp3, .pdf, .docx ...);
-   programs (.apk, .exe, .deb, .dmg), one disguised as a photo (`photo.jpg.apk`), and hidden extensions on a computer;
-   Open with, once or always; default apps; a new name doesn't change what's inside.
-5. **Updates** (done, `updates`; last, leading into Hardware): why they matter (security holes first), where real ones
-   come from; over Wi-Fi on a phone, and Metered connection on a computer; restarting, and never turning it off in the
-   middle; devices that stop getting them. A page on **drivers**: small programs that let the computer use a piece of
-   hardware; most come with updates or when you plug something in; when one is missing, something just doesn't work (no
-   sound after reinstalling, a printer it can't find); get them only from the system's updates or the maker's own
-   site; never a "driver updater" or "PC booster" (a false "Your drivers are out of date!" pop-up to close; on the
-   phone, a web page that says it found viruses). On phones they come with system updates. Not a lesson of its own:
-   too little to practise. Setting up a computer, Printing and PDFs, and Fixing problems on a computer mention drivers
-   where they come up.
-
-### 6. Hardware
-
-After Software: together they show the difference. These lessons are on a pretend **workbench** (Edugame Devices'
+Before Software: together they show the difference (owner, 2027-01-02; it was after it), so Software leads into the
+units about programs. These lessons are on a pretend **workbench** (Edugame Devices'
 `bench`, `device: "bench"`): cables to plug in, mains plugs and sockets, a phone's port and SIM tray, and a
 computer's parts. A thing goes in by dragging it or by tapping it and then its place; a wrong place says why. Our own
 drawings, no makers' names. Each lesson starts with what keeps you and the device safe.
@@ -399,16 +377,84 @@ drawings, no makers' names. Each lesson starts with what keeps you and the devic
    out, no charging, no rice) and falls; e-waste (mend or give first; a repair shop where there's no collection; erase
    it before it goes); posture, eyes, and ears.
 
-### 7. Office programs (planned)
+### 6. Software
+
+On a phone or a computer (the learner chooses), with tasks for each where they differ. The first of three units about
+programs, from general to specific: then Office programs, and Creative programs. Two headings, once the first everyday
+app is made.
+
+#### How software works
+
+1. **What software is** (done, `what-software-is`): hardware and software; the operating system and apps, in more depth
+   than the Kinds lessons (an app is made for a system); versions, and comparing them (4.12 is newer than 4.9);
+   closing an app that's stuck, restarting, and telling a software problem from a hardware one.
+2. **Open source software** (done, `open-source-software`): source code, read in a small made-up app (Faya Sums); why
+   it matters, and why it isn't always better; free, "free with ads", free to start, and pirated; licences (MIT and
+   GPL), read in the app's LICENSE file. LibreOffice, GIMP, and VLC are named beside the paid programs they replace.
+3. **Choosing apps** (done, `choosing-apps`, phone): two or more apps for each job in Faya Store, compared by maker,
+   rating (and how many people gave it), reviews, and size; ads at the top of the results; well-known apps with their
+   open alternatives, and F-Droid; permissions that the job doesn't need; Lite versions; and when a website is enough.
+   The apps in the store are made up. Installing, uninstalling, and sharing apps are in Phones and Computers.
+   Planned: a short page on the main kinds of app, and the units that teach them.
+4. **File types and default apps** (done, `file-types-and-default-apps`): extensions (.jpg, .mp3, .pdf, .docx ...);
+   programs (.apk, .exe, .deb, .dmg), one disguised as a photo (`photo.jpg.apk`), and hidden extensions on a computer;
+   Open with, once or always; default apps; a new name doesn't change what's inside.
+5. **Updates** (done, `updates`): why they matter (security holes first), where real ones
+   come from; over Wi-Fi on a phone, and Metered connection on a computer; restarting, and never turning it off in the
+   middle; devices that stop getting them. A page on **drivers**: small programs that let the computer use a piece of
+   hardware; most come with updates or when you plug something in; when one is missing, something just doesn't work (no
+   sound after reinstalling, a printer it can't find); get them only from the system's updates or the maker's own
+   site; never a "driver updater" or "PC booster" (a false "Your drivers are out of date!" pop-up to close; on the
+   phone, a web page that says it found viruses). On phones they come with system updates. Not a lesson of its own:
+   too little to practise. Setting up a computer, Printing and PDFs, and Fixing problems on a computer mention drivers
+   where they come up.
+
+#### Everyday apps
+
+Each on a phone or a computer. Apps that most devices have, or that most people need.
+
+6. **Calculator** (planned): percentages and discounts, sharing a cost, and brackets; why a basic calculator can say 20 and a
+   scientific one 14 for 2 + 3 × 4; and whether an answer makes sense.
+7. **Calendar, clock, and weather** (planned): planning a day. Events, things that repeat, and sharing a calendar; reminders;
+   alarms and timers; reading a forecast (what a 60% chance of rain means), and why a weather app asks where you are
+   (you can type your town instead).
+8. **Maps and directions** (planned): finding a place, directions, a map saved for offline, and who sees where you are. Say
+   plainly that **OpenStreetMap** is a map of the world that anyone can add to, and that many apps use its data (Organic
+   Maps, CoMaps, OsmAnd): a village or a school added once can appear in all of them. Google Maps is named too.
+9. **Translation** (planned): typing, speaking, and the camera; languages saved for offline; when not to trust it (a
+   medicine, a contract).
+10. **Notes, documents, and ebooks** (planned): the right kind of file for the job. Notes and lists in plain text (.txt);
+    Markdown (.md): plain text with simple marks; .docx and .odt in short (Office programs teaches them); ebooks
+    (.epub): text that fits the screen, text size, and bookmarks; PDFs in one paragraph, leading to the next lesson.
+11. **PDFs** (planned): what they are, searching, filling in, signing, joining, and taking out pages, and hiding private
+    details properly; why changing a PDF's words is hard, and changing the original and exporting again is better.
+    LibreOffice Draw, Acrobat, and BentoPDF (open source; files stay in the browser) are named. Printing and PDFs keeps
+    its page on what a PDF is. A page from Scanning papers can be used here.
+12. **Media players** (planned): music, podcasts, audiobooks, and video. Kinds of file (.mp3, .m4a, .ogg, .wav, .flac; .mp4, .mkv,
+    .webm), their size and quality, and why one sometimes won't play; streaming or downloading, and the data each uses;
+    speed, subtitles, a sleep timer, and bookmarks. VLC first, and AntennaPod for podcasts (both open source).
+
+Considered and left out: mobile money (Short codes teaches it) and a lesson on taking notes (in lesson 10).
+
+### 7. Office programs
 
 Several lessons for each program, on the computer, in **pretend office apps** in Edugame Devices (owner,
 2026-12-26): Faya Writer first, then a spreadsheet and slides. Like every other lesson, each task is checked as the
 learner works, with Show me, offline, on any device. Real LibreOffice, with a "check my file" task, may come later
-(at the end of lessons); for now the lessons rely only on the pretend apps. Office basics (opening, saving, file
-types, PDF) is part of the first lessons of each program; printing is Computers' Printing and PDFs.
+(at the end of lessons); for now the lessons rely only on the pretend apps. Printing is Computers'
+Printing and PDFs.
 
-1. **Office basics** (proposed): opening, saving, file types (.docx, .odt), PDF, printing. Covered so far by the
-   Documents lessons.
+Real programs to name: LibreOffice (Writer, Calc, Impress, and Draw and Base where they fit) beside Microsoft's and
+Google's; on Android, Collabora Office, which is built on LibreOffice; for working together, Collabora Online. They're open
+source and free for anyone, which is why they're named: never point to one school's or project's own server or box.
+Microsoft Publisher was retired in October 2026.
+
+1. **Office basics** (planned, next): one required lesson, first. Which program for which job (databases and drawings
+   mentioned); opening from Files and from File › Open; Save, Save as, and programs that save as you type; file types you
+   can change (.docx, .odt, .xlsx, .ods, .pptx, .odp) and PDFs to share; what's the same in all of them (the File menu,
+   Undo, Print, and copying from one to another). Each program's own first lesson keeps its share of this, because
+   people may start there: Spreadsheet basics and Making slides get opening and saving again, and Spreadsheet basics
+   a PDF.
 2. **Documents** (Faya Writer, a pretend word processor: a real editable page):
    1. **Writing a document** (done, `writing-a-document`): what a word processor is (Faya Writer is made up; real
       ones named: LibreOffice Writer, Microsoft Word, Google Docs, WPS Writer), typing, Enter for a new paragraph,
@@ -436,7 +482,8 @@ types, PDF) is part of the first lessons of each program; printing is Computers'
       selected, never one column alone.
    4. **Charts** (planned): a column chart and a pie chart from a table.
    5. **$ and bigger tables** (planned): absolute cells ($D$7, already used in Sorting's share column), freezing the
-      heading row, filters.
+      heading row, filters, and when a spreadsheet isn't enough: what a database is (LibreOffice Base and Microsoft
+      Access named).
    6. **A budget** (planned): a spreadsheet of money in and out, from start to end.
 4. **Presentations** (Faya Slides, a pretend presentation program). The lessons share one made-up talk, about a school
    garden:
@@ -451,13 +498,48 @@ types, PDF) is part of the first lessons of each program; printing is Computers'
    4. **Charts and tables in slides** (planned): one clear chart instead of a table of numbers.
    5. **Transitions and animations** (planned): what they're for, and why to use few.
    6. **A talk from start to end** (planned): from an outline to the slideshow, putting it all together.
+5. **Working together** (last, once people have used all three programs):
+   1. **Editing together** (planned): sharing a document, who can view or change it, seeing others type, and earlier
+      versions. Collabora Online, Google Docs, and Microsoft 365 named.
+   2. **Comments and changes** (planned): commenting, suggesting changes, and accepting or rejecting them, online or by
+      sending a file back and forth.
+   3. **Making a form** (planned): good questions, sharing it, and answers that arrive as a spreadsheet.
+
+### 8. Creative programs (planned)
+
+Pictures, drawings, posters, sound, and video (owner, 2027-01-02). Sound and video are pretend, as in Video calls: a drawn
+sound wave with the words on it, and drawn scenes for clips. Nothing uses the real camera or microphone.
+
+| Job | Adobe | Open source | Others |
+|---|---|---|---|
+| Photos | Photoshop | GIMP | Paint, Paint.NET |
+| Drawings and logos | Illustrator | Inkscape, LibreOffice Draw | Affinity |
+| Posters, books, and magazines | InDesign | Scribus, LibreOffice Draw | Canva, Affinity |
+| Sound | Audition | Audacity | the phone's recorder |
+| Video | Premiere Pro | Kdenlive; LibreCuts on Android (a beta in 2026) | DaVinci Resolve, CapCut, VN, YouTube Create |
+
+1. **Creative basics** (planned): which program for which job, and why so many are like Adobe's (the table above); pixels and
+   shapes (raster and vector); layers; the file you keep to change and the one you share (.jpg, .png, .svg). Part of a page
+   on 3D and technical drawing (Blender and FreeCAD named). The next lessons only remind of these.
+2. **Taking and editing photos** (planned, phone or computer): two pages on taking them (light, holding still, getting
+   closer instead of zooming, a clean lens) and three on editing (crop and turn; brightness, and hiding private
+   details; making it smaller for a form that takes 2 MB at most), always keeping the original.
+3. **Drawings and logos** (planned, computer): a logo made of shapes, enlarged beside one made of pixels. Photoshop can hold
+   shapes too; in Paint.NET a shape becomes pixels once it's finished, so it's only named here for the difference.
+4. **Designing a poster** (planned, computer): one message, what people see first, two fonts at most, contrast, lining things
+   up, and exporting a PDF to print. It can use the logo from the lesson before.
+5. **Recording and editing sound** (planned, phone or computer): a quiet place, the distance to the microphone, asking first,
+   cutting, volume, and .mp3 or .wav.
+6. **Editing a video** (planned, phone first, or a computer): a short upright clip for social media: clips in order, trimming,
+   words on screen, music you may use (Using others' work), and a size you can send. DaVinci Resolve is free but not open
+   source, and needs a strong computer; Kdenlive suits older ones.
 
 ### Command line and coding: a separate project (planned)
 
 Command line and coding will be a separate repository and course, for the learners who go on: Digital Skills is
 everyday skills for everyone, and these need much heavier tools (a pretend terminal with real files behind it,
 something that runs code). Edugame Devices moves to its own repository then (a terminal would be another app on the
-pretend Faya OS computer). Its name is to be decided. Digital Skills ends with Office programs; Drives and file paths
+pretend Faya OS computer). Its name is to be decided. Digital Skills ends with Creative programs; Drives and file paths
 (`/home/aminata`) leads towards it, and a short "What is a command line?" in Software could point to it.
 
 - **Command line**: the Linux command line. Open-source games that teach it, to look at first: GameShell (a real
