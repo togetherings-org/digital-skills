@@ -3575,7 +3575,7 @@
   function firstWithLittleData(say) { return options(say, "ud.a_", ["game", "money_app", "wallpaper"], "money_app", "ud.why_little"); }
 
   var UPDATES = {
-    id: "updates", group: "software", device: "either", next: "writing-a-document",
+    id: "updates", group: "software", device: "either", next: "office-basics",
     steps: [
       { learn: byKind("ud.learn_1"), scenario: updateDevice(), tasks: [
         task(byKind("ud.try_check"), checkUpdates),
@@ -5596,5 +5596,110 @@
     ]
   };
 
-  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING]);
+  // ------------------------------------------------------------------ Office basics
+  // Faya Writer, Faya Sheets, and Faya Slides together: a school fair's letter, costs, and talk.
+
+  function fairLetter(t, extra) {
+    return "<h1>" + esc(t("ob.l_title")) + "</h1><p>" + esc(t("ob.l_1")) + "</p><p>" + esc(t("ob.l_2")) + "</p>" + (extra || "");
+  }
+  function fairCosts(t) {
+    var c = {}, rows = [["c_thing", "c_price"], ["c_food", 90], ["c_music", 40], ["c_chairs", 25], ["c_total", "=SUM(B2:B4)"]];
+    rows.forEach(function (r, i) { c["A" + (i + 1)] = { raw: t("ob." + r[0]), bold: !i || i === 4 }; c["B" + (i + 1)] = { raw: typeof r[1] === "number" || r[1].charAt(0) === "=" ? String(r[1]) : t("ob." + r[1]), bold: !i || i === 4 }; });
+    return c;
+  }
+  // o: { open: [windows], letter: more of the letter, buttons: Copy and Paste in the toolbars }.
+  function fairPc(o) {
+    o = o || {};
+    return function (t) {
+      var c = computer(t, { icons: ["files", "writer", "sheets", "slides", "browser", "settings", "bin"] }), d = {};
+      d[t("ob.f_letter") + ".docx"] = { type: "doc", format: "docx", html: fairLetter(t, o.letter && o.letter(t)), text: "" };
+      d[t("ob.f_costs") + ".xlsx"] = { type: "doc", format: "xlsx", cells: fairCosts(t) };
+      d[t("ob.f_talk") + ".pptx"] = { type: "doc", format: "pptx", deck: { slides: [{ layout: "title", title: t("ob.l_title"), sub: "", body: [] }] } };
+      c.files.Documents = d;
+      if (o.buttons) c.copyButtons = true;
+      if (o.open) c.open = o.open.map(function (x) { return { app: x[0], args: { path: "Documents/" + t("ob." + x[1]) + x[2] }, max: !!x[3] }; });
+      return c;
+    };
+  }
+  var FAIR = fairPc(), FAIR_LETTER = fairPc({ open: [["writer", "f_letter", ".docx"]] });
+  var FAIR_BOTH = fairPc({ buttons: true, letter: function (t) { return "<p>" + esc(t("ob.l_cost")) + "</p><p><br></p>"; }, open: [["writer", "f_letter", ".docx"], ["sheets", "f_costs", ".xlsx"]] });
+  function rightProgram(id, why) {
+    return { judge: true, done: function (e) { return e.type === "app.open" && e.app === id; },
+      fail: function (e) { return e.type === "app.open" && e.app !== id && ["writer", "sheets", "slides"].indexOf(e.app) >= 0 ? why : null; },
+      hint: function (s) { return s.dialog ? "dialog:cancel" : s.apps && s.apps[id] ? null : s.menu ? "menu-app:" + id : s.windows.length ? closeAll(s) : { target: "icon:" + id, action: "double" }; } };
+  }
+  function fairFile(key, ext) { return "Documents/" + w("ob." + key) + ext; }
+  function openFromFiles(app, name) {       // name(): the file's own name, in Documents
+    return { done: function (e) { return /\.open$/.test(e.type) && e.path === "Documents/" + name(); },
+      hint: function (s) { var a = s.apps && s.apps[app]; return a && a.path === "Documents/" + name() ? null : goPc("Documents", function () { return { target: "item:" + name(), action: "double" }; })(s); } };
+  }
+  function letterName() { return w("ob.f_letter") + ".docx"; }
+  var openCosts = openFromFiles("sheets", function () { return w("ob.f_costs") + ".xlsx"; }), openLetter = openFromFiles("writer", letterName);
+  var openInWriter = { done: function (e) { return e.type === "writer.open" && e.path === "Documents/" + letterName(); },
+    hint: inWriter(function (s, wr) { return wr.panel === "open" ? "w-open:Documents/" + letterName() : noPanel(wr, "file") || (wr.menu === "file" ? "w-open" : "w-file"); }) };
+  function fairLines() { return [w("ob.l_title"), w("ob.l_1"), w("ob.l_2")]; }
+  var saveAgain = { done: function (e) { return e.type === "writer.save" && !e.as && /\.docx$/.test(e.path); }, hint: inWriter(function (s, wr) { return noPanel(wr, "file") || (wr.menu === "file" ? "w-save" : "w-file"); }) };
+  function secondLetter(key) {
+    return judged({ done: function (e) { return e.type === "writer.save" && e.path === fairFile(key, "." + e.format) && e.format !== "pdf"; }, fail: function (e) { return e.type === "writer.save" ? "ob.why_save_as" : null; },
+      hint: saveHint(function () { return w("ob." + key); }, "docx", "w-save-as") });
+  }
+  var copyTotal = judged({ done: function (e) { return e.type === "sheet.copy" && e.range === "B5"; }, fail: function (e) { return e.type === "sheet.copy" ? "ob.why_copy" : null; }, hint: onCell("B5", function () { return "s-copy"; }) });
+  var pasteTotal = { done: function (e) { return e.type === "writer.paste" && /155/.test(e.text); }, hint: inWriter(function (s, wr) { return noPanel(wr) || "w-paste"; }) };
+  var undoPaste = { done: function (e, s) { var wr = writerOf(s); return e.type === "writer.undo" && !!wr && allText(wr).indexOf("155") < 0; }, hint: inWriter(function (s, wr) { return noPanel(wr) || "w-undo"; }) };
+
+  var OFFICE_BASICS = {
+    id: "office-basics", group: "office", device: "desktop", next: "writing-a-document",
+    steps: [
+      { learn: "ob.learn_1", scenario: FAIR, tasks: [
+        taskOf("ob.try_letter", rightProgram("writer", "ob.why_letter")),
+        taskOf("ob.try_costs", rightProgram("sheets", "ob.why_costs"), FAIR)] },
+      { learn: "ob.learn_2", scenario: FAIR, tasks: [
+        taskOf("ob.try_open_files", openCosts),
+        options("ob.try_which", "ob.a_", ["guess", "type"], "type", "ob.why_which"),
+        taskOf("ob.try_open_program", openInWriter, FAIR)] },
+      { learn: "ob.learn_3", scenario: FAIR_LETTER, tasks: [
+        { say: "ob.try_add", done: linesAre(function () { return fairLines().concat([w("ob.l_3")]); }), hint: typeLines(function () { return fairLines().concat([w("ob.l_3")]); }) },
+        taskOf("ob.try_save", saveAgain),
+        taskOf("ob.try_save_as", secondLetter("f_teachers"))] },
+      { learn: "ob.learn_4", scenario: FAIR_LETTER, tasks: [
+        { say: "ob.try_pdf", done: function (e) { return e.type === "writer.save" && e.format === "pdf"; }, hint: saveHint(function () { return w("ob.f_letter"); }, "pdf", "w-export") },
+        options("ob.try_next_week", "wd.a_", ["pdf", "docx"], "docx", "ob.why_next_week")] },
+      { learn: "ob.learn_5", scenario: FAIR_BOTH, tasks: [
+        taskOf("ob.try_copy", copyTotal),
+        taskOf("ob.try_paste", pasteTotal),
+        taskOf("ob.try_undo", undoPaste)] }
+    ],
+    check: [
+      taskOf("ob.check_talk", rightProgram("slides", "ob.why_talk"), FAIR),
+      options("ob.check_ods", "ob.a_", ["letter", "sheet", "slides"], "sheet", "ob.why_ods"),
+      taskOf("ob.check_open", openLetter, FAIR),
+      taskOf("ob.check_save_as", secondLetter("f_helpers"), FAIR_LETTER),
+      options("ob.check_send", "wd.a_", ["docx", "pdf"], "pdf", "ob.why_send"),
+      taskOf("ob.try_copy", copyTotal, FAIR_BOTH),
+      taskOf("ob.try_paste", pasteTotal),
+      options("ob.check_mistake", "ob.a_", ["undo", "again", "trash"], "undo", "ob.why_mistake")
+    ]
+  };
+
+  // Opening and saving again, in the first lessons of the other two programs.
+  function sheetFile() { return w("ss.save_name") + ".xlsx"; }
+  function savedSheet(t) { var c = sheetPc()(t); c.files.Documents[t("ss.save_name") + ".xlsx"] = { type: "doc", format: "xlsx", cells: shopCells(t) }; return c; }
+  var openSheet = openFromFiles("sheets", sheetFile);
+  var sheetAgain = { done: function (e, s) { var sh = sheetsOf(s); return e.type === "sheet.save" && !e.as && !!sh && !!sh.cells.B3 && sh.cells.B3.value === 10; },
+    hint: function (s) { var sh = sheetsOf(s); return sh && sh.cells.B3 && sh.cells.B3.value === 10 ? inSheets(function (s, sh) { return sh.menu === "file" ? "s-save" : sh.menu ? "s-" + sh.menu : "s-file"; })(s) : typeCell("B3", "10")(s); } };
+  var sheetPdf = { done: function (e) { return e.type === "sheet.save" && e.format === "pdf"; }, hint: (function () {
+    var x = function (s, sh) { return sh.panel === "save" ? sh.saving.name !== w("ss.save_name") ? { target: "s-save-name", action: "type", text: w("ss.save_name") } : "s-save-ok" : sh.menu === "file" ? "s-export" : sh.menu ? "s-" + sh.menu : "s-file"; };
+    x.keep = "save"; return inSheets(x);
+  })() };
+  SHEET_BASICS.steps.push({ learn: "ss.learn_5", scenario: savedSheet, tasks: [
+    taskOf("ss.try_open_file", openSheet), taskOf("ss.try_save_again", sheetAgain), taskOf("ss.try_pdf", sheetPdf)] });
+  SHEET_BASICS.check.push(taskOf("ss.try_pdf", sheetPdf, shopSheet));
+  function slidesFile() { return d_("file") + ".pptx"; }
+  function savedSlides(t) { var c = slidesPc()(t); c.files.Documents[t("ms.d_file") + ".pptx"] = { type: "doc", format: "pptx", deck: { slides: [SLIDE.first(t), SLIDE.why(t), SLIDE.grow(t)] } }; return c; }
+  var slidesAgain = { done: function (e, s) { var sl = slidesOf(s); return e.type === "slides.save" && !e.as && !!sl && sl.count >= 4; },
+    hint: function (s) { var sl = slidesOf(s); return sl && sl.count < 4 ? inSlides(function () { return "p-add"; })(s) : inSlides(slidesMenu("file", "p-save"), "file")(s); } };
+  MAKING_SLIDES.steps.push({ learn: "ms.learn_5", scenario: savedSlides, tasks: [
+    taskOf("ms.try_open_file", openFromFiles("slides", slidesFile)), taskOf("ms.try_save_again", slidesAgain)] });
+
+  window.EMBER_LESSONS = window.EMBER_LESSONS.concat([WHAT_SOFTWARE_IS, OPEN_SOURCE, CHOOSING_APPS, FILE_TYPES, UPDATES, DOWNLOADING, ACCOUNTS, PASSWORD_MANAGERS, TWO_STEP, EMAIL, ONLINE_FORMS, SHOPPING, CLOUD_LESSON, VIDEO_CALLS, SOCIAL_MEDIA, ACCOUNT_THEFT, REAL_SITE, FAKE_APPS, VIRUSES, IS_IT_TRUE, OTHERS_WORK, AI_CHATBOTS, PRIVACY, WELLBEING, OFFICE_BASICS]);
 })();

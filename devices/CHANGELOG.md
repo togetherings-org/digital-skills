@@ -10,6 +10,8 @@
 - **Websites with forms** on both devices (`scenario.browser.made`, devices/site.js and site.css): text boxes, lists,
   radio buttons, tick boxes, choosing a file, and passwords with Show; what's wrong is said under its field; pages can
   show earlier answers; a code comes in a text message. Without `web` pages, the phone's Browser opens these too.
+- Copying from Faya Sheets to Faya Writer, and the other way round, with Ctrl+C and Ctrl+V, or buttons
+  (`scenario.copyButtons`); `sheet.copy` and `writer.paste` events.
 - **Faya Friends** for both browsers (`scenario.social`, devices/social.js): a social network with a feed that follows what's liked
   and hidden, paid posts, pages to follow, and a page to post from.
 - **Faya Pictures** for both browsers (`scenario.library`, devices/library.js): pictures and music with their licences, credits, and

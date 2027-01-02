@@ -119,6 +119,7 @@
         "inside-a-computer": "lesson.inside-a-computer",
         "choosing-a-used-phone-or-computer": "lesson.choosing-a-used-phone-or-computer",
         "looking-after-devices": "lesson.looking-after-devices",
+        "office-basics": "lesson.office-basics",
         "writing-a-document": "lesson.writing-a-document",
         "formatting-text": "lesson.formatting-text",
         "checking-a-document": "lesson.checking-a-document",
@@ -1069,6 +1070,21 @@
         "lesson": "updates",
         "menu": {
           "group": "software"
+        }
+      },
+      "exclude": [
+        "web/*"
+      ]
+    },
+    {
+      "id": "office-basics",
+      "title": "lesson.office-basics",
+      "description": "lesson.office-basics.about",
+      "config": {
+        "lesson": "office-basics",
+        "menu": {
+          "group": "office",
+          "heading": "menu.basics"
         }
       },
       "exclude": [

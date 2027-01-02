@@ -87,6 +87,7 @@ The lessons, by unit (the whole plan, with the lessons still to come, is in [doc
 | Choosing apps | Software | On a phone: comparing apps in Faya Store, ads and ratings, open source apps, permissions, Lite versions, and when a website is enough |
 | File types and default apps | Software | On a phone or a computer: extensions, programs disguised as photos, hidden extensions, Open with, and default apps |
 | Updates | Software | On a phone or a computer: why they matter, saving data, restarting to install, devices that no longer get them, drivers, and false warnings |
+| Office basics | Office programs | On a computer: which program for which job, opening and saving, file types and PDFs, and copying from one program to another |
 | Writing a document | Office programs | Faya Writer (a pretend word processor): typing, paragraphs, selecting and changing text, Undo, saving as .odt or .docx, and opening a document |
 | Formatting text | Office programs | Bold and italic, Title and Heading styles, centring, text size and colour, and bulleted and numbered lists |
 | Checking a document | Office programs | Spelling (and names it doesn't know), find and replace, and exporting a PDF to share |

@@ -1863,12 +1863,67 @@ def office_lessons(page, server_for, shots):
     assert not bad, "hard to read: %s" % ", ".join(bad)
 
 
+def office_basics(page, server_for, shots):
+    """Office basics done right in English and French scores 100%. By hand: the wrong program, the wrong cell copied, the
+    total copied from Faya Sheets and pasted in Faya Writer (buttons and keys, both ways), and everything stands out."""
+    play_through(page, server_for, "office-basics", "desktop", "Writing a document", pages=5)
+    play_through(page, server_for, "office-basics", "desktop", None, lang="fr", pages=5)
+    apps, bad = "emberGame.device().state().apps", []
+
+    def at(n):
+        game = open_lesson(page, server_for, "office-basics")
+        for _ in range(n - 1):
+            game.click("#learn-next")
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(200)
+        return game
+
+    game = at(1)
+    shot(page, shots, "office-basics-1")
+    game.frame.locator('#pc [data-target="icon:slides"]').dblclick()
+    page.wait_for_timeout(200)
+    assert "word processor" in game.text("#try-why"), "the wrong program says why"
+    game = at(2)
+    game.frame.locator('#pc [data-target="icon:files"]').dblclick()
+    page.wait_for_timeout(200)
+    game.frame.locator('#pc [data-target="item:Documents"]').dblclick()
+    page.wait_for_timeout(200)
+    shot(page, shots, "office-basics-2")
+    for n in (3, 4):
+        game = at(n)
+        shot(page, shots, "office-basics-%d" % n)
+    game = at(5)
+    bad += themes_contrast(game, "Copying between programs")
+    shot(page, shots, "office-basics-5")
+    game.click('#pc [data-target="cell:B2"]')
+    game.click('#pc [data-target="s-copy"]')
+    assert "B5" in game.text("#try-why"), "the wrong cell says why"
+    game.click('#pc [data-target="cell:B5"]')
+    page.keyboard.press("Control+c")
+    game.click('#pc [data-target="task:writer"]')
+    game.click('#pc [data-target="w-paste"]')
+    assert game.js(apps + ".writer.paragraphs.slice(-1)[0].text") == "155", "the total lands on the empty line at the end"
+    shot(page, shots, "office-basics-pasted")
+    game.click('#pc [data-target="w-undo"]')
+    assert "155" not in game.js(apps + ".writer.paragraphs.map(function (p) { return p.text; }).join(' ')")
+    # And the other way round, with the keys.
+    game.click('#pc [data-target="w-page"]')
+    page.keyboard.press("Control+Home")
+    page.keyboard.press("Shift+End")
+    page.keyboard.press("Control+c")
+    game.click('#pc [data-target="task:sheets"]')
+    game.click('#pc [data-target="cell:D1"]')
+    page.keyboard.press("Control+v")
+    assert game.js(apps + ".sheets.cells.D1.raw") == "School fair", "words from Faya Writer go in a cell"
+    assert not bad, "Hard to see: " + "; ".join(bad)
+
+
 def sheets_lessons(page, server_for, shots):
     """Spreadsheet basics, Formulas, and Sorting and formatting a table: done right in English and French scores
     100%. Faya Sheets: typing in the formula bar and in a cell, Enter and Tab, the arrow keys, Delete and Undo, a
     range's sum, formulas and their errors, copy and paste moving a formula's cells, the fill handle, AutoSum, sorting
     rows together, number formats in each language, and saving; it stands out in both themes."""
-    for lesson, nxt, pages in (("spreadsheet-basics", "Formulas", 4), ("formulas", "Sorting and formatting a table", 4), ("sorting-and-formatting", "Making slides", 3)):
+    for lesson, nxt, pages in (("spreadsheet-basics", "Formulas", 5), ("formulas", "Sorting and formatting a table", 4), ("sorting-and-formatting", "Making slides", 3)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -2531,7 +2586,7 @@ def slides_lessons(page, server_for, shots):
     deleting slides, Undo, layouts keeping the words, a picture by mouse and by keys, saving and opening again from
     Files, a PDF with a page for each slide, the slideshow's keys and buttons, and presenter view; the mistakes the
     lessons watch for; it stands out in both themes, and fits a phone."""
-    for lesson, nxt, pages in (("making-slides", "Designing slides", 4), ("designing-slides", "Giving a presentation", 4), ("giving-a-presentation", None, 4)):
+    for lesson, nxt, pages in (("making-slides", "Designing slides", 5), ("designing-slides", "Giving a presentation", 4), ("giving-a-presentation", None, 4)):
         play_through(page, server_for, lesson, "desktop", nxt, pages=pages)
         play_through(page, server_for, lesson, "desktop", None, lang="fr", pages=pages)
 
@@ -2924,7 +2979,7 @@ def software_lessons(page, server_for, shots):
     mistakes the lessons watch for (opening a disguised program, pressing a false warning's button); every new page
     stands out in both themes."""
     chain = [("what-software-is", "Open source software"), ("open-source-software", "Choosing apps"),
-             ("file-types-and-default-apps", "Updates"), ("updates", "Writing a document")]
+             ("file-types-and-default-apps", "Updates"), ("updates", "Office basics")]
     for lesson, nxt in chain:
         for kind in ("phone", "desktop"):
             play_through(page, server_for, lesson, kind, nxt)
@@ -3092,7 +3147,7 @@ def check_menu(page, shots):
             assert name in lessons[5], lessons[5]
         for name in ("What software is", "Open source software", "Choosing apps", "File types and default apps", "Updates"):
             assert name in lessons[4], lessons[4]
-        for name in ("Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
+        for name in ("Office basics", "Writing a document", "Formatting text", "Checking a document", "Spreadsheet basics", "Formulas",
                      "Sorting and formatting a table", "Making slides", "Designing slides", "Giving a presentation"):
             assert name in lessons[6], lessons[6]
         if shots:
@@ -3159,6 +3214,7 @@ def main():
                 ("chat", 23, lambda: chat_lesson(page, server_for, shots)),
                 ("phone-review", 29, lambda: phone_review_lessons(page, server_for, shots)),
                 ("office", 31, lambda: office_lessons(page, server_for, shots)),
+                ("office-basics", 30, lambda: office_basics(page, server_for, shots)),
                 ("sheets", 32, lambda: sheets_lessons(page, server_for, shots)),
                 ("slides", 36, lambda: slides_lessons(page, server_for, shots)),
                 ("software", 48, lambda: software_lessons(page, server_for, shots)),
